@@ -226,29 +226,47 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ])
         return stroke(pts)
 
-    # 6) ผ / ฝ / พ / ฟ family (exact full body height yMin=0..yMax=565, airy balanced counters matching ก บ ป ภ ม!)
+    # 6) ผ / ฝ / พ / ฟ family
+    #    - ผ / ฝ (low_peak): compact 1.02x ก width (W~474u), low 43% peak + inward top-left hook
+    #    - พ / ฟ / ฬ (full_peak): authentic 1.28x ก wide W-proportion (W~595u) matching MiSans/Noto Thai so all 4 full-height strokes breathe cleanly!
     def pho_w_body(low_peak: bool, right_top: float) -> List[Contour]:
-        lx = 48.0
-        rx = 442.0
-        mid = 0.5 * (lx + rx)
-        peak_h = 242.0 if low_peak else (B - cv)
         top_y = B - 0.46 * wh
         if low_peak:
+            lx = 48.0
+            rx = 438.0
+            mid = 0.5 * (lx + rx)
+            peak_h = 242.0
             left_leg = stroke(
                 fillet_polyline([(lx + 64, top_y), (lx, top_y), (lx, cv)], [0, 14, 0]),
                 "pillow",
                 "pillow",
             )
+            diag_l = stroke(_line((lx + 6, cv + 6), (mid, peak_h)), "flat", "pillow", w_scale=0.86)
+            diag_r = stroke(_line((mid, peak_h), (rx - 6, cv + 6)), "pillow", "flat", w_scale=0.86)
+            right_leg = stroke(_line((rx, cv), (rx, right_top)), "pillow", "pillow")
+            return left_leg + diag_l + diag_r + right_leg
         else:
+            lx = 62.0
+            rx = 566.0
+            blx = lx + 14.0
+            brx = rx - 14.0
+            mid = 0.5 * (lx + rx)
+            peak_h = B - cv
             left_leg = stroke(
-                fillet_polyline([(lx - 30, top_y), (lx, top_y), (lx, cv)], [0, 14, 0]),
+                fillet_polyline([(lx - 38, top_y), (lx, top_y), (blx, cv)], [0, 14, 0]),
                 "pillow",
                 "pillow",
             )
-        diag_l = stroke(_line((lx + 6, cv + 6), (mid, peak_h)), "flat", "pillow", w_scale=0.84)
-        diag_r = stroke(_line((mid, peak_h), (rx - 6, cv + 6)), "pillow", "flat", w_scale=0.84)
-        right_leg = stroke(_line((rx, cv), (rx, right_top)), "pillow", "pillow")
-        return left_leg + diag_l + diag_r + right_leg
+            diag_l = stroke(_line((blx + 4, cv + 4), (mid, peak_h)), "flat", "pillow", w_scale=0.90)
+            diag_r = stroke(_line((mid, peak_h), (brx - 4, cv + 4)), "pillow", "flat", w_scale=0.90)
+            right_leg = stroke(
+                fillet_polyline([(brx, cv), (rx, B - cv), (rx, right_top)], [0, 28, 0])
+                if right_top > B
+                else _line((brx, cv), (rx, right_top)),
+                "pillow",
+                "pillow",
+            )
+            return left_leg + diag_l + diag_r + right_leg
 
     # 7) ล / ส family (clean open upper-left & smooth round top-right on ล so it NEVER reads as ค or ส!)
     def lo_ling_body(tail: bool = False, ss01: bool = False) -> List[Contour]:
@@ -606,7 +624,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base("hoHip-thai", 0x0E2B, c_ho)
 
     # 42. ฬ loChula U+0E2C (PROVEN 100% PASS on จุฬา: bold outward waving flag clear of stem!)
-    rx_lc = 442.0
+    rx_lc = 566.0
     c_lc = (
         pho_w_body(low_peak=False, right_top=ASC - 35.0)
         + stroke(cubic_chain([
