@@ -1,0 +1,292 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+languagesystem thai dflt;
+
+@GDEF_Base = [space nbspace dottedCircle A B C D E F G H I J K L M N O P Q R S T U V W X Y Z a a.ss01 b c d e f g h i j k l m n o p q r s t u v w x y z zero zero.tnum one one.tnum two two.tnum three three.tnum four four.tnum five five.tnum six six.tnum seven seven.tnum eight eight.tnum nine nine.tnum period comma colon semicolon exclam question hyphen endash emdash underscore quotesingle quotedbl quoteleft quoteright quotedblleft quotedblright grave parenleft parenright bracketleft bracketright braceleft braceright less greater plus equal multiply slash backslash bar asciicircum asciitilde asterisk numbersign dollar percent ampersand at Euro bullet ellipsis arrowright heart_ui koKai-thai khoKhai-thai khoKhuat-thai khoKhwai-thai khoKhon-thai khoRakhang-thai ngoNgu-thai choChan-thai choChing-thai choChang-thai soSo-thai choChoe-thai yoYing-thai yoYing-thai.less doChada-thai toPatak-thai thoThan-thai thoThan-thai.less thoNangmontho-thai thoPhuthao-thai noNen-thai doDek-thai toTao-thai thoThung-thai thoThahan-thai thoThong-thai noNu-thai boBaimai-thai poPla-thai phoPhung-thai foFa-thai phoPhan-thai foFan-thai phoSamphao-thai moMa-thai yoYak-thai roRua-thai roRua-thai.ss01 loLing-thai loLing-thai.ss01 woWaen-thai soSala-thai soRusi-thai soSua-thai soSua-thai.ss01 hoHip-thai loChula-thai oAng-thai hoNokhuk-thai saraE-thai saraAe-thai saraO-thai saraAiMaimuan-thai saraAiMaimalai-thai saraA-thai saraAa-thai lakkhangyao-thai saraAm-thai ru-thai lu-thai paiyannoi-thai maiyamok-thai baht-thai fongman-thai angkhankhu-thai khomut-thai zero-thai one-thai two-thai three-thai four-thai five-thai six-thai seven-thai eight-thai nine-thai];
+@GDEF_Ligature = [f_i f_l lakkhangyao-thai.lig];
+@GDEF_Mark = [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai maiTaikhu-thai yamakkan-thai saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left maiEk-thai maiTho-thai maiTri-thai maiChattawa-thai thanthakhat-thai maiEk-thai.high maiTho-thai.high maiTri-thai.high maiChattawa-thai.high thanthakhat-thai.high saraU-thai saraUu-thai phinthu-thai saraU-thai.low saraUu-thai.low];
+@thai_tall_tail = [poPla-thai foFa-thai foFan-thai loChula-thai];
+@thai_above_vowels = [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai maiTaikhu-thai yamakkan-thai saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left];
+
+table GDEF {
+  GlyphClassDef @GDEF_Base, @GDEF_Ligature, @GDEF_Mark, ;
+} GDEF;
+
+markClass saraI-thai <anchor 0 595> @MC_top;
+markClass saraIi-thai <anchor 0 595> @MC_top;
+markClass saraUe-thai <anchor 0 595> @MC_top;
+markClass saraUee-thai <anchor 0 595> @MC_top;
+markClass maiHanAkat-thai <anchor 0 595> @MC_top;
+markClass nikhahit-thai <anchor 0 595> @MC_top;
+markClass maiTaikhu-thai <anchor 0 595> @MC_top;
+markClass yamakkan-thai <anchor 0 595> @MC_top;
+markClass saraI-thai.left <anchor -24 595> @MC_top;
+markClass saraIi-thai.left <anchor -24 595> @MC_top;
+markClass saraUe-thai.left <anchor -24 595> @MC_top;
+markClass saraUee-thai.left <anchor -24 595> @MC_top;
+markClass maiHanAkat-thai.left <anchor -24 595> @MC_top;
+markClass nikhahit-thai.left <anchor -24 595> @MC_top;
+markClass maiEk-thai <anchor 0 605> @MC_top;
+markClass maiTho-thai <anchor 0 605> @MC_top;
+markClass maiTri-thai <anchor 0 605> @MC_top;
+markClass maiChattawa-thai <anchor 0 605> @MC_top;
+markClass thanthakhat-thai <anchor 0 595> @MC_top;
+markClass maiEk-thai.high <anchor 0 610> @MC_top;
+markClass maiTho-thai.high <anchor 0 610> @MC_top;
+markClass maiTri-thai.high <anchor 0 610> @MC_top;
+markClass maiChattawa-thai.high <anchor 0 610> @MC_top;
+markClass thanthakhat-thai.high <anchor 0 605> @MC_top;
+markClass saraU-thai <anchor 0 -20> @MC_bottom;
+markClass saraUu-thai <anchor 0 -20> @MC_bottom;
+markClass phinthu-thai <anchor 0 -20> @MC_bottom;
+markClass saraU-thai.low <anchor 0 -20> @MC_bottom;
+markClass saraUu-thai.low <anchor 0 -20> @MC_bottom;
+markClass maiEk-thai <anchor 0 605> @MC_tone;
+markClass maiTho-thai <anchor 0 605> @MC_tone;
+markClass maiTri-thai <anchor 0 605> @MC_tone;
+markClass maiChattawa-thai <anchor 0 605> @MC_tone;
+markClass thanthakhat-thai <anchor 0 595> @MC_tone;
+markClass maiEk-thai.high <anchor 0 610> @MC_tone;
+markClass maiTho-thai.high <anchor 0 610> @MC_tone;
+markClass maiTri-thai.high <anchor 0 610> @MC_tone;
+markClass maiChattawa-thai.high <anchor 0 610> @MC_tone;
+markClass thanthakhat-thai.high <anchor 0 605> @MC_tone;
+
+feature ccmp {
+  # 1. Decompose SARA AM (ำ) into nikhahit (ํ) + saraAa (า) so tone marks center cleanly
+  lookup thai_decompose_am {
+    sub saraAm-thai by nikhahit-thai saraAa-thai;
+  } thai_decompose_am;
+
+  # 2. Remove detached bottom foot on ญ and ฐ before below-vowels (ุ ู ฺ)
+  lookup thai_removable_foot {
+    sub [yoYing-thai thoThan-thai]' [saraU-thai saraUu-thai phinthu-thai] by [yoYing-thai.less thoThan-thai.less];
+  } thai_removable_foot;
+
+  # 3. Shift above-vowels left over tall-tail consonants (ป ฝ ฟ ฬ)
+  lookup thai_tall_tail_above {
+    sub @thai_tall_tail [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai]' by [saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left];
+  } thai_tall_tail_above;
+
+  # 4. Compact .high tone marks when stacked above an above-vowel
+  lookup thai_stacked_tones {
+    sub @thai_above_vowels [maiEk-thai maiTho-thai maiTri-thai maiChattawa-thai thanthakhat-thai]' by [maiEk-thai.high maiTho-thai.high maiTri-thai.high maiChattawa-thai.high thanthakhat-thai.high];
+  } thai_stacked_tones;
+
+  # 5. Lowered .low below-vowels under descending ฎ and ฏ
+  lookup thai_low_below {
+    sub [doChada-thai toPatak-thai] [saraU-thai saraUu-thai]' by [saraU-thai.low saraUu-thai.low];
+  } thai_low_below;
+} ccmp;
+
+feature liga {
+  sub f i by f_i;
+  sub f l by f_l;
+  sub [ru-thai lu-thai] lakkhangyao-thai' by lakkhangyao-thai.lig;
+} liga;
+
+feature tnum {
+  sub [zero one two three four five six seven eight nine] by [zero.tnum one.tnum two.tnum three.tnum four.tnum five.tnum six.tnum seven.tnum eight.tnum nine.tnum];
+} tnum;
+
+feature ss01 {
+  featureNames {
+    name "Romantic Display Alternates";
+  };
+  sub a by a.ss01;
+  sub loLing-thai by loLing-thai.ss01;
+  sub soSua-thai by soSua-thai.ss01;
+  sub roRua-thai by roRua-thai.ss01;
+} ss01;
+
+feature mark {
+  lookup mark_top_base {
+    pos base dottedCircle <anchor 280 595> mark @MC_top;
+    pos base koKai-thai <anchor 320 595> mark @MC_top;
+    pos base khoKhai-thai <anchor 351 595> mark @MC_top;
+    pos base khoKhuat-thai <anchor 359 595> mark @MC_top;
+    pos base khoKhwai-thai <anchor 341 595> mark @MC_top;
+    pos base khoKhon-thai <anchor 342 595> mark @MC_top;
+    pos base khoRakhang-thai <anchor 406 595> mark @MC_top;
+    pos base ngoNgu-thai <anchor 240 595> mark @MC_top;
+    pos base choChan-thai <anchor 310 595> mark @MC_top;
+    pos base choChing-thai <anchor 297 595> mark @MC_top;
+    pos base choChang-thai <anchor 336 595> mark @MC_top;
+    pos base soSo-thai <anchor 342 595> mark @MC_top;
+    pos base choChoe-thai <anchor 419 595> mark @MC_top;
+    pos base yoYing-thai <anchor 416 595> mark @MC_top;
+    pos base yoYing-thai.less <anchor 416 595> mark @MC_top;
+    pos base doChada-thai <anchor 304 595> mark @MC_top;
+    pos base toPatak-thai <anchor 307 595> mark @MC_top;
+    pos base thoThan-thai <anchor 264 595> mark @MC_top;
+    pos base thoThan-thai.less <anchor 262 595> mark @MC_top;
+    pos base thoNangmontho-thai <anchor 396 595> mark @MC_top;
+    pos base thoPhuthao-thai <anchor 410 595> mark @MC_top;
+    pos base noNen-thai <anchor 404 595> mark @MC_top;
+    pos base doDek-thai <anchor 334 595> mark @MC_top;
+    pos base toTao-thai <anchor 335 595> mark @MC_top;
+    pos base thoThung-thai <anchor 322 595> mark @MC_top;
+    pos base thoThahan-thai <anchor 325 595> mark @MC_top;
+    pos base thoThong-thai <anchor 281 595> mark @MC_top;
+    pos base noNu-thai <anchor 306 595> mark @MC_top;
+    pos base boBaimai-thai <anchor 329 595> mark @MC_top;
+    pos base poPla-thai <anchor 229 595> mark @MC_top;
+    pos base phoPhung-thai <anchor 315 595> mark @MC_top;
+    pos base foFa-thai <anchor 220 595> mark @MC_top;
+    pos base phoPhan-thai <anchor 353 595> mark @MC_top;
+    pos base foFan-thai <anchor 244 595> mark @MC_top;
+    pos base phoSamphao-thai <anchor 360 595> mark @MC_top;
+    pos base moMa-thai <anchor 330 595> mark @MC_top;
+    pos base yoYak-thai <anchor 351 595> mark @MC_top;
+    pos base roRua-thai <anchor 229 595> mark @MC_top;
+    pos base roRua-thai.ss01 <anchor 241 595> mark @MC_top;
+    pos base loLing-thai <anchor 310 595> mark @MC_top;
+    pos base loLing-thai.ss01 <anchor 311 595> mark @MC_top;
+    pos base woWaen-thai <anchor 213 595> mark @MC_top;
+    pos base soSala-thai <anchor 329 595> mark @MC_top;
+    pos base soRusi-thai <anchor 329 595> mark @MC_top;
+    pos base soSua-thai <anchor 300 595> mark @MC_top;
+    pos base soSua-thai.ss01 <anchor 312 595> mark @MC_top;
+    pos base hoHip-thai <anchor 316 595> mark @MC_top;
+    pos base loChula-thai <anchor 244 595> mark @MC_top;
+    pos base oAng-thai <anchor 318 595> mark @MC_top;
+    pos base hoNokhuk-thai <anchor 300 595> mark @MC_top;
+    pos base ru-thai <anchor 310 595> mark @MC_top;
+    pos base lu-thai <anchor 275 595> mark @MC_top;
+  } mark_top_base;
+
+  lookup mark_bottom_base {
+    pos base dottedCircle <anchor 280 -20> mark @MC_bottom;
+    pos base koKai-thai <anchor 320 -20> mark @MC_bottom;
+    pos base khoKhai-thai <anchor 351 -20> mark @MC_bottom;
+    pos base khoKhuat-thai <anchor 359 -20> mark @MC_bottom;
+    pos base khoKhwai-thai <anchor 341 -20> mark @MC_bottom;
+    pos base khoKhon-thai <anchor 342 -20> mark @MC_bottom;
+    pos base khoRakhang-thai <anchor 406 -20> mark @MC_bottom;
+    pos base ngoNgu-thai <anchor 240 -20> mark @MC_bottom;
+    pos base choChan-thai <anchor 310 -20> mark @MC_bottom;
+    pos base choChing-thai <anchor 297 -20> mark @MC_bottom;
+    pos base choChang-thai <anchor 390 -20> mark @MC_bottom;
+    pos base soSo-thai <anchor 397 -20> mark @MC_bottom;
+    pos base choChoe-thai <anchor 419 -20> mark @MC_bottom;
+    pos base yoYing-thai <anchor 416 -245> mark @MC_bottom;
+    pos base yoYing-thai.less <anchor 416 -20> mark @MC_bottom;
+    pos base doChada-thai <anchor 304 -255> mark @MC_bottom;
+    pos base toPatak-thai <anchor 307 -255> mark @MC_bottom;
+    pos base thoThan-thai <anchor 264 -245> mark @MC_bottom;
+    pos base thoThan-thai.less <anchor 262 -20> mark @MC_bottom;
+    pos base thoNangmontho-thai <anchor 396 -20> mark @MC_bottom;
+    pos base thoPhuthao-thai <anchor 410 -20> mark @MC_bottom;
+    pos base noNen-thai <anchor 404 -20> mark @MC_bottom;
+    pos base doDek-thai <anchor 334 -20> mark @MC_bottom;
+    pos base toTao-thai <anchor 335 -20> mark @MC_bottom;
+    pos base thoThung-thai <anchor 322 -20> mark @MC_bottom;
+    pos base thoThahan-thai <anchor 325 -20> mark @MC_bottom;
+    pos base thoThong-thai <anchor 281 -20> mark @MC_bottom;
+    pos base noNu-thai <anchor 306 -20> mark @MC_bottom;
+    pos base boBaimai-thai <anchor 329 -20> mark @MC_bottom;
+    pos base poPla-thai <anchor 329 -20> mark @MC_bottom;
+    pos base phoPhung-thai <anchor 315 -20> mark @MC_bottom;
+    pos base foFa-thai <anchor 315 -20> mark @MC_bottom;
+    pos base phoPhan-thai <anchor 353 -20> mark @MC_bottom;
+    pos base foFan-thai <anchor 353 -20> mark @MC_bottom;
+    pos base phoSamphao-thai <anchor 360 -20> mark @MC_bottom;
+    pos base moMa-thai <anchor 330 -20> mark @MC_bottom;
+    pos base yoYak-thai <anchor 351 -20> mark @MC_bottom;
+    pos base roRua-thai <anchor 229 -20> mark @MC_bottom;
+    pos base roRua-thai.ss01 <anchor 241 -20> mark @MC_bottom;
+    pos base loLing-thai <anchor 310 -20> mark @MC_bottom;
+    pos base loLing-thai.ss01 <anchor 311 -20> mark @MC_bottom;
+    pos base woWaen-thai <anchor 213 -20> mark @MC_bottom;
+    pos base soSala-thai <anchor 382 -20> mark @MC_bottom;
+    pos base soRusi-thai <anchor 329 -20> mark @MC_bottom;
+    pos base soSua-thai <anchor 348 -20> mark @MC_bottom;
+    pos base soSua-thai.ss01 <anchor 362 -20> mark @MC_bottom;
+    pos base hoHip-thai <anchor 316 -20> mark @MC_bottom;
+    pos base loChula-thai <anchor 352 -20> mark @MC_bottom;
+    pos base oAng-thai <anchor 318 -20> mark @MC_bottom;
+    pos base hoNokhuk-thai <anchor 348 -20> mark @MC_bottom;
+    pos base ru-thai <anchor 310 -255> mark @MC_bottom;
+    pos base lu-thai <anchor 275 -255> mark @MC_bottom;
+  } mark_bottom_base;
+} mark;
+
+feature mkmk {
+  lookup mkmk_tone_over_vowel {
+    pos mark saraI-thai <anchor 0 795> mark @MC_tone;
+    pos mark saraIi-thai <anchor 0 810> mark @MC_tone;
+    pos mark saraUe-thai <anchor 0 812> mark @MC_tone;
+    pos mark saraUee-thai <anchor 0 810> mark @MC_tone;
+    pos mark maiHanAkat-thai <anchor 0 805> mark @MC_tone;
+    pos mark nikhahit-thai <anchor 0 795> mark @MC_tone;
+    pos mark maiTaikhu-thai <anchor 0 805> mark @MC_tone;
+    pos mark yamakkan-thai <anchor 0 795> mark @MC_tone;
+    pos mark saraI-thai.left <anchor -54 795> mark @MC_tone;
+    pos mark saraIi-thai.left <anchor -54 810> mark @MC_tone;
+    pos mark saraUe-thai.left <anchor -54 812> mark @MC_tone;
+    pos mark saraUee-thai.left <anchor -54 810> mark @MC_tone;
+    pos mark maiHanAkat-thai.left <anchor -54 805> mark @MC_tone;
+    pos mark nikhahit-thai.left <anchor -54 795> mark @MC_tone;
+  } mkmk_tone_over_vowel;
+} mkmk;
+
+feature kern {
+  lookup kern_pairs {
+    lookupflag IgnoreMarks;
+    pos A V -45;
+    pos V A -45;
+    pos A W -32;
+    pos W A -32;
+    pos A Y -45;
+    pos Y A -45;
+    pos A T -36;
+    pos T A -36;
+    pos L T -42;
+    pos L V -42;
+    pos L Y -48;
+    pos L W -30;
+    pos T o -38;
+    pos T a -36;
+    pos T e -38;
+    pos T r -28;
+    pos T y -22;
+    pos V a -32;
+    pos V e -32;
+    pos V o -34;
+    pos W a -24;
+    pos W e -24;
+    pos W o -26;
+    pos Y a -38;
+    pos Y e -38;
+    pos Y o -40;
+    pos P a -22;
+    pos P o -18;
+    pos P period -55;
+    pos P comma -55;
+    pos F a -24;
+    pos F o -22;
+    pos F period -52;
+    pos F comma -52;
+    pos T period -48;
+    pos V period -48;
+    pos W period -38;
+    pos Y period -52;
+    pos r a -12;
+    pos r o -12;
+    pos r e -10;
+    pos r period -35;
+    pos r comma -35;
+    pos f quotedblright 24;
+    pos f quoteright 20;
+    pos f question 18;
+    pos koKai-thai saraAa-thai -16;
+    pos roRua-thai saraAa-thai -20;
+    pos woWaen-thai saraAa-thai -18;
+    pos choChan-thai saraAa-thai -16;
+    pos saraE-thai koKai-thai -12;
+    pos saraE-thai khoKhai-thai -10;
+    pos saraE-thai doDek-thai -12;
+    pos saraAiMaimalai-thai poPla-thai -14;
+    pos saraO-thai poPla-thai -14;
+  } kern_pairs;
+} kern;

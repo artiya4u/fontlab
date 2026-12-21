@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "workingFamilyName": "Aun Sans",
+    "workingThaiName": "อุ่น แซนส์",
+    "tagline": "Warm Soft-Rounded Latin & Modern Looped Thai for Romantic App UI",
+    "version": "0.1.0-blueprint",
+    "upm": 1000,
+    "designGrid": 10,
+    "intendedUse": [
+      "Dating app full UI (headings, profile bios, chat messages, buttons, match banners)",
+      "Mixed Thai-English inline text at 12px-48px"
+    ]
+  },
+  "verticalMetrics": {
+    "description": "Calibrated for zero clipping of stacked Thai tone marks (e.g. กี้, พี่, น้ำ) in iOS/Android UI components while harmonizing Latin x-height and Thai body height.",
+    "unitsPerEm": 1000,
+    "baseline": 0,
+    "latin": {
+      "capHeight": 720,
+      "xHeight": 530,
+      "ascender": 760,
+      "descender": -240,
+      "overshootRound": 14,
+      "overshootPointed": 18
+    },
+    "thai": {
+      "bodyHeight": 565,
+      "bodyToXHeightRatio": 1.066,
+      "bodyToCapHeightRatio": 0.785,
+      "ascenderTailHeight": 760,
+      "descenderTailDepth": -240,
+      "aboveVowelZone": {
+        "bottom": 615,
+        "top": 775,
+        "notes": "Holds ิ ี ึ ื ั ็ ํ with ~50u breathing gap above 565u Thai body"
+      },
+      "toneMarkLevel1Zone": {
+        "bottom": 625,
+        "top": 785,
+        "notes": "Tone marks (่ ้ ๊ ๋) directly above base consonant (e.g. ก่ ก้)"
+      },
+      "toneMarkLevel2Zone": {
+        "bottom": 815,
+        "top": 980,
+        "notes": "Stacked tone marks above above-vowels (e.g. กี้ พี่ น้ำ)"
+      },
+      "belowVowelZone": {
+        "top": -40,
+        "bottom": -230,
+        "notes": "Holds ุ ู ฺ with ~40u breathing gap below baseline"
+      }
+    },
+    "os2AndHhea": {
+      "typoAscender": 1020,
+      "typoDescender": -320,
+      "typoLineGap": 0,
+      "winAscent": 1060,
+      "winDescent": 340,
+      "hheaAscender": 1020,
+      "hheaDescender": -320,
+      "hheaLineGap": 0,
+      "recommendedUiLineHeightRatio": {
+        "headings": 1.28,
+        "bodyAndBio": 1.5,
+        "chatBubbles": 1.42
+      }
+    }
+  },
+  "crossScriptDNA": {
+    "aestheticKeywords": [
+      "pillow-soft",
+      "warm",
+      "intimate",
+      "approachable",
+      "modern-poetic",
+      "clean-legible"
+    ],
+    "curveTension": {
+      "superellipseExponent": 2.25,
+      "bezierHandleRatio": 0.57,
+      "notes": "Slightly softer and fuller than rigid geometric circles (0.552), avoiding boxy eurostyle (0.65+). Shared identically between Latin O/o/e/c and Thai อ/ว/ด/ค/ม."
+    },
+    "terminalTreatment": {
+      "style": "soft-pillowed-rounded",
+      "latinTerminalRadiusRatio": 0.42,
+      "thaiTerminalRadiusRatio": 0.42,
+      "outerCornerRadiusRegular": 28,
+      "innerCornerRadiusRegular": 12,
+      "notes": "Not full semicircular sausage-caps (ratio 0.50 feels childish/comic). A 0.42 ratio with a tiny flat-convex crown feels warm, romantic, and refined like softened MiSans."
+    },
+    "thaiLoopGeometry": {
+      "style": "modern-petal-teardrop",
+      "outerDiameterRegular": 152,
+      "innerCounterDiameterRegular": 66,
+      "loopStrokeThicknessRegular": 56,
+      "loopWallToStemRatio": 0.70,
+      "teardropPinchAngleDeg": 22,
+      "notes": "Open counters prevent clogging at 12-14px chat sizes. Subtle organic teardrop entry into stems echoes Latin curved terminals and soft teardrop dots on i/j/!/?."
+    },
+    "opticalWeightCompensation": {
+      "thaiToLatinVerticalStemRatio": 0.95,
+      "thaiToLatinHorizontalRatio": 0.96,
+      "latinStrokeContrastRatio": 0.88,
+      "thaiStrokeContrastRatio": 0.89,
+      "notes": "Thai looped glyphs carry higher ink density per em than Latin. Reducing Thai vertical stem by ~5% equalizes visual gray value in mixed paragraphs."
+    },
+    "punctuationAndAffectionateDetails": {
+      "dotShape": "soft-organic-oval",
+      "dotWidthToHeightRatio": 1.06,
+      "latinDoubleStoryA": true,
+      "latinSingleStoryG": true,
+      "stylisticSet01": "Romantic Display Alternates (heart-hinted punctuation dots, gently flared tail on y/g/ล/ส/ร for hero match screens)"
+    }
+  },
+  "weightSystem": {
+    "variableAxis": {
+      "tag": "wght",
+      "min": 300,
+      "default": 400,
+      "max": 700,
+      "plannedOptionalAxis": {
+        "tag": "SOFT",
+        "min": 0,
+        "default": 75,
+        "max": 100,
+        "notes": "Optional future softness axis controlling terminal corner rounding from crisp humanist (0) to pillow-soft romantic (100)."
+      }
+    },
+    "masters": [
+      {
+        "name": "Light",
+        "wght": 300,
+        "latinVerticalStem": 54,
+        "latinHorizontalStroke": 49,
+        "thaiVerticalStem": 51,
+        "thaiHorizontalStroke": 47,
+        "thaiLoopStroke": 38,
+        "terminalRadius": 20,
+        "defaultSidebearingLatin": 52,
+        "defaultSidebearingThai": 48
+      },
+      {
+        "name": "Regular",
+        "wght": 400,
+        "latinVerticalStem": 84,
+        "latinHorizontalStroke": 74,
+        "thaiVerticalStem": 80,
+        "thaiHorizontalStroke": 71,
+        "thaiLoopStroke": 56,
+        "terminalRadius": 30,
+        "defaultSidebearingLatin": 48,
+        "defaultSidebearingThai": 44
+      },
+      {
+        "name": "Medium",
+        "wght": 500,
+        "latinVerticalStem": 104,
+        "latinHorizontalStroke": 90,
+        "thaiVerticalStem": 99,
+        "thaiHorizontalStroke": 86,
+        "thaiLoopStroke": 67,
+        "terminalRadius": 35,
+        "defaultSidebearingLatin": 46,
+        "defaultSidebearingThai": 42
+      },
+      {
+        "name": "SemiBold",
+        "wght": 600,
+        "latinVerticalStem": 128,
+        "latinHorizontalStroke": 108,
+        "thaiVerticalStem": 121,
+        "thaiHorizontalStroke": 103,
+        "thaiLoopStroke": 78,
+        "terminalRadius": 40,
+        "defaultSidebearingLatin": 44,
+        "defaultSidebearingThai": 40
+      },
+      {
+        "name": "Bold",
+        "wght": 700,
+        "latinVerticalStem": 152,
+        "latinHorizontalStroke": 124,
+        "thaiVerticalStem": 143,
+        "thaiHorizontalStroke": 118,
+        "thaiLoopStroke": 88,
+        "terminalRadius": 44,
+        "defaultSidebearingLatin": 42,
+        "defaultSidebearingThai": 38
+      }
+    ]
+  },
+  "thaiAnchorRules": {
+    "description": "GPOS mark/mkmk anchor coordinates relative to consonant advanceWidth (W) and baseline (0).",
+    "standardConsonant": {
+      "top": { "x": "0.52 * W", "y": 595 },
+      "bottom": { "x": "0.52 * W", "y": -20 }
+    },
+    "tallAscendingTailConsonant": {
+      "glyphs": ["ป", "ฝ", "ฟ", "ฬ"],
+      "top": { "x": "0.34 * W", "y": 595 },
+      "bottom": { "x": "0.50 * W", "y": -20 },
+      "notes": "Shifted left to prevent any collision with the right-hand rising tail at y=760."
+    },
+    "descendingBaseConsonant": {
+      "glyphs": ["ฎ", "ฏ"],
+      "top": { "x": "0.52 * W", "y": 595 },
+      "bottom": { "x": "0.54 * W", "y": -255 },
+      "notes": "Lowered bottom anchor so ุ/ู sits cleanly beneath the tail."
+    },
+    "removableFootConsonant": {
+      "glyphs": ["ญ", "ฐ"],
+      "gsSubRule": "Substitute with .less base-less alternate before [ุ, ู, ฺ]",
+      "bottomOnAlternate": { "x": "0.52 * W", "y": -20 }
+    },
+    "aboveMark": {
+      "_top": { "x": "center", "y": 595 },
+      "top": { "x": "center", "y": 795 },
+      "notes": "Carries both attachment (_top) to base consonant and host anchor (top) for stacked tone mark."
+    },
+    "toneMark": {
+      "_top": { "x": "center", "y": 605 },
+      "notes": "Snaps to base consonant top (y=595) or above-vowel top (y=795) via GPOS mark/mkmk."
+    }
+  },
+  "datingAppTypeScale": [
+    { "role": "Hero / Match Celebration", "sizePx": 32, "lineHeightPx": 40, "weight": 600, "trackingEm": -0.015 },
+    { "role": "Profile Name", "sizePx": 24, "lineHeightPx": 32, "weight": 600, "trackingEm": -0.01 },
+    { "role": "Section Heading", "sizePx": 18, "lineHeightPx": 26, "weight": 600, "trackingEm": -0.005 },
+    { "role": "Body / Bio / Prompt Answer", "sizePx": 15, "lineHeightPx": 23, "weight": 400, "trackingEm": 0.0 },
+    { "role": "Chat Message Bubble", "sizePx": 15, "lineHeightPx": 21.5, "weight": 400, "trackingEm": 0.0 },
+    { "role": "Interest Pill / Tag", "sizePx": 13, "lineHeightPx": 18, "weight": 500, "trackingEm": 0.005 },
+    { "role": "Timestamp / Distance Meta", "sizePx": 12, "lineHeightPx": 17, "weight": 400, "trackingEm": 0.01 }
+  ]
+}

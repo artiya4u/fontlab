@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aun Sans (อุ่น แซนส์) — Live WebFont Specimen &amp; Tester</title>
+  <style>
+    @font-face {
+      font-family: "Aun Sans";
+      src: url("../dist/AunSans-Regular.woff2") format("woff2"),
+           url("../dist/AunSans-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Aun Sans";
+      src: url("../dist/AunSans-SemiBold.woff2") format("woff2"),
+           url("../dist/AunSans-SemiBold.ttf") format("truetype");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #fdf8f5;
+      --card: #ffffff;
+      --soft: #faf1ec;
+      --ink: #2b2124;
+      --muted: #7b666d;
+      --rose: #d95d78;
+      --border: #eddcd6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Aun Sans", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 28px 18px 64px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+
+    header {
+      background: linear-gradient(135deg, #fff4f7, #fff0e9);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 42px; font-weight: 600; letter-spacing: -0.015em; }
+    header p { margin: 0; font-size: 16px; color: var(--muted); }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(108, 70, 92, 0.04);
+    }
+    .toolbar {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .toolbar label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); cursor: pointer; }
+    .btn {
+      font-family: "Aun Sans", sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn.active { background: var(--rose); color: #fff; border-color: var(--rose); }
+
+    #playground {
+      width: 100%;
+      min-height: 170px;
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      outline: none;
+      background: #fffdfb;
+      font-size: 32px;
+      line-height: 1.48;
+      font-weight: 400;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+    .phone {
+      border: 5px solid #2b2124;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #fffaf8;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+    .phone-top {
+      background: linear-gradient(135deg, #e56984, #ef9a80);
+      color: #fff;
+      padding: 22px 20px 18px;
+    }
+    .phone-body { padding: 16px 18px 22px; }
+    .bubble {
+      padding: 11px 14px;
+      border-radius: 18px;
+      font-size: 15px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      max-width: 88%;
+    }
+    .bubble.them { background: #fff; border: 1px solid var(--border); border-bottom-left-radius: 5px; }
+    .bubble.me { background: var(--rose); color: #fff; margin-left: auto; border-bottom-right-radius: 5px; }
+    .chip {
+      display: inline-block;
+      background: #f9e4ea;
+      color: #9b3550;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin: 0 6px 6px 0;
+    }
+    .shaping-box {
+      font-size: 28px;
+      line-height: 1.65;
+      background: #fffdfb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Aun Sans อุ่น แซนส์ ♥</h1>
+      <p>Live WebFont Tester — Loaded directly from compiled <code>AunSans-Regular.woff2</code> &amp; <code>AunSans-SemiBold.woff2</code> (231 glyphs, full Thai GSUB/GPOS shaping).</p>
+    </header>
+
+    <section class="panel">
+      <div class="toolbar">
+        <button class="btn active" id="w400">Regular 400</button>
+        <button class="btn" id="w600">SemiBold 600</button>
+        <label>Size: <input type="range" id="sizeRange" min="13" max="72" value="32" /> <span id="sizeVal">32px</span></label>
+        <label><input type="checkbox" id="chkSs01" /> ss01 (Romantic Alternates: a ล ส ร)</label>
+        <label><input type="checkbox" id="chkTnum" /> tnum (Tabular Digits)</label>
+      </div>
+      <div id="playground" contenteditable="true" spellcheck="false">It's a Match! ใจตรงกันแล้ว ♥
+Say hi to พลอย — อุ่นใจทุกคำคุย
+น้ำ ค่ำ พี่ กี้ คืนนี้ ปิ๊ง ฝันดี ฟิน ผู้หญิง ฐาน ฤๅษี 21:45</div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2 style="margin:0 0 12px; font-size:20px; font-weight:600; color:var(--rose);">Thai Shaping Verification</h2>
+        <div class="shaping-box">
+          <div><strong>SARA AM:</strong> น้ำ ค่ำ จำ สำคัญ รำลึก</div>
+          <div><strong>Tone Stack:</strong> พี่ กี้ คืนนี้ ปิ๊ง ฝันดี อุ่น</div>
+          <div><strong>Foot / Low:</strong> หญิง ฐาน กตัญญู ฎีกา ฏัก</div>
+          <div style="font-feature-settings:'tnum' 1;"><strong>Tabular:</strong> 21:42 • 2.4 km • ฿199</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 style="margin:0 0 14px; font-size:20px; font-weight:600; color:var(--rose);">Live Dating App UI Card</h2>
+        <div class="phone">
+          <div class="phone-top">
+            <div style="font-size:12px; opacity:0.92; font-weight:600;">NEW MATCH • ใจตรงกันแล้ว ♥</div>
+            <div style="font-size:24px; font-weight:600; margin-top:4px;">Ploy (พลอย), 26</div>
+            <div style="font-size:13px; opacity:0.9;">2.4 km away • ออนไลน์เมื่อสักครู่</div>
+          </div>
+          <div class="phone-body">
+            <div style="margin-bottom:12px;">
+              <span class="chip">Café Hopping</span>
+              <span class="chip">ฟังเพลงอินดี้</span>
+              <span class="chip">Film Camera</span>
+            </div>
+            <div class="bubble them">Hi! ดีใจที่ได้ Match กันนะคะ ร้านกาแฟแถวอารีย์ชื่ออะไรเอ่ย?</div>
+            <div class="bubble me">สวัสดีครับพลอย! ชื่อร้าน Warm Cup คืนนี้ว่างไหม ไปนั่งคุยกันได้นะ ♥</div>
+            <div style="text-align:right; font-size:12px; color:var(--muted); font-feature-settings:'tnum' 1;">อ่านแล้ว • 21:42</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const pg = document.getElementById("playground");
+    const sizeRange = document.getElementById("sizeRange");
+    const sizeVal = document.getElementById("sizeVal");
+    const chkSs01 = document.getElementById("chkSs01");
+    const chkTnum = document.getElementById("chkTnum");
+    const w400 = document.getElementById("w400");
+    const w600 = document.getElementById("w600");
+
+    function updateFeatures() {
+      const feats = [];
+      if (chkSs01.checked) feats.push('"ss01" 1');
+      if (chkTnum.checked) feats.push('"tnum" 1');
+      pg.style.fontFeatureSettings = feats.length ? feats.join(", ") : "normal";
+    }
+    w400.onclick = () => { pg.style.fontWeight = 400; w400.classList.add("active"); w600.classList.remove("active"); };
+    w600.onclick = () => { pg.style.fontWeight = 600; w600.classList.add("active"); w400.classList.remove("active"); };
+    sizeRange.oninput = () => { pg.style.fontSize = sizeRange.value + "px"; sizeVal.textContent = sizeRange.value + "px"; };
+    chkSs01.onchange = updateFeatures;
+    chkTnum.onchange = updateFeatures;
+  </script>
+</body>
+</html>

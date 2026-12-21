@@ -1,0 +1,31 @@
+# Aun Sans (อุ่น แซนส์) — Bilingual Latin & Modern Looped Thai Font
+
+A warm, soft-rounded humanist typeface crafted for **romantic dating apps**, harmonizing **English (Latin)** and **Modern Looped Thai (*มีหัว*)** into a single cohesive voice across headings, bios, chat bubbles, and UI controls.
+
+![Aun Sans Dating UI Proof](specimen/proof_dating_ui.png)
+
+## Highlights
+- **True Cross-Script Harmony:** Thai body height (`565u`) optically balanced against Latin x-height (`530u`) and cap height (`720u`), with 95% Thai optical stem compensation (`80u` vs `84u` Regular) so mixed Thai–English text shares identical visual color.
+- **Romantic Soft Geometry:** `42%` pillowed soft terminals (warm without looking cartoonish), shared superellipse curves (`n = 2.25`), and open petal-teardrop Thai loops (*หัวหยดน้ำ*) built to stay legible down to 11–13px mobile chat text.
+- **Zero-Clip Mobile Metrics:** `1000 UPM`, `typoAscender +1020`, `typoDescender -320`, `USE_TYPO_METRICS` enabled so 3-tier Thai stacks (`กี้`, `พี่`, `น้ำ`, `ปิ๊ง`) never clip in iOS, Android, or web UI components.
+- **Full Thai OpenType Shaping:** Verified `GDEF`, `GSUB` (`ccmp`, `liga`, `ss01`, `tnum`), and `GPOS` (`mark`, `mkmk`, `kern`) — including `ำ → ํ + า` decomposition, removable lower feet (`ญ/ฐ.less`), tall-tail avoidance (`ป ฝ ฟ ฬ`), and Level-2 stacked tone marks.
+
+## Repository Structure
+- `dist/` — Compiled **Regular (400)** and **SemiBold (600)** fonts in `.ttf`, `.otf`, and `.woff2` (231 glyphs each)
+- `sources/` — Editable UFO v3 masters (`AunSans-Regular.ufo`, `AunSans-SemiBold.ufo`)
+- `src/` — Parametric geometry engine, Latin & Thai glyph builders, OpenType compiler, and specimen renderer
+- `spec/` — Machine-readable design metrics (`metrics.json`) and glyph inventory (`glyph_inventory.json`)
+- `blueprint/` — Interactive SVG glyph anatomy blueprint (`glyph_blueprint.html`)
+- `specimen/` — HarfBuzz-rendered PNG proofs (`proof_dating_ui.png`, `proof_glyph_grid.png`) and live browser tester (`live_specimen.html`)
+- `DESIGN_SYSTEM.md` — Full bilingual typography specification
+
+## Rebuild From Source
+Requires Python 3 with `fontTools`, `ufoLib2`, `brotli`, `numpy`, and `Pillow` (with `raqm`/HarfBuzz for proofs):
+
+```bash
+python3 src/build_font.py
+python3 src/render_specimen.py
+```
+
+## Full Glyph Inventory Proof
+![Aun Sans Glyph Grid Proof](specimen/proof_glyph_grid.png)
