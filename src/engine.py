@@ -733,11 +733,12 @@ def fit_mark(
     unicode_val: Optional[int],
     contours: Sequence[Contour],
     anchors: Dict[str, Tuple[float, float]],
-    center_x_offset: float = 0.0,
+    center_x_offset: float = -220.0,
 ) -> GlyphData:
     """
-    Normalize a zero-width combining mark centered around x = center_x_offset,
-    updating anchors identically.
+    Normalize a zero-width combining mark placed in negative X space (standard
+    Thai OpenType convention so xMax <= 0 prevents phantom spacing across all
+    shapers), updating anchors identically.
     """
     x0, _, x1, _ = contours_bbox(contours)
     cx = 0.5 * (x0 + x1)
