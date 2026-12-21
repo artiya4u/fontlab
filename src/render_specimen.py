@@ -41,7 +41,7 @@ def render_dating_ui_proof() -> pathlib.Path:
     f_big_sb = load_font(SB_TTF, 52)
 
     draw.text((88, 66), "Aun Sans  อุ่น แซนส์  ♥", font=f_hero, fill="#2b2124")
-    draw.text((88, 168), "Harmonized Soft-Rounded Latin & Modern Looped Thai (Regular 400 + SemiBold 600)", font=f_sub, fill="#8b5a68")
+    draw.text((88, 168), "Harmonized Soft-Rounded Latin & Modern Loopless Thai (Regular 400 + SemiBold 600)", font=f_sub, fill="#8b5a68")
 
     y = 285
     # Bilingual Mixed Harmony Lines
@@ -105,7 +105,7 @@ def render_dating_ui_proof() -> pathlib.Path:
         (SB_TTF, 36, "SemiBold 600: ความรัก & Romance"),
         (REG_TTF, 26, "Default: a ล ส ร  |  0123456789  21:45"),
         (REG_TTF, 26, "ss01 + tnum: a ล ส ร  |  0123456789  21:45"),
-        (REG_TTF, 22, "Small 11pt UI: อุ่นใจทุกข้อความที่ส่งถึงกัน (Clear Thai Loops)"),
+        (REG_TTF, 22, "Small 11pt UI: อุ่นใจทุกข้อความที่ส่งถึงกัน (Clear Loopless Thai)"),
         (SB_TTF, 22, "Small 11pt SemiBold: ใจตรงกันแล้ว! Send a warm hello ♥"),
     ]
     ry = ry0 + 92

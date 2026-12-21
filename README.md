@@ -1,12 +1,12 @@
-# Aun Sans (อุ่น แซนส์) — Bilingual Latin & Modern Looped Thai Font
+# Aun Sans (อุ่น แซนส์) — Bilingual Latin & Modern Loopless Thai Font
 
-A warm, soft-rounded humanist typeface crafted for **romantic dating apps**, harmonizing **English (Latin)** and **Modern Looped Thai (*มีหัว*)** into a single cohesive voice across headings, bios, chat bubbles, and UI controls.
+A warm, soft-rounded humanist typeface crafted for **romantic dating apps**, harmonizing **English (Latin)** and **Modern Loopless Thai (*ไม่มีหัว*)** into a single cohesive voice (inspired by MiSans & Noto Sans Thai) across headings, bios, chat bubbles, and UI controls.
 
 ![Aun Sans Dating UI Proof](specimen/proof_dating_ui.png)
 
 ## Highlights
 - **True Cross-Script Harmony:** Thai body height (`565u`) optically balanced against Latin x-height (`530u`) and cap height (`720u`), with 95% Thai optical stem compensation (`80u` vs `84u` Regular) so mixed Thai–English text shares identical visual color.
-- **Romantic Soft Geometry:** `42%` pillowed soft terminals (warm without looking cartoonish), shared superellipse curves (`n = 2.25`), and open petal-teardrop Thai loops (*หัวหยดน้ำ*) built to stay legible down to 11–13px mobile chat text.
+- **Romantic Soft Geometry:** `42%` pillowed soft terminals (warm without looking cartoonish), shared superellipse curves (`n = 2.25`), and clean open loopless Thai counters built to stay ultra-legible down to 11–13px mobile chat text.
 - **Zero-Clip Mobile Metrics:** `1000 UPM`, `typoAscender +1020`, `typoDescender -320`, `USE_TYPO_METRICS` enabled so 3-tier Thai stacks (`กี้`, `พี่`, `น้ำ`, `ปิ๊ง`) never clip in iOS, Android, or web UI components.
 - **Full Thai OpenType Shaping:** Verified `GDEF`, `GSUB` (`ccmp`, `liga`, `ss01`, `tnum`), and `GPOS` (`mark`, `mkmk`, `kern`) — including `ำ → ํ + า` decomposition, removable lower feet (`ญ/ฐ.less`), tall-tail avoidance (`ป ฝ ฟ ฬ`), and Level-2 stacked tone marks.
 

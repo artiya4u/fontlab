@@ -1,8 +1,8 @@
 # Aun Sans (อุ่น แซนส์) — Bilingual Typography Design System & Glyph Blueprint
 
 > **Working Name:** **Aun Sans** (*อุ่น* = warm, cozy, intimate in Thai — renameable to match your dating app brand)  
-> **Scripts:** Harmonized Latin (English) + Modern Looped Thai (*มีหัว*)  
-> **Style:** Soft Rounded Humanist Sans with Petal-Teardrop Thai Loops  
+> **Scripts:** Harmonized Latin (English) + Modern Loopless Thai (*ไม่มีหัว*)  
+> **Style:** Soft Rounded Humanist Sans (MiSans / Noto Sans Thai cross-script harmony)  
 > **Primary Use:** Full Dating App UI (Headings, Match Screens, Profile Bios, Chat Bubbles, Chips & Timestamps)
 
 ---
