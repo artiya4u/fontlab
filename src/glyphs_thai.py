@@ -658,7 +658,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("loChula-thai", 0x0E2C, c_lc, lsb=SB * 0.72, rsb=-22.0, top_right_inset=208.0 + 0.85 * wv)
 
-    reg_base("oAng-thai", 0x0E2D, o_ang_body(tail=False), lsb=SB, rsb=SB * 0.88, top_right_inset=0.85 * wv)
+    reg_base("oAng-thai", 0x0E2D, o_ang_body(tail=False), lsb=SB, rsb=SB * 0.88, top_right_inset=0.68 * wv)
     reg_base("hoNokhuk-thai", 0x0E2E, o_ang_body(tail=True), rsb=-28.0, top_right_inset=156.0 + 0.35 * wv, bottom_ratio=0.60)
 
     # ------------------------------------------------------------------
@@ -854,11 +854,10 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         _, _, x1h, _ = contours_bbox(c_hi)
         reg(fit_mark(f"{name}.high", None, c_hi, {"_top": (x1h - right_inset * 0.94, 626.0)}))
 
-    # ่ maiEk U+0E48 (vertical bar centered right on the right-stem axis in ALL cases!)
+    # ่ maiEk U+0E48 (vertical bar aligned flush over consonant right stem center — dead-straight over บ in บ่าย!)
     c_ek = stroke(_line((0, 648), (0, 818)), "pillow", "pillow", w_scale=0.76)
-    _, _, ek_x1, _ = contours_bbox(c_ek)
-    reg(fit_mark("maiEk-thai", 0x0E48, c_ek, {"_top": (0.0, 592.0)}))
-    reg(fit_mark("maiEk-thai.high", None, scale_contours(c_ek, 0.94, 0.92, ox=0.0, oy=648.0), {"_top": (0.0, 622.0)}))
+    reg(fit_mark("maiEk-thai", 0x0E48, c_ek, {"_top": (-0.12 * wv, 592.0)}))
+    reg(fit_mark("maiEk-thai.high", None, scale_contours(c_ek, 0.94, 0.92, ox=0.0, oy=648.0), {"_top": (-0.06 * wv, 622.0)}))
 
     # ้ maiTho U+0E49 (right-justified cleanly over right stem — zero overhang!)
     c_tho = (
