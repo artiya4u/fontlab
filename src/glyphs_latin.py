@@ -350,14 +350,17 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(fit_glyph("d", ord("d"), c, SB * 0.9, SB * 1.15))
 
     # e
-    c = (
+    c_e_base = (
         stroke(
             _arc_superellipse(215, X * 0.5, 208, X * 0.5 + OV - 0.5 * wh, 8, 326, exp=2.25, n=40),
             "flat", "pillow",
         )
         + stroke(_line((14, X * 0.52), (420, X * 0.52)), "flat", "flat")
     )
-    reg(fit_glyph("e", ord("e"), c, SB * 0.9, SB * 0.85))
+    reg(fit_glyph("e", ord("e"), c_e_base, SB * 0.9, SB * 0.85))
+    # é (eacute U+00E9 — handy for Café, Fiancé, Résumé in dating bios!)
+    c_eacute = c_e_base + stroke(_line((190, X + 92), (275, X + 215)), w_scale=0.80)
+    reg(fit_glyph("eacute", 0x00E9, c_eacute, SB * 0.9, SB * 0.85))
 
     # f
     c = (

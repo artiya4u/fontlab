@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aun Sans (อุ่น แซนส์) — Romantic Dating App UI Examples</title>
+  <style>
+    @font-face {
+      font-family: "Aun Sans";
+      src: url("../dist/AunSans-Regular.woff2") format("woff2"),
+           url("../dist/AunSans-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Aun Sans";
+      src: url("../dist/AunSans-SemiBold.woff2") format("woff2"),
+           url("../dist/AunSans-SemiBold.ttf") format("truetype");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --page-bg: #fbf3ef;
+      --phone-bg: #fffaf8;
+      --surface: #ffffff;
+      --soft: #faf1ec;
+      --ink: #2b2124;
+      --muted: #7c676e;
+      --rose: #d95d78;
+      --rose-soft: #f9e4ea;
+      --rose-ink: #a03452;
+      --border: #eedbd4;
+      --bezel: #261c20;
+    }
+
+    body.dark {
+      --page-bg: #181116;
+      --phone-bg: #21171d;
+      --surface: #2c1f27;
+      --soft: #362731;
+      --ink: #fdf2f5;
+      --muted: #b89ea8;
+      --rose: #ea6f8b;
+      --rose-soft: #4a2434;
+      --rose-ink: #ffc7d5;
+      --border: #43303b;
+      --bezel: #0e090c;
+    }
+
+    body.ss01 * { font-feature-settings: "ss01" 1; }
+    .tnum { font-feature-settings: "tnum" 1; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Aun Sans", sans-serif;
+      background: var(--page-bg);
+      color: var(--ink);
+      padding: 28px 20px 64px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .topbar {
+      max-width: 1480px;
+      margin: 0 auto 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .topbar h1 { margin: 0 0 4px; font-size: 30px; font-weight: 600; }
+    .topbar p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    .toggle-btn {
+      font-family: "Aun Sans", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+
+    .phones {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 26px;
+      align-items: start;
+    }
+
+    .phone-col { text-align: center; }
+    .phone-label {
+      margin-top: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .phone {
+      width: 340px;
+      height: 700px;
+      margin: 0 auto;
+      border-radius: 42px;
+      border: 9px solid var(--bezel);
+      background: var(--phone-bg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      box-shadow: 0 22px 46px rgba(43, 25, 34, 0.16);
+      position: relative;
+    }
+
+    .status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 22px 6px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 2;
+    }
+    .notch {
+      width: 82px;
+      height: 18px;
+      border-radius: 10px;
+      background: #1a1216;
+    }
+
+    /* Screen 1: Onboarding */
+    .onboard-hero {
+      background: linear-gradient(155deg, #e56280, #f2a286);
+      color: #fff;
+      padding-bottom: 36px;
+      text-align: center;
+    }
+    .emblem {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.22);
+      border: 2px solid rgba(255,255,255,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      margin: 22px auto 14px;
+    }
+    .onboard-sheet {
+      background: var(--surface);
+      flex: 1;
+      margin-top: -22px;
+      border-radius: 28px 28px 0 0;
+      padding: 26px 22px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cta-primary {
+      width: 100%;
+      font-family: "Aun Sans", sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      background: var(--rose);
+      color: #fff;
+      cursor: pointer;
+    }
+    .cta-secondary {
+      width: 100%;
+      font-family: "Aun Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 12px 18px;
+      background: var(--soft);
+      color: var(--ink);
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* Screen 2: Discovery */
+    .disc-body { padding: 8px 16px 16px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .photo-card {
+      height: 238px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, #f2a896 0%, #c66886 58%, #773a59 100%);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .badge-light {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.92);
+      color: #b33b5a;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .prompt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: var(--rose-soft);
+      color: var(--rose-ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .chip.alt {
+      background: var(--soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .fab-row {
+      margin-top: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+    }
+    .fab {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 22px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .fab.heart {
+      width: 58px; height: 58px;
+      background: var(--rose);
+      color: #fff; border: none;
+      font-size: 26px;
+      box-shadow: 0 10px 22px rgba(217, 93, 120, 0.35);
+    }
+
+    /* Screen 3: Match */
+    .match-screen {
+      background: linear-gradient(165deg, #682a44 0%, #d95d78 100%);
+      color: #fff;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      padding: 0 20px 24px;
+    }
+    .avatars {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 22px 0 14px;
+      position: relative;
+    }
+    .av {
+      width: 96px; height: 96px; border-radius: 50%;
+      border: 3px solid #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 600;
+    }
+    .av.a1 { background: #f7b29c; margin-right: -14px; }
+    .av.a2 { background: #f28aa4; margin-left: -14px; }
+    .av-heart {
+      position: absolute; bottom: -10px;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #fff; color: #d95d78;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .icebreaker {
+      font-family: "Aun Sans", sans-serif;
+      width: 100%;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.38);
+      color: #fff;
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 14px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .icebreaker:hover { background: rgba(255,255,255,0.24); }
+
+    /* Screen 4: Live Chat */
+    .chat-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 16px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mini-av {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #f28aa4; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 600; font-size: 17px;
+    }
+    .chat-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bubble {
+      max-width: 84%;
+      padding: 9px 13px;
+      border-radius: 18px;
+      font-size: 14.5px;
+      line-height: 1.44;
+    }
+    .bubble.them {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      border-bottom-left-radius: 5px;
+    }
+    .bubble.me {
+      background: var(--rose);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 5px;
+    }
+    .ts { font-size: 11px; color: var(--muted); }
+    .ts.right { align-self: flex-end; }
+    .chat-input-bar {
+      padding: 10px 12px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input-bar input {
+      flex: 1;
+      font-family: "Aun Sans", sans-serif;
+      font-size: 14.5px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--phone-bg);
+      color: var(--ink);
+      outline: none;
+    }
+    .send-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: none; background: var(--rose); color: #fff;
+      font-family: "Aun Sans", sans-serif; font-size: 16px; font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>Aun Sans อุ่น แซนส์ — Interactive Dating App UI Examples ♥</h1>
+      <p>Live rendered using <code>AunSans-Regular.woff2</code> &amp; <code>AunSans-SemiBold.woff2</code> — click icebreakers or type Thai + English directly into the chat!</p>
+    </div>
+    <div class="controls">
+      <button class="toggle-btn" id="btnDark">Midnight Romance (Dark)</button>
+      <button class="toggle-btn" id="btnSs01">ss01 Romantic Alternates</button>
+    </div>
+  </div>
+
+  <div class="phones">
+    <!-- 1. Onboarding -->
+    <div class="phone-col">
+      <div class="phone">
+        <div class="onboard-hero">
+          <div class="status"><span class="tnum">21:42</span><div class="notch"></div><span>5G</span></div>
+          <div class="emblem">♥</div>
+          <div style="font-size:28px; font-weight:600;">Aun Love</div>
+          <div style="font-size:17px; font-weight:600; margin-top:4px; opacity:0.96;">เจอคนที่ใช่ ในจังหวะที่อุ่นใจ</div>
+          <div style="font-size:14.5px; margin-top:6px; opacity:0.88; padding:0 24px;">Warm &amp; genuine connections for meaningful everyday romance.</div>
+        </div>
+        <div class="onboard-sheet">
+          <div>
+            <div style="font-size:20px; font-weight:600;">เริ่มต้นเรื่องราวดีๆ วันนี้</div>
+            <div style="font-size:14px; color:var(--muted); margin-top:4px;">Start your story in Thai or English</div>
+          </div>
+          <div>
+            <button class="cta-primary">เริ่มค้นหาคนรู้ใจ →</button>
+            <button class="cta-secondary">Sign in with Phone</button>
+            <div style="font-size:11.5px; color:var(--muted); margin-top:14px;">ปลอดภัย • ยืนยันตัวตนจริง 100%</div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label">1. Onboarding Hero</div>
+    </div>
+
+    <!-- 2. Profile Discovery -->
+    <div class="phone-col">
+      <div class="phone">
+        <div class="status"><span class="tnum">21:42</span><div class="notch"></div><span>5G</span></div>
+        <div class="disc-body">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-size:19px; font-weight:600;">Discover <span style="color:var(--rose);">• อุ่นใจ</span></div>
+            <span class="chip">อารีย์</span>
+          </div>
+          <div class="photo-card">
+            <span class="badge-light">Verified • ยืนยันแล้ว</span>
+            <div>
+              <div style="font-size:23px; font-weight:600;">Ploy (พลอย), 26 ♥</div>
+              <div class="tnum" style="font-size:13.5px; opacity:0.92;">2.4 km away • อารีย์, กรุงเทพฯ</div>
+            </div>
+          </div>
+          <div class="prompt-card">
+            <div style="font-size:13px; font-weight:600; color:var(--rose); margin-bottom:4px;">เดทแรกในฝันของฉันคือ...</div>
+            <div style="font-size:15px; line-height:1.45;">จิบกาแฟช้าๆ วันอาทิตย์ ฟังเพลงอินดี้ แล้วเดินเล่นริมแม่น้ำยามเย็น</div>
+            <div style="font-size:13px; color:var(--muted); margin-top:4px;">Slow coffee &amp; sunset river walks.</div>
+          </div>
+          <div class="chips">
+            <span class="chip">Café Hopping</span>
+            <span class="chip">ฟังเพลงอินดี้</span>
+            <span class="chip">Film</span>
+            <span class="chip alt">ทาสแมว</span>
+            <span class="chip alt">Sunday Brunch</span>
+          </div>
+          <div class="fab-row">
+            <button class="fab" title="Pass">×</button>
+            <button class="fab heart" title="Like">♥</button>
+            <button class="fab" style="color:#e8927c;" title="Super">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label">2. Profile Discovery</div>
+    </div>
+
+    <!-- 3. Match Celebration -->
+    <div class="phone-col">
+      <div class="phone">
+        <div class="match-screen">
+          <div class="status" style="padding:10px 4px 6px;"><span class="tnum">21:42</span><div class="notch"></div><span>5G</span></div>
+          <div style="font-size:12px; font-weight:600; letter-spacing:0.06em; opacity:0.85; margin-top:20px;">NEW CONNECTION</div>
+          <div style="font-size:34px; font-weight:600; margin-top:4px;">It's a Match!</div>
+          <div style="font-size:25px; font-weight:600; opacity:0.95;">ใจตรงกันแล้ว ♥</div>
+          <div class="avatars">
+            <div class="av a1">Ploy</div>
+            <div class="av a2">Beam</div>
+            <div class="av-heart">♥</div>
+          </div>
+          <div style="font-size:16px; font-weight:600; margin-top:12px;">คุณและพลอยต่างก็ถูกใจกัน</div>
+          <div style="font-size:13.5px; opacity:0.88; margin-top:2px;">แตะเพื่อส่งข้อความทักทายได้เลย</div>
+          <button class="icebreaker" data-msg="ร้านกาแฟโปรดแถวอารีย์คือร้านไหนเหรอครับ?">“ร้านกาแฟโปรดแถวอารีย์คือร้านไหน?”</button>
+          <button class="icebreaker" data-msg="Hi Ploy! Love your film photos ♥">“Hi Ploy! Love your film photos ♥”</button>
+          <button class="cta-primary" style="background:#fff; color:#c84766; margin-top:auto;" id="focusChat">ส่งข้อความทักทาย →</button>
+        </div>
+      </div>
+      <div class="phone-label">3. Match Celebration</div>
+    </div>
+
+    <!-- 4. Live Bilingual Chat -->
+    <div class="phone-col">
+      <div class="phone">
+        <div class="status" style="background:var(--surface);"><span class="tnum">21:42</span><div class="notch"></div><span>5G</span></div>
+        <div class="chat-header">
+          <div class="mini-av">P</div>
+          <div>
+            <div style="font-size:16.5px; font-weight:600;">Ploy (พลอย) ♥</div>
+            <div style="font-size:12px; color:#3f8a8c;">ออนไลน์เมื่อสักครู่ • Active now</div>
+          </div>
+        </div>
+        <div class="chat-list" id="chatList">
+          <div style="text-align:center; font-size:11.5px; color:var(--muted); margin:2px 0 4px;">วันนี้ • Today</div>
+          <div class="bubble them">Hi! ดีใจที่ได้ Match กันนะคะ ร้านกาแฟแถวอารีย์ชื่ออะไรเอ่ย?</div>
+          <div class="ts tnum">21:40</div>
+          <div class="bubble me">สวัสดีครับพลอย! ชื่อ Warm Cup บรรยากาศอุ่นๆ เพลงเพราะมาก</div>
+          <div class="ts right tnum">อ่านแล้ว 21:41</div>
+          <div class="bubble them">น่าไปจังเลย! พรุ่งนี้บ่ายว่างไหม ไปดื่มน้ำหวาน &amp; Coffee กันนะ</div>
+          <div class="ts tnum">21:42</div>
+          <div class="bubble me">ได้เลยครับ เจอกัน 14:30 นะ ♥</div>
+          <div class="ts right tnum">อ่านแล้ว 21:42</div>
+        </div>
+        <form class="chat-input-bar" id="chatForm">
+          <input id="chatInput" type="text" placeholder="พิมพ์ข้อความ... Say hi" autocomplete="off" />
+          <button class="send-btn" type="submit">→</button>
+        </form>
+      </div>
+      <div class="phone-label">4. Interactive Bilingual Chat</div>
+    </div>
+  </div>
+
+  <script>
+    const btnDark = document.getElementById("btnDark");
+    const btnSs01 = document.getElementById("btnSs01");
+    btnDark.onclick = () => { document.body.classList.toggle("dark"); btnDark.classList.toggle("active"); };
+    btnSs01.onclick = () => { document.body.classList.toggle("ss01"); btnSs01.classList.toggle("active"); };
+
+    const chatList = document.getElementById("chatList");
+    const chatInput = document.getElementById("chatInput");
+    function addMessage(text) {
+      if (!text.trim()) return;
+      const b = document.createElement("div");
+      b.className = "bubble me";
+      b.textContent = text.trim();
+      const ts = document.createElement("div");
+      ts.className = "ts right tnum";
+      const now = new Date();
+      ts.textContent = "ส่งแล้ว " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+      chatList.appendChild(b);
+      chatList.appendChild(ts);
+      chatList.scrollTop = chatList.scrollHeight;
+    }
+
+    document.getElementById("chatForm").onsubmit = (e) => {
+      e.preventDefault();
+      addMessage(chatInput.value);
+      chatInput.value = "";
+    };
+    document.querySelectorAll(".icebreaker").forEach(btn => {
+      btn.onclick = () => addMessage(btn.dataset.msg);
+    });
+    document.getElementById("focusChat").onclick = () => chatInput.focus();
+  </script>
+</body>
+</html>

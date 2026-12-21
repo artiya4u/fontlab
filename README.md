@@ -2,6 +2,10 @@
 
 A warm, soft-rounded humanist typeface crafted for **romantic dating apps**, harmonizing **English (Latin)** and **Modern Loopless Thai (*ไม่มีหัว*)** into a single cohesive voice (inspired by MiSans & Noto Sans Thai) across headings, bios, chat bubbles, and UI controls.
 
+## Dating App UI Showcase
+![Aun Sans Dating App UI Examples](specimen/ui_examples.png)
+
+## Bilingual Proof & Thai OpenType Shaping
 ![Aun Sans Dating UI Proof](specimen/proof_dating_ui.png)
 
 ## Highlights
@@ -16,7 +20,7 @@ A warm, soft-rounded humanist typeface crafted for **romantic dating apps**, har
 - `src/` — Parametric geometry engine, Latin & Thai glyph builders, OpenType compiler, and specimen renderer
 - `spec/` — Machine-readable design metrics (`metrics.json`) and glyph inventory (`glyph_inventory.json`)
 - `blueprint/` — Interactive SVG glyph anatomy blueprint (`glyph_blueprint.html`)
-- `specimen/` — HarfBuzz-rendered PNG proofs (`proof_dating_ui.png`, `proof_glyph_grid.png`) and live browser tester (`live_specimen.html`)
+- `specimen/` — HarfBuzz-rendered PNG proofs (`ui_examples.png`, `proof_dating_ui.png`, `proof_glyph_grid.png`), interactive 4-screen dating app UI (`dating_app_ui.html`), and live browser tester (`live_specimen.html`)
 - `DESIGN_SYSTEM.md` — Full bilingual typography specification
 
 ## Rebuild From Source
@@ -25,6 +29,7 @@ Requires Python 3 with `fontTools`, `ufoLib2`, `brotli`, `numpy`, and `Pillow` (
 ```bash
 python3 src/build_font.py
 python3 src/render_specimen.py
+python3 src/render_ui_examples.py
 ```
 
 ## Full Glyph Inventory Proof
