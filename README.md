@@ -14,7 +14,7 @@ A warm, soft-rounded humanist typeface crafted for **romantic dating apps**, har
 - **Zero-Clip Mobile Metrics:** `1000 UPM`, `typoAscender +1020`, `typoDescender -320`, `USE_TYPO_METRICS` enabled so 3-tier Thai stacks (`กี้`, `พี่`, `น้ำ`, `ปิ๊ง`) never clip in iOS, Android, or web UI components.
 - **Full Thai OpenType Shaping:** Verified `GDEF`, `GSUB` (`ccmp`, `liga`, `ss01`, `tnum`), and `GPOS` (`mark`, `mkmk`, `kern`) — including `ำ → ํ + า` decomposition, removable lower feet (`ญ/ฐ.less`), tall-tail avoidance (`ป ฝ ฟ ฬ`), and Level-2 stacked tone marks.
 
-- **OCR-Verified Readability:** Benchmarked with Tesseract 5 (`src/test_ocr.py`, 44px): **100.0%** English OCR and **93.9%** Regular / **93.5%** SemiBold Thai OCR across 10 mixed dating-app & full-alphabet sentences (489 chars), with dating-app & alphabet lines reaching **96–100%**.
+- **OCR-Verified Readability:** Benchmarked with Tesseract 5 (`src/test_ocr.py`, 44px): **100.0%** English OCR and **94.7%** Regular / **94.7%** SemiBold Thai OCR across 10 mixed dating-app & full-alphabet sentences (489 chars), with dating-app & alphabet lines reaching **96–100%**.
 
 ## Repository Structure
 - `dist/` — Compiled **Regular (400)** and **SemiBold (600)** fonts in `.ttf`, `.otf`, and `.woff2` (232 glyphs each)

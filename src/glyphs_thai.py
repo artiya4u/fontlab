@@ -635,7 +635,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("loChula-thai", 0x0E2C, c_lc, rsb=-32.0, top_ratio=0.34)
 
-    reg_base("oAng-thai", 0x0E2D, o_ang_body(tail=False), top_ratio=0.56)
+    reg_base("oAng-thai", 0x0E2D, o_ang_body(tail=False), top_ratio=0.62)
     reg_base("hoNokhuk-thai", 0x0E2E, o_ang_body(tail=True), rsb=SB * 0.15, top_ratio=0.40, bottom_ratio=0.60)
 
     # ------------------------------------------------------------------
@@ -775,11 +775,11 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ((0, 786), (0, 708), (18, 652), (90, 652)),
         ((90, 652), (146, 652), (192, 652), (232, 652)),
     ]), w_scale=0.68)
-    reg_above("maiHanAkat-thai", 0x0E31, c_mha, top_y=814.0, make_left=True, x_bias=12.0, top_x_off=82.0)
+    reg_above("maiHanAkat-thai", 0x0E31, c_mha, top_y=814.0, make_left=True, x_bias=12.0, top_x_off=104.0)
 
     # ํ nikhahit U+0E4D (compact crisp open ring y=644..740 sitting cleanly over right stem!)
     c_nik = superellipse_ring(0.0, 692.0, 48.0, 48.0, wv * 0.56, wh * 0.56, 2.1, 2.0)
-    reg_above("nikhahit-thai", 0x0E4D, c_nik, top_y=790.0, make_left=True, x_bias=28.0, top_x_off=48.0)
+    reg_above("nikhahit-thai", 0x0E4D, c_nik, top_y=790.0, make_left=True, x_bias=28.0, top_x_off=6.0)
 
     # ็ maiTaikhu U+0E47 (PROVEN 100% OCR PASS on ก็ & เด็ก!)
     c_mtk = (
@@ -822,9 +822,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         # Shift .high _top anchor toward the mark's right side so it right-aligns flush with ิ ี ึ ื right stem!
         reg(fit_mark(f"{name}.high", None, c_hi, {"_top": (cx + hi_right_bias, 626.0)}))
 
-    # ่ maiEk U+0E48 (crisp bold vertical bar y=648..818 — right-justified flush over ิ ี ึ ื right stem!)
+    # ่ maiEk U+0E48 (crisp bold vertical bar y=648..818 — right-justified flush over right stem in ALL cases!)
     c_ek = stroke(_line((0, 648), (0, 818)), "pillow", "pillow", w_scale=0.76)
-    reg(fit_mark("maiEk-thai", 0x0E48, c_ek, {"_top": (-10.0, 592.0)}))
+    reg(fit_mark("maiEk-thai", 0x0E48, c_ek, {"_top": (-88.0, 592.0)}))
     reg(fit_mark("maiEk-thai.high", None, scale_contours(c_ek, 0.94, 0.92, ox=0.0, oy=648.0), {"_top": (-18.0, 622.0)}))
 
     # ้ maiTho U+0E49 (crisp authentic 2-arch + flat-horizontal right sweep + bold rising flick y=650..768!)
