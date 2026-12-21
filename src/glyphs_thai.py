@@ -354,7 +354,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     ]))
     reg_base("choChan-thai", 0x0E08, c_ch, SB * 0.95)
 
-    # 9. ฉ choChing U+0E09 (PROVEN ฉัน/ฉิ่ง PASS: authentic modern loopless ฉ!)
+    # 9. ฉ choChing U+0E09 (harmonized lower-right loop with น & ณ: yMin=0, clean y=228 rising join into right stem!)
     c_ching = (
         stroke(cubic_chain([
             ((62, 488), (115, B - 0.34 * wh), (242, B - 0.34 * wh), (312, B - 32)),
@@ -362,25 +362,24 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((382, 315), (382, 185), (382, 95), (382, cv)),
         ]), "pillow", "pillow")
         + stroke(cubic_chain([
-            ((52, 285), (52, 175), (52, 72), (108, 22)),
-            ((108, 22), (158, -4 + 0.46 * wh), (242, 4), (308, 62)),
-            ((308, 62), (348, 102), (368, 152), (382, 212)),
-        ]), "pillow", "flat", prof=[0.95, 1.0, 1.0, 0.85])
+            ((52, 285), (52, 175), (52, 74), (108, 22)),
+            ((108, 22), (146, 0.46 * wh), (214, 0.46 * wh), (262, 0.46 * wh)),
+            ((262, 0.46 * wh), (324, 0.46 * wh), (362, 108), (382, 228)),
+        ]), "pillow", "flat", prof=[0.95, 1.0, 1.0, 0.86])
     )
     reg_base("choChing-thai", 0x0E09, c_ching)
 
     reg_base("choChang-thai", 0x0E0A, kho_khai_body(notched=False, tail=True), top_ratio=0.40)
     reg_base("soSo-thai", 0x0E0B, kho_khai_body(notched=True, tail=True), top_ratio=0.40)
 
-    # 12. ฌ choChoe U+0E0C (clean authentic ก-beak left + airy U-bowl right + center foot!)
+    # 12. ฌ choChoe U+0E0C (ก-arch + exact ม-style lower-middle loop: center stem to y=0, smooth curve from y=210!)
     c_zh = (
-        ko_arch(x0=40.0, x1=305.0, right_bottom=68.0, cap_rb="flat")
+        ko_arch(x0=40.0, x1=305.0, right_bottom=cv, cap_rb="pillow")
         + stroke(cubic_chain([
-            ((305, 118), (305, 42), (355, 0.46 * wh), (425, 0.46 * wh)),
-            ((425, 0.46 * wh), (495, 0.46 * wh), (540, 58), (540, 165)),
-            ((540, 165), (540, 315), (540, 445), (540, B - cv)),
+            ((305, 210), (342, 95), (402, 0.46 * wh), (482, 0.46 * wh)),
+            ((482, 0.46 * wh), (548, 0.46 * wh), (578, 62), (578, 175)),
+            ((578, 175), (578, 315), (578, 445), (578, B - cv)),
         ]), "flat", "pillow")
-        + stroke(_line((305, 110), (305, cv)), "flat", "pillow")
     )
     reg_base("choChoe-thai", 0x0E0C, c_zh)
 
@@ -456,7 +455,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("thoNangmontho-thai", 0x0E11, c_tn)
 
-    # 18. ฒ thoPhuthao U+0E12 (PROVEN 100% PASS: airy 2-chamber width!)
+    # 18. ฒ thoPhuthao U+0E12 (ต-left + exact ม/ฌ-style lower-middle loop: center stem to y=0, smooth curve from y=210!)
     lx_t = 40.0
     mx_t = 385.0
     mid_t = 0.5 * (lx_t + mx_t)
@@ -470,12 +469,12 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((lx_t + 6, cv + 18), (lx_t + 6, 220), (lx_t + 10, 448), (lx_t + 58, 515)),
             ((lx_t + 58, 515), (lx_t + 96, B - 0.36 * wh), (mid_t - 26, B - 0.36 * wh), (mid_t, B - 102)),
             ((mid_t, B - 102), (mid_t + 26, B - 0.36 * wh), (mx_t - 68, B - 0.36 * wh), (mx_t - 26, 480)),
-            ((mx_t - 26, 480), (mx_t, 405), (mx_t, 215), (mx_t, 68)),
-        ]), "pillow", "flat")
+            ((mx_t - 26, 480), (mx_t, 405), (mx_t, 215), (mx_t, cv)),
+        ]), "pillow", "pillow")
         + stroke(cubic_chain([
-            ((mx_t, 120), (mx_t, 42), (mx_t + 58, 0.46 * wh), (mx_t + 138, 0.46 * wh)),
-            ((mx_t + 138, 0.46 * wh), (mx_t + 218, 0.46 * wh), (mx_t + 265, 58), (mx_t + 265, 168)),
-            ((mx_t + 265, 168), (mx_t + 265, 315), (mx_t + 265, 445), (mx_t + 265, B - cv)),
+            ((mx_t, 210), (mx_t + 38, 95), (mx_t + 98, 0.46 * wh), (mx_t + 180, 0.46 * wh)),
+            ((mx_t + 180, 0.46 * wh), (mx_t + 245, 0.46 * wh), (mx_t + 275, 62), (mx_t + 275, 175)),
+            ((mx_t + 275, 175), (mx_t + 275, 315), (mx_t + 275, 445), (mx_t + 275, B - cv)),
         ]), "flat", "pillow")
     )
     reg_base("thoPhuthao-thai", 0x0E12, c_tph)

@@ -113,7 +113,7 @@ feature mark {
     pos base choChing-thai <anchor 328 588> mark @MC_top;
     pos base choChang-thai <anchor 231 588> mark @MC_top;
     pos base soSo-thai <anchor 231 588> mark @MC_top;
-    pos base choChoe-thai <anchor 461 588> mark @MC_top;
+    pos base choChoe-thai <anchor 483 588> mark @MC_top;
     pos base yoYing-thai <anchor 453 588> mark @MC_top;
     pos base yoYing-thai.less <anchor 453 588> mark @MC_top;
     pos base doChada-thai <anchor 349 588> mark @MC_top;
@@ -121,7 +121,7 @@ feature mark {
     pos base thoThan-thai <anchor 341 588> mark @MC_top;
     pos base thoThan-thai.less <anchor 324 588> mark @MC_top;
     pos base thoNangmontho-thai <anchor 377 588> mark @MC_top;
-    pos base thoPhuthao-thai <anchor 506 588> mark @MC_top;
+    pos base thoPhuthao-thai <anchor 512 588> mark @MC_top;
     pos base noNen-thai <anchor 465 588> mark @MC_top;
     pos base doDek-thai <anchor 351 588> mark @MC_top;
     pos base toTao-thai <anchor 351 588> mark @MC_top;
@@ -168,7 +168,7 @@ feature mark {
     pos base choChing-thai <anchor 381 -20> mark @MC_bottom;
     pos base choChang-thai <anchor 398 -20> mark @MC_bottom;
     pos base soSo-thai <anchor 398 -20> mark @MC_bottom;
-    pos base choChoe-thai <anchor 538 -20> mark @MC_bottom;
+    pos base choChoe-thai <anchor 565 -20> mark @MC_bottom;
     pos base yoYing-thai <anchor 530 -245> mark @MC_bottom;
     pos base yoYing-thai.less <anchor 530 -20> mark @MC_bottom;
     pos base doChada-thai <anchor 406 -255> mark @MC_bottom;
@@ -176,7 +176,7 @@ feature mark {
     pos base thoThan-thai <anchor 397 -205> mark @MC_bottom;
     pos base thoThan-thai.less <anchor 376 -20> mark @MC_bottom;
     pos base thoNangmontho-thai <anchor 439 -20> mark @MC_bottom;
-    pos base thoPhuthao-thai <anchor 592 -20> mark @MC_bottom;
+    pos base thoPhuthao-thai <anchor 600 -20> mark @MC_bottom;
     pos base noNen-thai <anchor 544 -20> mark @MC_bottom;
     pos base doDek-thai <anchor 408 -20> mark @MC_bottom;
     pos base toTao-thai <anchor 408 -20> mark @MC_bottom;
