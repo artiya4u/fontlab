@@ -67,7 +67,7 @@ REGULAR = StyleParams(
     t_loop_wall=48.0,
     t_loop_outer_d=122.0,
     terminal_radius=26.0,
-    sb_latin=46.0,
+    sb_latin=54.0,
     sb_thai=52.0,
 )
 
@@ -81,7 +81,7 @@ SEMIBOLD = StyleParams(
     t_loop_wall=64.0,
     t_loop_outer_d=134.0,
     terminal_radius=34.0,
-    sb_latin=42.0,
+    sb_latin=50.0,
     sb_thai=46.0,
 )
 

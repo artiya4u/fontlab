@@ -109,7 +109,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         stroke(fillet_polyline([(40, cv), (290, H - cv * 0.5), (540, cv)], [0, 32, 0]))
         + stroke(_line((142, 240), (438, 240)), "flat", "flat")
     )
-    reg(fit_glyph("A", ord("A"), c, SB * 0.55))
+    reg(fit_glyph("A", ord("A"), c, SB * 0.25))
 
     # B
     c = (
@@ -147,14 +147,14 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         stroke(fillet_polyline([(385, H - 0.5 * wh), (0, H - 0.5 * wh), (0, 0.5 * wh), (405, 0.5 * wh)], [0, 34, 34, 0]))
         + stroke(_line((0, H * 0.52), (345, H * 0.52)), "flat", "pillow")
     )
-    reg(fit_glyph("E", ord("E"), c, SB * 1.15, SB * 0.9))
+    reg(fit_glyph("E", ord("E"), c, SB * 1.10, SB * 0.72))
 
     # F
     c = (
         stroke(fillet_polyline([(380, H - 0.5 * wh), (0, H - 0.5 * wh), (0, cv)], [0, 34, 0]))
         + stroke(_line((0, H * 0.50), (330, H * 0.50)), "flat", "pillow")
     )
-    reg(fit_glyph("F", ord("F"), c, SB * 1.15, SB * 0.8))
+    reg(fit_glyph("F", ord("F"), c, SB * 1.10, SB * 0.55))
 
     # G
     c = (
@@ -173,7 +173,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # I
     c = stroke(_line((0, cv), (0, H - cv)))
-    reg(fit_glyph("I", ord("I"), c, SB * 1.35))
+    reg(fit_glyph("I", ord("I"), c, SB * 1.18))
 
     # J
     c = stroke(cubic_chain([
@@ -188,11 +188,11 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         + stroke(_line((420, H - cv), (25, H * 0.42)), "pillow", "flat")
         + stroke(_line((140, H * 0.56), (440, cv)), "flat", "pillow")
     )
-    reg(fit_glyph("K", ord("K"), c, SB * 1.15, SB * 0.7))
+    reg(fit_glyph("K", ord("K"), c, SB * 1.10, SB * 0.45))
 
     # L
     c = stroke(fillet_polyline([(0, H - cv), (0, 0.5 * wh), (390, 0.5 * wh)], [0, 38, 0]))
-    reg(fit_glyph("L", ord("L"), c, SB * 1.15, SB * 0.8))
+    reg(fit_glyph("L", ord("L"), c, SB * 1.10, SB * 0.45))
 
     # M (clean full cap-height stems + crisp central V, zero acute-fillet height shrinkage)
     c = (
@@ -219,7 +219,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((395, H * 0.70), (395, H * 0.47), (260, H * 0.43), (0, H * 0.43)),
         ]), "flat", "flat")
     )
-    reg(fit_glyph("P", ord("P"), c, SB * 1.15, SB * 0.8))
+    reg(fit_glyph("P", ord("P"), c, SB * 1.10, SB * 0.62))
 
     # Q
     c = (
@@ -237,7 +237,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ]), "flat", "flat")
         + stroke(cubic_chain([((245, H * 0.45), (325, H * 0.30), (395, 130), (435, cv))]), "flat", "pillow")
     )
-    reg(fit_glyph("R", ord("R"), c, SB * 1.15, SB * 0.75))
+    reg(fit_glyph("R", ord("R"), c, SB * 1.10, SB * 0.55))
 
     # S
     c = stroke(cubic_chain([
@@ -247,14 +247,14 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ((360, H * 0.41), (455, H * 0.32), (460, 148), (395, 68)),
         ((395, 68), (325, -OV + 0.4 * wh), (155, -OV + 0.45 * wh), (45, 88)),
     ]))
-    reg(fit_glyph("S", ord("S"), c, SB * 0.9))
+    reg(fit_glyph("S", ord("S"), c, SB * 0.78))
 
     # T
     c = (
         stroke(_line((0, H - 0.5 * wh), (470, H - 0.5 * wh)))
         + stroke(_line((235, H - 0.5 * wh), (235, cv)), "flat", "pillow")
     )
-    reg(fit_glyph("T", ord("T"), c, SB * 0.65))
+    reg(fit_glyph("T", ord("T"), c, SB * 0.35))
 
     # U
     c = stroke(cubic_chain([
@@ -270,7 +270,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         stroke(_line((0, H - cv), (255, cv)), "pillow", "pillow")
         + stroke(_line((255, cv), (510, H - cv)), "pillow", "pillow")
     )
-    reg(fit_glyph("V", ord("V"), c, SB * 0.55))
+    reg(fit_glyph("V", ord("V"), c, SB * 0.25))
 
     # W
     c = (
@@ -279,14 +279,14 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         + stroke(_line((335, 505), (520, cv)), "pillow", "pillow", w_scale=0.94)
         + stroke(_line((520, cv), (670, H - cv)), "pillow", "pillow")
     )
-    reg(fit_glyph("W", ord("W"), c, SB * 0.55))
+    reg(fit_glyph("W", ord("W"), c, SB * 0.25))
 
     # X
     c = (
         stroke(_line((0, H - cv), (445, cv)))
         + stroke(_line((445, H - cv), (0, cv)))
     )
-    reg(fit_glyph("X", ord("X"), c, SB * 0.65))
+    reg(fit_glyph("X", ord("X"), c, SB * 0.35))
 
     # Y
     c = (
@@ -294,7 +294,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         + stroke(_line((490, H - cv), (245, H * 0.45)), "pillow", "flat")
         + stroke(_line((245, H * 0.45), (245, cv)), "flat", "pillow")
     )
-    reg(fit_glyph("Y", ord("Y"), c, SB * 0.55))
+    reg(fit_glyph("Y", ord("Y"), c, SB * 0.25))
 
     # Z
     c = stroke(fillet_polyline([(20, H - 0.5 * wh), (455, H - 0.5 * wh), (15, 0.5 * wh), (465, 0.5 * wh)], [0, 26, 26, 0]))
@@ -348,7 +348,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         _arc_superellipse(215, X * 0.5, 200, X * 0.5 + OV - 0.5 * wh, 40, 320, exp=2.25, n=36),
         "pillow", "pillow",
     )
-    reg(fit_glyph("c", ord("c"), c, SB * 0.9, SB * 0.8))
+    reg(fit_glyph("c", ord("c"), c, SB * 0.85, SB * 0.68))
 
     # d
     c = (
@@ -360,7 +360,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ]), "flat", "flat", prof=[0.86, 1.0, 1.0, 1.0, 0.86])
         + stroke(_line((395, ASC - cv), (395, cv)))
     )
-    reg(fit_glyph("d", ord("d"), c, SB * 0.9, SB * 1.15))
+    reg(fit_glyph("d", ord("d"), c, SB * 0.9, SB * 1.18))
 
     # e
     c_e_base = (
@@ -370,10 +370,10 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         )
         + stroke(_line((14, X * 0.52), (420, X * 0.52)), "flat", "flat")
     )
-    reg(fit_glyph("e", ord("e"), c_e_base, SB * 0.9, SB * 0.85))
+    reg(fit_glyph("e", ord("e"), c_e_base, SB * 0.85, SB * 0.72))
     # é (eacute U+00E9 — handy for Café, Fiancé, Résumé in dating bios!)
     c_eacute = c_e_base + stroke(_line((190, X + 92), (275, X + 215)), w_scale=0.80)
-    reg(fit_glyph("eacute", 0x00E9, c_eacute, SB * 0.9, SB * 0.85))
+    reg(fit_glyph("eacute", 0x00E9, c_eacute, SB * 0.85, SB * 0.72))
 
     # f
     c = (
@@ -383,7 +383,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ]))
         + stroke(_line((0, X - 0.45 * wh), (235, X - 0.45 * wh)))
     )
-    reg(fit_glyph("f", ord("f"), c, SB * 0.65, SB * 0.55))
+    reg(fit_glyph("f", ord("f"), c, SB * 0.38, SB * 0.25))
 
     # g (single-story warm rounded descender)
     c = (
@@ -399,7 +399,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((195, DESC + 0.45 * wh), (120, DESC + 0.45 * wh), (62, DESC + 30), (35, DESC + 72)),
         ]))
     )
-    reg(fit_glyph("g", ord("g"), c, SB * 0.9, SB * 1.1))
+    reg(fit_glyph("g", ord("g"), c, SB * 0.9, SB * 1.18))
 
     # h
     c = (
@@ -412,12 +412,12 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("h", ord("h"), c, SB * 1.15, SB * 1.1))
 
-    # i
+    # i (measured from wider dot, so 1.05*SB puts stem right at ~1.18*SB — matches l & g-l cleanly!)
     dot_d = wv * 1.14
     c = stroke(_line((0, X - cv), (0, cv))) + soft_dot(0, X + 150, dot_d, aspect=1.06)
-    reg(fit_glyph("i", ord("i"), c, SB * 1.25))
+    reg(fit_glyph("i", ord("i"), c, SB * 1.05))
 
-    # j
+    # j (negative lsb lets descender tuck cleanly under preceding letter like MiSans!)
     c = (
         stroke(cubic_chain([
             ((140, X - cv), (140, 200), (140, -50), (132, -135)),
@@ -425,7 +425,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ]))
         + soft_dot(140, X + 150, dot_d, aspect=1.06)
     )
-    reg(fit_glyph("j", ord("j"), c, SB * 0.75, SB * 1.25))
+    reg(fit_glyph("j", ord("j"), c, -SB * 0.55, SB * 0.88))
 
     # k
     c = (
@@ -433,11 +433,11 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         + stroke(_line((355, X - cv), (22, 225)), "pillow", "flat")
         + stroke(_line((115, 310), (370, cv)), "flat", "pillow")
     )
-    reg(fit_glyph("k", ord("k"), c, SB * 1.15, SB * 0.7))
+    reg(fit_glyph("k", ord("k"), c, SB * 1.10, SB * 0.50))
 
-    # l
+    # l (full stem-to-stem breathing room matching g/d/n — crisp separation in English/Ploy/playful!)
     c = stroke(_line((0, ASC - cv), (0, cv)))
-    reg(fit_glyph("l", ord("l"), c, SB * 1.25))
+    reg(fit_glyph("l", ord("l"), c, SB * 1.18))
 
     # m
     c = (
@@ -492,7 +492,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ]), "flat", "flat", prof=[0.86, 1.0, 1.0, 1.0, 0.86])
         + stroke(_line((395, X - cv), (395, DESC + cv)))
     )
-    reg(fit_glyph("q", ord("q"), c, SB * 0.9, SB * 1.15))
+    reg(fit_glyph("q", ord("q"), c, SB * 0.9, SB * 1.18))
 
     # r (warm drooping humanist ear echoing Thai petal loop softness)
     c = (
@@ -501,7 +501,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((0, 355), (35, X + OV - 0.45 * wh), (135, X + OV - 0.45 * wh), (220, X - 26)),
         ]), "flat", "pillow", prof=[0.85, 1.0, 1.04])
     )
-    reg(fit_glyph("r", ord("r"), c, SB * 1.15, SB * 0.6))
+    reg(fit_glyph("r", ord("r"), c, SB * 1.10, SB * 0.32))
 
     # s
     c = stroke(cubic_chain([
@@ -511,7 +511,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ((305, X * 0.38), (382, X * 0.28), (378, 118), (320, 52)),
         ((320, 52), (255, -OV + 0.4 * wh), (115, -OV + 0.45 * wh), (30, 74)),
     ]))
-    reg(fit_glyph("s", ord("s"), c, SB * 0.85))
+    reg(fit_glyph("s", ord("s"), c, SB * 0.72))
 
     # t
     c = (
@@ -521,7 +521,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ]))
         + stroke(_line((0, X - 0.45 * wh), (270, X - 0.45 * wh)))
     )
-    reg(fit_glyph("t", ord("t"), c, SB * 0.6, SB * 0.7))
+    reg(fit_glyph("t", ord("t"), c, SB * 0.35, SB * 0.42))
 
     # u
     c = (
@@ -539,7 +539,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         stroke(_line((0, X - cv), (205, cv)), "pillow", "pillow")
         + stroke(_line((205, cv), (410, X - cv)), "pillow", "pillow")
     )
-    reg(fit_glyph("v", ord("v"), c, SB * 0.6))
+    reg(fit_glyph("v", ord("v"), c, SB * 0.22))
 
     # w
     c = (
@@ -548,14 +548,14 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         + stroke(_line((285, 395), (440, cv)), "pillow", "pillow", w_scale=0.94)
         + stroke(_line((440, cv), (570, X - cv)), "pillow", "pillow")
     )
-    reg(fit_glyph("w", ord("w"), c, SB * 0.6))
+    reg(fit_glyph("w", ord("w"), c, SB * 0.22))
 
     # x
     c = (
         stroke(_line((0, X - cv), (370, cv)))
         + stroke(_line((370, X - cv), (0, cv)))
     )
-    reg(fit_glyph("x", ord("x"), c, SB * 0.65))
+    reg(fit_glyph("x", ord("x"), c, SB * 0.35))
 
     # y
     c = (
@@ -565,7 +565,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((155, -130), (120, -205), (75, DESC + 0.45 * wh), (15, DESC + 24)),
         ]))
     )
-    reg(fit_glyph("y", ord("y"), c, SB * 0.6))
+    reg(fit_glyph("y", ord("y"), c, SB * 0.22))
 
     # z
     c = stroke(fillet_polyline([(10, X - 0.5 * wh), (375, X - 0.5 * wh), (10, 0.5 * wh), (385, 0.5 * wh)], [0, 24, 24, 0]))
