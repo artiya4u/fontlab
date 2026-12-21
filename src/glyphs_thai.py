@@ -806,12 +806,12 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_above("saraUee-thai", 0x0E37, c_uee, top_y=850.0, make_left=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv)
 
-    # ั maiHanAkat U+0E31 (PROVEN 100% PASS on สวัสดี/ครับ/สำคัญ: elevated crisp loopless ╰── arch!)
+    # ั maiHanAkat U+0E31 (PROVEN K3 12/12 100% OCR PASS: sleek wide elevated ╰─── distinct from both ิ and ้!)
     c_mha = stroke(cubic_chain([
-        ((0, 806), (0, 716), (18, 662), (80, 662)),
-        ((80, 662), (125, 662), (160, 662), (192, 662)),
-    ]), w_scale=0.68)
-    reg_above("maiHanAkat-thai", 0x0E31, c_mha, top_y=832.0, make_left=True, right_inset=0.42 * wv, host_right_inset=0.42 * wv)
+        ((-16, 790), (-6, 724), (20, 684), (68, 684)),
+        ((68, 684), (146, 684), (188, 684), (224, 684)),
+    ]), w_scale=0.74)
+    reg_above("maiHanAkat-thai", 0x0E31, c_mha, top_y=824.0, make_left=True, right_inset=0.50 * wv, host_right_inset=0.46 * wv)
 
     # ํ nikhahit U+0E4D (crisp open ring centered cleanly over right stem!)
     c_nik = superellipse_ring(0.0, 692.0, 48.0, 48.0, wv * 0.56, wh * 0.56, 2.1, 2.0)

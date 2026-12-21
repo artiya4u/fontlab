@@ -217,7 +217,7 @@ feature mkmk {
     pos mark saraIi-thai <anchor -101 850> mark @MC_tone;
     pos mark saraUe-thai <anchor -105 828> mark @MC_tone;
     pos mark saraUee-thai <anchor -101 850> mark @MC_tone;
-    pos mark maiHanAkat-thai <anchor -112 832> mark @MC_tone;
+    pos mark maiHanAkat-thai <anchor -108 824> mark @MC_tone;
     pos mark nikhahit-thai <anchor -112 790> mark @MC_tone;
     pos mark maiTaikhu-thai <anchor -112 816> mark @MC_tone;
     pos mark yamakkan-thai <anchor -112 792> mark @MC_tone;
@@ -225,7 +225,7 @@ feature mkmk {
     pos mark saraIi-thai.left <anchor -242 850> mark @MC_tone;
     pos mark saraUe-thai.left <anchor -246 828> mark @MC_tone;
     pos mark saraUee-thai.left <anchor -242 850> mark @MC_tone;
-    pos mark maiHanAkat-thai.left <anchor -252 832> mark @MC_tone;
+    pos mark maiHanAkat-thai.left <anchor -248 824> mark @MC_tone;
     pos mark nikhahit-thai.left <anchor -252 790> mark @MC_tone;
   } mkmk_tone_over_vowel;
 } mkmk;
