@@ -60,29 +60,29 @@ class StyleParams:
 REGULAR = StyleParams(
     name="Regular",
     wght=400,
-    l_stem=84.0,
-    l_bar=74.0,
+    l_stem=82.0,
+    l_bar=69.0,
     t_stem=78.0,
-    t_bar=70.0,
+    t_bar=66.0,
     t_loop_wall=48.0,
     t_loop_outer_d=122.0,
-    terminal_radius=28.0,
-    sb_latin=48.0,
-    sb_thai=46.0,
+    terminal_radius=26.0,
+    sb_latin=46.0,
+    sb_thai=42.0,
 )
 
 SEMIBOLD = StyleParams(
     name="SemiBold",
     wght=600,
-    l_stem=124.0,
-    l_bar=106.0,
+    l_stem=120.0,
+    l_bar=98.0,
     t_stem=114.0,
-    t_bar=98.0,
+    t_bar=94.0,
     t_loop_wall=64.0,
     t_loop_outer_d=134.0,
-    terminal_radius=36.0,
-    sb_latin=44.0,
-    sb_thai=42.0,
+    terminal_radius=34.0,
+    sb_latin=42.0,
+    sb_thai=38.0,
 )
 
 
@@ -392,9 +392,9 @@ def make_cap(
         p = 4.2
         ext = 0.28 * half_w
     else:
-        # Signature 42% pillowed superelliptical crown
-        p = 2.65
-        ext = 0.66 * half_w
+        # Refined pillowed superelliptical crown (poised, warm, editorial softness)
+        p = 2.85
+        ext = 0.56 * half_w
 
     angles = np.linspace(0.0, math.pi, steps)
     pts = []
@@ -688,7 +688,7 @@ def cap_ext(stroke_w: float, style: str = "pillow") -> float:
         return hw
     if style == "soft_flat":
         return 0.28 * hw
-    return 0.66 * hw
+    return 0.56 * hw
 
 
 def fit_glyph(
