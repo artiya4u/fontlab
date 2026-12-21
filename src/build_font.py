@@ -18,6 +18,8 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib import newTable
+from fontTools.ttLib.tables import ttProgram
 
 from engine import REGULAR, SEMIBOLD, GlyphData, StyleParams, draw_contours_to_pen
 from glyphs_latin import build_latin_glyphs
@@ -372,6 +374,22 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
         fb.setupPost()
 
         font = fb.font
+        # Standard Google Fonts / MiSans non-hinting prep + gasp tables for TTF/WOFF2:
+        # enables symmetric grayscale AA and prevents FreeType auto-hinter from
+        # independently shifting base consonant stems vs zero-width Thai marks (±1px drift).
+        if is_ttf:
+            gasp = newTable("gasp")
+            gasp.gaspRange = {65535: 0x000F}
+            font["gasp"] = gasp
+            prep = newTable("prep")
+            prog = ttProgram.Program()
+            prog.fromAssembly([
+                "PUSHW[ ]", "511", "SCANCTRL[ ]",
+                "PUSHW[ ]", "4", "SCANTYPE[ ]",
+            ])
+            prep.program = prog
+            font["prep"] = prep
+
         # Compile OpenType GDEF/GSUB/GPOS features
         addOpenTypeFeaturesFromString(font, fea_text)
 

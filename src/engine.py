@@ -734,15 +734,24 @@ def fit_mark(
     contours: Sequence[Contour],
     anchors: Dict[str, Tuple[float, float]],
     center_x_offset: float = -220.0,
+    anchor_x_target: Optional[Tuple[str, float]] = None,
 ) -> GlyphData:
     """
     Normalize a zero-width combining mark placed in negative X space (standard
     Thai OpenType convention so xMax <= 0 prevents phantom spacing across all
     shapers), updating anchors identically.
+
+    When `anchor_x_target=(anchor_name, target_x)` is set, aligns that mark
+    anchor natively to `target_x` (e.g., right over a standard consonant's
+    right stem at `-(SB + 0.58*wv)`), making GPOS horizontal offset ~0u and
+    eliminating FreeType ±1px double-rounding jumps at small UI sizes!
     """
     x0, _, x1, _ = contours_bbox(contours)
     cx = 0.5 * (x0 + x1)
-    dx = center_x_offset - cx
+    if anchor_x_target is not None and anchor_x_target[0] in anchors:
+        dx = anchor_x_target[1] - anchors[anchor_x_target[0]][0]
+    else:
+        dx = center_x_offset - cx
     shifted = translate_contours(contours, dx, 0.0)
     shifted_anchors = {k: (round(ax + dx, 1), round(ay, 1)) for k, (ax, ay) in anchors.items()}
     return GlyphData(

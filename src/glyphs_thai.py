@@ -751,6 +751,10 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # consonant's right vertical stem (`top`), so ALL 12 marks right-justify
     # cleanly on narrow (ก), wide (พ ณ ฒ), and tall-tail (ป ฝ ฟ ฬ) consonants.
     # ------------------------------------------------------------------
+    # Native anchor X for zero-width above-marks = -(SB + 0.58*wv) so GPOS dx ≈ 0u on standard
+    # consonants (บ น ก ม ล พ ค ย), preventing FreeType ±1px subpixel drift at 14–24px UI sizes!
+    native_top_x = -(SB + 0.58 * wv)
+
     def reg_above(
         name: str,
         uni: Optional[int],
@@ -764,14 +768,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ax = x1 - right_inset
         hx = (x1 - host_right_inset) if host_right_inset is not None else ax
         anc = {"_top": (ax, 588.0), "top": (hx, top_y)}
-        reg(fit_mark(name, uni, c, anc, center_x_offset=-220.0))
+        reg(fit_mark(name, uni, c, anc, anchor_x_target=("_top", native_top_x)))
         if make_left:
             c_left = scale_contours(c, 0.84, 0.96, ox=x1, oy=645.0)
             lx0, _, lx1, _ = contours_bbox(c_left)
             lax = lx1 - right_inset * 0.84
             lhx = (lx1 - host_right_inset * 0.84) if host_right_inset is not None else lax
             anc_l = {"_top": (lax, 588.0), "top": (lhx, top_y)}
-            reg(fit_mark(f"{name}.left", None, c_left, anc_l, center_x_offset=-260.0))
+            reg(fit_mark(f"{name}.left", None, c_left, anc_l, anchor_x_target=("_top", native_top_x - 140.0)))
 
     # ิ saraI U+0E34 (WIDE sleek dome 348u right-justified flush with consonant right stem!)
     def sara_i_base() -> List[Contour]:
@@ -832,10 +836,10 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ((118, 820), (154, 834), (196, 826), (228, 804)),
     ]), w_scale=0.62)
     x0, _, x1, _ = contours_bbox(c_thk)
-    reg(fit_mark("thanthakhat-thai", 0x0E4C, c_thk, {"_top": (x1 - 58.0, 592.0)}))
+    reg(fit_mark("thanthakhat-thai", 0x0E4C, c_thk, {"_top": (x1 - 58.0, 592.0)}, anchor_x_target=("_top", native_top_x)))
     c_thk_hi = scale_contours(c_thk, 0.90, 0.88, ox=x1, oy=676.0)
     _, _, x1h, _ = contours_bbox(c_thk_hi)
-    reg(fit_mark("thanthakhat-thai.high", None, c_thk_hi, {"_top": (x1h - 52.0, 622.0)}))
+    reg(fit_mark("thanthakhat-thai.high", None, c_thk_hi, {"_top": (x1h - 52.0, 622.0)}, anchor_x_target=("_top", native_top_x)))
 
     # ๎ yamakkan U+0E4E
     c_yam = stroke(cubic_chain([
@@ -849,15 +853,15 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # ------------------------------------------------------------------
     def reg_tone(name: str, uni: int, c: List[Contour], right_inset: float):
         x0, _, x1, _ = contours_bbox(c)
-        reg(fit_mark(name, uni, c, {"_top": (x1 - right_inset, 592.0)}))
+        reg(fit_mark(name, uni, c, {"_top": (x1 - right_inset, 592.0)}, anchor_x_target=("_top", native_top_x)))
         c_hi = scale_contours(c, 0.94, 0.92, ox=x1, oy=648.0)
         _, _, x1h, _ = contours_bbox(c_hi)
-        reg(fit_mark(f"{name}.high", None, c_hi, {"_top": (x1h - right_inset * 0.94, 626.0)}))
+        reg(fit_mark(f"{name}.high", None, c_hi, {"_top": (x1h - right_inset * 0.94, 626.0)}, anchor_x_target=("_top", native_top_x)))
 
     # ่ maiEk U+0E48 (0.88*wv bold column flush with consonant right stem edge — matches exact reference ไม่/บ่าย/น่า!)
     c_ek = stroke(_line((0, 648), (0, 818)), "pillow", "pillow", w_scale=0.88)
-    reg(fit_mark("maiEk-thai", 0x0E48, c_ek, {"_top": (-0.13 * wv, 592.0)}))
-    reg(fit_mark("maiEk-thai.high", None, scale_contours(c_ek, 0.92, 0.92, ox=0.0, oy=648.0), {"_top": (-0.06 * wv, 622.0)}))
+    reg(fit_mark("maiEk-thai", 0x0E48, c_ek, {"_top": (-0.13 * wv, 592.0)}, anchor_x_target=("_top", native_top_x)))
+    reg(fit_mark("maiEk-thai.high", None, scale_contours(c_ek, 0.92, 0.92, ox=0.0, oy=648.0), {"_top": (-0.06 * wv, 622.0)}, anchor_x_target=("_top", native_top_x)))
 
     # ้ maiTho U+0E49 (right-justified cleanly over right stem — zero overhang!)
     c_tho = (
