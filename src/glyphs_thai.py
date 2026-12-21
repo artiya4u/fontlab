@@ -480,14 +480,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("thoPhuthao-thai", 0x0E12, c_tph)
 
-    # 19. ณ noNen U+0E13
+    # 19. ณ noNen U+0E13 (ก-arch + exact น-style lower right curve rising cleanly into right stem at y=228!)
     c_nn = (
-        ko_arch(x0=40.0, x1=305.0, right_bottom=72.0, cap_rb="flat")
+        ko_arch(x0=40.0, x1=305.0, right_bottom=92.0, cap_rb="flat")
         + stroke(cubic_chain([
-            ((305, 118), (305, 42), (355, 0.46 * wh), (420, 0.46 * wh)),
-            ((420, 0.46 * wh), (485, 0.46 * wh), (532, 58), (532, 165)),
-        ]), "flat", "flat")
-        + stroke(_line((532, B - cv), (532, cv)))
+            ((305, 118), (305, 42), (350, 0.46 * wh), (412, 0.46 * wh)),
+            ((412, 0.46 * wh), (478, 0.46 * wh), (528, 108), (548, 228)),
+        ]), "flat", "flat", prof=[1.0, 1.0, 0.86])
+        + stroke(_line((548, B - cv), (548, cv)))
     )
     reg_base("noNen-thai", 0x0E13, c_nn)
 
