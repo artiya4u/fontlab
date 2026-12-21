@@ -23,6 +23,7 @@ from engine import (
     expand_stroke,
     fillet_polyline,
     fit_glyph,
+    scale_contours,
     soft_dot,
     superellipse_points,
     superellipse_ring,
@@ -58,8 +59,13 @@ def _arc_superellipse(
 
 def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     glyphs: Dict[str, GlyphData] = {}
-    wv = S.l_stem
-    wh = S.l_bar
+    # Optical Latin-to-Thai harmonization: scale Latin body by (SX=0.90, SY=0.935)
+    # while pre-compensating stroke thickness so Latin matches Thai's visual size
+    # and weight (Thai ก/น ~1.04x Latin n advance, ~1.10x x-height, matching MiSansTH).
+    SX = 0.90
+    SY = 0.935
+    wv = (S.l_stem * 0.95) / SX
+    wh = (S.l_bar * 0.96) / SY
     cv = cap_ext(wv, "pillow")
     ch = cap_ext(wh, "pillow")
     H = S.cap_h
@@ -80,7 +86,17 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             closed=closed,
         )
 
+    _NO_SCALE = {".notdef", ".null", "CR", "dottedCircle", "heart_ui", "arrowright"}
+
     def reg(g: GlyphData) -> None:
+        if g.name not in _NO_SCALE:
+            g = GlyphData(
+                g.name,
+                g.unicode,
+                round(g.width * SX),
+                scale_contours(g.contours, SX, SY, ox=0.0, oy=0.0) if g.contours else [],
+                anchors={k: (vx * SX, vy * SY) for k, (vx, vy) in g.anchors.items()},
+            )
         glyphs[g.name] = g
 
     # ------------------------------------------------------------------
@@ -399,7 +415,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((195, DESC + 0.45 * wh), (120, DESC + 0.45 * wh), (62, DESC + 30), (35, DESC + 72)),
         ]))
     )
-    reg(fit_glyph("g", ord("g"), c, SB * 0.9, SB * 1.18))
+    reg(fit_glyph("g", ord("g"), c, SB * 0.9, SB * 1.24))
 
     # h
     c = (
@@ -437,7 +453,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # l (full stem-to-stem breathing room matching g/d/n — crisp separation in English/Ploy/playful!)
     c = stroke(_line((0, ASC - cv), (0, cv)))
-    reg(fit_glyph("l", ord("l"), c, SB * 1.18))
+    reg(fit_glyph("l", ord("l"), c, SB * 1.24))
 
     # m
     c = (

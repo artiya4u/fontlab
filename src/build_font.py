@@ -237,8 +237,8 @@ def write_ufo(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str) -
     ufo.info.unitsPerEm = 1000
     ufo.info.ascender = 1020
     ufo.info.descender = -320
-    ufo.info.capHeight = int(style.cap_h)
-    ufo.info.xHeight = int(style.x_h)
+    ufo.info.capHeight = int(round(style.cap_h * 0.935))
+    ufo.info.xHeight = int(round(style.x_h * 0.935))
     ufo.info.openTypeOS2WeightClass = style.wght
     ufo.info.openTypeOS2TypoAscender = 1020
     ufo.info.openTypeOS2TypoDescender = -320
@@ -361,8 +361,8 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
             sTypoLineGap=0,
             usWinAscent=1060,
             usWinDescent=340,
-            sxHeight=int(style.x_h),
-            sCapHeight=int(style.cap_h),
+            sxHeight=int(round(style.x_h * 0.935)),
+            sCapHeight=int(round(style.cap_h * 0.935)),
             usWeightClass=style.wght,
             fsSelection=fs_sel,
             fsType=0,
