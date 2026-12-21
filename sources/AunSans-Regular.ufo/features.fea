@@ -213,18 +213,18 @@ feature mark {
 
 feature mkmk {
   lookup mkmk_tone_over_vowel {
-    pos mark saraI-thai <anchor -100 782> mark @MC_tone;
-    pos mark saraIi-thai <anchor -100 850> mark @MC_tone;
-    pos mark saraUe-thai <anchor -100 828> mark @MC_tone;
-    pos mark saraUee-thai <anchor -100 850> mark @MC_tone;
+    pos mark saraI-thai <anchor -91 782> mark @MC_tone;
+    pos mark saraIi-thai <anchor -91 850> mark @MC_tone;
+    pos mark saraUe-thai <anchor -95 828> mark @MC_tone;
+    pos mark saraUee-thai <anchor -91 850> mark @MC_tone;
     pos mark maiHanAkat-thai <anchor -100 832> mark @MC_tone;
     pos mark nikhahit-thai <anchor -100 790> mark @MC_tone;
     pos mark maiTaikhu-thai <anchor -100 816> mark @MC_tone;
     pos mark yamakkan-thai <anchor -100 792> mark @MC_tone;
-    pos mark saraI-thai.left <anchor -240 782> mark @MC_tone;
-    pos mark saraIi-thai.left <anchor -240 850> mark @MC_tone;
-    pos mark saraUe-thai.left <anchor -240 828> mark @MC_tone;
-    pos mark saraUee-thai.left <anchor -240 850> mark @MC_tone;
+    pos mark saraI-thai.left <anchor -233 782> mark @MC_tone;
+    pos mark saraIi-thai.left <anchor -233 850> mark @MC_tone;
+    pos mark saraUe-thai.left <anchor -235 828> mark @MC_tone;
+    pos mark saraUee-thai.left <anchor -233 850> mark @MC_tone;
     pos mark maiHanAkat-thai.left <anchor -240 832> mark @MC_tone;
     pos mark nikhahit-thai.left <anchor -240 790> mark @MC_tone;
   } mkmk_tone_over_vowel;
