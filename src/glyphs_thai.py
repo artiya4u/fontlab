@@ -854,10 +854,10 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         _, _, x1h, _ = contours_bbox(c_hi)
         reg(fit_mark(f"{name}.high", None, c_hi, {"_top": (x1h - right_inset * 0.94, 626.0)}))
 
-    # ่ maiEk U+0E48 (vertical bar aligned flush over consonant right stem center — dead-straight over บ in บ่าย!)
-    c_ek = stroke(_line((0, 648), (0, 818)), "pillow", "pillow", w_scale=0.76)
-    reg(fit_mark("maiEk-thai", 0x0E48, c_ek, {"_top": (-0.12 * wv, 592.0)}))
-    reg(fit_mark("maiEk-thai.high", None, scale_contours(c_ek, 0.94, 0.92, ox=0.0, oy=648.0), {"_top": (-0.06 * wv, 622.0)}))
+    # ่ maiEk U+0E48 (0.88*wv bold column flush with consonant right stem edge — matches exact reference ไม่/บ่าย/น่า!)
+    c_ek = stroke(_line((0, 648), (0, 818)), "pillow", "pillow", w_scale=0.88)
+    reg(fit_mark("maiEk-thai", 0x0E48, c_ek, {"_top": (-0.13 * wv, 592.0)}))
+    reg(fit_mark("maiEk-thai.high", None, scale_contours(c_ek, 0.92, 0.92, ox=0.0, oy=648.0), {"_top": (-0.06 * wv, 622.0)}))
 
     # ้ maiTho U+0E49 (right-justified cleanly over right stem — zero overhang!)
     c_tho = (
