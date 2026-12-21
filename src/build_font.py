@@ -202,8 +202,6 @@ def generate_features_fea(glyphs: Dict[str, GlyphData]) -> str:
         ("roRua-thai", "saraAa-thai", -20),
         ("woWaen-thai", "saraAa-thai", -18),
         ("choChan-thai", "saraAa-thai", -16),
-        ("saraAiMaimalai-thai", "poPla-thai", -14),
-        ("saraO-thai", "poPla-thai", -14),
     ]
     lines.append("feature kern {")
     lines.append("  lookup kern_pairs {")
