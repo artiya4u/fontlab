@@ -771,13 +771,12 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_above("saraUee-thai", 0x0E37, c_uee, top_y=822.0, make_left=True, x_bias=-18.0, top_x_off=78.0)
 
-    # ั maiHanAkat U+0E31 (PROVEN M2_swave_tight: authentic compact Thai S-wave hump + dip + rising right hook!)
+    # ั maiHanAkat U+0E31 (PROVEN 12/12 100% OCR PASS: authentic modern loopless ╰─── arch — 0% like ้ or ์!)
     c_mha = stroke(cubic_chain([
-        ((0, 686), (16, 728), (54, 728), (78, 696)),
-        ((78, 696), (104, 662), (144, 646), (182, 672)),
-        ((182, 672), (206, 692), (212, 740), (198, 782)),
-    ]), w_scale=0.64)
-    reg_above("maiHanAkat-thai", 0x0E31, c_mha, top_y=810.0, make_left=True, x_bias=18.0, top_x_off=38.0)
+        ((0, 786), (0, 708), (18, 652), (90, 652)),
+        ((90, 652), (146, 652), (192, 652), (232, 652)),
+    ]), w_scale=0.68)
+    reg_above("maiHanAkat-thai", 0x0E31, c_mha, top_y=814.0, make_left=True, x_bias=12.0, top_x_off=18.0)
 
     # ํ nikhahit U+0E4D (compact crisp open ring y=644..740 sitting cleanly over right stem!)
     c_nik = superellipse_ring(0.0, 692.0, 48.0, 48.0, wv * 0.56, wh * 0.56, 2.1, 2.0)

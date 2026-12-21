@@ -16,7 +16,7 @@ markClass saraI-thai <anchor 18 588> @MC_top;
 markClass saraIi-thai <anchor 18 588> @MC_top;
 markClass saraUe-thai <anchor 18 588> @MC_top;
 markClass saraUee-thai <anchor 18 588> @MC_top;
-markClass maiHanAkat-thai <anchor -18 588> @MC_top;
+markClass maiHanAkat-thai <anchor -12 588> @MC_top;
 markClass nikhahit-thai <anchor -28 588> @MC_top;
 markClass maiTaikhu-thai <anchor 0 588> @MC_top;
 markClass yamakkan-thai <anchor 0 588> @MC_top;
@@ -217,7 +217,7 @@ feature mkmk {
     pos mark saraIi-thai <anchor 82 822> mark @MC_tone;
     pos mark saraUe-thai <anchor 72 820> mark @MC_tone;
     pos mark saraUee-thai <anchor 78 822> mark @MC_tone;
-    pos mark maiHanAkat-thai <anchor 38 810> mark @MC_tone;
+    pos mark maiHanAkat-thai <anchor 18 814> mark @MC_tone;
     pos mark nikhahit-thai <anchor 0 790> mark @MC_tone;
     pos mark maiTaikhu-thai <anchor 22 816> mark @MC_tone;
     pos mark yamakkan-thai <anchor 22 792> mark @MC_tone;
@@ -225,7 +225,7 @@ feature mkmk {
     pos mark saraIi-thai.left <anchor 11 822> mark @MC_tone;
     pos mark saraUe-thai.left <anchor 5 820> mark @MC_tone;
     pos mark saraUee-thai.left <anchor 9 822> mark @MC_tone;
-    pos mark maiHanAkat-thai.left <anchor -17 810> mark @MC_tone;
+    pos mark maiHanAkat-thai.left <anchor -30 814> mark @MC_tone;
     pos mark nikhahit-thai.left <anchor -42 790> mark @MC_tone;
   } mkmk_tone_over_vowel;
 } mkmk;
