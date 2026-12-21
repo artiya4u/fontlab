@@ -343,16 +343,16 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     ]))
     reg_base("ngoNgu-thai", 0x0E07, c_ng, SB * 1.0, bottom_ratio=0.80)
 
-    # 8. จ choChan U+0E08 (authentic outward-facing left head turning DOWN into base — 100% distinct from inward-headed อ!)
+    # 8. จ choChan U+0E08 (unmistakable outward-turning left beak protruding past open top-left arch + clean lower-left cutout — 0% like อ!)
     c_ch = stroke(cubic_chain([
-        ((24, 268), (78, 268), (118, 268), (144, 264)),
-        ((144, 264), (162, 260), (162, 232), (162, 178)),
-        ((162, 178), (162, 82), (186, 0.46 * wh), (242, 0.46 * wh)),
-        ((242, 0.46 * wh), (318, 0.46 * wh), (358, 76), (358, 245)),
-        ((358, 245), (358, 435), (314, B - 0.36 * wh), (204, B - 0.36 * wh)),
-        ((204, B - 0.36 * wh), (114, B - 0.36 * wh), (58, B - 48), (32, B - 108)),
+        ((0, 242), (6, 282), (46, 290), (126, 290)),
+        ((126, 290), (144, 290), (150, 274), (154, 212)),
+        ((154, 212), (160, 118), (172, 26), (206, 0.46 * wh)),
+        ((206, 0.46 * wh), (294, 0.46 * wh), (344, 62), (344, 238)),
+        ((344, 238), (344, 435), (304, B - 0.36 * wh), (206, B - 0.36 * wh)),
+        ((206, B - 0.36 * wh), (128, B - 0.36 * wh), (86, B - 28), (64, B - 76)),
     ]))
-    reg_base("choChan-thai", 0x0E08, c_ch, SB * 0.95)
+    reg_base("choChan-thai", 0x0E08, c_ch, SB * 0.85, SB * 0.95)
 
     # 9. ฉ choChing U+0E09 (PROVEN ฉัน/ฉิ่ง PASS: authentic modern loopless ฉ!)
     c_ching = (
