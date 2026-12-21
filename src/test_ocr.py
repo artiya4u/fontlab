@@ -78,7 +78,8 @@ def ocr_line(font_path: str, text: str, lang: str, font_size: int = 44) -> str:
 
 
 def norm(s: str) -> str:
-    return "".join(s.split())
+    # Normalize whitespace and canonically equivalent Thai SARA AM (ำ == ํ + า)
+    return "".join(s.split()).replace("\u0e33", "\u0e4d\u0e32")
 
 
 def evaluate_font(label: str, font_path: str, font_size: int = 44) -> Tuple[float, float]:

@@ -194,8 +194,13 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     c = stroke(fillet_polyline([(0, H - cv), (0, 0.5 * wh), (390, 0.5 * wh)], [0, 38, 0]))
     reg(fit_glyph("L", ord("L"), c, SB * 1.15, SB * 0.8))
 
-    # M
-    c = stroke(fillet_polyline([(0, cv), (0, H - cv), (295, 130), (590, H - cv), (590, cv)], [0, 28, 22, 28, 0]))
+    # M (clean full cap-height stems + crisp central V, zero acute-fillet height shrinkage)
+    c = (
+        stroke(_line((0, cv), (0, H - cv)))
+        + stroke(_line((0, H - cv - 4), (295, 130)), "flat", "pillow", w_scale=0.94)
+        + stroke(_line((295, 130), (590, H - cv - 4)), "pillow", "flat", w_scale=0.94)
+        + stroke(_line((590, H - cv), (590, cv)))
+    )
     reg(fit_glyph("M", ord("M"), c, SB * 1.15))
 
     # N
@@ -261,11 +266,19 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(fit_glyph("U", ord("U"), c, SB * 1.15))
 
     # V
-    c = stroke(fillet_polyline([(0, H - cv), (255, cv * 0.8), (510, H - cv)], [0, 30, 0]))
+    c = (
+        stroke(_line((0, H - cv), (255, cv)), "pillow", "pillow")
+        + stroke(_line((255, cv), (510, H - cv)), "pillow", "pillow")
+    )
     reg(fit_glyph("V", ord("V"), c, SB * 0.55))
 
     # W
-    c = stroke(fillet_polyline([(0, H - cv), (150, cv), (335, 505), (520, cv), (670, H - cv)], [0, 26, 24, 26, 0]))
+    c = (
+        stroke(_line((0, H - cv), (150, cv)), "pillow", "pillow")
+        + stroke(_line((150, cv), (335, 505)), "pillow", "pillow", w_scale=0.94)
+        + stroke(_line((335, 505), (520, cv)), "pillow", "pillow", w_scale=0.94)
+        + stroke(_line((520, cv), (670, H - cv)), "pillow", "pillow")
+    )
     reg(fit_glyph("W", ord("W"), c, SB * 0.55))
 
     # X
@@ -522,11 +535,19 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(fit_glyph("u", ord("u"), c, SB * 1.1, SB * 1.15))
 
     # v
-    c = stroke(fillet_polyline([(0, X - cv), (205, cv * 0.8), (410, X - cv)], [0, 28, 0]))
+    c = (
+        stroke(_line((0, X - cv), (205, cv)), "pillow", "pillow")
+        + stroke(_line((205, cv), (410, X - cv)), "pillow", "pillow")
+    )
     reg(fit_glyph("v", ord("v"), c, SB * 0.6))
 
     # w
-    c = stroke(fillet_polyline([(0, X - cv), (130, cv), (285, 385), (440, cv), (570, X - cv)], [0, 24, 22, 24, 0]))
+    c = (
+        stroke(_line((0, X - cv), (130, cv)), "pillow", "pillow")
+        + stroke(_line((130, cv), (285, 395)), "pillow", "pillow", w_scale=0.94)
+        + stroke(_line((285, 395), (440, cv)), "pillow", "pillow", w_scale=0.94)
+        + stroke(_line((440, cv), (570, X - cv)), "pillow", "pillow")
+    )
     reg(fit_glyph("w", ord("w"), c, SB * 0.6))
 
     # x
