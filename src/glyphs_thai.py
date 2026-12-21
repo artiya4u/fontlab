@@ -343,13 +343,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     ]))
     reg_base("ngoNgu-thai", 0x0E07, c_ng, SB * 1.0, bottom_ratio=0.80)
 
-    # 8. จ choChan U+0E08 (poised 335u narrow graceful จ — unmistakably distinct from อ!)
+    # 8. จ choChan U+0E08 (authentic outward-facing left head turning DOWN into base — 100% distinct from inward-headed อ!)
     c_ch = stroke(cubic_chain([
-        ((178, 258), (122, 258), (82, 258), (64, 245)),
-        ((64, 245), (98, 152), (155, 52), (205, 0.48 * wh)),
-        ((205, 0.48 * wh), (288, 0.48 * wh), (345, 82), (345, 245)),
-        ((345, 245), (345, 435), (302, B - 0.36 * wh), (195, B - 0.36 * wh)),
-        ((195, B - 0.36 * wh), (108, B - 0.36 * wh), (55, B - 48), (32, B - 112)),
+        ((24, 268), (78, 268), (118, 268), (144, 264)),
+        ((144, 264), (162, 260), (162, 232), (162, 178)),
+        ((162, 178), (162, 82), (186, 0.46 * wh), (242, 0.46 * wh)),
+        ((242, 0.46 * wh), (318, 0.46 * wh), (358, 76), (358, 245)),
+        ((358, 245), (358, 435), (314, B - 0.36 * wh), (204, B - 0.36 * wh)),
+        ((204, B - 0.36 * wh), (114, B - 0.36 * wh), (58, B - 48), (32, B - 108)),
     ]))
     reg_base("choChan-thai", 0x0E08, c_ch, SB * 0.95)
 
