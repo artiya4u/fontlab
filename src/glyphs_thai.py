@@ -136,24 +136,25 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         if not tail:
             lx = 50.0
             rx = 362.0
+            base_segs = [
+                ((lx, 305), (lx, 170), (lx, 60), (lx + 56, 0.46 * wh)),
+                ((lx + 56, 0.46 * wh), (lx + 128, 0.46 * wh), (rx - 80, 0.46 * wh), (rx - 34, 0.46 * wh)),
+                ((rx - 34, 0.46 * wh), (rx - 4, 0.46 * wh), (rx, 0.46 * wh + 32), (rx, 130)),
+                ((rx, 130), (rx, 290), (rx, 435), (rx, B - cv)),
+            ]
             if not notched:
-                pts = cubic_chain([
+                segs = [
                     ((42, B - 22), (96, B - 0.34 * wh), (150, B - 28), (144, 472)),
-                    ((144, 472), (138, 424), (82, 396), (lx, 336)),
-                ])
+                    ((144, 472), (138, 422), (lx, 384), (lx, 305)),
+                ] + base_segs
+                return stroke(cubic_chain(segs), "pillow", "pillow")
             else:
-                pts = cubic_chain([
-                    ((26, B - 30), (54, B - 0.34 * wh), (88, B - 0.34 * wh), (108, B - 74)),
-                    ((108, B - 74), (132, B - 0.34 * wh), (168, B - 0.34 * wh), (166, 484)),
-                    ((166, 484), (162, 436), (80, 404), (lx, 336)),
-                ])
-            base = cubic_chain([
-                ((lx, 348), (lx, 175), (lx, 60), (lx + 56, 0.46 * wh)),
-                ((lx + 56, 0.46 * wh), (lx + 118, 0.46 * wh), (rx - 72, 0.46 * wh), (rx - 22, 24)),
-                ((rx - 22, 24), (rx, 64), (rx, 175), (rx, 340)),
-                ((rx, 340), (rx, 430), (rx, 500), (rx, B - cv)),
-            ])
-            return stroke(pts, "pillow", "flat") + stroke(base, "flat", "pillow")
+                segs = [
+                    ((24, B - 30), (52, B - 0.34 * wh), (86, B - 0.34 * wh), (108, B - 84)),
+                    ((108, B - 84), (132, B - 0.34 * wh), (168, B - 0.34 * wh), (166, 484)),
+                    ((166, 484), (162, 434), (lx, 388), (lx, 305)),
+                ] + base_segs
+                return stroke(cubic_chain(segs), "pillow", "pillow", prof=[0.95, 0.78, 0.96, 1.0, 1.0, 1.0, 1.0, 1.0])
         else:
             # PROVEN RC5 7/7 100% PASS: high compact upper-left shoulder + smooth round cup + crisp S-flare!
             lx = 56.0
