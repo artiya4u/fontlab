@@ -18,24 +18,27 @@ from engine import (
     GlyphData,
     StyleParams,
     cap_ext,
+    closed_cubic_contour,
+    concat_paths,
+    contours_bbox,
     cubic_chain,
     eval_cubic,
     expand_stroke,
     fillet_polyline,
     fit_glyph,
+    line_path,
+    polygon_contour,
     scale_contours,
     soft_dot,
+    superellipse_arc_path,
     superellipse_points,
     superellipse_ring,
     translate_contours,
 )
 
 
-def _line(p0: Tuple[float, float], p1: Tuple[float, float], n: int = 8) -> np.ndarray:
-    return np.column_stack([
-        np.linspace(p0[0], p1[0], n),
-        np.linspace(p0[1], p1[1], n),
-    ])
+def _line(p0: Tuple[float, float], p1: Tuple[float, float], n: int = 8):
+    return line_path(p0, p1)
 
 
 def _arc_superellipse(
@@ -47,14 +50,8 @@ def _arc_superellipse(
     deg1: float,
     exp: float = 2.25,
     n: int = 32,
-) -> np.ndarray:
-    a0 = math.radians(deg0)
-    a1 = math.radians(deg1)
-    angles = np.linspace(a0, a1, n)
-    p = 2.0 / exp
-    xs = cx + rx * np.sign(np.cos(angles)) * (np.abs(np.cos(angles)) ** p)
-    ys = cy + ry * np.sign(np.sin(angles)) * (np.abs(np.sin(angles)) ** p)
-    return np.column_stack([xs, ys])
+):
+    return superellipse_arc_path(cx, cy, rx, ry, deg0, deg1, exp=exp)
 
 
 def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
@@ -290,12 +287,12 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("T", ord("T"), c, SB * 0.35))
 
-    # U
+    # U (strictly vertical left/right stems transitioning cleanly into superellipse base!)
     c = stroke(cubic_chain([
-        ((0, H - cv), (0, 320), (0, 210), (15, 130)),
-        ((15, 130), (45, 15), (140, -OV + 0.5 * wh), (240, -OV + 0.5 * wh)),
-        ((240, -OV + 0.5 * wh), (340, -OV + 0.5 * wh), (435, 15), (465, 130)),
-        ((465, 130), (480, 210), (480, 320), (480, H - cv)),
+        ((0, H - cv), (0, 520), (0, 360), (0, 235)),
+        ((0, 235), (0, 75), (96, -OV + 0.5 * wh), (240, -OV + 0.5 * wh)),
+        ((240, -OV + 0.5 * wh), (384, -OV + 0.5 * wh), (480, 75), (480, 235)),
+        ((480, 235), (480, 360), (480, 520), (480, H - cv)),
     ]))
     reg(fit_glyph("U", ord("U"), c, SB * 1.15))
 
@@ -335,12 +332,12 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # ------------------------------------------------------------------
     # LOWERCASE a-z
     # ------------------------------------------------------------------
-    # a (warm humanist double-story 'a')
+    # a (warm humanist double-story 'a' — strictly vertical right stem!)
     c = (
         stroke(cubic_chain([
             ((65, X - 68), (125, X + OV - 0.45 * wh), (245, X + OV - 0.45 * wh), (318, X - 22)),
-            ((318, X - 22), (382, X - 62), (392, X - 140), (392, 260)),
-            ((392, 260), (392, 140), (392, 70), (392, cv)),
+            ((318, X - 22), (376, X - 58), (392, X - 125), (392, 330)),
+            ((392, 330), (392, 220), (392, 110), (392, cv)),
         ]))
         + stroke(cubic_chain([
             ((392, 290), (305, 312), (165, 315), (90, 272)),
@@ -400,10 +397,10 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     e_bar_y = X * 0.52
     e_bar_scale = 0.94
     e_right_bot = e_bar_y - 0.5 * wh * e_bar_scale
-    e_arc = np.vstack([
-        _line((e_cx + e_rx, e_right_bot), (e_cx + e_rx, e_cy), n=4)[:-1],
-        _arc_superellipse(e_cx, e_cy, e_rx, e_ry, 0, 326, exp=2.25, n=40),
-    ])
+    e_arc = concat_paths(
+        _line((e_cx + e_rx, e_right_bot), (e_cx + e_rx, e_cy)),
+        _arc_superellipse(e_cx, e_cy, e_rx, e_ry, 0, 326, exp=2.25),
+    )
     c_e_base = (
         stroke(e_arc, "flat", "pillow")
         + stroke(_line((e_cx - e_rx + 2, e_bar_y), (e_cx + e_rx + 1, e_bar_y)), "flat", "flat", w_scale=e_bar_scale)
@@ -413,11 +410,11 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     c_eacute = c_e_base + stroke(_line((190, X + 92), (275, X + 215)), w_scale=0.80)
     reg(fit_glyph("eacute", 0x00E9, c_eacute, SB * 0.85, SB * 0.72))
 
-    # f
+    # f (strictly vertical main stem!)
     c = (
         stroke(cubic_chain([
-            ((240, ASC - 22), (185, ASC + 6 - 0.45 * wh), (112, ASC - 10), (96, ASC - 95)),
-            ((96, ASC - 95), (86, 595), (86, 460), (86, cv)),
+            ((240, ASC - 22), (185, ASC + 6 - 0.45 * wh), (96, ASC - 2), (86, ASC - 135)),
+            ((86, ASC - 135), (86, 480), (86, 260), (86, cv)),
         ]))
         + stroke(_line((0, X - 0.45 * wh), (235, X - 0.45 * wh)))
     )
@@ -456,11 +453,11 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     c = stroke(_line((0, X - cv), (0, cv))) + soft_dot(0, dot_y, dot_d, aspect=1.06)
     reg(fit_glyph("i", ord("i"), c, SB * 1.05))
 
-    # j (negative lsb lets descender tuck cleanly under preceding letter like MiSans!)
+    # j (strictly vertical stem down to baseline, then smooth descender hook!)
     c = (
         stroke(cubic_chain([
-            ((140, X - cv), (140, 200), (140, -50), (132, -135)),
-            ((132, -135), (122, -210), (75, DESC + 0.5 * wh), (10, DESC + 26)),
+            ((140, X - cv), (140, 340), (140, 140), (140, -60)),
+            ((140, -60), (140, -185), (88, DESC + 0.5 * wh), (10, DESC + 26)),
         ]))
         + soft_dot(140, dot_y, dot_d, aspect=1.06)
     )
@@ -474,11 +471,11 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("k", ord("k"), c, SB * 1.10, SB * 0.50))
 
-    # l (warm humanist bottom-right curved hook matching t — 100% distinct from uppercase I & digit 1!)
+    # l (strictly vertical stem + warm humanist bottom-right curved hook matching t!)
     def build_l_stem(dx: float = 0.0) -> List[Contour]:
         return stroke(cubic_chain([
-            ((dx, ASC - cv), (dx, 340), (dx, 165), (dx + 3, 98)),
-            ((dx + 3, 98), (dx + 8, 22), (dx + 44, 0.46 * wh), (dx + 114, 0.46 * wh)),
+            ((dx, ASC - cv), (dx, 500), (dx, 300), (dx, 130)),
+            ((dx, 130), (dx, 32), (dx + 40, 0.46 * wh), (dx + 114, 0.46 * wh)),
         ]))
 
     reg(fit_glyph("l", ord("l"), build_l_stem(0.0), SB * 1.15, SB * 0.65))
@@ -558,23 +555,23 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     ]))
     reg(fit_glyph("s", ord("s"), c, SB * 0.72))
 
-    # t (clamped bottom curve so SemiBold stays cleanly near baseline)
+    # t (strictly vertical stem + clamped bottom curve!)
     t_bot = 0.46 * wh - (10.0 if S.wght == 400 else 6.0)
     c = (
         stroke(cubic_chain([
-            ((115, ASC - 65), (115, 360), (115, 195), (118, 112)),
-            ((118, 112), (124, 26), (176, t_bot), (268, t_bot + 10)),
+            ((115, ASC - 65), (115, 480), (115, 290), (115, 135)),
+            ((115, 135), (115, 32), (170, t_bot), (268, t_bot + 10)),
         ]))
         + stroke(_line((0, X - 0.45 * wh), (270, X - 0.45 * wh)))
     )
     reg(fit_glyph("t", ord("t"), c, SB * 0.35, SB * 0.42))
 
-    # u
+    # u (strictly vertical left stem matching right stem & n!)
     c = (
         stroke(cubic_chain([
-            ((0, X + 12 - cv), (0, 290), (0, 190), (14, 115)),
-            ((14, 115), (42, 12), (125, -OV + 0.45 * wh), (205, -OV + 0.45 * wh)),
-            ((205, -OV + 0.45 * wh), (288, -OV + 0.45 * wh), (355, 42), (382, 165)),
+            ((0, X + 12 - cv), (0, 390), (0, 285), (0, 195)),
+            ((0, 195), (0, 48), (92, -OV + 0.45 * wh), (202, -OV + 0.45 * wh)),
+            ((202, -OV + 0.45 * wh), (288, -OV + 0.45 * wh), (355, 42), (382, 165)),
         ]), "pillow", "flat", prof=[1.0, 1.0, 1.0, 0.84])
         + stroke(_line((382, X + 12 - cv), (382, cv)))
     )
@@ -935,28 +932,26 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("arrowright", 0x2192, c_arr, SB * 0.9))
 
-    # Romantic rounded heart ♥ U+2665 & ❤ U+2764 (expand slightly in SemiBold so no width inversion!)
+    # Romantic rounded heart ♥ U+2665 & ❤ U+2764 (exact 6-cubic analytical contour!)
     hsx = 1.0 if S.wght == 400 else 1.035
-    heart_pts = np.vstack([
-        eval_cubic((300, 38), (110, 175), (25, 315), (25, 455), n=18),
-        eval_cubic((25, 455), (25, 610), (148, 675), (242, 622), n=16)[1:],
-        eval_cubic((242, 622), (275, 602), (292, 568), (300, 540), n=10)[1:],
-        eval_cubic((300, 540), (308, 568), (325, 602), (358, 622), n=10)[1:],
-        eval_cubic((358, 622), (452, 675), (575, 610), (575, 455), n=16)[1:],
-        eval_cubic((575, 455), (575, 315), (490, 175), (300, 38), n=18)[1:],
-    ])
-    from engine import polyline_to_smooth_contour, contours_bbox
-    heart_c = scale_contours([polyline_to_smooth_contour(heart_pts, ccw=True, corner_angle_deg=45.0)], hsx, 1.0, ox=300.0, oy=350.0)
+    heart_c = scale_contours([closed_cubic_contour([
+        ((300, 38), (110, 175), (25, 315), (25, 455)),
+        ((25, 455), (25, 610), (148, 675), (242, 622)),
+        ((242, 622), (275, 602), (292, 568), (300, 540)),
+        ((300, 540), (308, 568), (325, 602), (358, 622)),
+        ((358, 622), (452, 675), (575, 610), (575, 455)),
+        ((575, 455), (575, 315), (490, 175), (300, 38)),
+    ], ccw=True)], hsx, 1.0, ox=300.0, oy=350.0)
     reg(fit_glyph("heart_ui", 0x2665, heart_c, SB * 0.9))
     reg(fit_glyph("heavyheart", 0x2764, heart_c, SB * 0.9))
 
-    # 5-point soft UI star ★ U+2605 (referenced in dating app UI showcase!)
+    # 5-point soft UI star ★ U+2605 (exact 10-vertex polygon contour!)
     star_verts = []
     for k in range(10):
         ang = math.radians(90.0 + k * 36.0)
         r_s = 285.0 if k % 2 == 0 else 118.0
         star_verts.append((300.0 + r_s * math.cos(ang), 340.0 + r_s * math.sin(ang)))
-    star_c = [polyline_to_smooth_contour(np.asarray(star_verts, dtype=float), ccw=True, corner_angle_deg=20.0)]
+    star_c = [polygon_contour(star_verts, ccw=True)]
     reg(fit_glyph("blackstar", 0x2605, star_c, SB * 0.8))
 
     # ------------------------------------------------------------------
