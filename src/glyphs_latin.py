@@ -378,13 +378,19 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("d", ord("d"), c, SB * 0.9, SB * 1.18))
 
-    # e
+    # e (flush right wall descending cleanly to crossbar bottom — zero step/notch on Regular & SemiBold!)
+    e_cx, e_cy = 215.0, X * 0.5
+    e_rx, e_ry = 208.0, X * 0.5 + OV - 0.5 * wh
+    e_bar_y = X * 0.52
+    e_bar_scale = 0.94
+    e_right_bot = e_bar_y - 0.5 * wh * e_bar_scale
+    e_arc = np.vstack([
+        _line((e_cx + e_rx, e_right_bot), (e_cx + e_rx, e_cy), n=4)[:-1],
+        _arc_superellipse(e_cx, e_cy, e_rx, e_ry, 0, 326, exp=2.25, n=40),
+    ])
     c_e_base = (
-        stroke(
-            _arc_superellipse(215, X * 0.5, 208, X * 0.5 + OV - 0.5 * wh, 8, 326, exp=2.25, n=40),
-            "flat", "pillow",
-        )
-        + stroke(_line((14, X * 0.52), (420, X * 0.52)), "flat", "flat")
+        stroke(e_arc, "flat", "pillow")
+        + stroke(_line((e_cx - e_rx + 2, e_bar_y), (e_cx + e_rx + 1, e_bar_y)), "flat", "flat", w_scale=e_bar_scale)
     )
     reg(fit_glyph("e", ord("e"), c_e_base, SB * 0.85, SB * 0.72))
     # é (eacute U+00E9 — handy for Café, Fiancé, Résumé in dating bios!)
