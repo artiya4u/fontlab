@@ -120,9 +120,9 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # ------------------------------------------------------------------
     # UPPERCASE A-Z
     # ------------------------------------------------------------------
-    # A
+    # A (compensate apex fillet drop so pointed top aligns cleanly with H, B, V, W, O)
     c = (
-        stroke(fillet_polyline([(40, cv), (290, H - cv * 0.5), (540, cv)], [0, 32, 0]))
+        stroke(fillet_polyline([(40, cv), (290, H + 22), (540, cv)], [0, 32, 0]))
         + stroke(_line((142, 240), (438, 240)), "flat", "flat")
     )
     reg(fit_glyph("A", ord("A"), c, SB * 0.25))
@@ -548,49 +548,49 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # u
     c = (
         stroke(cubic_chain([
-            ((0, X - cv), (0, 290), (0, 190), (14, 115)),
+            ((0, X + 12 - cv), (0, 290), (0, 190), (14, 115)),
             ((14, 115), (42, 12), (125, -OV + 0.45 * wh), (205, -OV + 0.45 * wh)),
             ((205, -OV + 0.45 * wh), (288, -OV + 0.45 * wh), (355, 42), (382, 165)),
         ]), "pillow", "flat", prof=[1.0, 1.0, 1.0, 0.84])
-        + stroke(_line((382, X - cv), (382, cv)))
+        + stroke(_line((382, X + 12 - cv), (382, cv)))
     )
     reg(fit_glyph("u", ord("u"), c, SB * 1.1, SB * 1.15))
 
     # v
     c = (
-        stroke(_line((0, X - cv), (205, cv)), "pillow", "pillow")
-        + stroke(_line((205, cv), (410, X - cv)), "pillow", "pillow")
+        stroke(_line((0, X + 8 - cv), (205, cv)), "pillow", "pillow")
+        + stroke(_line((205, cv), (410, X + 8 - cv)), "pillow", "pillow")
     )
     reg(fit_glyph("v", ord("v"), c, SB * 0.22))
 
     # w
     c = (
-        stroke(_line((0, X - cv), (130, cv)), "pillow", "pillow")
-        + stroke(_line((130, cv), (285, 395)), "pillow", "pillow", w_scale=0.94)
-        + stroke(_line((285, 395), (440, cv)), "pillow", "pillow", w_scale=0.94)
-        + stroke(_line((440, cv), (570, X - cv)), "pillow", "pillow")
+        stroke(_line((0, X + 10 - cv), (130, cv)), "pillow", "pillow")
+        + stroke(_line((130, cv), (285, 405)), "pillow", "pillow", w_scale=0.94)
+        + stroke(_line((285, 405), (440, cv)), "pillow", "pillow", w_scale=0.94)
+        + stroke(_line((440, cv), (570, X + 10 - cv)), "pillow", "pillow")
     )
     reg(fit_glyph("w", ord("w"), c, SB * 0.22))
 
     # x
     c = (
-        stroke(_line((0, X - cv), (370, cv)))
-        + stroke(_line((370, X - cv), (0, cv)))
+        stroke(_line((0, X + 6 - cv), (370, cv)))
+        + stroke(_line((370, X + 6 - cv), (0, cv)))
     )
     reg(fit_glyph("x", ord("x"), c, SB * 0.35))
 
     # y
     c = (
-        stroke(_line((0, X - cv), (195, 28)), "pillow", "flat")
+        stroke(_line((0, X + 8 - cv), (195, 28)), "pillow", "flat")
         + stroke(cubic_chain([
-            ((405, X - cv), (305, 250), (225, 40), (155, -130)),
+            ((405, X + 8 - cv), (305, 250), (225, 40), (155, -130)),
             ((155, -130), (120, -205), (75, DESC + 0.45 * wh), (15, DESC + 24)),
         ]))
     )
     reg(fit_glyph("y", ord("y"), c, SB * 0.22))
 
     # z
-    c = stroke(fillet_polyline([(10, X - 0.5 * wh), (375, X - 0.5 * wh), (10, 0.5 * wh), (385, 0.5 * wh)], [0, 24, 24, 0]))
+    c = stroke(fillet_polyline([(10, X + 12 - 0.5 * wh), (375, X + 12 - 0.5 * wh), (10, 0.5 * wh), (385, 0.5 * wh)], [0, 24, 24, 0]))
     reg(fit_glyph("z", ord("z"), c, SB * 0.85))
 
     # Ligatures f_i, f_l
@@ -724,8 +724,8 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(fit_glyph("quotesingle", ord("'"), stroke(_line((0, H - cv * 0.6), (0, H - 195)), w_scale=0.85), SB * 1.15))
     reg(fit_glyph("quotedbl", ord('"'), stroke(_line((0, H - cv * 0.6), (0, H - 195)), w_scale=0.82) + stroke(_line((145, H - cv * 0.6), (145, H - 195)), w_scale=0.82), SB * 1.0))
 
-    c_ql = soft_dot(40, H - 145, wv * 1.05) + stroke(cubic_chain([((2, H - 140), (-6, H - 70), (20, H - 18), (68, H + 8))]), "flat", "round", w_scale=0.55)
-    c_qr = soft_dot(40, H - 55, wv * 1.05) + stroke(cubic_chain([((78, H - 60), (86, H - 130), (60, H - 182), (12, H - 208))]), "flat", "round", w_scale=0.55)
+    c_ql = soft_dot(40, H - 168, wv * 1.05) + stroke(cubic_chain([((2, H - 163), (-6, H - 93), (20, H - 41), (68, H - 15))]), "flat", "round", w_scale=0.55)
+    c_qr = soft_dot(40, H - 43, wv * 1.05) + stroke(cubic_chain([((78, H - 48), (86, H - 118), (60, H - 170), (12, H - 196))]), "flat", "round", w_scale=0.55)
     reg(fit_glyph("quoteleft", 0x2018, c_ql, SB * 0.95))
     reg(fit_glyph("quoteright", 0x2019, c_qr, SB * 0.95))
     reg(fit_glyph("quotedblleft", 0x201C, c_ql + translate_contours(c_ql, 145, 0), SB * 0.9))

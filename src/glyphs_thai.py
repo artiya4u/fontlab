@@ -965,25 +965,25 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("maiyamok-thai", 0x0E46, c_mym, SB))
 
-    # ฿ baht U+0E3F (optically scaled inside cap height so body + vertical bar harmonize with $, €, B, and 0-9!)
-    BH = S.cap_h
-    b_y0 = 34.0
-    b_y1 = BH - 34.0
+    # ฿ baht U+0E3F (matched to actual scaled Latin cap height 673u and $ vertical span [-68..728]!)
+    BH = S.cap_h * 0.935
+    b_y0 = 16.0
+    b_y1 = BH - 16.0
     b_h = b_y1 - b_y0
     b_wh = wh * 0.90
     c_baht = (
         stroke(_line((0, b_y0 + cv * 0.85), (0, b_y1 - cv * 0.85)), w_scale=0.90)
         + stroke(cubic_chain([
-            ((0, b_y1 - 0.48 * b_wh), (220, b_y1 - 0.48 * b_wh), (326, b_y1 - 26), (326, b_y0 + b_h * 0.74)),
-            ((326, b_y0 + b_h * 0.74), (326, b_y0 + b_h * 0.56), (230, b_y0 + b_h * 0.52), (0, b_y0 + b_h * 0.52)),
+            ((0, b_y1 - 0.48 * b_wh), (210, b_y1 - 0.48 * b_wh), (312, b_y1 - 24), (312, b_y0 + b_h * 0.74)),
+            ((312, b_y0 + b_h * 0.74), (312, b_y0 + b_h * 0.56), (220, b_y0 + b_h * 0.52), (0, b_y0 + b_h * 0.52)),
         ]), "flat", "flat", w_scale=0.90)
         + stroke(cubic_chain([
-            ((0, b_y0 + b_h * 0.52), (256, b_y0 + b_h * 0.52), (362, b_y0 + b_h * 0.44), (362, b_y0 + b_h * 0.25)),
-            ((362, b_y0 + b_h * 0.25), (362, b_y0 + 30), (248, b_y0 + 0.48 * b_wh), (0, b_y0 + 0.48 * b_wh)),
+            ((0, b_y0 + b_h * 0.52), (244, b_y0 + b_h * 0.52), (346, b_y0 + b_h * 0.44), (346, b_y0 + b_h * 0.25)),
+            ((346, b_y0 + b_h * 0.25), (346, b_y0 + 28), (236, b_y0 + 0.48 * b_wh), (0, b_y0 + 0.48 * b_wh)),
         ]), "flat", "flat", w_scale=0.90)
-        + stroke(_line((180, BH + 32), (180, -34)), w_scale=0.68)
+        + stroke(_line((172, BH + 38), (172, -40)), w_scale=0.68)
     )
-    reg(fit_glyph("baht-thai", 0x0E3F, c_baht, SB * 0.95, SB * 0.78))
+    reg(fit_glyph("baht-thai", 0x0E3F, c_baht, SB * 0.92, SB * 0.78))
 
     c_fm = superellipse_ring(185, 285, 160, 160, wv * 0.70, wh * 0.70, 2.1, 2.0) + soft_dot(185, 285, wv * 1.12)
     reg(fit_glyph("fongman-thai", 0x0E4F, c_fm, SB))
@@ -1008,8 +1008,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # ------------------------------------------------------------------
     yb_d = 0.46 * wh
 
-    # ๐ (0) — warm plump superellipse ring matched to Thai digit body height
-    reg(fit_glyph("zero-thai", 0x0E50, superellipse_ring(222, 224, 218, 218, wv * 0.94, wh * 0.94, 2.25, 2.15), SB))
+    # ๐ (0) — warm plump superellipse ring matched to Thai digit body height (~468u)
+    reg(fit_glyph("zero-thai", 0x0E50, superellipse_ring(230, 232, 230, 234, wv * 0.94, wh * 0.94, 2.25, 2.15), SB))
 
     # ๑ (1) — loopless Thai 1: open left inner hook curving up-over-right and sweeping down-left
     c_d1 = stroke(cubic_chain([
