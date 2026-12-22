@@ -71,6 +71,7 @@
     }
 
     body[data-theme="dark"] {
+      color-scheme: dark;
       --bg: #161014;
       --bg-hero: linear-gradient(135deg, #271922 0%, #22171d 55%, #1d1521 100%);
       --card: #21171d;
@@ -87,10 +88,13 @@
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
       --bezel: #0d080b;
       --phone-bg: #1b1318;
+      --guide-thai: rgba(240, 164, 75, 0.65);
+      --guide-x: rgba(184, 156, 240, 0.6);
       --guide-base: rgba(252, 242, 245, 0.55);
     }
 
     * { box-sizing: border-box; }
+    button { color: inherit; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -648,6 +652,7 @@
     .glyph-tile {
       font-family: var(--test-font);
       background: var(--canvas);
+      color: var(--ink);
       border: 1px solid var(--border);
       border-radius: 12px;
       height: 66px;
@@ -666,12 +671,14 @@
     }
     .glyph-tile.selected {
       background: var(--rose-soft);
+      color: var(--ink);
       border-color: var(--rose);
       box-shadow: 0 0 0 2px color-mix(in srgb, var(--rose) 28%, transparent);
     }
     .glyph-char {
       font-size: 26px;
       line-height: 1.15;
+      color: var(--ink);
     }
     .glyph-cp {
       font-family: var(--mono-font);
@@ -732,6 +739,8 @@
     .g-cap  { top: 58px;  border-color: var(--guide-cap);  color: var(--teal); }
     .g-thai { top: 79px;  border-color: var(--guide-thai); color: #c77b24; }
     .g-x    { top: 84px;  border-color: var(--guide-x);    color: #7254a8; }
+    body[data-theme="dark"] .g-thai { color: #f0a44b; }
+    body[data-theme="dark"] .g-x    { color: #b89cf0; }
     .g-base { top: 154px; border-color: var(--guide-base); color: var(--ink); border-top-style: solid; }
     .g-desc { top: 186px; border-color: var(--guide-asc);  color: var(--rose); }
 
