@@ -1043,6 +1043,7 @@
         <div class="chip-row" id="presetBar">
           <span style="font-size:12.5px; color:var(--muted); font-weight:600; margin-right:2px;">Presets:</span>
           <button class="btn sm active" data-preset="dating">Dating Bilingual</button>
+          <button class="btn sm" data-preset="ocr">OCR Watchlist</button>
           <button class="btn sm" data-preset="shaping">Thai Shaping QA</button>
           <button class="btn sm" data-preset="pangram">Thai Pangram</button>
           <button class="btn sm" data-preset="paragraph">Mixed Bio</button>
@@ -1214,6 +1215,24 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
             </div>
           </div>
           <div class="lab-note">Tabular figures prevent jitter in chat timestamps, countdowns, and distance pills.</div>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-card-head">
+            <span class="lab-card-title">9. OCR Watchlist &amp; Lookalikes</span>
+            <span class="lab-tag">ฌ ฏ ช ส ฆ ด ฉ</span>
+          </div>
+          <div class="lab-sample" data-send="เฌอ ฏัก ชื่อ ช้าง เสือ ฆ้อง อินดี้ ฉัน&#10;เฌอ/เณร/เมอ • ฏัก/ฎีกา • ชื่อ/ซื่อ • ช้าง/ข้าง • เสือ/เสื้อ • ฉัน/งัน • อินดี้/อินตี้&#10;แม่น้ำ ดื่มน้ำ น้ำ ค่ำ ปิ๊ง • ฐาน ประเสริฐ">เฌอ ฏัก ชื่อ ช้าง เสือ ฆ้อง อินดี้ ฉัน · น้ำ ค่ำ ปิ๊ง</div>
+          <div class="lab-note">Current Tesseract 44px watchlist: <code>ฌ ฏ</code> (both), <code>ช เสือ</code> (Reg), <code>ฆ ด ฉ</code> (SB), plus <code>น้ำ ค่ำ ปิ๊ง</code> stacking quirks. Click to test all pairs in Playground.</div>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-card-head">
+            <span class="lab-card-title">10. Thai Digits (๐–๙)</span>
+            <span class="lab-tag">U+0E50–0E59</span>
+          </div>
+          <div class="lab-sample" data-send="๐ ๑ ๒ ๓ ๔ ๕ ๖ ๗ ๘ ๙&#10;พ.ศ. ๒๕๖๙ • เวลา ๒๑:๔๕ น. • ราคา ๑,๒๓๔.๕๐ บาท">๐ ๑ ๒ ๓ ๔ ๕ ๖ ๗ ๘ ๙ · พ.ศ. ๒๕๖๙</div>
+          <div class="lab-note">Modern loopless Thai numerals matched to Aun Sans proportions and open SemiBold counters.</div>
         </div>
       </div>
     </section>
@@ -1388,6 +1407,7 @@ body {
     // =========================================================================
     const PRESETS = {
       dating: `It's a Match! ใจตรงกันแล้ว ♥\nSay hi to พลอย — อุ่นใจทุกคำคุย\nน้ำ ค่ำ พี่ กี้ คืนนี้ ปิ๊ง ฝันดี ฟิน ผู้หญิง ฐาน ฤๅษี 21:45`,
+      ocr: `เฌอ ฏัก ชื่อ ช้าง เสือ ฆ้อง อินดี้ ฉัน\nเฌอ/เณร/เมอ • ฏัก/ฎีกา/ภัก • ชื่อ/ซื่อ • ช้าง/ข้าง • เสือ/เสื้อ • ฉัน/งัน • อินดี้/อินตี้\nแม่น้ำ ดื่มน้ำ น้ำหวาน น้ำ ค่ำ ปิ๊ง • ฐาน พื้นฐาน ประเสริฐ\nพ.ศ. ๒๕๖๙ • ๐๑๒๓๔๕๖๗๘๙ • ข ฃ e é café`,
       shaping: `น้ำ ค่ำ ซ้ำ ย้ำ ล้ำ • พี่ กี้ คืนนี้ ที่นี่ ปิ๊ง ซึ้ง ดื้อ อุ่นใจ\nปิ ปี ปึ ปือ ปั ปี้ ฝี ฝัน ฝึก ฟิ ฟี ฟื้น ฬิ ฬี\nหญิง ญุ ญู ฐาน ฐุ ฐู กตัญญู ฎุ ฎู ฏุ ฏู ฎีกา ปรากฏ\nกัน ก้น ขัน บ่าย น่า ไม่ ฤๅษี ฦๅ`,
       pangram: `เป็นมนุษย์สุดประเสริฐเลิศคุณค่า กว่าบรรดาฝูงสัตว์เดรัจฉาน\nจงฝ่าฟันพัฒนาวิชาการ อย่าล้างผลาญฤๅเข่นฆ่าบีฑาใคร\nนายสังฆภัณฑ์ เฮงพิทักษ์ฝั่งธนฯ ฐากูร ฌาน ชฎา ฎีกา ปรากฏ`,
       paragraph: `Coffee & Late-Night Talks ☕\nชอบเดินเล่นแถวอารีย์ ฟังเพลงอินดี้ ถ่ายรูปกล้องฟิล์ม แล้วก็นั่งคุยเรื่องหนังสือดี ๆ สักเล่ม — Looking for someone warm, curious, and easy to laugh with. ถ้าใจตรงกัน ทักมาคุยกันได้เลยนะ ♥`,
