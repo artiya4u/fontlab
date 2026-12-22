@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aun Sans (อุ่น แซนส์) — Interactive Font Tester &amp; Thai Shaping Lab</title>
+  <meta name="description" content="Live interactive webfont tester, Thai OpenType shaping lab, glyph inspector, and dating app UI preview for Aun Sans (อุ่น แซนส์) — a bilingual Latin & Modern Loopless Thai typeface." />
+  <style>
+    @font-face {
+      font-family: "Aun Sans";
+      src: url("./dist/AunSans-Regular.woff2") format("woff2"),
+           url("./dist/AunSans-Regular.ttf") format("truetype"),
+           url("./dist/AunSans-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Aun Sans";
+      src: url("./dist/AunSans-SemiBold.woff2") format("woff2"),
+           url("./dist/AunSans-SemiBold.ttf") format("truetype"),
+           url("./dist/AunSans-SemiBold.otf") format("opentype");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --test-font: "Aun Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ui-font: "Aun Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg: #fdf8f5;
+      --bg-hero: linear-gradient(135deg, #fff4f7 0%, #fff1ea 55%, #f9eef6 100%);
+      --card: #ffffff;
+      --soft: #faf1ec;
+      --canvas: #fffdfb;
+      --ink: #2b2124;
+      --muted: #7a656c;
+      --rose: #d95d78;
+      --rose-hover: #c44a66;
+      --rose-soft: #f9e4ea;
+      --rose-ink: #9d324f;
+      --teal: #2e7d7f;
+      --border: #eddcd6;
+      --shadow: 0 10px 30px rgba(108, 70, 92, 0.06);
+      --bezel: #261c20;
+      --phone-bg: #fffaf8;
+      --guide-asc: rgba(217, 93, 120, 0.45);
+      --guide-cap: rgba(46, 125, 127, 0.45);
+      --guide-thai: rgba(217, 130, 43, 0.55);
+      --guide-x: rgba(114, 84, 168, 0.45);
+      --guide-base: rgba(43, 33, 36, 0.65);
+    }
+
+    body[data-theme="paper"] {
+      --bg: #f6f6f7;
+      --bg-hero: #ffffff;
+      --card: #ffffff;
+      --soft: #f1f2f4;
+      --canvas: #ffffff;
+      --ink: #111114;
+      --muted: #5d606a;
+      --rose: #111114;
+      --rose-hover: #333338;
+      --rose-soft: #eceef2;
+      --rose-ink: #111114;
+      --border: #e1e3e8;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      --phone-bg: #f9fafb;
+    }
+
+    body[data-theme="dark"] {
+      --bg: #161014;
+      --bg-hero: linear-gradient(135deg, #271922 0%, #22171d 55%, #1d1521 100%);
+      --card: #21171d;
+      --soft: #2e2129;
+      --canvas: #1a1217;
+      --ink: #fcf2f5;
+      --muted: #b89ea8;
+      --rose: #ea6f8b;
+      --rose-hover: #f3849e;
+      --rose-soft: #432331;
+      --rose-ink: #ffc7d5;
+      --teal: #62bec0;
+      --border: #3d2c36;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --bezel: #0d080b;
+      --phone-bg: #1b1318;
+      --guide-base: rgba(252, 242, 245, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--ui-font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: var(--rose); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--rose-soft);
+      color: var(--rose-ink);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      background: var(--soft);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      font-family: var(--ui-font);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--rose); color: var(--rose); }
+    .btn.active, .btn.primary {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+    .btn.primary:hover { background: var(--rose-hover); color: #fff; }
+    .btn.soft { background: var(--soft); }
+    .btn.sm { font-size: 12px; padding: 4px 10px; }
+
+    .seg {
+      display: inline-flex;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg button {
+      font-family: var(--ui-font);
+      font-size: 12.5px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg button.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Layout Container */
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--bg-hero);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 34px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: var(--test-font);
+      font-size: clamp(32px, 4.8vw, 52px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .hero .subtitle {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 620px;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .pill.accent {
+      background: var(--rose-soft);
+      border-color: transparent;
+      color: var(--rose-ink);
+    }
+    .hero-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Dropzone Card inside Hero */
+    .drop-card {
+      background: var(--card);
+      border: 2px dashed var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .drop-card:hover, .drop-card.dragover {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+    }
+    .drop-card h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 600; }
+    .drop-card p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .custom-font-status {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--soft);
+      font-size: 12.5px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .custom-font-status.visible { display: flex; }
+
+    /* Global Drag Overlay */
+    .drag-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(217, 93, 120, 0.16);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      pointer-events: none;
+    }
+    .drag-overlay.show { display: flex; }
+    .drag-overlay-box {
+      background: var(--card);
+      border: 3px dashed var(--rose);
+      border-radius: 28px;
+      padding: 40px 56px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+    }
+    .drag-overlay-box h2 { margin: 0 0 6px; font-size: 26px; color: var(--rose); }
+
+    /* Sections & Panels */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 72px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .panel-head h2 {
+      margin: 0 0 4px;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .panel-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Controls Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 18px;
+      align-items: center;
+      padding: 14px 16px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .ctrl strong {
+      color: var(--ink);
+      font-family: var(--mono-font);
+      font-size: 12px;
+      min-width: 44px;
+      text-align: right;
+    }
+    input[type="range"] {
+      accent-color: var(--rose);
+      cursor: pointer;
+      width: 112px;
+    }
+    select.select-input, input.text-input {
+      font-family: var(--ui-font);
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      outline: none;
+    }
+    select.select-input:focus, input.text-input:focus { border-color: var(--rose); }
+
+    .subbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .feat-chip {
+      font-family: var(--mono-font);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .feat-chip.on {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose-ink);
+    }
+    .feat-readout {
+      font-family: var(--mono-font);
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Playground Editors */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .editor-grid.split { grid-template-columns: 1fr 1fr; }
+    .editor-pane {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--canvas);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .editor-pane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: var(--soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      gap: 8px;
+    }
+    .editor-surface {
+      font-family: var(--test-font);
+      min-height: 210px;
+      padding: 22px 24px;
+      outline: none;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 36px;
+      line-height: 1.48;
+      letter-spacing: 0em;
+      font-weight: 400;
+    }
+    .editor-surface.baseline-bg {
+      background-image: linear-gradient(to bottom, transparent calc(100% - 1px), color-mix(in srgb, var(--rose) 22%, transparent) calc(100% - 1px));
+      background-size: 100% 1em;
+    }
+    .editor-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Waterfall */
+    .waterfall-input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .waterfall-input-row input {
+      flex: 1;
+      min-width: 240px;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 15px;
+    }
+    .waterfall-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .wf-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 16px;
+      align-items: baseline;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+    .wf-row:hover { background: var(--soft); }
+    .wf-meta {
+      font-family: var(--mono-font);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .wf-meta b {
+      display: block;
+      font-family: var(--ui-font);
+      font-size: 12.5px;
+      color: var(--rose-ink);
+    }
+    .wf-sample {
+      font-family: var(--test-font);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    /* Shaping Lab */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .lab-card {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lab-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-card-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--rose-ink);
+    }
+    .lab-tag {
+      font-family: var(--mono-font);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--muted);
+    }
+    .lab-sample {
+      font-family: var(--test-font);
+      font-size: 30px;
+      line-height: 1.68;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .lab-sample:hover { border-color: var(--rose); }
+    .lab-note { font-size: 12.5px; color: var(--muted); }
+    .diff-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .diff-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .diff-box small {
+      display: block;
+      font-family: var(--mono-font);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .diff-box .demo {
+      font-family: var(--test-font);
+      font-size: 26px;
+      line-height: 1.5;
+    }
+
+    /* Glyph Inspector */
+    .glyph-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 20px;
+      align-items: start;
+    }
+    .glyph-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .glyph-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+      gap: 8px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+    .glyph-tile {
+      font-family: var(--test-font);
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      height: 66px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      position: relative;
+      user-select: none;
+    }
+    .glyph-tile:hover {
+      border-color: var(--rose);
+      transform: translateY(-1px);
+    }
+    .glyph-tile.selected {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--rose) 28%, transparent);
+    }
+    .glyph-char {
+      font-size: 26px;
+      line-height: 1.15;
+    }
+    .glyph-cp {
+      font-family: var(--mono-font);
+      font-size: 9.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Loupe Inspector */
+    .inspector {
+      position: sticky;
+      top: 76px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .loupe {
+      position: relative;
+      height: 220px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .loupe-glyph {
+      font-family: var(--test-font);
+      font-size: 132px;
+      line-height: 1;
+      position: relative;
+      z-index: 2;
+      transform: translateY(14px);
+    }
+    /* Metric Guide Lines calibrated to 1000 UPM inside 220px loupe */
+    .guide-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .guide-line span {
+      position: absolute;
+      right: 6px;
+      top: -13px;
+      font-family: var(--mono-font);
+      font-size: 9.5px;
+      opacity: 0.85;
+      background: var(--card);
+      padding: 0 3px;
+    }
+    .g-asc  { top: 18px;  border-color: var(--guide-asc);  color: var(--rose); }
+    .g-cap  { top: 58px;  border-color: var(--guide-cap);  color: var(--teal); }
+    .g-thai { top: 79px;  border-color: var(--guide-thai); color: #c77b24; }
+    .g-x    { top: 84px;  border-color: var(--guide-x);    color: #7254a8; }
+    .g-base { top: 154px; border-color: var(--guide-base); color: var(--ink); border-top-style: solid; }
+    .g-desc { top: 186px; border-color: var(--guide-asc);  color: var(--rose); }
+
+    .inspector-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .meta-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .meta-box small { display: block; font-size: 11px; color: var(--muted); }
+    .meta-box strong { font-family: var(--mono-font); font-size: 12.5px; word-break: break-all; }
+
+    .weight-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .wc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .wc-card small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .wc-card .sample { font-family: var(--test-font); font-size: 46px; line-height: 1.2; }
+
+    /* Live Dating App UI Preview */
+    .ui-showcase-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .phone {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      border-radius: 40px;
+      border: 8px solid var(--bezel);
+      background: var(--phone-bg);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+      font-family: var(--test-font);
+    }
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 22px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      font-feature-settings: "tnum" 1;
+      background: linear-gradient(135deg, #e56984, #ef9a80);
+      color: #fff;
+    }
+    .phone-hero {
+      background: linear-gradient(135deg, #e56984, #ef9a80);
+      color: #fff;
+      padding: 10px 20px 20px;
+    }
+    .phone-hero [contenteditable] { outline: none; border-radius: 6px; }
+    .phone-hero [contenteditable]:focus { background: rgba(255, 255, 255, 0.16); }
+    .phone-body { padding: 16px 18px 22px; }
+    .phone-body [contenteditable] { outline: none; }
+    .phone-chip {
+      display: inline-block;
+      background: var(--rose-soft);
+      color: var(--rose-ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin: 0 6px 6px 0;
+    }
+    .bubble {
+      padding: 11px 14px;
+      border-radius: 18px;
+      font-size: 15px;
+      line-height: 1.44;
+      margin-bottom: 10px;
+      max-width: 88%;
+    }
+    .bubble.them {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 5px;
+    }
+    .bubble.me {
+      background: var(--rose);
+      color: #fff;
+      margin-left: auto;
+      border-bottom-right-radius: 5px;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .spec-card {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .spec-card small { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .spec-card strong { font-size: 16px; font-weight: 600; }
+
+    /* Footer */
+    footer {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding: 24px; }
+      .editor-grid.split { grid-template-columns: 1fr; }
+      .glyph-layout { grid-template-columns: 1fr; }
+      .inspector { position: static; }
+      .ui-showcase-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .wf-row { grid-template-columns: 1fr; gap: 4px; }
+      .diff-pair { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-theme="warm">
+  <!-- Global Drag & Drop Overlay -->
+  <div class="drag-overlay" id="dragOverlay">
+    <div class="drag-overlay-box">
+      <h2>Drop a font file to test it live</h2>
+      <p style="margin:0; color:var(--muted);">Supports <code>.woff2</code>, <code>.ttf</code>, and <code>.otf</code> — runs 100% locally in your browser.</p>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span>Aun Sans อุ่น แซนส์ ♥</span>
+        <span class="brand-badge">Font Tester</span>
+      </a>
+      <div class="nav-links">
+        <a href="#playground">Playground</a>
+        <a href="#waterfall">Waterfall</a>
+        <a href="#shaping">Thai Shaping Lab</a>
+        <a href="#glyphs">Glyphs</a>
+        <a href="#ui-preview">UI Preview</a>
+      </div>
+      <div class="top-actions">
+        <div class="seg" role="group" aria-label="Theme">
+          <button class="active" data-theme-btn="warm" title="Warm Romantic Light">Warm</button>
+          <button data-theme-btn="paper" title="Crisp White Paper">Paper</button>
+          <button data-theme-btn="dark" title="Dark Mode">Dark</button>
+        </div>
+        <button class="btn primary" id="uploadTrigger">Drop / Load Font</button>
+        <input type="file" id="fontFileInput" accept=".woff2,.woff,.ttf,.otf" hidden />
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap" id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <h1>Aun Sans อุ่น แซนส์ ♥</h1>
+        <p class="subtitle">
+          Interactive live font tester for <strong>Aun Sans</strong> — a warm, soft-rounded humanist Latin &amp; Modern Loopless Thai (ไม่มีหัว) typeface engineered for romantic dating apps, zero-clip 3-tier Thai stacks, and crisp 12–48px mobile readability.
+        </p>
+        <div class="hero-meta">
+          <span class="pill accent">Regular 400 &amp; SemiBold 600</span>
+          <span class="pill">232 Glyphs</span>
+          <span class="pill">Full Thai GSUB / GPOS</span>
+          <span class="pill">Zero-Clip +1020 / -320</span>
+        </div>
+        <div class="hero-links">
+          <a class="btn primary" href="./dist/AunSans-Regular.ttf" download>Download Regular .ttf</a>
+          <a class="btn primary" href="./dist/AunSans-SemiBold.ttf" download>Download SemiBold .ttf</a>
+          <a class="btn" href="./dist/AunSans-Regular.woff2" download>Regular .woff2</a>
+          <a class="btn" href="./dist/AunSans-SemiBold.woff2" download>SemiBold .woff2</a>
+          <a class="btn soft" href="./specimen/dating_app_ui.html">4-Screen Dating UI</a>
+          <a class="btn soft" href="./blueprint/glyph_blueprint.html">Glyph Blueprint</a>
+        </div>
+      </div>
+
+      <div class="drop-card" id="dropCard" tabindex="0" role="button" aria-label="Upload custom font file">
+        <h3>Test Any Local Font Build</h3>
+        <p>Drag &amp; drop a <code>.woff2</code>, <code>.ttf</code>, or <code>.otf</code> file anywhere on this page (or click here) to preview it instantly in every section below.</p>
+        <button type="button" class="btn soft" id="dropCardBtn">Choose Font File…</button>
+        <div class="custom-font-status" id="customFontStatus">
+          <span id="customFontName">Custom font active</span>
+          <button type="button" class="btn sm" id="resetFontBtn">Reset to Aun Sans</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Interactive Type Tester -->
+    <section class="panel" id="playground">
+      <div class="panel-head">
+        <div>
+          <h2>Interactive Type Playground</h2>
+          <p>Type or paste Thai &amp; English text directly below. Toggle weights, OpenType features, and side-by-side comparison.</p>
+        </div>
+        <div class="seg" role="group" aria-label="View mode">
+          <button class="active" data-mode="single">Single</button>
+          <button data-mode="weights">400 vs 600</button>
+          <button data-mode="compare">Compare Font</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="seg" id="weightSeg" role="group" aria-label="Font weight">
+          <button class="active" data-weight="400">Regular 400</button>
+          <button data-weight="600">SemiBold 600</button>
+        </div>
+
+        <label class="ctrl">
+          Size
+          <input type="range" id="sizeRange" min="11" max="120" value="36" />
+          <strong id="sizeVal">36px</strong>
+        </label>
+
+        <label class="ctrl">
+          Line
+          <input type="range" id="lineRange" min="1.0" max="2.2" step="0.02" value="1.48" />
+          <strong id="lineVal">1.48</strong>
+        </label>
+
+        <label class="ctrl">
+          Track
+          <input type="range" id="trackRange" min="-0.06" max="0.15" step="0.005" value="0" />
+          <strong id="trackVal">0.00em</strong>
+        </label>
+
+        <div class="seg" id="alignSeg" role="group" aria-label="Text alignment">
+          <button class="active" data-align="left" title="Align Left">Left</button>
+          <button data-align="center" title="Align Center">Center</button>
+          <button data-align="right" title="Align Right">Right</button>
+        </div>
+
+        <button class="btn sm" id="baselineToggle" title="Toggle line rhythm guide">Guides</button>
+      </div>
+
+      <div class="subbar">
+        <div class="chip-row" aria-label="OpenType features">
+          <span style="font-size:12.5px; color:var(--muted); font-weight:600; margin-right:2px;">OpenType:</span>
+          <button class="feat-chip on" data-feat="kern" title="Optical Kerning">kern</button>
+          <button class="feat-chip on" data-feat="liga" title="Standard Ligatures (fi, fl, ฤๅ, ฦๅ)">liga</button>
+          <button class="feat-chip on" data-feat="ccmp" title="Thai Composition & Mark Stacking">ccmp</button>
+          <button class="feat-chip" data-feat="ss01" title="Romantic Alternates (a, ล, ส, ร)">ss01</button>
+          <button class="feat-chip" data-feat="tnum" title="Tabular Numerals (0–9)">tnum</button>
+          <span class="feat-readout" id="featReadout">"kern" 1, "liga" 1, "ccmp" 1</span>
+        </div>
+
+        <div class="chip-row" aria-label="Quick sizes">
+          <button class="btn sm soft" data-quick-size="13">13px</button>
+          <button class="btn sm soft" data-quick-size="15">15px</button>
+          <button class="btn sm soft" data-quick-size="24">24px</button>
+          <button class="btn sm soft" data-quick-size="36">36px</button>
+          <button class="btn sm soft" data-quick-size="64">64px</button>
+        </div>
+      </div>
+
+      <div class="subbar">
+        <div class="chip-row" id="presetBar">
+          <span style="font-size:12.5px; color:var(--muted); font-weight:600; margin-right:2px;">Presets:</span>
+          <button class="btn sm active" data-preset="dating">Dating Bilingual</button>
+          <button class="btn sm" data-preset="shaping">Thai Shaping QA</button>
+          <button class="btn sm" data-preset="pangram">Thai Pangram</button>
+          <button class="btn sm" data-preset="paragraph">Mixed Bio</button>
+          <button class="btn sm" data-preset="latin">Latin &amp; Kerning</button>
+          <button class="btn sm" data-preset="numbers">Time &amp; Digits</button>
+        </div>
+        <div class="chip-row">
+          <button class="btn sm" id="copyTextBtn">Copy Text</button>
+          <button class="btn sm" id="clearTextBtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="editor-grid" id="editorGrid">
+        <div class="editor-pane">
+          <div class="editor-pane-head">
+            <span id="pane1Label">Aun Sans — Regular 400</span>
+            <span id="charCount">0 chars</span>
+          </div>
+          <div class="editor-surface" id="editor1" contenteditable="true" spellcheck="false">It's a Match! ใจตรงกันแล้ว ♥
+Say hi to พลอย — อุ่นใจทุกคำคุย
+น้ำ ค่ำ พี่ กี้ คืนนี้ ปิ๊ง ฝันดี ฟิน ผู้หญิง ฐาน ฤๅษี 21:45</div>
+        </div>
+
+        <div class="editor-pane" id="pane2" style="display:none;">
+          <div class="editor-pane-head">
+            <span id="pane2Label">Aun Sans — SemiBold 600</span>
+            <div id="comparePickerWrap" style="display:none; align-items:center; gap:6px;">
+              <select class="select-input" id="compareFontSelect" aria-label="Comparison font" style="padding:3px 10px; font-size:12px;">
+                <option value="noto">Noto Sans Thai (Google Fonts)</option>
+                <option value="sarabun">Sarabun (Google Fonts)</option>
+                <option value="ibm">IBM Plex Sans Thai (Google Fonts)</option>
+                <option value="system">System UI Thai (sans-serif)</option>
+              </select>
+            </div>
+          </div>
+          <div class="editor-surface" id="editor2" contenteditable="true" spellcheck="false"></div>
+        </div>
+      </div>
+
+      <div class="editor-footer">
+        <span>Tip: Toggle <code>ccmp</code> off to compare raw vs shaped Thai marks, or switch to <strong>Compare Font</strong> to benchmark side-by-side against Noto Sans Thai.</span>
+        <span id="fontLoadStatus">Checking webfont…</span>
+      </div>
+    </section>
+
+    <!-- Section 2: Type Scale Waterfall -->
+    <section class="panel" id="waterfall">
+      <div class="panel-head">
+        <div>
+          <h2>Type Scale Waterfall</h2>
+          <p>Calibrated against Aun Sans's dating app type scale from 11px timestamps up to 64px match celebration titles.</p>
+        </div>
+        <div class="seg" id="wfWeightSeg">
+          <button class="active" data-wf-weight="400">Regular 400</button>
+          <button data-wf-weight="600">SemiBold 600</button>
+        </div>
+      </div>
+
+      <div class="waterfall-input-row">
+        <input type="text" class="text-input" id="waterfallInput" value="It's a Match! ใจตรงกันแล้ว ♥ คืนนี้ว่างไหม ไปดื่มกาแฟกันนะ 21:45 (2.4 km)" aria-label="Waterfall sample text" />
+        <button class="btn soft" id="wfSyncBtn">Use Playground Line 1</button>
+      </div>
+
+      <div class="waterfall-list" id="waterfallList"></div>
+    </section>
+
+    <!-- Section 3: Thai OpenType Shaping Lab -->
+    <section class="panel" id="shaping">
+      <div class="panel-head">
+        <div>
+          <h2>Thai OpenType Shaping Lab</h2>
+          <p>Diagnostic stress tests for <code>ccmp</code>, <code>mark</code>, <code>mkmk</code>, <code>liga</code>, <code>ss01</code>, and <code>tnum</code>. Click any sample box to send it to the Playground.</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button class="btn active" id="labCcmpBtn">Thai ccmp: ON</button>
+          <div class="seg" id="labWeightSeg">
+            <button class="active" data-lab-weight="400">400</button>
+            <button data-lab-weight="600">600</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-grid" id="labGrid">
+        <div class="lab-card">
+          <div class="lab-card-head">
+            <span class="lab-card-title">1. SARA AM Decomposition</span>
+            <span class="lab-tag">ccmp: ำ → ํ + า</span>
+          </div>
+          <div class="lab-sample" data-send="น้ำ ค่ำ ซ้ำ ย้ำ ล้ำ จำ สำคัญ รำลึก ดำ ขำ ฉ่ำ">น้ำ ค่ำ ซ้ำ ย้ำ ล้ำ จำ สำคัญ รำลึก ดำ ขำ ฉ่ำ</div>
+          <div class="lab-note">Decomposes U+0E33 so tone marks stack cleanly above nikkhahit (ํ) instead of colliding with sara aa (า).</div>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-card-head">
+            <span class="lab-card-title">2. 3-Tier Stacked Tone Marks</span>
+            <span class="lab-tag">mkmk + .high</span>
+          </div>
+          <div class="lab-sample" data-send="พี่ กี้ คืนนี้ ที่นี่ ปิ๊ง ซึ้ง ดื้อ หิ้ว วิ่ง ยิ้ม อุ่นใจ">พี่ กี้ คืนนี้ ที่นี่ ปิ๊ง ซึ้ง ดื้อ หิ้ว วิ่ง ยิ้ม อุ่นใจ</div>
+          <div class="lab-note">Compact <code>.high</code> tone marks attach above above-vowels via <code>mkmk</code> without clipping inside +1020u ascent.</div>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-card-head">
+            <span class="lab-card-title">3. Tall-Tail Avoidance</span>
+            <span class="lab-tag">ป ฝ ฟ ฬ + .left</span>
+          </div>
+          <div class="lab-sample" data-send="ปิ ปี ปึ ปือ ปั ปี้ ปิ๊ง ฝี ฝัน ฝึก ฟิ ฟี ฟื้น ฟั ฬิ ฬี">ปิ ปี ปึ ปือ ปั ปี้ ปิ๊ง ฝี ฝัน ฝึก ฟิ ฟี ฟื้น ฟั ฬิ ฬี</div>
+          <div class="lab-note">Substitutes left-shifted <code>.left</code> above-vowels to clear the rising right-hand stem on ป, ฝ, ฟ, and ฬ.</div>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-card-head">
+            <span class="lab-card-title">4. Removable Lower Foot</span>
+            <span class="lab-tag">ญ ฐ → .less</span>
+          </div>
+          <div class="lab-sample" data-send="หญิง ญุ ญู ฐาน ฐุ ฐู กตัญญู อนุญาต ญฺ ฐฺ">หญิง ญุ ญู ฐาน ฐุ ฐู กตัญญู อนุญาต ญฺ ฐฺ</div>
+          <div class="lab-note">Removes the detached bottom loop/base on ญ and ฐ before below-vowels (ุ ู ฺ).</div>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-card-head">
+            <span class="lab-card-title">5. Descending Base Consonants</span>
+            <span class="lab-tag">ฎ ฏ + .low</span>
+          </div>
+          <div class="lab-sample" data-send="ฎุ ฎู ฏุ ฏู ฎีกา กฎหมาย ปรากฏ ปฏิกิริยา">ฎุ ฎู ฏุ ฏู ฎีกา กฎหมาย ปรากฏ ปฏิกิริยา</div>
+          <div class="lab-note">Drops below-vowels into <code>.low</code> position cleanly underneath the descending hooks of ฎ and ฏ.</div>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-card-head">
+            <span class="lab-card-title">6. Flush Tone &amp; Mai Han-Akat QA</span>
+            <span class="lab-tag">mark alignment</span>
+          </div>
+          <div class="lab-sample" data-send="กัน ก้น ขัน บ่าย น่า ไม่ ที่นี่ อุ่นใจ แฟน ใจตรงกัน">กัน ก้น ขัน บ่าย น่า ไม่ ที่นี่ อุ่นใจ แฟน ใจตรงกัน</div>
+          <div class="lab-note">Verifies distinct <code>ั</code> vs <code>้</code> differentiation (กัน vs ก้น) and flush right-stem tone alignment (บ่าย, น่า, ไม่).</div>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-card-head">
+            <span class="lab-card-title">7. Romantic Alternates (ss01)</span>
+            <span class="lab-tag">a ล ส ร</span>
+          </div>
+          <div class="diff-pair">
+            <div class="diff-box">
+              <small>Default (ss01 = 0)</small>
+              <div class="demo" style="font-feature-settings:'ss01' 0;">Match a ลม สวย รัก</div>
+            </div>
+            <div class="diff-box">
+              <small>Romantic (ss01 = 1)</small>
+              <div class="demo" style="font-feature-settings:'ss01' 1;">Match a ลม สวย รัก</div>
+            </div>
+          </div>
+          <div class="lab-note">Single-story soft <code>a</code> plus gently flared hero curves on <code>ล ส ร</code>.</div>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-card-head">
+            <span class="lab-card-title">8. Ligatures &amp; Tabular Digits</span>
+            <span class="lab-tag">liga + tnum</span>
+          </div>
+          <div class="diff-pair">
+            <div class="diff-box">
+              <small>liga (fi, fl, ฤๅ, ฦๅ)</small>
+              <div class="demo" style="font-feature-settings:'liga' 1;">fi fl ฤๅษี ฦๅ</div>
+            </div>
+            <div class="diff-box">
+              <small>tnum (aligned columns)</small>
+              <div class="demo" style="font-feature-settings:'tnum' 1; font-size:21px; line-height:1.35;">11:11 • 1.1 km<br />28:45 • 8.9 km</div>
+            </div>
+          </div>
+          <div class="lab-note">Tabular figures prevent jitter in chat timestamps, countdowns, and distance pills.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Glyph Map & Inspector -->
+    <section class="panel" id="glyphs">
+      <div class="panel-head">
+        <div>
+          <h2>Glyph Map &amp; Metrics Inspector</h2>
+          <p>Browse all 195 printable Unicode characters in Aun Sans (232 total glyphs including shaping alternates). Click any glyph to inspect its vertical metrics and weight contrast.</p>
+        </div>
+        <span class="pill" id="glyphCountBadge">195 glyphs</span>
+      </div>
+
+      <div class="glyph-controls">
+        <div class="chip-row" id="glyphCatBar">
+          <button class="btn sm active" data-cat="all">All</button>
+          <button class="btn sm" data-cat="thai-cons">Thai Consonants (44)</button>
+          <button class="btn sm" data-cat="thai-marks">Thai Vowels &amp; Marks</button>
+          <button class="btn sm" data-cat="thai-num">Thai Digits &amp; Punct</button>
+          <button class="btn sm" data-cat="latin-upper">A–Z</button>
+          <button class="btn sm" data-cat="latin-lower">a–z</button>
+          <button class="btn sm" data-cat="latin-num">0–9 &amp; Symbols</button>
+        </div>
+        <input type="text" class="text-input" id="glyphSearch" placeholder="Filter char, U+0E01, or name…" style="margin-left:auto; min-width:210px;" />
+      </div>
+
+      <div class="glyph-layout">
+        <div class="glyph-grid" id="glyphGrid"></div>
+
+        <aside class="inspector" id="glyphInspector">
+          <div class="loupe">
+            <div class="guide-line g-asc"><span>+1020 asc</span></div>
+            <div class="guide-line g-cap"><span>+720 cap</span></div>
+            <div class="guide-line g-thai"><span>+565 thai</span></div>
+            <div class="guide-line g-x"><span>+530 x</span></div>
+            <div class="guide-line g-base"><span>0 base</span></div>
+            <div class="guide-line g-desc"><span>-240 desc</span></div>
+            <div class="loupe-glyph" id="loupeChar">ก</div>
+          </div>
+
+          <div class="inspector-meta">
+            <div class="meta-box">
+              <small>Unicode</small>
+              <strong id="inspCode">U+0E01</strong>
+            </div>
+            <div class="meta-box">
+              <small>Glyph Name</small>
+              <strong id="inspName">koKai-thai</strong>
+            </div>
+          </div>
+
+          <div class="weight-compare">
+            <div class="wc-card">
+              <small>Regular 400</small>
+              <div class="sample" id="inspW400" style="font-weight:400;">ก</div>
+            </div>
+            <div class="wc-card">
+              <small>SemiBold 600</small>
+              <div class="sample" id="inspW600" style="font-weight:600;">ก</div>
+            </div>
+          </div>
+
+          <div id="inspMarkContext" style="display:none; margin-bottom:12px; padding:10px 12px; background:var(--card); border:1px solid var(--border); border-radius:12px;">
+            <small style="display:block; font-size:11px; color:var(--muted); margin-bottom:4px;">Mark Attachment Preview</small>
+            <div id="inspMarkSamples" style="font-family:var(--test-font); font-size:30px; line-height:1.5; letter-spacing:0.08em;"></div>
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button class="btn primary" style="flex:1; justify-content:center;" id="inspCopyBtn">Copy Char</button>
+            <button class="btn soft" style="flex:1; justify-content:center;" id="inspInsertBtn">+ Playground</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 5: Live Editable Dating App UI Preview -->
+    <section class="panel" id="ui-preview">
+      <div class="panel-head">
+        <div>
+          <h2>Live Editable Dating App UI</h2>
+          <p>Click directly on any text inside the phone screen to edit copy in real time. Automatically inherits active font, theme, and OpenType features.</p>
+        </div>
+        <a class="btn soft" href="./specimen/dating_app_ui.html">Open Full 4-Screen Showcase →</a>
+      </div>
+
+      <div class="ui-showcase-grid">
+        <div class="phone" id="phoneMockup">
+          <div class="phone-status">
+            <span>21:42</span>
+            <span>5G • 98%</span>
+          </div>
+          <div class="phone-hero">
+            <div style="font-size:12px; opacity:0.92; font-weight:600; letter-spacing:0.04em;" contenteditable="true" spellcheck="false">NEW MATCH • ใจตรงกันแล้ว ♥</div>
+            <div style="font-size:25px; font-weight:600; margin-top:4px; letter-spacing:-0.01em;" contenteditable="true" spellcheck="false">Ploy (พลอย), 26</div>
+            <div style="font-size:13px; opacity:0.92; font-feature-settings:'tnum' 1;" contenteditable="true" spellcheck="false">2.4 km away • ออนไลน์เมื่อสักครู่</div>
+          </div>
+          <div class="phone-body">
+            <div style="margin-bottom:12px;">
+              <span class="phone-chip" contenteditable="true" spellcheck="false">Café Hopping</span>
+              <span class="phone-chip" contenteditable="true" spellcheck="false">ฟังเพลงอินดี้</span>
+              <span class="phone-chip" contenteditable="true" spellcheck="false">Film Camera</span>
+              <span class="phone-chip" contenteditable="true" spellcheck="false">เดินเล่นตอนเย็น</span>
+            </div>
+            <div class="bubble them" contenteditable="true" spellcheck="false">Hi! ดีใจที่ได้ Match กันนะคะ ร้านกาแฟแถวอารีย์ที่ถ่ายรูปสวย ๆ ชื่ออะไรเอ่ย?</div>
+            <div class="bubble me" contenteditable="true" spellcheck="false">สวัสดีครับพลอย! ชื่อร้าน Warm Cup กาแฟคั่วกลางหอมมาก คืนนี้ว่างไหม ไปนั่งคุยกันได้นะ ♥</div>
+            <div class="bubble them" contenteditable="true" spellcheck="false">ว่างค่ะ! เจอกันสักทุ่มครึ่งดีไหม ปิ๊งเลยร้านนี้ อยากลองมานานแล้ว</div>
+            <div style="text-align:right; font-size:12px; color:var(--muted); font-feature-settings:'tnum' 1;">อ่านแล้ว • 21:45</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 12px; font-size:17px; font-weight:600;">Typography Architecture &amp; Metrics</h3>
+          <div class="spec-grid">
+            <div class="spec-card">
+              <small>Cross-Script Proportions</small>
+              <strong>Latin x 530u · Thai 565u</strong>
+              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);">Cap height 720u with 95% Thai optical stem compensation so mixed text shares equal visual weight.</p>
+            </div>
+            <div class="spec-card">
+              <small>Zero-Clip Vertical Metrics</small>
+              <strong>+1020 / -320 (1000 UPM)</strong>
+              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);"><code>USE_TYPO_METRICS</code> enabled so 3-tier Thai stacks (กี้ พี่ น้ำ ปิ๊ง) never clip on iOS, Android, or web.</p>
+            </div>
+            <div class="spec-card">
+              <small>Soft Rounded Geometry</small>
+              <strong>42% Pillowed Terminals</strong>
+              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);">Shared superellipse curves (<code>n = 2.25</code>) and open loopless Thai counters built for 11–13px chat clarity.</p>
+            </div>
+            <div class="spec-card">
+              <small>OpenType Feature Set</small>
+              <strong>ccmp · mark · mkmk · kern</strong>
+              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);">Plus <code>liga</code> (fi, fl, ฤๅ), <code>tnum</code> tabular numerals, and <code>ss01</code> Romantic Display Alternates.</p>
+            </div>
+          </div>
+
+          <div style="margin-top:16px; padding:16px 18px; border-radius:16px; background:var(--soft); border:1px solid var(--border);">
+            <strong style="display:block; font-size:14px; margin-bottom:6px;">CSS Quick Embed</strong>
+            <pre style="margin:0; font-family:var(--mono-font); font-size:12px; overflow-x:auto; color:var(--ink); line-height:1.55;">@font-face {
+  font-family: "Aun Sans";
+  src: url("./dist/AunSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+body {
+  font-family: "Aun Sans", sans-serif;
+  font-feature-settings: "kern" 1, "liga" 1;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>Aun Sans (อุ่น แซนส์)</strong> — Bilingual Latin &amp; Modern Loopless Thai Typeface
+    </div>
+    <div style="display:flex; gap:14px; flex-wrap:wrap;">
+      <a href="./specimen/dating_app_ui.html">Dating UI Showcase</a>
+      <a href="./specimen/live_specimen.html">Classic Specimen</a>
+      <a href="./blueprint/glyph_blueprint.html">Glyph Blueprint</a>
+      <a href="https://github.com/artiya4u/fontlab" target="_blank" rel="noopener">GitHub Repository</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    // =========================================================================
+    // Data: Presets, Waterfall Scale, & Complete 198-Char Encoded Glyph Catalog
+    // =========================================================================
+    const PRESETS = {
+      dating: `It's a Match! ใจตรงกันแล้ว ♥\nSay hi to พลอย — อุ่นใจทุกคำคุย\nน้ำ ค่ำ พี่ กี้ คืนนี้ ปิ๊ง ฝันดี ฟิน ผู้หญิง ฐาน ฤๅษี 21:45`,
+      shaping: `น้ำ ค่ำ ซ้ำ ย้ำ ล้ำ • พี่ กี้ คืนนี้ ที่นี่ ปิ๊ง ซึ้ง ดื้อ อุ่นใจ\nปิ ปี ปึ ปือ ปั ปี้ ฝี ฝัน ฝึก ฟิ ฟี ฟื้น ฬิ ฬี\nหญิง ญุ ญู ฐาน ฐุ ฐู กตัญญู ฎุ ฎู ฏุ ฏู ฎีกา ปรากฏ\nกัน ก้น ขัน บ่าย น่า ไม่ ฤๅษี ฦๅ`,
+      pangram: `เป็นมนุษย์สุดประเสริฐเลิศคุณค่า กว่าบรรดาฝูงสัตว์เดรัจฉาน\nจงฝ่าฟันพัฒนาวิชาการ อย่าล้างผลาญฤๅเข่นฆ่าบีฑาใคร\nนายสังฆภัณฑ์ เฮงพิทักษ์ฝั่งธนฯ ฐากูร ฌาน ชฎา ฎีกา ปรากฏ`,
+      paragraph: `Coffee & Late-Night Talks ☕\nชอบเดินเล่นแถวอารีย์ ฟังเพลงอินดี้ ถ่ายรูปกล้องฟิล์ม แล้วก็นั่งคุยเรื่องหนังสือดี ๆ สักเล่ม — Looking for someone warm, curious, and easy to laugh with. ถ้าใจตรงกัน ทักมาคุยกันได้เลยนะ ♥`,
+      latin: `The quick brown fox jumps over a lazy dog.\nAVATAR WAVE To Yo Tr Pf Va We — Warm Soft Humanist!\nfi fl office waffle • Café & Match • 0123456789 • €199 • ฿250`,
+      numbers: `21:45 • 08:09 • 11:11 • 2.4 km away • Age 26\n฿199 • €49 • $12.50 • 98.0% OCR • ๑๒๓๔๕๖๗๘๙๐`
+    };
+
+    const WATERFALL_SCALES = [
+      { size: 64, role: "Display Hero", lh: 1.15 },
+      { size: 48, role: "Onboarding Title", lh: 1.2 },
+      { size: 32, role: "Match Celebration", lh: 1.25 },
+      { size: 24, role: "Profile Name", lh: 1.33 },
+      { size: 18, role: "Section Heading", lh: 1.44 },
+      { size: 15, role: "Bio & Chat Bubble", lh: 1.48 },
+      { size: 14, role: "Secondary Body", lh: 1.48 },
+      { size: 13, role: "Interest Pill / Tag", lh: 1.4 },
+      { size: 12, role: "Timestamp / Distance", lh: 1.4 },
+      { size: 11, role: "Micro Caption", lh: 1.4 }
+    ];
+
+    const COMBINING_MARKS = new Set([
+      0x0E31, 0x0E34, 0x0E35, 0x0E36, 0x0E37, 0x0E38, 0x0E39, 0x0E3A,
+      0x0E47, 0x0E48, 0x0E49, 0x0E4A, 0x0E4B, 0x0E4C, 0x0E4D, 0x0E4E
+    ]);
+
+    const THAI_CONS_NAMES = [
+      "koKai","khoKhai","khoKhuat","khoKhwai","khoKhon","khoRakhang","ngoNgu","choChan",
+      "choChing","choChang","soSo","choChoe","yoYing","doChada","toPatak","thoThan",
+      "thoNangmontho","thoPhuthao","noNen","doDek","toTao","thoThung","thoThahan","thoThong",
+      "noNu","boBaimai","poPla","phoPhung","foFa","phoPhan","foFan","phoSamphao",
+      "moMa","yoYak","roRua","ru","loLing","lu","woWaen","soSala",
+      "soRusi","soSua","hoHip","loChula","oAng","hoNokhuk"
+    ];
+
+    const THAI_EXTRA_NAMES = {
+      0x0E2F: "paiyannoi-thai", 0x0E30: "saraA-thai", 0x0E31: "maiHanAkat-thai",
+      0x0E32: "saraAa-thai", 0x0E33: "saraAm-thai", 0x0E34: "saraI-thai",
+      0x0E35: "saraIi-thai", 0x0E36: "saraUe-thai", 0x0E37: "saraUee-thai",
+      0x0E38: "saraU-thai", 0x0E39: "saraUu-thai", 0x0E3A: "phinthu-thai",
+      0x0E3F: "baht-thai", 0x0E40: "saraE-thai", 0x0E41: "saraAe-thai",
+      0x0E42: "saraO-thai", 0x0E43: "saraAiMaimuan-thai", 0x0E44: "saraAiMaimalai-thai",
+      0x0E45: "lakkhangyao-thai", 0x0E46: "maiyamok-thai", 0x0E47: "maiTaikhu-thai",
+      0x0E48: "maiEk-thai", 0x0E49: "maiTho-thai", 0x0E4A: "maiTri-thai",
+      0x0E4B: "maiChattawa-thai", 0x0E4C: "thanthakhat-thai", 0x0E4D: "nikhahit-thai",
+      0x0E4E: "yamakkan-thai", 0x0E4F: "fongman-thai", 0x0E5A: "angkhankhu-thai",
+      0x0E5B: "khomut-thai"
+    };
+
+    const THAI_DIGIT_NAMES = ["zero","one","two","three","four","five","six","seven","eight","nine"];
+
+    const ASCII_PUNCT = [
+      [0x0021,"exclam"],[0x0022,"quotedbl"],[0x0023,"numbersign"],[0x0024,"dollar"],
+      [0x0025,"percent"],[0x0026,"ampersand"],[0x0027,"quotesingle"],[0x0028,"parenleft"],
+      [0x0029,"parenright"],[0x002A,"asterisk"],[0x002B,"plus"],[0x002C,"comma"],
+      [0x002D,"hyphen"],[0x002E,"period"],[0x002F,"slash"],[0x003A,"colon"],
+      [0x003B,"semicolon"],[0x003C,"less"],[0x003D,"equal"],[0x003E,"greater"],
+      [0x003F,"question"],[0x0040,"at"],[0x005B,"bracketleft"],[0x005C,"backslash"],
+      [0x005D,"bracketright"],[0x005E,"asciicircum"],[0x005F,"underscore"],[0x0060,"grave"],
+      [0x007B,"braceleft"],[0x007C,"bar"],[0x007D,"braceright"],[0x007E,"asciitilde"],
+      [0x00D7,"multiply"],[0x00E9,"eacute"],[0x2013,"endash"],[0x2014,"emdash"],
+      [0x2018,"quoteleft"],[0x2019,"quoteright"],[0x201C,"quotedblleft"],[0x201D,"quotedblright"],
+      [0x2022,"bullet"],[0x2026,"ellipsis"],[0x20AC,"Euro"],[0x2192,"arrowright"],
+      [0x25CC,"dottedCircle"],[0x2665,"heart_ui"]
+    ];
+
+    function buildGlyphCatalog() {
+      const list = [];
+      // Thai Consonants + ฤ ฦ
+      for (let i = 0; i < THAI_CONS_NAMES.length; i++) {
+        const cp = 0x0E01 + i;
+        const isVowelSign = (cp === 0x0E24 || cp === 0x0E26);
+        list.push({
+          cp, char: String.fromCodePoint(cp),
+          name: THAI_CONS_NAMES[i] + "-thai",
+          cat: isVowelSign ? "thai-marks" : "thai-cons"
+        });
+      }
+      // Thai Vowels, Tone Marks, Signs
+      for (const [cpStr, name] of Object.entries(THAI_EXTRA_NAMES)) {
+        const cp = Number(cpStr);
+        const isPunct = [0x0E2F, 0x0E3F, 0x0E46, 0x0E4F, 0x0E5A, 0x0E5B].includes(cp);
+        list.push({
+          cp, char: String.fromCodePoint(cp),
+          name,
+          cat: isPunct ? "thai-num" : "thai-marks"
+        });
+      }
+      // Thai Digits
+      for (let d = 0; d < 10; d++) {
+        const cp = 0x0E50 + d;
+        list.push({ cp, char: String.fromCodePoint(cp), name: THAI_DIGIT_NAMES[d] + "-thai", cat: "thai-num" });
+      }
+      // Latin Uppercase
+      for (let cp = 0x41; cp <= 0x5A; cp++) {
+        list.push({ cp, char: String.fromCodePoint(cp), name: String.fromCodePoint(cp), cat: "latin-upper" });
+      }
+      // Latin Lowercase
+      for (let cp = 0x61; cp <= 0x7A; cp++) {
+        list.push({ cp, char: String.fromCodePoint(cp), name: String.fromCodePoint(cp), cat: "latin-lower" });
+      }
+      // Latin Digits
+      for (let d = 0; d < 10; d++) {
+        const cp = 0x30 + d;
+        list.push({ cp, char: String.fromCodePoint(cp), name: THAI_DIGIT_NAMES[d], cat: "latin-num" });
+      }
+      // Punctuation & UI Symbols
+      for (const [cp, name] of ASCII_PUNCT) {
+        list.push({ cp, char: String.fromCodePoint(cp), name, cat: "latin-num" });
+      }
+      return list;
+    }
+
+    const GLYPHS = buildGlyphCatalog();
+
+    // =========================================================================
+    // State
+    // =========================================================================
+    const state = {
+      mode: "single",        // single | weights | compare
+      weight: 400,
+      size: 36,
+      lineHeight: 1.48,
+      tracking: 0,
+      align: "left",
+      guides: false,
+      features: { kern: 1, liga: 1, ccmp: 1, ss01: 0, tnum: 0 },
+      wfWeight: 400,
+      labCcmp: true,
+      labWeight: 400,
+      glyphCat: "all",
+      glyphSearch: "",
+      selectedGlyph: GLYPHS[0],
+      customFontName: null,
+      loadedGoogleFonts: new Set()
+    };
+
+    // =========================================================================
+    // DOM References
+    // =========================================================================
+    const editorGrid = document.getElementById("editorGrid");
+    const editor1 = document.getElementById("editor1");
+    const editor2 = document.getElementById("editor2");
+    const pane1Label = document.getElementById("pane1Label");
+    const pane2 = document.getElementById("pane2");
+    const pane2Label = document.getElementById("pane2Label");
+    const comparePickerWrap = document.getElementById("comparePickerWrap");
+    const compareFontSelect = document.getElementById("compareFontSelect");
+    const charCount = document.getElementById("charCount");
+    const sizeRange = document.getElementById("sizeRange");
+    const sizeVal = document.getElementById("sizeVal");
+    const lineRange = document.getElementById("lineRange");
+    const lineVal = document.getElementById("lineVal");
+    const trackRange = document.getElementById("trackRange");
+    const trackVal = document.getElementById("trackVal");
+    const featReadout = document.getElementById("featReadout");
+    const waterfallInput = document.getElementById("waterfallInput");
+    const waterfallList = document.getElementById("waterfallList");
+    const phoneMockup = document.getElementById("phoneMockup");
+    const toastEl = document.getElementById("toast");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+    }
+
+    function featureString() {
+      const f = state.features;
+      return `"kern" ${f.kern}, "liga" ${f.liga}, "ccmp" ${f.ccmp}, "ss01" ${f.ss01}, "tnum" ${f.tnum}`;
+    }
+
+    function activeFamilyDisplay() {
+      return state.customFontName ? state.customFontName : "Aun Sans";
+    }
+
+    // =========================================================================
+    // Google Font On-Demand Loader (Only when user picks Compare Font)
+    // =========================================================================
+    const COMPARE_FONTS = {
+      noto:    { family: '"Noto Sans Thai", "Noto Sans", sans-serif', href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&family=Noto+Sans:wght@400;600&display=swap", label: "Noto Sans Thai" },
+      sarabun: { family: '"Sarabun", sans-serif', href: "https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap", label: "Sarabun" },
+      ibm:     { family: '"IBM Plex Sans Thai", "IBM Plex Sans", sans-serif', href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap", label: "IBM Plex Sans Thai" },
+      system:  { family: '-apple-system, BlinkMacSystemFont, "Sukhumvit Set", "Thonburi", "Leelawadee UI", sans-serif', href: null, label: "System UI Thai" }
+    };
+
+    function ensureCompareFontLoaded(key) {
+      const entry = COMPARE_FONTS[key];
+      if (!entry || !entry.href || state.loadedGoogleFonts.has(key)) return;
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = entry.href;
+      document.head.appendChild(link);
+      state.loadedGoogleFonts.add(key);
+    }
+
+    // =========================================================================
+    // Apply Playground + Waterfall + Shaping Lab + UI Preview Styles
+    // =========================================================================
+    function applyPlayground() {
+      const fStr = featureString();
+      featReadout.textContent = fStr;
+
+      const styles = {
+        fontSize: state.size + "px",
+        lineHeight: String(state.lineHeight),
+        letterSpacing: state.tracking + "em",
+        textAlign: state.align,
+        fontFeatureSettings: fStr
+      };
+
+      Object.assign(editor1.style, styles);
+      Object.assign(editor2.style, styles);
+
+      editor1.classList.toggle("baseline-bg", state.guides);
+      editor2.classList.toggle("baseline-bg", state.guides);
+
+      const fam = activeFamilyDisplay();
+      if (state.mode === "single") {
+        editorGrid.classList.remove("split");
+        pane2.style.display = "none";
+        editor1.style.fontWeight = state.weight;
+        pane1Label.textContent = `${fam} — ${state.weight === 600 ? "SemiBold 600" : "Regular 400"}`;
+      } else if (state.mode === "weights") {
+        editorGrid.classList.add("split");
+        pane2.style.display = "flex";
+        comparePickerWrap.style.display = "none";
+        editor1.style.fontWeight = 400;
+        editor2.style.fontWeight = 600;
+        editor2.style.fontFamily = "var(--test-font)";
+        pane1Label.textContent = `${fam} — Regular 400`;
+        pane2Label.textContent = `${fam} — SemiBold 600`;
+        if (editor2.innerText !== editor1.innerText) editor2.innerText = editor1.innerText;
+      } else if (state.mode === "compare") {
+        const cmpKey = compareFontSelect.value;
+        ensureCompareFontLoaded(cmpKey);
+        const cmp = COMPARE_FONTS[cmpKey];
+        editorGrid.classList.add("split");
+        pane2.style.display = "flex";
+        comparePickerWrap.style.display = "flex";
+        editor1.style.fontWeight = state.weight;
+        editor2.style.fontWeight = state.weight;
+        editor2.style.fontFamily = cmp.family;
+        pane1Label.textContent = `${fam} (${state.weight})`;
+        pane2Label.textContent = `Compare (${state.weight}):`;
+        if (editor2.innerText !== editor1.innerText) editor2.innerText = editor1.innerText;
+      }
+
+      // Sync phone preview OpenType features
+      phoneMockup.style.fontFeatureSettings = `"kern" ${state.features.kern}, "liga" ${state.features.liga}, "ccmp" ${state.features.ccmp}, "ss01" ${state.features.ss01}`;
+
+      updateCharCount();
+      renderWaterfall();
+    }
+
+    function updateCharCount() {
+      const txt = editor1.innerText.replace(/\n$/g, "");
+      const chars = [...txt].length;
+      const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+      charCount.textContent = `${chars} chars · ${words} words`;
+    }
+
+    function renderWaterfall() {
+      const text = waterfallInput.value || "Aun Sans อุ่น แซนส์ ♥";
+      const fStr = featureString();
+      waterfallList.innerHTML = "";
+      for (const row of WATERFALL_SCALES) {
+        const el = document.createElement("div");
+        el.className = "wf-row";
+        el.innerHTML = `
+          <div class="wf-meta">
+            <b>${row.role}</b>
+            ${row.size}px / ${row.lh} · w${state.wfWeight}
+          </div>
+          <div class="wf-sample"></div>
+        `;
+        const sample = el.querySelector(".wf-sample");
+        sample.textContent = text;
+        sample.style.fontSize = row.size + "px";
+        sample.style.lineHeight = String(row.lh);
+        sample.style.fontWeight = state.wfWeight;
+        sample.style.letterSpacing = state.tracking + "em";
+        sample.style.fontFeatureSettings = fStr;
+        waterfallList.appendChild(el);
+      }
+    }
+
+    function applyLabStyles() {
+      const ccmpVal = state.labCcmp ? 1 : 0;
+      document.querySelectorAll("#labGrid .lab-sample").forEach(el => {
+        el.style.fontFeatureSettings = `"kern" 1, "liga" 1, "ccmp" ${ccmpVal}`;
+        el.style.fontWeight = state.labWeight;
+      });
+      document.querySelectorAll("#labGrid .diff-box .demo").forEach(el => {
+        el.style.fontWeight = state.labWeight;
+      });
+    }
+
+    // =========================================================================
+    // Glyph Grid & Inspector
+    // =========================================================================
+    function formatDisplayChar(g) {
+      return COMBINING_MARKS.has(g.cp) ? "◌" + g.char : g.char;
+    }
+
+    function renderGlyphGrid() {
+      const grid = document.getElementById("glyphGrid");
+      const q = state.glyphSearch.trim().toLowerCase();
+      const filtered = GLYPHS.filter(g => {
+        if (state.glyphCat !== "all" && g.cat !== state.glyphCat) return false;
+        if (!q) return true;
+        const hex = "u+" + g.cp.toString(16).padStart(4, "0");
+        return g.char.toLowerCase().includes(q) || g.name.toLowerCase().includes(q) || hex.includes(q);
+      });
+
+      document.getElementById("glyphCountBadge").textContent = `${filtered.length} / ${GLYPHS.length} glyphs`;
+      grid.innerHTML = "";
+      const frag = document.createDocumentFragment();
+      for (const g of filtered) {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "glyph-tile" + (state.selectedGlyph && state.selectedGlyph.cp === g.cp ? " selected" : "");
+        const hex = g.cp.toString(16).toUpperCase().padStart(4, "0");
+        tile.title = `${g.name} (U+${hex})`;
+        tile.innerHTML = `<span class="glyph-char"></span><span class="glyph-cp">${hex}</span>`;
+        tile.querySelector(".glyph-char").textContent = formatDisplayChar(g);
+        tile.onclick = () => selectGlyph(g);
+        frag.appendChild(tile);
+      }
+      grid.appendChild(frag);
+    }
+
+    function selectGlyph(g) {
+      state.selectedGlyph = g;
+      const disp = formatDisplayChar(g);
+      const hex = "U+" + g.cp.toString(16).toUpperCase().padStart(4, "0");
+      document.getElementById("loupeChar").textContent = disp;
+      document.getElementById("inspCode").textContent = hex;
+      document.getElementById("inspName").textContent = g.name;
+      document.getElementById("inspW400").textContent = disp;
+      document.getElementById("inspW600").textContent = disp;
+
+      const ctxWrap = document.getElementById("inspMarkContext");
+      const ctxSamples = document.getElementById("inspMarkSamples");
+      if (COMBINING_MARKS.has(g.cp)) {
+        ctxWrap.style.display = "block";
+        ctxSamples.textContent = `ก${g.char}  ป${g.char}  ฝ${g.char}  ญ${g.char}  ฎ${g.char}`;
+      } else {
+        ctxWrap.style.display = "none";
+      }
+
+      document.querySelectorAll(".glyph-tile").forEach(tile => {
+        tile.classList.toggle("selected", tile.querySelector(".glyph-cp").textContent === hex.slice(2));
+      });
+    }
+
+    // =========================================================================
+    // Custom Drag-and-Drop / Local Font Upload (100% Client-Side FontFace API)
+    // =========================================================================
+    let customFontCounter = 0;
+    async function loadCustomFontFile(file) {
+      if (!file) return;
+      const valid = /\.(woff2|woff|ttf|otf)$/i.test(file.name);
+      if (!valid) {
+        showToast("Please choose a .woff2, .ttf, or .otf font file");
+        return;
+      }
+      try {
+        const buffer = await file.arrayBuffer();
+        const familyId = "CustomTestFont_" + (++customFontCounter);
+        const face400 = new FontFace(familyId, buffer.slice(0), { weight: "400" });
+        const face600 = new FontFace(familyId, buffer.slice(0), { weight: "600" });
+        await Promise.all([face400.load(), face600.load()]);
+        document.fonts.add(face400);
+        document.fonts.add(face600);
+
+        document.documentElement.style.setProperty("--test-font", `"${familyId}", "Aun Sans", sans-serif`);
+        state.customFontName = file.name.replace(/\.[^.]+$/, "");
+        document.getElementById("customFontName").textContent = `Active: ${file.name}`;
+        document.getElementById("customFontStatus").classList.add("visible");
+        applyPlayground();
+        showToast(`Loaded ${file.name} locally`);
+      } catch (err) {
+        console.error(err);
+        showToast("Could not parse font file");
+      }
+    }
+
+    function resetCustomFont() {
+      document.documentElement.style.setProperty("--test-font", `"Aun Sans", -apple-system, BlinkMacSystemFont, sans-serif`);
+      state.customFontName = null;
+      document.getElementById("customFontStatus").classList.remove("visible");
+      document.getElementById("fontFileInput").value = "";
+      applyPlayground();
+      showToast("Restored Aun Sans");
+    }
+
+    // =========================================================================
+    // Event Wiring
+    // =========================================================================
+    // Theme Switcher
+    document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+      btn.onclick = () => {
+        document.body.dataset.theme = btn.dataset.themeBtn;
+        document.querySelectorAll("[data-theme-btn]").forEach(b => b.classList.toggle("active", b === btn));
+      };
+    });
+
+    // Mode Switcher
+    document.querySelectorAll("[data-mode]").forEach(btn => {
+      btn.onclick = () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("active", b === btn));
+        applyPlayground();
+      };
+    });
+
+    // Weight Segmented Control
+    document.querySelectorAll("#weightSeg button").forEach(btn => {
+      btn.onclick = () => {
+        state.weight = Number(btn.dataset.weight);
+        document.querySelectorAll("#weightSeg button").forEach(b => b.classList.toggle("active", b === btn));
+        applyPlayground();
+      };
+    });
+
+    // Alignment
+    document.querySelectorAll("#alignSeg button").forEach(btn => {
+      btn.onclick = () => {
+        state.align = btn.dataset.align;
+        document.querySelectorAll("#alignSeg button").forEach(b => b.classList.toggle("active", b === btn));
+        applyPlayground();
+      };
+    });
+
+    // Sliders
+    sizeRange.oninput = () => { state.size = Number(sizeRange.value); sizeVal.textContent = state.size + "px"; applyPlayground(); };
+    lineRange.oninput = () => { state.lineHeight = Number(lineRange.value); lineVal.textContent = state.lineHeight.toFixed(2); applyPlayground(); };
+    trackRange.oninput = () => { state.tracking = Number(trackRange.value); trackVal.textContent = state.tracking.toFixed(2) + "em"; applyPlayground(); };
+
+    // Quick Size Chips
+    document.querySelectorAll("[data-quick-size]").forEach(btn => {
+      btn.onclick = () => {
+        state.size = Number(btn.dataset.quickSize);
+        sizeRange.value = state.size;
+        sizeVal.textContent = state.size + "px";
+        applyPlayground();
+      };
+    });
+
+    // Guides Toggle
+    document.getElementById("baselineToggle").onclick = (e) => {
+      state.guides = !state.guides;
+      e.currentTarget.classList.toggle("active", state.guides);
+      applyPlayground();
+    };
+
+    // OpenType Feature Chips
+    document.querySelectorAll(".feat-chip").forEach(btn => {
+      btn.onclick = () => {
+        const tag = btn.dataset.feat;
+        state.features[tag] = state.features[tag] ? 0 : 1;
+        btn.classList.toggle("on", Boolean(state.features[tag]));
+        applyPlayground();
+      };
+    });
+
+    // Presets
+    document.querySelectorAll("#presetBar [data-preset]").forEach(btn => {
+      btn.onclick = () => {
+        const text = PRESETS[btn.dataset.preset];
+        editor1.innerText = text;
+        editor2.innerText = text;
+        document.querySelectorAll("#presetBar [data-preset]").forEach(b => b.classList.toggle("active", b === btn));
+        updateCharCount();
+      };
+    });
+
+    // Sync Dual Editors
+    editor1.addEventListener("input", () => {
+      if (state.mode !== "single") editor2.innerText = editor1.innerText;
+      updateCharCount();
+    });
+    editor2.addEventListener("input", () => {
+      editor1.innerText = editor2.innerText;
+      updateCharCount();
+    });
+    compareFontSelect.onchange = applyPlayground;
+
+    // Copy & Clear
+    document.getElementById("copyTextBtn").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(editor1.innerText);
+        showToast("Playground text copied");
+      } catch { showToast("Copy failed"); }
+    };
+    document.getElementById("clearTextBtn").onclick = () => {
+      editor1.innerText = "";
+      editor2.innerText = "";
+      editor1.focus();
+      updateCharCount();
+    };
+
+    // Waterfall Controls
+    waterfallInput.oninput = renderWaterfall;
+    document.getElementById("wfSyncBtn").onclick = () => {
+      const firstLine = editor1.innerText.split("\n").find(l => l.trim()) || editor1.innerText;
+      waterfallInput.value = firstLine.trim();
+      renderWaterfall();
+    };
+    document.querySelectorAll("#wfWeightSeg button").forEach(btn => {
+      btn.onclick = () => {
+        state.wfWeight = Number(btn.dataset.wfWeight);
+        document.querySelectorAll("#wfWeightSeg button").forEach(b => b.classList.toggle("active", b === btn));
+        renderWaterfall();
+      };
+    });
+
+    // Shaping Lab Controls
+    document.getElementById("labCcmpBtn").onclick = (e) => {
+      state.labCcmp = !state.labCcmp;
+      e.currentTarget.textContent = `Thai ccmp: ${state.labCcmp ? "ON" : "OFF"}`;
+      e.currentTarget.classList.toggle("active", state.labCcmp);
+      applyLabStyles();
+    };
+    document.querySelectorAll("#labWeightSeg button").forEach(btn => {
+      btn.onclick = () => {
+        state.labWeight = Number(btn.dataset.labWeight);
+        document.querySelectorAll("#labWeightSeg button").forEach(b => b.classList.toggle("active", b === btn));
+        applyLabStyles();
+      };
+    });
+    document.querySelectorAll("#labGrid .lab-sample").forEach(el => {
+      el.onclick = () => {
+        const text = el.dataset.send || el.textContent;
+        editor1.innerText = text;
+        editor2.innerText = text;
+        updateCharCount();
+        document.getElementById("playground").scrollIntoView({ behavior: "smooth" });
+        showToast("Loaded into Playground");
+      };
+    });
+
+    // Glyph Controls
+    document.querySelectorAll("#glyphCatBar button").forEach(btn => {
+      btn.onclick = () => {
+        state.glyphCat = btn.dataset.cat;
+        document.querySelectorAll("#glyphCatBar button").forEach(b => b.classList.toggle("active", b === btn));
+        renderGlyphGrid();
+      };
+    });
+    document.getElementById("glyphSearch").oninput = (e) => {
+      state.glyphSearch = e.target.value;
+      renderGlyphGrid();
+    };
+    document.getElementById("inspCopyBtn").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(state.selectedGlyph.char);
+        showToast(`Copied "${state.selectedGlyph.char}"`);
+      } catch { showToast("Copy failed"); }
+    };
+    document.getElementById("inspInsertBtn").onclick = () => {
+      editor1.innerText = editor1.innerText + state.selectedGlyph.char;
+      if (state.mode !== "single") editor2.innerText = editor1.innerText;
+      updateCharCount();
+      showToast(`Appended "${state.selectedGlyph.char}" to Playground`);
+    };
+
+    // File Upload & Drag-and-Drop
+    const fileInput = document.getElementById("fontFileInput");
+    const dropCard = document.getElementById("dropCard");
+    const dragOverlay = document.getElementById("dragOverlay");
+    document.getElementById("uploadTrigger").onclick = () => fileInput.click();
+    document.getElementById("dropCardBtn").onclick = (e) => { e.stopPropagation(); fileInput.click(); };
+    dropCard.onclick = (e) => { if (!e.target.closest("button")) fileInput.click(); };
+    dropCard.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } };
+    fileInput.onchange = (e) => loadCustomFontFile(e.target.files[0]);
+    document.getElementById("resetFontBtn").onclick = (e) => { e.stopPropagation(); resetCustomFont(); };
+
+    let dragDepth = 0;
+    window.addEventListener("dragenter", (e) => {
+      if (e.dataTransfer && [...e.dataTransfer.types].includes("Files")) {
+        dragDepth++;
+        dragOverlay.classList.add("show");
+      }
+    });
+    window.addEventListener("dragleave", () => {
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) dragOverlay.classList.remove("show");
+    });
+    window.addEventListener("dragover", (e) => e.preventDefault());
+    window.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dragDepth = 0;
+      dragOverlay.classList.remove("show");
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) loadCustomFontFile(file);
+    });
+
+    // Font Load Verification
+    if (document.fonts) {
+      document.fonts.ready.then(() => {
+        const loaded = [...document.fonts].filter(f => f.family.replace(/["']/g, "") === "Aun Sans" && f.status === "loaded");
+        const el = document.getElementById("fontLoadStatus");
+        if (loaded.length > 0) {
+          el.textContent = `✓ Aun Sans loaded (${loaded.map(f => f.weight).join(" & ")})`;
+          el.style.color = "var(--teal)";
+        } else {
+          el.textContent = "Aun Sans ready (serve via HTTP/Pages for WOFF2)";
+        }
+      });
+    }
+
+    // Initial Render
+    applyPlayground();
+    applyLabStyles();
+    renderGlyphGrid();
+    selectGlyph(GLYPHS[0]);
+  </script>
+</body>
+</html>
