@@ -999,77 +999,143 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # ------------------------------------------------------------------
     # THAI DIGITS ๐-๙ (U+0E50-U+0E59) — Poised Modern Loopless Forms
     # ------------------------------------------------------------------
-    reg(fit_glyph("zero-thai", 0x0E50, superellipse_ring(190, 200, 180, 198, wv * 0.90, wh * 0.90, 2.2, 2.1), SB))
+    # ------------------------------------------------------------------
+    # THAI DIGITS (๐-๙, U+0E50-U+0E59) — Authentic modern loopless Thai digits harmonized with Aun Sans!
+    # ------------------------------------------------------------------
+    yb_d = 0.46 * wh
 
+    # ๐ (0) — warm plump superellipse ring matched to Thai digit body height
+    reg(fit_glyph("zero-thai", 0x0E50, superellipse_ring(222, 224, 218, 218, wv * 0.94, wh * 0.94, 2.25, 2.15), SB))
+
+    # ๑ (1) — loopless Thai 1: open left inner hook curving up-over-right and sweeping down-left
     c_d1 = stroke(cubic_chain([
-        ((152, 195), (92, 205), (62, 285), (102, 372)),
-        ((102, 372), (154, 462), (315, 468), (382, 392)),
-        ((382, 392), (435, 322), (430, 165), (378, 92)),
-        ((378, 92), (328, 25), (235, 25), (182, 65)),
-    ]), w_scale=0.88)
-    reg(fit_glyph("one-thai", 0x0E51, c_d1, SB))
+        ((204, 152), (104, 152), (56, 218), (56, 308)),
+        ((56, 308), (56, 412), (138, 468), (242, 468)),
+        ((242, 468), (356, 468), (422, 394), (422, 268)),
+        ((422, 268), (422, 132), (356, 26), (192, 0.40 * wh - 18)),
+    ]), "pillow", "pillow", w_scale=0.92)
+    reg(fit_glyph("one-thai", 0x0E51, c_d1, SB * 0.85, SB * 0.85))
 
-    c_d2 = (
+    # ๒ (2) — tall left ascender dropping into wide open U-base + right double-arch inner hook
+    c_d2 = stroke(cubic_chain([
+        ((48, 610), (48, 440), (48, 270), (48, 168)),
+        ((48, 168), (48, 48), (118, yb_d), (258, yb_d)),
+        ((258, yb_d), (402, yb_d), (464, 48), (464, 178)),
+        ((464, 178), (464, 315), (446, 444), (382, 444)),
+        ((382, 444), (340, 444), (320, 392), (304, 342)),
+        ((304, 342), (288, 392), (268, 442), (224, 442)),
+        ((224, 442), (176, 442), (176, 340), (196, 246)),
+        ((196, 246), (208, 198), (234, 184), (274, 184)),
+    ]), "pillow", "pillow", w_scale=0.84, prof=[0.98, 1.0, 1.0, 0.96, 0.78, 0.94, 0.90, 0.86, 0.86])
+    reg(fit_glyph("two-thai", 0x0E52, c_d2, SB * 0.85, SB * 0.85))
+
+    # ๓ (3) — rounded double-arch with inward bottom-left curl and straight right leg
+    c_d3 = (
         stroke(cubic_chain([
-            ((48, 385), (82, 458), (138, 458), (168, 402)),
-            ((168, 402), (198, 458), (258, 458), (272, 390)),
-            ((272, 390), (285, 318), (92, 232), (92, 118)),
-        ]), "pillow", "flat", w_scale=0.86)
-        + stroke(fillet_polyline([(92, 128), (92, 0.48 * wh), (388, 0.48 * wh), (388, 420)], [0, 32, 32, 0]), "flat", "flat", w_scale=0.86)
-        + stroke(cubic_chain([((388, 412), (388, 492), (418, 532), (458, 555))]), "flat", "pillow", w_scale=0.84)
+            ((194, yb_d), (92, yb_d), (48, 56), (48, 185)),
+            ((48, 185), (48, 355), (86, 466), (166, 466)),
+            ((166, 466), (228, 466), (252, 392), (252, 265)),
+            ((252, 265), (252, 215), (252, 182), (252, 152)),
+        ]), "pillow", "pillow", w_scale=0.90)
+        + stroke(cubic_chain([
+            ((252, 290), (262, 405), (302, 466), (366, 466)),
+            ((366, 466), (430, 466), (456, 385), (456, 245)),
+            ((456, 245), (456, 145), (456, 72), (456, cv)),
+        ]), "flat", "pillow", w_scale=0.90)
     )
-    reg(fit_glyph("two-thai", 0x0E52, c_d2, SB, SB * 0.25))
+    reg(fit_glyph("three-thai", 0x0E53, c_d3, SB * 0.85, SB * 0.85))
 
-    c_d3 = stroke(cubic_chain([
-        ((62, cv), (62, 275), (94, 432), (180, 432)),
-        ((180, 432), (245, 432), (262, 342), (262, 205)),
-        ((262, 205), (262, 342), (310, 432), (376, 432)),
-        ((376, 432), (438, 432), (454, 342), (454, cv)),
-    ]), w_scale=0.88)
-    reg(fit_glyph("three-thai", 0x0E53, c_d3, SB))
+    # ๔ (4) — sweeping top-right tail over rounded left belly + flat base + small bottom-right c-curl
+    c_d4_main = (
+        stroke(cubic_chain([
+            ((420, 610), (410, 505), (376, 456), (270, 446)),
+            ((270, 446), (112, 434), (48, 376), (48, 224)),
+            ((48, 224), (48, 72), (110, yb_d), (235, yb_d)),
+            ((235, yb_d), (320, yb_d), (382, yb_d), (434, yb_d)),
+        ]), "pillow", "pillow", w_scale=0.90)
+        + stroke(cubic_chain([
+            ((384, yb_d), (318, yb_d + 14), (278, 66), (284, 134)),
+            ((284, 134), (290, 202), (344, 228), (402, 222)),
+        ]), "flat", "pillow", w_scale=0.80)
+    )
+    reg(fit_glyph("four-thai", 0x0E54, c_d4_main, SB * 0.85, SB * 0.78))
 
-    c_d4 = stroke(cubic_chain([
-        ((68, 315), (50, 185), (62, 65), (158, 0.48 * wh)),
-        ((158, 0.48 * wh), (272, 0.48 * wh), (362, 48), (376, 165)),
-        ((376, 165), (386, 265), (318, 345), (232, 365)),
-        ((232, 365), (325, 395), (408, 465), (448, 542)),
-    ]), w_scale=0.88)
-    reg(fit_glyph("four-thai", 0x0E54, c_d4, SB, SB * 0.35))
+    # ๕ (5) — ๔ body + signature wide open circular loop/curl on top (stays open in SemiBold!)
+    c_d5 = (
+        stroke(cubic_chain([
+            ((444, 610), (434, 505), (392, 456), (274, 446)),
+            ((274, 446), (112, 434), (48, 376), (48, 224)),
+            ((48, 224), (48, 72), (110, yb_d), (235, yb_d)),
+            ((235, yb_d), (320, yb_d), (382, yb_d), (438, yb_d)),
+        ]), "pillow", "pillow", w_scale=0.90)
+        + stroke(cubic_chain([
+            ((388, yb_d), (320, yb_d + 14), (280, 66), (286, 134)),
+            ((286, 134), (292, 202), (346, 228), (404, 222)),
+        ]), "flat", "pillow", w_scale=0.80)
+        + stroke(cubic_chain([
+            ((212, 446), (154, 476), (152, 594), (236, 612)),
+            ((236, 612), (324, 626), (342, 514), (264, 448)),
+        ]), "flat", "flat", w_scale=0.66)
+    )
+    reg(fit_glyph("five-thai", 0x0E55, c_d5, SB * 0.85, SB * 0.78))
 
-    c_d5 = c_d4 + stroke(cubic_chain([((302, 422), (342, 492), (398, 482), (388, 412))]), w_scale=0.72)
-    reg(fit_glyph("five-thai", 0x0E55, c_d5, SB, SB * 0.35))
-
+    # ๖ (6) — clean tall upper-left descending stem branching smoothly into spacious bottom-right bowl
     c_d6 = (
         stroke(cubic_chain([
-            ((140, 138), (82, 165), (72, 275), (168, 315)),
-            ((168, 315), (265, 335), (355, 285), (365, 175)),
-            ((365, 175), (375, 72), (305, 0.48 * wh), (188, 0.48 * wh)),
-        ]), w_scale=0.88)
-        + stroke(cubic_chain([((335, 275), (382, 385), (398, 485), (342, 555))]), "flat", "pillow", w_scale=0.84)
+            ((52, 610), (62, 505), (86, 408), (118, 326)),
+        ]), "pillow", "flat", w_scale=0.90)
+        + stroke(cubic_chain([
+            ((104, 344), (160, 412), (242, 432), (324, 412)),
+            ((324, 412), (406, 386), (436, 306), (436, 204)),
+            ((436, 204), (436, 74), (358, yb_d), (244, yb_d)),
+            ((244, yb_d), (144, yb_d), (94, 44), (96, 148)),
+            ((96, 148), (98, 178), (104, 198), (112, 212)),
+        ]), "flat", "pillow", w_scale=0.90, prof=[0.84, 0.96, 1.0, 1.0, 0.96, 0.94])
     )
-    reg(fit_glyph("six-thai", 0x0E56, c_d6, SB))
+    reg(fit_glyph("six-thai", 0x0E56, c_d6, SB * 0.85, SB * 0.85))
 
-    c_d7 = c_d3 + stroke(cubic_chain([((425, 392), (462, 472), (495, 522), (528, 555))]), "flat", "pillow", w_scale=0.82)
-    reg(fit_glyph("seven-thai", 0x0E57, c_d7, SB, SB * 0.05))
-
-    c_d8 = (
+    # ๗ (7) — airy ๓-style double arch sweeping around bottom-right into tall right ascender
+    c_d7 = (
         stroke(cubic_chain([
-            ((62, 295), (104, 402), (195, 402), (236, 315)),
-            ((236, 315), (275, 225), (92, 165), (92, 82)),
-        ]), "pillow", "flat", w_scale=0.86)
-        + stroke(fillet_polyline([(92, 92), (92, 0.48 * wh), (376, 0.48 * wh), (376, 342)], [0, 30, 30, 0]), "flat", "flat", w_scale=0.86)
-        + stroke(cubic_chain([((376, 332), (378, 442), (415, 512), (462, 555))]), "flat", "pillow", w_scale=0.84)
+            ((180, yb_d), (88, yb_d), (48, 56), (48, 185)),
+            ((48, 185), (48, 355), (84, 464), (160, 464)),
+            ((160, 464), (218, 464), (242, 392), (242, 265)),
+            ((242, 265), (242, 215), (242, 182), (242, 152)),
+        ]), "pillow", "pillow", w_scale=0.86)
+        + stroke(cubic_chain([
+            ((242, 290), (252, 405), (294, 464), (352, 464)),
+            ((352, 464), (404, 464), (418, 395), (418, 255)),
+            ((418, 255), (418, 128), (418, yb_d), (480, yb_d)),
+            ((480, yb_d), (538, yb_d), (564, 64), (564, 188)),
+            ((564, 188), (564, 345), (564, 495), (564, 610)),
+        ]), "flat", "pillow", w_scale=0.86)
     )
-    reg(fit_glyph("eight-thai", 0x0E58, c_d8, SB, SB * 0.25))
+    reg(fit_glyph("seven-thai", 0x0E57, c_d7, SB * 0.85, SB * 0.85))
 
+    # ๘ (8) — sweeping top-right tail over rounded left belly + central bottom ∧ peak + open right curl
+    c_d8 = stroke(cubic_chain([
+        ((444, 610), (434, 505), (394, 456), (278, 446)),
+        ((278, 446), (116, 434), (48, 376), (48, 222)),
+        ((48, 222), (48, 66), (92, yb_d), (160, yb_d)),
+        ((160, yb_d), (212, yb_d), (234, 68), (252, 152)),
+        ((252, 152), (270, 68), (296, yb_d), (362, yb_d)),
+        ((362, yb_d), (438, yb_d), (468, 66), (464, 154)),
+        ((464, 154), (460, 226), (406, 256), (336, 246)),
+    ]), "pillow", "pillow", w_scale=0.84, prof=[0.96, 1.0, 1.0, 0.96, 0.76, 0.96, 0.92, 0.88])
+    reg(fit_glyph("eight-thai", 0x0E58, c_d8, SB * 0.85, SB * 0.82))
+
+    # ๙ (9) — inward bottom-left arch dropping diagonally to baseline + rising right tail
     c_d9 = (
         stroke(cubic_chain([
-            ((72, 95), (88, 295), (148, 392), (248, 392)),
-            ((248, 392), (342, 392), (378, 305), (378, 185)),
-            ((378, 185), (378, 72), (310, 0.48 * wh), (212, 0.48 * wh)),
-        ]), w_scale=0.88)
-        + stroke(cubic_chain([((345, 332), (388, 432), (408, 502), (355, 562))]), "flat", "pillow", w_scale=0.84)
+            ((196, yb_d), (90, yb_d), (48, 58), (48, 195)),
+            ((48, 195), (48, 365), (96, 466), (186, 466)),
+            ((186, 466), (246, 466), (278, 396), (304, 265)),
+            ((304, 265), (326, 152), (350, 74), (376, cv)),
+        ]), "pillow", "pillow", w_scale=0.90)
+        + stroke(cubic_chain([
+            ((282, 344), (352, 386), (418, 446), (424, 610)),
+        ]), "flat", "pillow", w_scale=0.86)
     )
-    reg(fit_glyph("nine-thai", 0x0E59, c_d9, SB))
+    reg(fit_glyph("nine-thai", 0x0E59, c_d9, SB * 0.85, SB * 0.80))
 
     return glyphs
