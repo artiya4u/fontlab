@@ -3,20 +3,10 @@
   <anchor x="-105" y="644" name="_top"/>
   <outline>
     <contour>
-      <point x="-138.0" y="670.7" type="line" smooth="yes"/>
-      <point x="-138.0" y="657.5"/>
-      <point x="-129.9" y="653.2"/>
-      <point x="-104.6" y="653.2" type="curve" smooth="yes"/>
-      <point x="-79.4" y="653.2"/>
-      <point x="-71.3" y="657.5"/>
-      <point x="-71.3" y="670.7" type="curve" smooth="yes"/>
-      <point x="-71.3" y="818.5" type="line" smooth="yes"/>
-      <point x="-71.3" y="831.6"/>
-      <point x="-79.4" y="835.9"/>
-      <point x="-104.6" y="835.9" type="curve" smooth="yes"/>
-      <point x="-129.9" y="835.9"/>
-      <point x="-138.0" y="831.6"/>
-      <point x="-138.0" y="818.5" type="curve" smooth="yes"/>
+      <point x="-138.5" y="662.4" type="line"/>
+      <point x="-71.4" y="662.4" type="line"/>
+      <point x="-71.4" y="828.0" type="line"/>
+      <point x="-138.5" y="828.0" type="line"/>
     </contour>
   </outline>
 </glyph>

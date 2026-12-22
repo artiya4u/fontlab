@@ -1,23 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="emdash" format="2">
-  <advance width="838"/>
+  <advance width="799"/>
   <unicode hex="2014"/>
   <outline>
     <contour>
-      <point x="63.9" y="317.0" type="line" smooth="yes"/>
-      <point x="48.9" y="317.0"/>
-      <point x="44.1" y="308.0"/>
-      <point x="44.1" y="280.0" type="curve" smooth="yes"/>
-      <point x="44.1" y="252.0"/>
-      <point x="48.9" y="243.0"/>
-      <point x="63.9" y="243.0" type="curve" smooth="yes"/>
-      <point x="774.3" y="243.0" type="line" smooth="yes"/>
-      <point x="789.4" y="243.0"/>
-      <point x="794.2" y="252.0"/>
-      <point x="794.2" y="280.0" type="curve" smooth="yes"/>
-      <point x="794.2" y="308.0"/>
-      <point x="789.4" y="317.0"/>
-      <point x="774.3" y="317.0" type="curve" smooth="yes"/>
+      <point x="44.1" y="318.5" type="line"/>
+      <point x="44.1" y="241.5" type="line"/>
+      <point x="754.5" y="241.5" type="line"/>
+      <point x="754.5" y="318.5" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -1,6 +1,6 @@
-# Aun Sans (อุ่น แซนส์) — Bilingual Latin & Modern Loopless Thai Font
+# Aun Sans (อุ่น แซนส์) — Formal Bilingual Latin & Modern Loopless Thai Font (`feat/formal-sans`)
 
-A warm, soft-rounded humanist typeface crafted for **romantic dating apps**, harmonizing **English / Western European & Nordic Latin** and **Modern Loopless Thai (*ไม่มีหัว*)** into a single cohesive voice (inspired by MiSans & Noto Sans Thai) across headings, bios, chat bubbles, and UI controls.
+A crisp, neutral, formal humanist sans-serif typeface (modeled after **Open Sans** and **MiSans**) harmonizing **English / Western European & Nordic Latin** and **Modern Loopless Thai (*ไม่มีหัว*)** into a clean, engineered UI voice across interfaces, dashboards, editorial copy, and mobile apps.
 
 **Live Font Tester:** https://artiya4u.github.io/fontlab/
 
@@ -10,14 +10,14 @@ A warm, soft-rounded humanist typeface crafted for **romantic dating apps**, har
 ## Bilingual Proof & Thai OpenType Shaping
 ![Aun Sans Dating UI Proof](specimen/proof_dating_ui.png)
 
-## Highlights (v0.500)
-- **Analytical Cubic Bezier Engine:** Direct analytical superellipses, 2-cubic pillowed terminals, parallel straight-line offsetting, and Hermite-Schneider cubic fitting — averaging **~54 TrueType points/glyph** (~63 KB TTF, ~48 KB OTF, ~22 KB WOFF2) with **319/319 Variable-Font-compatible UFO masters**.
-- **True Cross-Script Harmony (Standard UI Scale):** Compiled Latin cap height (`720u`, 72.0%) and x-height (`530u`, 53.0%) optically matched to standard UI fonts (MiSansTH / SF Pro / Inter — identical `12px H` / `10px ก` at 16px), paired with `585u` Thai body height (+10.4% over x-height) and ~95% Thai optical stem compensation (`82u` vs `86u` Regular; `114u` vs `124u` SemiBold).
-- **Romantic Soft Geometry:** `42%` pillowed soft terminals (warm without looking cartoonish), shared superellipse curves (`n = 2.25`), clean open loopless Thai counters, and unmistakable `I / l / 1` differentiation recommended from **13px and up** for Thai UI copy.
+## Highlights (v0.500 — Formal Sans Branch)
+- **Analytical Cubic Bezier Engine:** Direct analytical superellipses (`n = 2.38`), crisp flat / horizontal-cut / vertical-cut terminals, tight architectural corner fillets, parallel straight-line offsetting, and Hermite-Schneider cubic fitting — averaging **~41 TrueType points/glyph** (`I` = 4 points; ~51 KB TTF, ~41 KB OTF, ~20 KB WOFF2) with **319/319 Variable-Font-compatible UFO masters**.
+- **True Cross-Script Harmony (Standard UI Scale):** Compiled Latin cap height (`720u`, 72.0%) and x-height (`530u`, 53.0%) optically matched to standard UI fonts (MiSansTH / SF Pro / Inter — identical `12px H` / `10px ก` at 16px), paired with `585u` Thai body height (+10.4% over x-height) and ~95% Thai optical stem compensation (`83u` vs `86u` Regular; `115u` vs `124u` SemiBold).
+- **Formal Open Sans + MiSans Geometry:** Crisp flat terminals, horizontal-cut diagonal legs (`A V W X Y K k v w x y 4 7 พ ฟ`), straight architectural stems on `เ แ ไ`, tight squircle bottom corners on `บ ป ข ฃ`, taut straight-tailed `Q` and `y`, compact crisp `l / t / r`, geometric circular dots, and unmistakable `I / l / 1` differentiation recommended from **13px and up** for Thai UI copy.
 - **Zero-Clip Mobile Metrics:** `1000 UPM`, `typoAscender +1135`, `typoDescender -380`, `winAscent 1145`, `winDescent 415`, `USE_TYPO_METRICS` enabled — verified via `src/verify_qa.py` so top stacks (`ที่`, `พี่`, `ชื่อ`, `ซึ่ง`, `อี์`, `สี์`, `ฐี์`) and deep bottom stacks (`ฎุ`, `ฎู`, `ฏุ`, `ฏู`, `ฤุ`) stay inside the line box on iOS, Android, and web.
 - **Full Thai & Bilingual OpenType Shaping:** Verified `GDEF`, `GSUB` (`ccmp`, `liga`, `ss01`, `tnum` for both Latin and Thai numerals), `GPOS` (`mark`, `mkmk`, explicit + class-based `kern`), and `STAT` (`wght` 400 / 600) — including `ำ → ํ + า` decomposition, removable lower feet (`ญ/ฐ.less`), tall-tail avoidance (`ป ฝ ฟ ฬ` + `็/๎`), narrow `.narrow` above-vowels on `ร/ง/ว` (`ศรี`, `ศิริ`, `ฟรี`, `ปริญญา`, `ชรี`, `สริ`, `ศวิ`, `ฮวิ`, `รีวิว`), zero-width Thai line-breaking controls (`U+200B/200C/200D/2060`), and Level-2 stacked tone marks.
 - **Extended Coverage (319 Glyphs):** Complete Thai block (44 consonants, vowels, marks, Thai digits `๐–๙`, currency `฿`, punctuation), Basic Latin + Western European & Nordic Latin-1 (`ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖØÙÚÛÜ`, `àáâãäåæçèéêëìíîïñòóôõöøùúûü`, `ß`, `ı`), and UI symbols (`£ ¥ € ° · © ® ™ − ‑ ★ ♥ ❤ →`).
-- **OCR Readability Check:** Benchmarked with Tesseract 5 (`src/test_ocr.py`, 44px across 10 mixed dating-app & full-alphabet Thai sentences and 3 English sentences): **100.0%** English OCR (144/144) and **95.7%** Regular (468/489) / **95.9%** SemiBold (469/489) Thai OCR (for context, MiSansTH Medium scores 96.3%, 471/489, on the same 489-character sample).
+- **OCR Readability Check:** Benchmarked with Tesseract 5 (`src/test_ocr.py`, 44px across 10 mixed dating-app & full-alphabet Thai sentences and 3 English sentences): **100.0%** English OCR (144/144) and **94.7%** Regular (463/489) / **94.5%** SemiBold (462/489) Thai OCR (for context, MiSansTH Medium scores 96.3%, 471/489, on the same 489-character sample).
 
 ## Repository Structure
 - `dist/` — Compiled **Regular (400)** and **SemiBold (600)** fonts in `.ttf`, `.otf`, and `.woff2` (319 glyphs each)
