@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="nbhyphen" format="2">
-  <advance width="329"/>
+  <advance width="340"/>
   <unicode hex="2011"/>
   <outline>
     <contour>
-      <point x="49.2" y="318.5" type="line"/>
-      <point x="49.2" y="241.5" type="line"/>
-      <point x="279.6" y="241.5" type="line"/>
-      <point x="279.6" y="318.5" type="line"/>
+      <point x="54.7" y="318.5" type="line"/>
+      <point x="54.7" y="241.5" type="line"/>
+      <point x="285.1" y="241.5" type="line"/>
+      <point x="285.1" y="318.5" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -1,31 +1,31 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="M" format="2">
-  <advance width="801"/>
+  <advance width="816"/>
   <unicode hex="004D"/>
   <outline>
     <contour>
-      <point x="55.2" y="0.0" type="line"/>
-      <point x="179.2" y="0.0" type="line"/>
-      <point x="179.2" y="720.0" type="line"/>
-      <point x="55.2" y="720.0" type="line"/>
+      <point x="62.9" y="0.0" type="line"/>
+      <point x="186.9" y="0.0" type="line"/>
+      <point x="186.9" y="720.0" type="line"/>
+      <point x="62.9" y="720.0" type="line"/>
     </contour>
     <contour>
-      <point x="197.5" y="720.0" type="line"/>
-      <point x="76.6" y="720.0" type="line"/>
-      <point x="329.4" y="88.0" type="line"/>
-      <point x="450.3" y="88.0" type="line"/>
+      <point x="205.2" y="720.0" type="line"/>
+      <point x="84.3" y="720.0" type="line"/>
+      <point x="337.1" y="88.0" type="line"/>
+      <point x="458.0" y="88.0" type="line"/>
     </contour>
     <contour>
-      <point x="350.5" y="88.0" type="line"/>
-      <point x="471.5" y="88.0" type="line"/>
-      <point x="724.2" y="720.0" type="line"/>
-      <point x="603.4" y="720.0" type="line"/>
+      <point x="358.2" y="88.0" type="line"/>
+      <point x="479.1" y="88.0" type="line"/>
+      <point x="731.9" y="720.0" type="line"/>
+      <point x="611.0" y="720.0" type="line"/>
     </contour>
     <contour>
-      <point x="745.6" y="720.0" type="line"/>
-      <point x="621.6" y="720.0" type="line"/>
-      <point x="621.6" y="0.0" type="line"/>
-      <point x="745.6" y="0.0" type="line"/>
+      <point x="753.4" y="720.0" type="line"/>
+      <point x="629.3" y="720.0" type="line"/>
+      <point x="629.3" y="0.0" type="line"/>
+      <point x="753.4" y="0.0" type="line"/>
     </contour>
   </outline>
 </glyph>
