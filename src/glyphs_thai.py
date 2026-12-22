@@ -809,6 +809,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         right_inset: float = 36.0,
         host_right_inset: Optional[float] = None,
         left_scale_x: float = 0.76,
+        left_scale_y: float = 0.96,
+        left_shift_x: float = 0.0,
         narrow_scale_x: float = 0.66,
     ):
         x0, _, x1, _ = contours_bbox(c)
@@ -817,10 +819,10 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         anc = {"_top": (ax, 588.0), "top": (hx, top_y + sb_mkmk_lift)}
         reg(fit_mark(name, uni, c, anc, anchor_x_target=("_top", native_top_x)))
         if make_left:
-            c_left = scale_contours(c, left_scale_x, 0.96, ox=x1, oy=645.0)
+            c_left = scale_contours(c, left_scale_x, left_scale_y, ox=x1, oy=645.0)
             lx0, _, lx1, _ = contours_bbox(c_left)
-            lax = lx1 - right_inset * left_scale_x
-            lhx = (lx1 - host_right_inset * left_scale_x) if host_right_inset is not None else lax
+            lax = lx1 - right_inset * left_scale_x + left_shift_x
+            lhx = (lx1 - host_right_inset * left_scale_x + left_shift_x) if host_right_inset is not None else lax
             anc_l = {"_top": (lax, 588.0), "top": (lhx, top_y + sb_mkmk_lift)}
             reg(fit_mark(f"{name}.left", None, c_left, anc_l, anchor_x_target=("_top", native_top_x - 126.0)))
         if make_narrow:
@@ -883,7 +885,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((176, 680), (228, 720), (264, 774), (284, 834)),
         ]), "flat", "pillow", w_scale=0.64)
     )
-    reg_above("maiTaikhu-thai", 0x0E47, c_mtk, top_y=852.0, make_left=True, right_inset=66.0, left_scale_x=0.72)
+    reg_above("maiTaikhu-thai", 0x0E47, c_mtk, top_y=852.0, make_left=True, right_inset=66.0, left_scale_x=1.0, left_scale_y=1.0, left_shift_x=28.0)
 
     # ์ thanthakhat U+0E4C (elevated y=676..824 with right_inset=58 so ย+์ passes 100% on both Regular & SemiBold!)
     c_thk = stroke(cubic_chain([
