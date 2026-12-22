@@ -135,17 +135,17 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     def kho_khai_body(notched: bool = False, tail: bool = False) -> List[Contour]:
         if not tail:
             lx = 50.0
-            rx = 362.0
+            rx = 342.0 if notched else 322.0
             base_segs = [
-                ((lx, 305), (lx, 170), (lx, 60), (lx + 56, 0.46 * wh)),
-                ((lx + 56, 0.46 * wh), (lx + 128, 0.46 * wh), (rx - 80, 0.46 * wh), (rx - 34, 0.46 * wh)),
-                ((rx - 34, 0.46 * wh), (rx - 4, 0.46 * wh), (rx, 0.46 * wh + 32), (rx, 130)),
+                ((lx, 305), (lx, 170), (lx, 60), (lx + 54, 0.46 * wh)),
+                ((lx + 54, 0.46 * wh), (lx + 116, 0.46 * wh), (rx - 76, 0.46 * wh), (rx - 32, 0.46 * wh)),
+                ((rx - 32, 0.46 * wh), (rx - 4, 0.46 * wh), (rx, 0.46 * wh + 32), (rx, 130)),
                 ((rx, 130), (rx, 290), (rx, 435), (rx, B - cv)),
             ]
             if not notched:
                 segs = [
-                    ((42, B - 22), (96, B - 0.34 * wh), (150, B - 28), (144, 472)),
-                    ((144, 472), (138, 422), (lx, 384), (lx, 305)),
+                    ((42, B - 22), (92, B - 0.34 * wh), (144, B - 28), (138, 472)),
+                    ((138, 472), (132, 422), (lx, 384), (lx, 305)),
                 ] + base_segs
                 return stroke(cubic_chain(segs), "pillow", "pillow")
             else:

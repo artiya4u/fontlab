@@ -122,8 +122,8 @@ feature mark {
   lookup mark_top_base {
     pos base dottedCircle <anchor 280 595> mark @MC_top;
     pos base koKai-thai <anchor 454 588> mark @MC_top;
-    pos base khoKhai-thai <anchor 398 588> mark @MC_top;
-    pos base khoKhuat-thai <anchor 404 588> mark @MC_top;
+    pos base khoKhai-thai <anchor 358 588> mark @MC_top;
+    pos base khoKhuat-thai <anchor 384 588> mark @MC_top;
     pos base khoKhwai-thai <anchor 436 588> mark @MC_top;
     pos base khoKhon-thai <anchor 436 588> mark @MC_top;
     pos base khoRakhang-thai <anchor 481 588> mark @MC_top;
@@ -177,8 +177,8 @@ feature mark {
   lookup mark_bottom_base {
     pos base dottedCircle <anchor 280 -20> mark @MC_bottom;
     pos base koKai-thai <anchor 388 -20> mark @MC_bottom;
-    pos base khoKhai-thai <anchor 350 -20> mark @MC_bottom;
-    pos base khoKhuat-thai <anchor 355 -20> mark @MC_bottom;
+    pos base khoKhai-thai <anchor 320 -20> mark @MC_bottom;
+    pos base khoKhuat-thai <anchor 340 -20> mark @MC_bottom;
     pos base khoKhwai-thai <anchor 379 -20> mark @MC_bottom;
     pos base khoKhon-thai <anchor 379 -20> mark @MC_bottom;
     pos base khoRakhang-thai <anchor 410 -20> mark @MC_bottom;
