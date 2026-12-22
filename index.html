@@ -947,9 +947,10 @@
         </p>
         <div class="hero-meta">
           <span class="pill accent">Regular 400 &amp; SemiBold 600</span>
-          <span class="pill">232 Glyphs</span>
+          <span class="pill">305 Glyphs · v0.500</span>
           <span class="pill">Full Thai GSUB / GPOS</span>
-          <span class="pill">Zero-Clip +1020 / -320</span>
+          <span class="pill">Zero-Clip +1070 / -320</span>
+          <span class="pill">SIL OFL-1.1</span>
         </div>
         <div class="hero-links">
           <a class="btn primary" href="./dist/AunSans-Regular.ttf" download>Download Regular .ttf</a>
@@ -1150,8 +1151,8 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
             <span class="lab-card-title">3. Tall-Tail Avoidance</span>
             <span class="lab-tag">ป ฝ ฟ ฬ + .left</span>
           </div>
-          <div class="lab-sample" data-send="ปิ ปี ปึ ปือ ปั ปี้ ปิ๊ง ฝี ฝัน ฝึก ฟิ ฟี ฟื้น ฟั ฬิ ฬี">ปิ ปี ปึ ปือ ปั ปี้ ปิ๊ง ฝี ฝัน ฝึก ฟิ ฟี ฟื้น ฟั ฬิ ฬี</div>
-          <div class="lab-note">Substitutes left-shifted <code>.left</code> above-vowels to clear the rising right-hand stem on ป, ฝ, ฟ, and ฬ.</div>
+          <div class="lab-sample" data-send="ปิ ปี ปึ ปือ ปั ปี้ ปิ๊ง เป็ด ฝี ฝัน ฝึก ฟิ ฟี ฟื้น ฬิ ฬี ฬี้ กปิ๊ สปี">ปิ ปี ปึ ปือ ปั เป็ด ปิ๊ง ฝี ฝัน ฟื้น ฬิ ฬี ฬี้ กปิ๊</div>
+          <div class="lab-note">Substitutes condensed left-shifted <code>.left</code> above-marks (including <code>็</code> &amp; <code>๎</code>) to clear rising stems on ป, ฝ, ฟ, ฬ without left overhang.</div>
         </div>
 
         <div class="lab-card">
@@ -1228,11 +1229,11 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
 
         <div class="lab-card">
           <div class="lab-card-head">
-            <span class="lab-card-title">10. Thai Digits (๐–๙)</span>
-            <span class="lab-tag">U+0E50–0E59</span>
+            <span class="lab-card-title">10. Thai Digits &amp; v0.5 Craft QA</span>
+            <span class="lab-tag">๐–๙ · ใ · I l 1 · Latin-1</span>
           </div>
-          <div class="lab-sample" data-send="๐ ๑ ๒ ๓ ๔ ๕ ๖ ๗ ๘ ๙&#10;พ.ศ. ๒๕๖๙ • เวลา ๒๑:๔๕ น. • ราคา ๑,๒๓๔.๕๐ บาท">๐ ๑ ๒ ๓ ๔ ๕ ๖ ๗ ๘ ๙ · พ.ศ. ๒๕๖๙</div>
-          <div class="lab-note">Modern loopless Thai numerals matched to Aun Sans proportions and open SemiBold counters.</div>
+          <div class="lab-sample" data-send="๐ ๑ ๒ ๓ ๔ ๕ ๖ ๗ ๘ ๙ · พ.ศ. ๒๕๖๙&#10;ใ ใจ ใช่ ใน • โป้ ไป้ โฟ ไฟ • ฐิ ฐี สิ สี ศิ ศี ฬี ฬี้ • ฎุ ฏุ&#10;I l 1 Il • ฿1,250 • Café Niño Straße Zürich • £ ¥ ° © ® ™ ★ ♥ ❤">ใจ ใช่ ใน · โป้ ไป้ · I l 1 · ฿1,250 · Café Niño ★ ❤</div>
+          <div class="lab-note">Verifies open SemiBold <code>ใ</code>, zero collisions on <code>โป้/ไป้/ฬี/ฐี/สิ</code>, curved <code>l</code> vs <code>I</code>, lighter <code>฿</code> bars, Thai digits, and Western Latin-1 + UI symbols.</div>
         </div>
       </div>
     </section>
@@ -1242,9 +1243,9 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
       <div class="panel-head">
         <div>
           <h2>Glyph Map &amp; Metrics Inspector</h2>
-          <p>Browse all 195 printable Unicode characters in Aun Sans (232 total glyphs including shaping alternates). Click any glyph to inspect its vertical metrics and weight contrast.</p>
+          <p>Browse all 251 printable Unicode characters in Aun Sans (305 total glyphs including shaping alternates, tabular numerals, and zero-width Thai controls). Click any glyph to inspect its vertical metrics and weight contrast.</p>
         </div>
-        <span class="pill" id="glyphCountBadge">195 glyphs</span>
+        <span class="pill" id="glyphCountBadge">251 glyphs</span>
       </div>
 
       <div class="glyph-controls">
@@ -1255,6 +1256,7 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
           <button class="btn sm" data-cat="thai-num">Thai Digits &amp; Punct</button>
           <button class="btn sm" data-cat="latin-upper">A–Z</button>
           <button class="btn sm" data-cat="latin-lower">a–z</button>
+          <button class="btn sm" data-cat="latin-acc">Latin-1 Accents</button>
           <button class="btn sm" data-cat="latin-num">0–9 &amp; Symbols</button>
         </div>
         <input type="text" class="text-input" id="glyphSearch" placeholder="Filter char, U+0E01, or name…" style="margin-left:auto; min-width:210px;" />
@@ -1265,12 +1267,12 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
 
         <aside class="inspector" id="glyphInspector">
           <div class="loupe">
-            <div class="guide-line g-asc"><span>+1020 asc</span></div>
-            <div class="guide-line g-cap"><span>+720 cap</span></div>
+            <div class="guide-line g-asc"><span>+1070 asc</span></div>
+            <div class="guide-line g-cap"><span>+673 cap</span></div>
             <div class="guide-line g-thai"><span>+565 thai</span></div>
-            <div class="guide-line g-x"><span>+530 x</span></div>
+            <div class="guide-line g-x"><span>+496 x</span></div>
             <div class="guide-line g-base"><span>0 base</span></div>
-            <div class="guide-line g-desc"><span>-240 desc</span></div>
+            <div class="guide-line g-desc"><span>-225 desc</span></div>
             <div class="loupe-glyph" id="loupeChar">ก</div>
           </div>
 
@@ -1349,23 +1351,23 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
           <div class="spec-grid">
             <div class="spec-card">
               <small>Cross-Script Proportions</small>
-              <strong>Latin x 530u · Thai 565u</strong>
-              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);">Cap height 720u with 95% Thai optical stem compensation so mixed text shares equal visual weight.</p>
+              <strong>Latin x 496u · Thai 565u</strong>
+              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);">Compiled cap height 673u with ~95% Thai optical stem compensation (80u vs 84u Reg; 113u vs 120u SB).</p>
             </div>
             <div class="spec-card">
               <small>Zero-Clip Vertical Metrics</small>
-              <strong>+1020 / -320 (1000 UPM)</strong>
-              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);"><code>USE_TYPO_METRICS</code> enabled so 3-tier Thai stacks (กี้ พี่ น้ำ ปิ๊ง) never clip on iOS, Android, or web.</p>
+              <strong>+1070 / -320 (1000 UPM)</strong>
+              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);"><code>USE_TYPO_METRICS</code> + <code>winAscent 1095 / winDescent 430</code> so 3-tier top stacks (ที่ พี่ ชื่อ ซึ่ง อี์) and ฎุ/ฏุ never clip.</p>
             </div>
             <div class="spec-card">
               <small>Soft Rounded Geometry</small>
               <strong>42% Pillowed Terminals</strong>
-              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);">Shared superellipse curves (<code>n = 2.25</code>) and open loopless Thai counters built for 11–13px chat clarity.</p>
+              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);">Shared superellipse curves (<code>n = 2.25</code>), open loopless Thai counters, and unmistakable <code>I l 1</code> clarity.</p>
             </div>
             <div class="spec-card">
               <small>OpenType Feature Set</small>
               <strong>ccmp · mark · mkmk · kern</strong>
-              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);">Plus <code>liga</code> (fi, fl, ฤๅ), <code>tnum</code> tabular numerals, and <code>ss01</code> Romantic Display Alternates.</p>
+              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);">Plus <code>liga</code> (fi, fl, ฤๅ), Latin + Thai <code>tnum</code>, <code>ss01</code> Romantic Alternates, and <code>STAT</code> table.</p>
             </div>
           </div>
 
@@ -1458,6 +1460,21 @@ body {
 
     const THAI_DIGIT_NAMES = ["zero","one","two","three","four","five","six","seven","eight","nine"];
 
+    const LATIN_ACCENTED = [
+      [0x00C0,"Agrave"],[0x00C1,"Aacute"],[0x00C2,"Acircumflex"],[0x00C4,"Adieresis"],
+      [0x00C7,"Ccedilla"],[0x00C8,"Egrave"],[0x00C9,"Eacute"],[0x00CA,"Ecircumflex"],
+      [0x00CB,"Edieresis"],[0x00CC,"Igrave"],[0x00CD,"Iacute"],[0x00CE,"Icircumflex"],
+      [0x00CF,"Idieresis"],[0x00D1,"Ntilde"],[0x00D2,"Ograve"],[0x00D3,"Oacute"],
+      [0x00D4,"Ocircumflex"],[0x00D6,"Odieresis"],[0x00D9,"Ugrave"],[0x00DA,"Uacute"],
+      [0x00DB,"Ucircumflex"],[0x00DC,"Udieresis"],[0x00DF,"germandbls"],
+      [0x00E0,"agrave"],[0x00E1,"aacute"],[0x00E2,"acircumflex"],[0x00E4,"adieresis"],
+      [0x00E7,"ccedilla"],[0x00E8,"egrave"],[0x00E9,"eacute"],[0x00EA,"ecircumflex"],
+      [0x00EB,"edieresis"],[0x00EC,"igrave"],[0x00ED,"iacute"],[0x00EE,"icircumflex"],
+      [0x00EF,"idieresis"],[0x00F1,"ntilde"],[0x00F2,"ograve"],[0x00F3,"oacute"],
+      [0x00F4,"ocircumflex"],[0x00F6,"odieresis"],[0x00F9,"ugrave"],[0x00FA,"uacute"],
+      [0x00FB,"ucircumflex"],[0x00FC,"udieresis"],[0x0131,"dotlessi"]
+    ];
+
     const ASCII_PUNCT = [
       [0x0021,"exclam"],[0x0022,"quotedbl"],[0x0023,"numbersign"],[0x0024,"dollar"],
       [0x0025,"percent"],[0x0026,"ampersand"],[0x0027,"quotesingle"],[0x0028,"parenleft"],
@@ -1467,10 +1484,12 @@ body {
       [0x003F,"question"],[0x0040,"at"],[0x005B,"bracketleft"],[0x005C,"backslash"],
       [0x005D,"bracketright"],[0x005E,"asciicircum"],[0x005F,"underscore"],[0x0060,"grave"],
       [0x007B,"braceleft"],[0x007C,"bar"],[0x007D,"braceright"],[0x007E,"asciitilde"],
-      [0x00D7,"multiply"],[0x00E9,"eacute"],[0x2013,"endash"],[0x2014,"emdash"],
-      [0x2018,"quoteleft"],[0x2019,"quoteright"],[0x201C,"quotedblleft"],[0x201D,"quotedblright"],
-      [0x2022,"bullet"],[0x2026,"ellipsis"],[0x20AC,"Euro"],[0x2192,"arrowright"],
-      [0x25CC,"dottedCircle"],[0x2665,"heart_ui"]
+      [0x00A3,"sterling"],[0x00A5,"yen"],[0x00A9,"copyright"],[0x00AE,"registered"],
+      [0x00B0,"degree"],[0x00B7,"periodcentered"],[0x00D7,"multiply"],[0x2011,"nbhyphen"],
+      [0x2013,"endash"],[0x2014,"emdash"],[0x2018,"quoteleft"],[0x2019,"quoteright"],
+      [0x201C,"quotedblleft"],[0x201D,"quotedblright"],[0x2022,"bullet"],[0x2026,"ellipsis"],
+      [0x20AC,"Euro"],[0x2122,"trademark"],[0x2192,"arrowright"],[0x2212,"minus"],
+      [0x25CC,"dottedCircle"],[0x2605,"blackstar"],[0x2665,"heart_ui"],[0x2764,"heavyheart"]
     ];
 
     function buildGlyphCatalog() {
@@ -1507,6 +1526,10 @@ body {
       // Latin Lowercase
       for (let cp = 0x61; cp <= 0x7A; cp++) {
         list.push({ cp, char: String.fromCodePoint(cp), name: String.fromCodePoint(cp), cat: "latin-lower" });
+      }
+      // Latin-1 Accented & Extended
+      for (const [cp, name] of LATIN_ACCENTED) {
+        list.push({ cp, char: String.fromCodePoint(cp), name, cat: "latin-acc" });
       }
       // Latin Digits
       for (let d = 0; d < 10; d++) {

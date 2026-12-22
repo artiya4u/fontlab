@@ -16,7 +16,7 @@ from typing import List, Tuple
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = pathlib.Path("/home/robot/fontlab")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 THAI_SENTENCES = [
     "เจอคนที่ใช่ในจังหวะที่อุ่นใจ",

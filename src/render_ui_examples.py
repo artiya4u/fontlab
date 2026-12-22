@@ -17,7 +17,7 @@ from typing import List, Optional, Tuple
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = pathlib.Path("/home/robot/fontlab")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 SPEC = ROOT / "specimen"
 SPEC.mkdir(parents=True, exist_ok=True)

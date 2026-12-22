@@ -62,8 +62,8 @@ REGULAR = StyleParams(
     wght=400,
     l_stem=84.0,
     l_bar=72.0,
-    t_stem=82.0,
-    t_bar=70.0,
+    t_stem=80.0,
+    t_bar=69.0,
     t_loop_wall=48.0,
     t_loop_outer_d=122.0,
     terminal_radius=26.0,
@@ -76,8 +76,8 @@ SEMIBOLD = StyleParams(
     wght=600,
     l_stem=120.0,
     l_bar=98.0,
-    t_stem=114.0,
-    t_bar=94.0,
+    t_stem=113.0,
+    t_bar=93.0,
     t_loop_wall=64.0,
     t_loop_outer_d=134.0,
     terminal_radius=34.0,
@@ -120,15 +120,15 @@ def dedup_points(pts: np.ndarray, min_dist: float = 1.5, closed: bool = True) ->
 
 def remove_rail_self_intersections(pts: np.ndarray, closed: bool = False) -> np.ndarray:
     """
-    Remove small local pinch/bowtie loops created when offsetting a curve whose
+    Remove pinch/bowtie self-intersections created when offsetting a curve whose
     local radius of curvature is smaller than the stroke half-width.
+    Supports both open offset rails and full closed stroke loops.
     """
     arr = pts.copy()
     n = len(arr)
-    if n < 6:
+    if n < 5:
         return arr
 
-    # Detect local segment-segment crossings within a sliding window of 10 segments
     def seg_intersect(a, b, c, d):
         ab = b - a
         cd = d - c
@@ -138,37 +138,63 @@ def remove_rail_self_intersections(pts: np.ndarray, closed: bool = False) -> np.
         ac = c - a
         t = (ac[0] * cd[1] - ac[1] * cd[0]) / denom
         u = (ac[0] * ab[1] - ac[1] * ab[0]) / denom
-        if 0.0 < t < 1.0 and 0.0 < u < 1.0:
+        if 1e-4 < t < 1.0 - 1e-4 and 1e-4 < u < 1.0 - 1e-4:
             return a + t * ab
         return None
 
     changed = True
     passes = 0
-    while changed and passes < 4:
+    while changed and passes < 10:
         changed = False
         passes += 1
         n = len(arr)
-        if n < 6:
+        if n < 5:
             break
-        out = []
-        i = 0
-        while i < n - 1:
-            out.append(arr[i])
-            found = False
-            max_j = min(n - 1, i + 12)
-            for j in range(i + 2, max_j):
-                inter = seg_intersect(arr[i], arr[i + 1], arr[j], arr[j + 1])
-                if inter is not None:
-                    out.append(inter)
-                    i = j + 1
-                    found = True
-                    changed = True
+        if closed:
+            # For closed loops, remove the smaller pinched sub-loop on any self-crossing
+            found_any = False
+            for i in range(n):
+                a = arr[i]
+                b = arr[(i + 1) % n]
+                for j in range(i + 2, n):
+                    if i == 0 and j == n - 1:
+                        continue
+                    c = arr[j]
+                    d = arr[(j + 1) % n]
+                    inter = seg_intersect(a, b, c, d)
+                    if inter is not None:
+                        # Build both candidate closed loops and keep the larger-area main body
+                        loop1 = np.vstack([arr[:i + 1], [inter], arr[j + 1:]])
+                        loop2 = np.vstack([[inter], arr[i + 1:j + 1]])
+                        if abs(signed_area(loop1)) >= abs(signed_area(loop2)):
+                            arr = loop1
+                        else:
+                            arr = loop2
+                        changed = True
+                        found_any = True
+                        break
+                if found_any:
                     break
-            if not found:
-                i += 1
-        if i == n - 1:
-            out.append(arr[-1])
-        arr = np.asarray(out, dtype=float)
+        else:
+            out = []
+            i = 0
+            while i < n - 1:
+                out.append(arr[i])
+                found = False
+                max_j = min(n - 1, i + 14)
+                for j in range(i + 2, max_j):
+                    inter = seg_intersect(arr[i], arr[i + 1], arr[j], arr[j + 1])
+                    if inter is not None:
+                        out.append(inter)
+                        i = j + 1
+                        found = True
+                        changed = True
+                        break
+                if not found:
+                    i += 1
+            if i == n - 1:
+                out.append(arr[-1])
+            arr = np.asarray(out, dtype=float)
     return arr
 
 

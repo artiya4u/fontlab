@@ -2,7 +2,7 @@
 Aun Sans (อุ่น แซนส์) — OpenType Compiler & UFO / TTF / OTF / WOFF2 Builder
 
 Builds Regular (400) and SemiBold (600) masters from the parametric Latin +
-Modern Looped Thai glyph builders, writes UFO v3 sources, compiles full Thai
+Modern Loopless Thai glyph builders, writes UFO v3 sources, compiles full Thai
 OpenType shaping (GDEF, ccmp, liga, tnum, ss01, mark, mkmk, kern), and
 exports production-ready .ttf, .otf, and .woff2 font binaries.
 """
@@ -15,6 +15,7 @@ from typing import Dict, List, Tuple
 import ufoLib2
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
+from fontTools.otlLib.builder import buildStatTable
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -25,16 +26,23 @@ from engine import REGULAR, SEMIBOLD, GlyphData, StyleParams, draw_contours_to_p
 from glyphs_latin import build_latin_glyphs
 from glyphs_thai import build_thai_glyphs
 
-ROOT = pathlib.Path("/home/robot/fontlab")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC_UFO_DIR = ROOT / "sources"
 DIST_DIR = ROOT / "dist"
+VERSION_MAJOR = 0
+VERSION_MINOR = 5
+VERSION_STR = f"{VERSION_MAJOR}.{VERSION_MINOR}00"
+FONT_REV = float(VERSION_STR)
+COPYRIGHT_STR = "Copyright (c) 2026 Aun Sans Project"
+LICENSE_STR = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
+LICENSE_URL = "https://openfontlicense.org"
 
 
 # ---------------------------------------------------------------------------
 # OpenType Feature File (.fea) Generator
 # ---------------------------------------------------------------------------
 
-def generate_features_fea(glyphs: Dict[str, GlyphData]) -> str:
+def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REGULAR) -> str:
     """Build complete Adobe Feature File (.fea) with GDEF, GSUB, and GPOS."""
     lines: List[str] = [
         "languagesystem DFLT dflt;",
@@ -49,6 +57,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData]) -> str:
         "maiHanAkat-thai", "nikhahit-thai", "maiTaikhu-thai", "yamakkan-thai",
         "saraI-thai.left", "saraIi-thai.left", "saraUe-thai.left",
         "saraUee-thai.left", "maiHanAkat-thai.left", "nikhahit-thai.left",
+        "maiTaikhu-thai.left", "yamakkan-thai.left",
     ]
     tone_marks = [
         "maiEk-thai", "maiTho-thai", "maiTri-thai", "maiChattawa-thai", "thanthakhat-thai",
@@ -61,9 +70,10 @@ def generate_features_fea(glyphs: Dict[str, GlyphData]) -> str:
     ]
     all_marks = [m for m in (above_marks + tone_marks + below_marks) if m in glyphs]
     ligatures = [g for g in ("f_i", "f_l", "lakkhangyao-thai.lig") if g in glyphs]
+    non_base = {".notdef", ".null", "CR", "uni200B", "uni200C", "uni200D", "uni2060", "uni00AD"}
     bases = [
         name for name in glyphs
-        if name not in all_marks and name not in ligatures and name not in (".notdef", ".null", "CR")
+        if name not in all_marks and name not in ligatures and name not in non_base
     ]
 
     tall_tail = [g for g in ("poPla-thai", "foFa-thai", "foFan-thai", "loChula-thai") if g in glyphs]
@@ -73,6 +83,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData]) -> str:
     lines.append(f"@GDEF_Mark = [{' '.join(all_marks)}];")
     lines.append(f"@thai_tall_tail = [{' '.join(tall_tail)}];")
     lines.append(f"@thai_above_vowels = [{' '.join([m for m in above_marks if m in glyphs])}];")
+    lines.append("@thai_below_triggers = [saraU-thai saraUu-thai phinthu-thai];")
     lines.append("")
 
     # Explicit GDEF table (critical for HarfBuzz / CoreText Thai shaping)
@@ -106,24 +117,28 @@ def generate_features_fea(glyphs: Dict[str, GlyphData]) -> str:
         "    sub saraAm-thai by nikhahit-thai saraAa-thai;",
         "  } thai_decompose_am;",
         "",
-        "  # 2. Remove detached bottom foot on ญ and ฐ before below-vowels (ุ ู ฺ)",
+        "  # 2. Remove detached bottom foot on ญ and ฐ before below-vowels (resilient to Tone+BelowVowel order)",
         "  lookup thai_removable_foot {",
-        "    sub [yoYing-thai thoThan-thai]' [saraU-thai saraUu-thai phinthu-thai] by [yoYing-thai.less thoThan-thai.less];",
+        "    lookupflag UseMarkFilteringSet @thai_below_triggers;",
+        "    sub [yoYing-thai thoThan-thai]' @thai_below_triggers by [yoYing-thai.less thoThan-thai.less];",
         "  } thai_removable_foot;",
         "",
-        "  # 3. Shift above-vowels left over tall-tail consonants (ป ฝ ฟ ฬ)",
+        "  # 3. Shift above-vowels (including ็ and ๎) left over tall-tail consonants (ป ฝ ฟ ฬ)",
         "  lookup thai_tall_tail_above {",
-        "    sub @thai_tall_tail [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai]' by [saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left];",
+        "    lookupflag 0;",
+        "    sub @thai_tall_tail [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai maiTaikhu-thai yamakkan-thai]' by [saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left maiTaikhu-thai.left yamakkan-thai.left];",
         "  } thai_tall_tail_above;",
         "",
         "  # 4. Compact .high tone marks when stacked above an above-vowel",
         "  lookup thai_stacked_tones {",
+        "    lookupflag 0;",
         "    sub @thai_above_vowels [maiEk-thai maiTho-thai maiTri-thai maiChattawa-thai thanthakhat-thai]' by [maiEk-thai.high maiTho-thai.high maiTri-thai.high maiChattawa-thai.high thanthakhat-thai.high];",
         "  } thai_stacked_tones;",
         "",
-        "  # 5. Lowered .low below-vowels under descending ฎ and ฏ",
+        "  # 5. Compact .low below-vowels under descending ฎ, ฏ, ฤ, ฦ (resilient to Tone+BelowVowel order)",
         "  lookup thai_low_below {",
-        "    sub [doChada-thai toPatak-thai] [saraU-thai saraUu-thai]' by [saraU-thai.low saraUu-thai.low];",
+        "    lookupflag UseMarkFilteringSet @thai_below_triggers;",
+        "    sub [doChada-thai toPatak-thai ru-thai lu-thai] [saraU-thai saraUu-thai]' by [saraU-thai.low saraUu-thai.low];",
         "  } thai_low_below;",
         "} ccmp;",
         "",
@@ -132,6 +147,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData]) -> str:
     # GSUB: liga, tnum, ss01
     lines += [
         "feature liga {",
+        "  lookupflag 0;",
         "  sub f i by f_i;",
         "  sub f l by f_l;",
         "  sub [ru-thai lu-thai] lakkhangyao-thai' by lakkhangyao-thai.lig;",
@@ -139,6 +155,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData]) -> str:
         "",
         "feature tnum {",
         "  sub [zero one two three four five six seven eight nine] by [zero.tnum one.tnum two.tnum three.tnum four.tnum five.tnum six.tnum seven.tnum eight.tnum nine.tnum];",
+        "  sub [zero-thai one-thai two-thai three-thai four-thai five-thai six-thai seven-thai eight-thai nine-thai] by [zero-thai.tnum one-thai.tnum two-thai.tnum three-thai.tnum four-thai.tnum five-thai.tnum six-thai.tnum seven-thai.tnum eight-thai.tnum nine-thai.tnum];",
         "} tnum;",
         "",
         "feature ss01 {",
@@ -184,42 +201,93 @@ def generate_features_fea(glyphs: Dict[str, GlyphData]) -> str:
     lines.append("} mkmk;")
     lines.append("")
 
-    # GPOS: kern (Optical Latin + Thai kerning pairs)
+    # GPOS: kern (Class-Based Optical Latin + Thai Kerning, weight-calibrated)
+    # Slightly soften negative kerns on SemiBold (0.85x) so thick strokes keep clean air,
+    # while keeping positive tail-protection kerns full strength (1.15x on SemiBold)!
+    is_sb = style.wght >= 600
+
+    def k_val(v: int) -> int:
+        if v < 0:
+            return int(round(v * (0.85 if is_sb else 1.0)))
+        return int(round(v * (1.20 if is_sb else 1.0)))
+
+    def cls_def(cname: str, members: List[str]) -> str:
+        present = [m for m in members if m in glyphs]
+        return f"{cname} = [{' '.join(present)}];" if present else ""
+
+    kern_classes = [
+        ("@K_A", ["A", "Agrave", "Aacute", "Acircumflex", "Adieresis"]),
+        ("@K_O", ["O", "Ograve", "Oacute", "Ocircumflex", "Odieresis", "Q", "C", "Ccedilla", "G", "D"]),
+        ("@K_U", ["U", "Ugrave", "Uacute", "Ucircumflex", "Udieresis"]),
+        ("@K_a", ["a", "a.ss01", "agrave", "aacute", "acircumflex", "adieresis"]),
+        ("@K_e", ["e", "eacute", "egrave", "ecircumflex", "edieresis", "o", "ograve", "oacute", "ocircumflex", "odieresis", "c", "ccedilla", "d", "q"]),
+        ("@K_u", ["u", "ugrave", "uacute", "ucircumflex", "udieresis"]),
+        ("@K_punct", ["period", "comma", "ellipsis"]),
+        ("@K_rquote", ["quoteright", "quotedblright"]),
+        ("@K_rclose", ["parenright", "bracketright", "braceright"]),
+        ("@K_thai_tail", ["soSala-thai", "soSua-thai", "soSua-thai.ss01", "hoNokhuk-thai", "loChula-thai"]),
+        ("@K_thai_lead_high", ["saraO-thai", "saraAiMaimalai-thai"]),
+        ("@K_thai_tall_or_beak", ["poPla-thai", "foFa-thai", "foFan-thai", "phoPhan-thai", "loChula-thai"]),
+    ]
+
+    class_names_active = set()
+    for cname, members in kern_classes:
+        line = cls_def(cname, members)
+        if line:
+            lines.append(line)
+            class_names_active.add(cname)
+    lines.append("")
+
     kern_pairs: List[Tuple[str, str, int]] = [
-        # Latin uppercase-uppercase & uppercase-lowercase
-        ("A", "V", -38), ("V", "A", -38), ("A", "W", -26), ("W", "A", -26),
-        ("A", "Y", -38), ("Y", "A", -38), ("A", "T", -30), ("T", "A", -30),
-        ("A", "c", -12), ("A", "t", -14), ("A", "v", -16), ("A", "w", -14), ("A", "y", -16),
+        # Latin uppercase-uppercase & uppercase-lowercase (class-based!)
+        ("@K_A", "V", -38), ("V", "@K_A", -38), ("@K_A", "W", -26), ("W", "@K_A", -26),
+        ("@K_A", "Y", -38), ("Y", "@K_A", -38), ("@K_A", "T", -30), ("T", "@K_A", -30),
+        ("@K_A", "@K_O", -14), ("@K_O", "@K_A", -14), ("@K_O", "V", -16), ("@K_O", "Y", -18),
+        ("@K_O", "T", -14), ("@K_O", "W", -12),
+        ("@K_A", "@K_e", -12), ("@K_A", "t", -14), ("@K_A", "v", -16), ("@K_A", "w", -14), ("@K_A", "y", -16),
         ("L", "T", -34), ("L", "V", -34), ("L", "Y", -40), ("L", "W", -24),
-        ("L", "o", -20), ("L", "a", -12), ("L", "e", -16), ("L", "u", -14), ("L", "y", -22),
-        ("T", "o", -34), ("T", "a", -32), ("T", "e", -34), ("T", "r", -24), ("T", "y", -18),
-        ("V", "a", -26), ("V", "e", -26), ("V", "o", -28),
-        ("W", "a", -20), ("W", "e", -20), ("W", "o", -22),
-        ("Y", "a", -32), ("Y", "e", -32), ("Y", "o", -34),
-        ("P", "a", -22), ("P", "o", -18), ("P", "e", -18), ("P", "period", -55), ("P", "comma", -55),
-        ("F", "a", -24), ("F", "o", -22), ("F", "e", -20), ("F", "period", -52), ("F", "comma", -52),
-        ("T", "period", -48), ("V", "period", -48), ("W", "period", -38), ("Y", "period", -52),
-        ("r", "a", -14), ("r", "o", -12), ("r", "e", -12), ("r", "t", -8), ("r", "y", -12),
-        ("r", "period", -35), ("r", "comma", -35),
-        ("t", "o", -10), ("t", "a", -8), ("t", "e", -10),
-        ("f", "o", -12), ("f", "a", -10), ("f", "e", -12),
-        ("y", "o", -16), ("y", "a", -16), ("y", "e", -16),
-        ("v", "o", -14), ("v", "a", -16), ("v", "e", -14),
-        ("w", "o", -12), ("w", "a", -16), ("w", "e", -12),
-        ("a", "y", -14), ("o", "y", -12), ("a", "w", -12), ("a", "v", -12),
-        ("f", "quotedblright", 24), ("f", "quoteright", 20), ("f", "question", 18),
-        # Thai optical kerning
+        ("L", "@K_e", -18), ("L", "@K_a", -12), ("L", "@K_u", -14), ("L", "y", -22), ("L", "@K_rquote", -28),
+        ("T", "@K_e", -34), ("T", "@K_a", -32), ("T", "@K_u", -24), ("T", "r", -24), ("T", "s", -22), ("T", "w", -20), ("T", "y", -18), ("T", "@K_punct", -48), ("T", "hyphen", -24),
+        ("V", "@K_a", -26), ("V", "@K_e", -28), ("V", "@K_u", -18), ("V", "y", -14), ("V", "@K_punct", -48),
+        ("W", "@K_a", -20), ("W", "@K_e", -22), ("W", "@K_u", -14), ("W", "y", -12), ("W", "@K_punct", -38),
+        ("Y", "@K_a", -32), ("Y", "@K_e", -34), ("Y", "@K_u", -24), ("Y", "p", -24), ("Y", "@K_punct", -52),
+        ("P", "@K_A", -32), ("P", "@K_a", -22), ("P", "@K_e", -18), ("P", "@K_punct", -55),
+        ("F", "@K_A", -34), ("F", "@K_a", -24), ("F", "@K_e", -22), ("F", "@K_u", -14), ("F", "r", -16), ("F", "@K_punct", -52),
+        ("K", "@K_e", -18), ("K", "@K_u", -14), ("K", "y", -16), ("K", "v", -14),
+        # Latin lowercase & punctuation
+        ("r", "@K_a", -14), ("r", "@K_e", -12), ("r", "t", -8), ("r", "y", -12), ("r", "v", -10), ("r", "@K_punct", -35),
+        ("t", "@K_e", -10), ("t", "@K_a", -8),
+        ("f", "@K_e", -12), ("f", "@K_a", -10), ("f", "@K_rquote", 24), ("f", "question", 18), ("f", "@K_rclose", 22),
+        ("y", "@K_e", -16), ("y", "@K_a", -16), ("y", "@K_punct", -32),
+        ("v", "@K_e", -14), ("v", "@K_a", -16), ("v", "@K_punct", -32),
+        ("w", "@K_e", -12), ("w", "@K_a", -16), ("w", "@K_punct", -26),
+        ("@K_a", "y", -14), ("@K_e", "y", -12), ("@K_a", "w", -12), ("@K_a", "v", -12),
+        ("seven", "four", -22), ("seven", "@K_punct", -38),
+        # Thai optical kerning (consonants + saraAa, including ถา, ภา, ร.ss01+า)
         ("koKai-thai", "saraAa-thai", -16),
+        ("thoThung-thai", "saraAa-thai", -16),
+        ("phoSamphao-thai", "saraAa-thai", -14),
         ("roRua-thai", "saraAa-thai", -20),
+        ("roRua-thai.ss01", "saraAa-thai", -20),
         ("woWaen-thai", "saraAa-thai", -18),
         ("choChan-thai", "saraAa-thai", -16),
+        # Thai protective positive kerns: overhanging right tails before closing brackets & saraAa
+        ("@K_thai_tail", "@K_rclose", 42),
+        ("@K_thai_tail", "saraAa-thai", 22),
+        ("choChang-thai", "saraAa-thai", 14),
+        # Thai protective positive kerns: โ/ไ before tall-tail/outward-beak consonants (prevents โป้ / ไป้ / โฟ / ไฟ touching!)
+        ("@K_thai_lead_high", "@K_thai_tall_or_beak", 28),
+        ("saraO-thai", "koKai-thai", -10),
+        ("saraAiMaimalai-thai", "koKai-thai", -10),
     ]
     lines.append("feature kern {")
     lines.append("  lookup kern_pairs {")
     lines.append("    lookupflag IgnoreMarks;")
     for a, b, val in kern_pairs:
-        if a in glyphs and b in glyphs:
-            lines.append(f"    pos {a} {b} {val};")
+        a_ok = (a in class_names_active) if a.startswith("@") else (a in glyphs)
+        b_ok = (b in class_names_active) if b.startswith("@") else (b in glyphs)
+        if a_ok and b_ok:
+            lines.append(f"    pos {a} {b} {k_val(val)};")
     lines.append("  } kern_pairs;")
     lines.append("} kern;")
     lines.append("")
@@ -237,22 +305,22 @@ def write_ufo(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str) -
     ufo.info.familyName = "Aun Sans"
     ufo.info.styleName = style.name
     ufo.info.unitsPerEm = 1000
-    ufo.info.ascender = 1020
+    ufo.info.ascender = 1070
     ufo.info.descender = -320
     ufo.info.capHeight = int(round(style.cap_h * 0.935))
     ufo.info.xHeight = int(round(style.x_h * 0.935))
     ufo.info.openTypeOS2WeightClass = style.wght
-    ufo.info.openTypeOS2TypoAscender = 1020
+    ufo.info.openTypeOS2TypoAscender = 1070
     ufo.info.openTypeOS2TypoDescender = -320
     ufo.info.openTypeOS2TypoLineGap = 0
-    ufo.info.openTypeOS2WinAscent = 1060
-    ufo.info.openTypeOS2WinDescent = 340
-    ufo.info.openTypeHheaAscender = 1020
+    ufo.info.openTypeOS2WinAscent = 1095
+    ufo.info.openTypeOS2WinDescent = 430
+    ufo.info.openTypeHheaAscender = 1070
     ufo.info.openTypeHheaDescender = -320
     ufo.info.openTypeHheaLineGap = 0
-    ufo.info.versionMajor = 0
-    ufo.info.versionMinor = 2
-    ufo.info.copyright = "Copyright (c) 2026 Aun Sans Project"
+    ufo.info.versionMajor = VERSION_MAJOR
+    ufo.info.versionMinor = VERSION_MINOR
+    ufo.info.copyright = COPYRIGHT_STR
     ufo.features.text = fea_text
 
     for name, gd in glyphs.items():
@@ -295,7 +363,11 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
                 if gd.contours:
                     cu2qu = Cu2QuPen(tt_pen, max_err=1.0, reverse_direction=True)
                     draw_contours_to_pen(gd.contours, cu2qu)
-                glyf_dict[name] = tt_pen.glyph()
+                g = tt_pen.glyph()
+                # Mark multi-contour overlapping strokes with OVERLAP_SIMPLE (0x40) per OpenType spec
+                if g.numberOfContours > 1 and getattr(g, "flags", None):
+                    g.flags[0] |= 0x40
+                glyf_dict[name] = g
             fb.setupGlyf(glyf_dict)
             metrics = {}
             for name in glyph_order:
@@ -327,53 +399,97 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
                     "FullName": f"Aun Sans {style.name}",
                     "FamilyName": "Aun Sans",
                     "Weight": style.name,
+                    "Notice": COPYRIGHT_STR,
+                    "UnderlinePosition": -100,
+                    "UnderlineThickness": 50 if style.wght == 400 else 65,
                 },
                 charStringsDict=charstrings,
-                privateDict={"defaultWidthX": 560, "nominalWidthX": 0},
+                privateDict={
+                    "defaultWidthX": 560,
+                    "nominalWidthX": 0,
+                    "BlueValues": [-14, 0, 496, 512, 565, 578, 673, 687, 711, 725],
+                    "StdHW": [int(round(style.l_bar * 0.96))],
+                    "StdVW": [int(round(style.l_stem * 0.95))],
+                },
             )
             fb.setupHorizontalMetrics(metrics)
             fb.setupMaxp()
 
-        # Zero-clip mobile vertical metrics
-        fb.setupHorizontalHeader(ascent=1020, descent=-320, lineGap=0)
+        # Zero-clip mobile vertical metrics (1070 ascender covers all 3-tier Thai stacks like ที่/พี่/ชื่อ/ซึ่ง!)
+        fb.setupHorizontalHeader(ascent=1070, descent=-320, lineGap=0)
 
-        # Naming table
+        # OpenType RIBBI-compliant Naming table:
+        # Regular uses ID1="Aun Sans", ID2="Regular"; non-RIBBI SemiBold uses
+        # ID1="Aun Sans SemiBold", ID2="Regular" while keeping ID16="Aun Sans", ID17="SemiBold".
         is_regular = style.wght == 400
-        subfamily = style.name if is_regular else "Bold"
-        # Use Typographic Family / Subfamily (IDs 16 & 17) for clean SemiBold recognition
         name_strings = {
-            "familyName": "Aun Sans",
-            "styleName": style.name,
-            "uniqueFontIdentifier": f"0.200;AUNS;AunSans-{style.name}",
+            "copyright": COPYRIGHT_STR,
+            "familyName": "Aun Sans" if is_regular else f"Aun Sans {style.name}",
+            "styleName": "Regular",
+            "uniqueFontIdentifier": f"{VERSION_STR};AUNS;AunSans-{style.name}",
             "fullName": f"Aun Sans {style.name}",
-            "version": "Version 0.200",
+            "version": f"Version {VERSION_STR}",
             "psName": f"AunSans-{style.name}",
             "typographicFamily": "Aun Sans",
             "typographicSubfamily": style.name,
-            "description": "Warm Soft-Rounded Latin & Modern Looped Thai UI font for dating apps",
+            "description": "Warm Soft-Rounded Latin & Modern Loopless Thai UI font for dating apps",
+            "licenseDescription": LICENSE_STR,
+            "licenseInfoURL": LICENSE_URL,
         }
         fb.setupNameTable(name_strings)
 
-        # OS/2 table with USE_TYPO_METRICS (bit 7) + REGULAR (bit 6 for non-Bold weights)
+        # OS/2 table with USE_TYPO_METRICS (bit 7) + REGULAR (bit 6, valid since ID2="Regular" & macStyle=0)
         fs_sel = (1 << 7) | (1 << 6)
+        panose = {
+            "bFamilyType": 2,
+            "bSerifStyle": 11,
+            "bWeight": 5 if is_regular else 7,
+            "bProportion": 3,
+            "bContrast": 2,
+            "bStrokeVariation": 2,
+            "bArmStyle": 3,
+            "bLetterForm": 2,
+            "bMidline": 2,
+            "bXHeight": 4,
+        }
+        ul_ur1 = (1 << 0) | (1 << 1) | (1 << 24) | (1 << 31)   # Basic Latin, Latin-1, Thai, General Punctuation
+        ul_ur2 = (1 << 1) | (1 << 5) | (1 << 16) | (1 << 23)   # Currency (33), Arrows (37), Geometric (48), Misc Symbols (55)
         fb.setupOS2(
             version=4,
-            sTypoAscender=1020,
+            achVendID="AUNS",
+            panose=panose,
+            sTypoAscender=1070,
             sTypoDescender=-320,
             sTypoLineGap=0,
-            usWinAscent=1060,
-            usWinDescent=340,
+            usWinAscent=1095,
+            usWinDescent=430,
             sxHeight=int(round(style.x_h * 0.935)),
             sCapHeight=int(round(style.cap_h * 0.935)),
             usWeightClass=style.wght,
             fsSelection=fs_sel,
             fsType=0,
-            ulUnicodeRange1=(1 << 0) | (1 << 24),  # Bit 0: Basic Latin, Bit 24: Thai
+            ulUnicodeRange1=ul_ur1,
+            ulUnicodeRange2=ul_ur2,
             ulCodePageRange1=(1 << 0) | (1 << 16),  # Bit 0: Latin 1, Bit 16: Thai (CP874)
         )
-        fb.setupPost()
+        fb.setupPost(underlinePosition=-100, underlineThickness=50 if is_regular else 65)
 
         font = fb.font
+        font["head"].fontRevision = FONT_REV
+        font["head"].macStyle = 0
+
+        # Minimal STAT table (wght axis: 400 Regular elidable, 600 SemiBold)
+        buildStatTable(
+            font,
+            axes=[{
+                "tag": "wght",
+                "name": "Weight",
+                "ordering": 0,
+                "values": [
+                    {"value": style.wght, "name": style.name, "flags": 0x2 if is_regular else 0x0},
+                ],
+            }],
+        )
         # Standard Google Fonts / MiSans non-hinting prep + gasp tables for TTF/WOFF2:
         # enables symmetric grayscale AA and prevents FreeType auto-hinter from
         # independently shifting base consonant stems vs zero-width Thai marks (±1px drift).
@@ -413,7 +529,7 @@ def build_all() -> None:
         latin = build_latin_glyphs(style)
         thai = build_thai_glyphs(style)
         glyphs = {**latin, **thai}
-        fea_text = generate_features_fea(glyphs)
+        fea_text = generate_features_fea(glyphs, style)
         ufo_path = write_ufo(style, glyphs, fea_text)
         bins = compile_font_binaries(style, glyphs, fea_text)
         print(f"Built {style.name} ({len(glyphs)} glyphs):")

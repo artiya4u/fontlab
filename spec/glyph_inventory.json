@@ -1,12 +1,14 @@
 {
   "meta": {
     "family": "Aun Sans",
-    "version": "0.1.0-blueprint",
-    "targetMvpGlyphCount": 230,
-    "encoding": "Unicode BMP (Basic Latin + Thai + Essential UI Punctuation)"
+    "version": "0.500",
+    "totalGlyphCount": 305,
+    "encodedUnicodeCount": 259,
+    "printableUnicodeCount": 251,
+    "encoding": "Unicode BMP (Basic Latin + Western Latin-1 + Complete Thai + UI Symbols + Zero-Width Controls)"
   },
   "controlGlyphs": {
-    "description": "Design these 20 key glyphs first to lock cross-script harmony before scaling to the full set.",
+    "description": "20 anchor glyphs locking cross-script harmony between humanist Latin and Modern Loopless Thai.",
     "latin": ["H", "O", "n", "o", "a", "e", "g", "s", "r", "i"],
     "thai": ["บ", "อ", "ก", "ข", "ค", "น", "ม", "ป", "ส", "ร"]
   },
@@ -15,41 +17,44 @@
       "uppercase": {
         "range": "U+0041-U+005A",
         "count": 26,
-        "glyphs": ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"],
-        "proportions": {
-          "referenceWidthH": 680,
-          "referenceWidthO": 720,
-          "referenceWidthM": 820,
-          "referenceWidthI": 260
-        }
+        "glyphs": ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"]
       },
       "lowercase": {
         "range": "U+0061-U+007A",
         "count": 26,
         "glyphs": ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"],
-        "proportions": {
-          "referenceWidthN": 560,
-          "referenceWidthO": 580,
-          "referenceWidthM": 840,
-          "referenceWidthI": 240
-        },
         "designNotes": {
-          "a": "Double-story humanist 'a' with soft curved upper terminal and warm open bowl",
-          "g": "Single-story warm rounded 'g' with gentle curved descender hook for UI clarity",
-          "e": "Slightly open aperture (~40 deg cut) with soft rounded tip",
-          "t": "Soft curved bottom hook and slightly asymmetric rounded crossbar"
+          "a": "Double-story humanist 'a' with soft curved upper terminal (single-story available via ss01)",
+          "g": "Single-story warm rounded 'g' with gentle curved descender hook",
+          "l": "Curved bottom-right humanist foot matching 't' for unambiguous I / l / 1 distinction",
+          "e": "Open aperture with clean connected crossbar"
         }
+      },
+      "latin1AccentedAndExtended": {
+        "count": 43,
+        "glyphs": [
+          "À","Á","Â","Ä","Ç","È","É","Ê","Ë","Ì","Í","Î","Ï","Ñ","Ò","Ó","Ô","Ö","Ù","Ú","Û","Ü",
+          "ß","à","á","â","ä","ç","è","é","ê","ë","ì","í","î","ï","ñ","ò","ó","ô","ö","ù","ú","û","ü","ı"
+        ],
+        "notes": "46 glyphs covering French, German, Spanish, Italian, and Portuguese accents plus dotlessi (U+0131) and ß (U+00DF)."
       },
       "digits": {
         "range": "U+0030-U+0039",
         "count": 10,
         "glyphs": ["0","1","2","3","4","5","6","7","8","9"],
-        "notes": "Proportional lining figures (height 700u, slightly softer than 720u caps) + tabular option (tnum) for age, distance, and chat timestamps."
+        "notes": "Proportional lining figures + tabular alternates (zero.tnum-nine.tnum, 550u fixed width) via tnum."
       },
-      "punctuationAndSymbols": {
-        "count": 44,
-        "ascii": ["space","!","\"","#","$","%","&","'","(",")","*","+",",","-",".","/",":",";","<","=",">","?","@","[","\\","]","^","_","`","{","|","}","~"],
+      "punctuationAndUiSymbols": {
+        "asciiCount": 33,
         "extendedUi": [
+          {"name": "sterling", "unicode": "U+00A3", "char": "£"},
+          {"name": "yen", "unicode": "U+00A5", "char": "¥"},
+          {"name": "copyright", "unicode": "U+00A9", "char": "©"},
+          {"name": "registered", "unicode": "U+00AE", "char": "®"},
+          {"name": "degree", "unicode": "U+00B0", "char": "°"},
+          {"name": "periodcentered", "unicode": "U+00B7", "char": "·"},
+          {"name": "multiply", "unicode": "U+00D7", "char": "×"},
+          {"name": "nbhyphen", "unicode": "U+2011", "char": "‑"},
           {"name": "endash", "unicode": "U+2013", "char": "–"},
           {"name": "emdash", "unicode": "U+2014", "char": "—"},
           {"name": "quoteleft", "unicode": "U+2018", "char": "‘"},
@@ -59,39 +64,22 @@
           {"name": "bullet", "unicode": "U+2022", "char": "•"},
           {"name": "ellipsis", "unicode": "U+2026", "char": "…"},
           {"name": "Euro", "unicode": "U+20AC", "char": "€"},
-          {"name": "multiply", "unicode": "U+00D7", "char": "×"},
-          {"name": "heart_ui", "unicode": "U+2665", "char": "♥"}
+          {"name": "trademark", "unicode": "U+2122", "char": "™"},
+          {"name": "arrowright", "unicode": "U+2192", "char": "→"},
+          {"name": "minus", "unicode": "U+2212", "char": "−"},
+          {"name": "dottedCircle", "unicode": "U+25CC", "char": "◌"},
+          {"name": "blackstar", "unicode": "U+2605", "char": "★"},
+          {"name": "heart_ui", "unicode": "U+2665", "char": "♥"},
+          {"name": "heavyheart", "unicode": "U+2764", "char": "❤"}
         ]
       }
     },
     "thai": {
+      "style": "Modern Loopless Thai (ไม่มีหัว)",
       "consonants": {
         "range": "U+0E01-U+0E2E",
         "count": 44,
-        "structuralGroups": {
-          "noLoopPointedBeak": {
-            "glyphs": ["ก", "ธ"],
-            "notes": "Softened beak notch (ไม่แหลมคมเกินไป) matching rounded terminal DNA."
-          },
-          "outerLeftLoop": {
-            "glyphs": ["ข", "ฃ", "ฆ", "ช", "ซ", "บ", "ป", "ผ", "ฝ", "พ", "ฟ", "ย", "ร", "ห", "อ", "ฮ"],
-            "notes": "Signature teardrop petal-loop facing outward/left; stem width 80u."
-          },
-          "innerRightLoop": {
-            "glyphs": ["ค", "ฅ", "ด", "ต", "ถ", "ท", "น", "ม", "ว", "ศ", "ส", "ล", "ฬ"],
-            "notes": "Balanced inner counter loop with 66u minimum open eye at Regular."
-          },
-          "topOrBottomLoop": {
-            "glyphs": ["ง", "จ", "ฉ", "ฌ", "ญ", "ฎ", "ฏ", "ฐ", "ฑ", "ฒ", "ณ", "ภ", "ษ"],
-            "notes": "Careful optical balance so wide multi-stroke consonants (ฌ, ญ, ณ, ฒ) stay at ~720-800u width without looking heavy."
-          }
-        },
-        "widthTiersRegular": {
-          "narrow": { "width": 440, "glyphs": ["ง", "จ", "ว", "ร", "ธ"] },
-          "standard": { "width": 580, "glyphs": ["ก","ข","ฃ","ค","ฅ","ฉ","ช","ซ","ด","ต","ถ","ท","น","บ","ป","ผ","ฝ","พ","ฟ","ภ","ม","ย","ล","ศ","ษ","ส","ห","อ","ฮ"] },
-          "wide": { "width": 760, "glyphs": ["ฆ","ฌ","ญ","ฑ","ฒ","ณ","ฬ"] },
-          "descending": { "width": 580, "glyphs": ["ฎ","ฏ","ฐ"] }
-        }
+        "notes": "Complete 44 Thai consonants plus ฤ (U+0E24) and ฦ (U+0E26) built in clean loopless geometry."
       },
       "vowelsAndSigns": {
         "leadingVowels": ["เ", "แ", "โ", "ใ", "ไ"],
@@ -101,50 +89,54 @@
         "toneMarks": ["่", "้", "๊", "๋"],
         "punctuationAndCurrency": ["ฯ", "ๆ", "฿", "๏", "๚", "๛"],
         "thaiDigits": ["๐", "๑", "๒", "๓", "๔", "๕", "๖", "๗", "๘", "๙"],
-        "count": 43
+        "notes": "Includes Thai tabular numerals (zero-thai.tnum-nine-thai.tnum, 620u fixed width) via tnum."
       },
       "shapingAlternatesAndLigatures": {
         "description": "Unencoded glyphs essential for high-craft Thai OpenType shaping (GSUB/GPOS).",
-        "count": 20,
+        "count": 32,
         "glyphs": [
-          {"name": "yoYing-thai.less", "feature": "ccmp", "purpose": "ญ without detached bottom loop when followed by ุ/ู/ฺ"},
-          {"name": "thoThan-thai.less", "feature": "ccmp", "purpose": "ฐ without bottom base when followed by ุ/ู/ฺ"},
-          {"name": "saraI-thai.left", "feature": "ccmp/calt", "purpose": "Slightly condensed/left-shifted ิ over ป/ฝ/ฟ/ฬ"},
-          {"name": "saraIi-thai.left", "feature": "ccmp/calt", "purpose": "Left-shifted ี over ป/ฝ/ฟ/ฬ"},
-          {"name": "saraUe-thai.left", "feature": "ccmp/calt", "purpose": "Left-shifted ึ over ป/ฝ/ฟ/ฬ"},
-          {"name": "saraUee-thai.left", "feature": "ccmp/calt", "purpose": "Left-shifted ื over ป/ฝ/ฟ/ฬ"},
-          {"name": "maiHanAkat-thai.left", "feature": "ccmp/calt", "purpose": "Left-shifted ั over ป/ฝ/ฟ/ฬ"},
-          {"name": "nikhahit-thai.left", "feature": "ccmp/calt", "purpose": "Left-shifted ํ (from decomposed ำ) over ป/ฝ/ฟ/ฬ"},
-          {"name": "maiEk-thai.high", "feature": "ccmp/mark", "purpose": "Slightly compact ่ when stacked above above-vowel"},
-          {"name": "maiTho-thai.high", "feature": "ccmp/mark", "purpose": "Slightly compact ้ when stacked above above-vowel"},
-          {"name": "maiTri-thai.high", "feature": "ccmp/mark", "purpose": "Slightly compact ๊ when stacked above above-vowel"},
-          {"name": "maiChattawa-thai.high", "feature": "ccmp/mark", "purpose": "Slightly compact ๋ when stacked above above-vowel"},
-          {"name": "thanthakhat-thai.high", "feature": "ccmp/mark", "purpose": "Compact ์ when stacked above above-vowel"},
-          {"name": "saraU-thai.low", "feature": "ccmp/mark", "purpose": "Lowered ุ beneath ฎ/ฏ"},
-          {"name": "saraUu-thai.low", "feature": "ccmp/mark", "purpose": "Lowered ู beneath ฎ/ฏ"},
+          {"name": "yoYing-thai.less", "feature": "ccmp", "purpose": "ญ without detached bottom foot before ุ/ู/ฺ"},
+          {"name": "thoThan-thai.less", "feature": "ccmp", "purpose": "ฐ without bottom base before ุ/ู/ฺ"},
+          {"name": "saraI-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ิ over ป/ฝ/ฟ/ฬ"},
+          {"name": "saraIi-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ี over ป/ฝ/ฟ/ฬ"},
+          {"name": "saraUe-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ึ over ป/ฝ/ฟ/ฬ"},
+          {"name": "saraUee-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ื over ป/ฝ/ฟ/ฬ"},
+          {"name": "maiHanAkat-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ั over ป/ฝ/ฟ/ฬ"},
+          {"name": "nikhahit-thai.left", "feature": "ccmp", "purpose": "Left-shifted ํ (from decomposed ำ) over ป/ฝ/ฟ/ฬ"},
+          {"name": "maiTaikhu-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ็ over ป/ฝ/ฟ/ฬ (เป็ด, ป็, ฟ็)"},
+          {"name": "yamakkan-thai.left", "feature": "ccmp", "purpose": "Left-shifted ๎ over ป/ฝ/ฟ/ฬ"},
+          {"name": "maiEk-thai.high", "feature": "ccmp", "purpose": "Compact ่ stacked above above-vowel"},
+          {"name": "maiTho-thai.high", "feature": "ccmp", "purpose": "Compact ้ stacked above above-vowel"},
+          {"name": "maiTri-thai.high", "feature": "ccmp", "purpose": "Compact ๊ stacked above above-vowel"},
+          {"name": "maiChattawa-thai.high", "feature": "ccmp", "purpose": "Compact ๋ stacked above above-vowel"},
+          {"name": "thanthakhat-thai.high", "feature": "ccmp", "purpose": "Compact ์ stacked above above-vowel"},
+          {"name": "saraU-thai.low", "feature": "ccmp", "purpose": "Compact lowered ุ beneath ฎ/ฏ/ฤ/ฦ"},
+          {"name": "saraUu-thai.low", "feature": "ccmp", "purpose": "Compact lowered ู beneath ฎ/ฏ/ฤ/ฦ"},
           {"name": "lakkhangyao-thai.lig", "feature": "liga", "purpose": "Clean ฤๅ / ฦๅ pairing"},
-          {"name": "loLing-thai.ss01", "feature": "ss01", "purpose": "Romantic slightly softer curved top on ล for headlines"},
-          {"name": "soSua-thai.ss01", "feature": "ss01", "purpose": "Graceful curved tail on ส for hero titles"},
+          {"name": "loLing-thai.ss01", "feature": "ss01", "purpose": "Romantic sweeping curve on ล for headlines"},
+          {"name": "soSua-thai.ss01", "feature": "ss01", "purpose": "Graceful flared tail on ส for hero titles"},
           {"name": "roRua-thai.ss01", "feature": "ss01", "purpose": "Warm flowing top hook on ร for hero titles"},
-          {"name": "a.ss01", "feature": "ss01", "purpose": "Single-story ultra-warm geometric-soft 'a' option"}
+          {"name": "a.ss01", "feature": "ss01", "purpose": "Single-story warm soft 'a' option"},
+          {"name": "zero-thai.tnum..nine-thai.tnum", "feature": "tnum", "purpose": "10 tabular Thai numerals (620u width)"}
         ]
       }
     },
-    "requiredSystemGlyphs": {
-      "count": 17,
+    "systemAndControlGlyphs": {
       "glyphs": [
-        ".notdef", ".null", "CR", "nbspace", "dottedCircle",
-        "f_i", "f_l", "zero.tnum", "one.tnum", "two.tnum", "three.tnum", "four.tnum",
+        ".notdef", ".null", "CR", "space", "nbspace", "uni00AD",
+        "uni200B", "uni200C", "uni200D", "uni2060",
+        "f_i", "f_l",
+        "zero.tnum", "one.tnum", "two.tnum", "three.tnum", "four.tnum",
         "five.tnum", "six.tnum", "seven.tnum", "eight.tnum", "nine.tnum"
       ],
-      "notes": "Includes complete tabular numeral set (0-9) for timestamps, distances, and age counters."
+      "notes": "Includes zero-width Thai line-breaking controls (U+200B/200C/200D/2060) and soft hyphen (U+00AD)."
     }
   },
   "openTypeFeatures": [
     {
       "tag": "ccmp",
       "priority": "P0 (Mandatory)",
-      "description": "Decompose U+0E33 (SARA AM) into U+0E4D + U+0E32 so tone marks position properly (น้ำ, ค่ำ). Swap ญ/ฐ to .less before below-vowels. Swap tall-tail above-vowels over ป/ฝ/ฟ/ฬ."
+      "description": "Decompose U+0E33 (SARA AM) into U+0E4D + U+0E32. Swap ญ/ฐ to .less via mark filtering before below-vowels. Swap tall-tail above-marks (including ็/๎) over ป/ฝ/ฟ/ฬ. Swap .high tones and .low below-vowels."
     },
     {
       "tag": "mark",
@@ -154,22 +146,27 @@
     {
       "tag": "mkmk",
       "priority": "P0 (Mandatory)",
-      "description": "Mark-to-mark stacking for tone marks above above-vowels (กี้, พี่, คืนนี้) and nikkhahit (น้ำ)."
+      "description": "Mark-to-mark stacking for tone marks above above-vowels (ที่, พี่, ชื่อ, ซึ่ง) and nikkhahit (น้ำ)."
     },
     {
       "tag": "kern",
       "priority": "P1 (High)",
-      "description": "Latin optical kerning pairs, Thai kerning pairs (e.g. ร+า, ก+า, เ+ก), and subtle Thai-to-Latin transition breathing room."
+      "description": "Class-based Latin (incl. accents) and Thai kerning (ก/ถ/ภ/ร+า, โป้/ไป้/โฟ/ไฟ, (ศ)/(ส)/[ฮ] collision protection) scaled by weight."
     },
     {
       "tag": "tnum",
       "priority": "P1 (High)",
-      "description": "Tabular numerals for chat timestamps (21:45), distance badges (2.4 km), and age counters."
+      "description": "Tabular numerals for both Latin (0-9) and Thai (๐-๙) digits."
+    },
+    {
+      "tag": "liga",
+      "priority": "P1 (High)",
+      "description": "Standard Latin fi/fl ligatures and Thai ฤๅ/ฦๅ."
     },
     {
       "tag": "ss01",
       "priority": "P2 (Brand Delight)",
-      "description": "Romantic Display Stylistic Set — softer lyrical curves for Match celebration banners and onboarding headlines."
+      "description": "Romantic Display Alternates (single-story a, flared ล/ส/ร)."
     }
   ]
 }

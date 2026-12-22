@@ -8,16 +8,34 @@
     <string>_null.glif</string>
     <key>A</key>
     <string>A_.glif</string>
+    <key>Aacute</key>
+    <string>A_acute.glif</string>
+    <key>Acircumflex</key>
+    <string>A_circumflex.glif</string>
+    <key>Adieresis</key>
+    <string>A_dieresis.glif</string>
+    <key>Agrave</key>
+    <string>A_grave.glif</string>
     <key>B</key>
     <string>B_.glif</string>
     <key>C</key>
     <string>C_.glif</string>
     <key>CR</key>
     <string>C_R_.glif</string>
+    <key>Ccedilla</key>
+    <string>C_cedilla.glif</string>
     <key>D</key>
     <string>D_.glif</string>
     <key>E</key>
     <string>E_.glif</string>
+    <key>Eacute</key>
+    <string>E_acute.glif</string>
+    <key>Ecircumflex</key>
+    <string>E_circumflex.glif</string>
+    <key>Edieresis</key>
+    <string>E_dieresis.glif</string>
+    <key>Egrave</key>
+    <string>E_grave.glif</string>
     <key>Euro</key>
     <string>E_uro.glif</string>
     <key>F</key>
@@ -28,6 +46,14 @@
     <string>H_.glif</string>
     <key>I</key>
     <string>I_.glif</string>
+    <key>Iacute</key>
+    <string>I_acute.glif</string>
+    <key>Icircumflex</key>
+    <string>I_circumflex.glif</string>
+    <key>Idieresis</key>
+    <string>I_dieresis.glif</string>
+    <key>Igrave</key>
+    <string>I_grave.glif</string>
     <key>J</key>
     <string>J_.glif</string>
     <key>K</key>
@@ -38,8 +64,18 @@
     <string>M_.glif</string>
     <key>N</key>
     <string>N_.glif</string>
+    <key>Ntilde</key>
+    <string>N_tilde.glif</string>
     <key>O</key>
     <string>O_.glif</string>
+    <key>Oacute</key>
+    <string>O_acute.glif</string>
+    <key>Ocircumflex</key>
+    <string>O_circumflex.glif</string>
+    <key>Odieresis</key>
+    <string>O_dieresis.glif</string>
+    <key>Ograve</key>
+    <string>O_grave.glif</string>
     <key>P</key>
     <string>P_.glif</string>
     <key>Q</key>
@@ -52,6 +88,14 @@
     <string>T_.glif</string>
     <key>U</key>
     <string>U_.glif</string>
+    <key>Uacute</key>
+    <string>U_acute.glif</string>
+    <key>Ucircumflex</key>
+    <string>U_circumflex.glif</string>
+    <key>Udieresis</key>
+    <string>U_dieresis.glif</string>
+    <key>Ugrave</key>
+    <string>U_grave.glif</string>
     <key>V</key>
     <string>V_.glif</string>
     <key>W</key>
@@ -66,6 +110,14 @@
     <string>a.glif</string>
     <key>a.ss01</key>
     <string>a.ss01.glif</string>
+    <key>aacute</key>
+    <string>aacute.glif</string>
+    <key>acircumflex</key>
+    <string>acircumflex.glif</string>
+    <key>adieresis</key>
+    <string>adieresis.glif</string>
+    <key>agrave</key>
+    <string>agrave.glif</string>
     <key>ampersand</key>
     <string>ampersand.glif</string>
     <key>angkhankhu-thai</key>
@@ -88,6 +140,8 @@
     <string>baht-thai.glif</string>
     <key>bar</key>
     <string>bar.glif</string>
+    <key>blackstar</key>
+    <string>blackstar.glif</string>
     <key>boBaimai-thai</key>
     <string>boB_aimai-thai.glif</string>
     <key>braceleft</key>
@@ -102,6 +156,8 @@
     <string>bullet.glif</string>
     <key>c</key>
     <string>c.glif</string>
+    <key>ccedilla</key>
+    <string>ccedilla.glif</string>
     <key>choChan-thai</key>
     <string>choC_han-thai.glif</string>
     <key>choChang-thai</key>
@@ -114,24 +170,38 @@
     <string>colon.glif</string>
     <key>comma</key>
     <string>comma.glif</string>
+    <key>copyright</key>
+    <string>copyright.glif</string>
     <key>d</key>
     <string>d.glif</string>
+    <key>degree</key>
+    <string>degree.glif</string>
     <key>doChada-thai</key>
     <string>doC_hada-thai.glif</string>
     <key>doDek-thai</key>
     <string>doD_ek-thai.glif</string>
     <key>dollar</key>
     <string>dollar.glif</string>
+    <key>dotlessi</key>
+    <string>dotlessi.glif</string>
     <key>dottedCircle</key>
     <string>dottedC_ircle.glif</string>
     <key>e</key>
     <string>e.glif</string>
     <key>eacute</key>
     <string>eacute.glif</string>
+    <key>ecircumflex</key>
+    <string>ecircumflex.glif</string>
+    <key>edieresis</key>
+    <string>edieresis.glif</string>
+    <key>egrave</key>
+    <string>egrave.glif</string>
     <key>eight</key>
     <string>eight.glif</string>
     <key>eight-thai</key>
     <string>eight-thai.glif</string>
+    <key>eight-thai.tnum</key>
+    <string>eight-thai.tnum.glif</string>
     <key>eight.tnum</key>
     <string>eight.tnum.glif</string>
     <key>ellipsis</key>
@@ -154,6 +224,8 @@
     <string>five.glif</string>
     <key>five-thai</key>
     <string>five-thai.glif</string>
+    <key>five-thai.tnum</key>
+    <string>five-thai.tnum.glif</string>
     <key>five.tnum</key>
     <string>five.tnum.glif</string>
     <key>foFa-thai</key>
@@ -166,10 +238,14 @@
     <string>four.glif</string>
     <key>four-thai</key>
     <string>four-thai.glif</string>
+    <key>four-thai.tnum</key>
+    <string>four-thai.tnum.glif</string>
     <key>four.tnum</key>
     <string>four.tnum.glif</string>
     <key>g</key>
     <string>g.glif</string>
+    <key>germandbls</key>
+    <string>germandbls.glif</string>
     <key>grave</key>
     <string>grave.glif</string>
     <key>greater</key>
@@ -178,6 +254,8 @@
     <string>h.glif</string>
     <key>heart_ui</key>
     <string>heart_ui.glif</string>
+    <key>heavyheart</key>
+    <string>heavyheart.glif</string>
     <key>hoHip-thai</key>
     <string>hoH_ip-thai.glif</string>
     <key>hoNokhuk-thai</key>
@@ -186,6 +264,14 @@
     <string>hyphen.glif</string>
     <key>i</key>
     <string>i.glif</string>
+    <key>iacute</key>
+    <string>iacute.glif</string>
+    <key>icircumflex</key>
+    <string>icircumflex.glif</string>
+    <key>idieresis</key>
+    <string>idieresis.glif</string>
+    <key>igrave</key>
+    <string>igrave.glif</string>
     <key>j</key>
     <string>j.glif</string>
     <key>k</key>
@@ -236,6 +322,8 @@
     <string>maiH_anA_kat-thai.left.glif</string>
     <key>maiTaikhu-thai</key>
     <string>maiT_aikhu-thai.glif</string>
+    <key>maiTaikhu-thai.left</key>
+    <string>maiT_aikhu-thai.left.glif</string>
     <key>maiTho-thai</key>
     <string>maiT_ho-thai.glif</string>
     <key>maiTho-thai.high</key>
@@ -246,12 +334,16 @@
     <string>maiT_ri-thai.high.glif</string>
     <key>maiyamok-thai</key>
     <string>maiyamok-thai.glif</string>
+    <key>minus</key>
+    <string>minus.glif</string>
     <key>moMa-thai</key>
     <string>moM_a-thai.glif</string>
     <key>multiply</key>
     <string>multiply.glif</string>
     <key>n</key>
     <string>n.glif</string>
+    <key>nbhyphen</key>
+    <string>nbhyphen.glif</string>
     <key>nbspace</key>
     <string>nbspace.glif</string>
     <key>ngoNgu-thai</key>
@@ -264,22 +356,36 @@
     <string>nine.glif</string>
     <key>nine-thai</key>
     <string>nine-thai.glif</string>
+    <key>nine-thai.tnum</key>
+    <string>nine-thai.tnum.glif</string>
     <key>nine.tnum</key>
     <string>nine.tnum.glif</string>
     <key>noNen-thai</key>
     <string>noN_en-thai.glif</string>
     <key>noNu-thai</key>
     <string>noN_u-thai.glif</string>
+    <key>ntilde</key>
+    <string>ntilde.glif</string>
     <key>numbersign</key>
     <string>numbersign.glif</string>
     <key>o</key>
     <string>o.glif</string>
     <key>oAng-thai</key>
     <string>oA_ng-thai.glif</string>
+    <key>oacute</key>
+    <string>oacute.glif</string>
+    <key>ocircumflex</key>
+    <string>ocircumflex.glif</string>
+    <key>odieresis</key>
+    <string>odieresis.glif</string>
+    <key>ograve</key>
+    <string>ograve.glif</string>
     <key>one</key>
     <string>one.glif</string>
     <key>one-thai</key>
     <string>one-thai.glif</string>
+    <key>one-thai.tnum</key>
+    <string>one-thai.tnum.glif</string>
     <key>one.tnum</key>
     <string>one.tnum.glif</string>
     <key>p</key>
@@ -294,6 +400,8 @@
     <string>percent.glif</string>
     <key>period</key>
     <string>period.glif</string>
+    <key>periodcentered</key>
+    <string>periodcentered.glif</string>
     <key>phinthu-thai</key>
     <string>phinthu-thai.glif</string>
     <key>phoPhan-thai</key>
@@ -324,6 +432,8 @@
     <string>quotesingle.glif</string>
     <key>r</key>
     <string>r.glif</string>
+    <key>registered</key>
+    <string>registered.glif</string>
     <key>roRua-thai</key>
     <string>roR_ua-thai.glif</string>
     <key>roRua-thai.ss01</key>
@@ -378,12 +488,16 @@
     <string>seven.glif</string>
     <key>seven-thai</key>
     <string>seven-thai.glif</string>
+    <key>seven-thai.tnum</key>
+    <string>seven-thai.tnum.glif</string>
     <key>seven.tnum</key>
     <string>seven.tnum.glif</string>
     <key>six</key>
     <string>six.glif</string>
     <key>six-thai</key>
     <string>six-thai.glif</string>
+    <key>six-thai.tnum</key>
+    <string>six-thai.tnum.glif</string>
     <key>six.tnum</key>
     <string>six.tnum.glif</string>
     <key>slash</key>
@@ -400,6 +514,8 @@
     <string>soS_ua-thai.ss01.glif</string>
     <key>space</key>
     <string>space.glif</string>
+    <key>sterling</key>
+    <string>sterling.glif</string>
     <key>t</key>
     <string>t.glif</string>
     <key>thanthakhat-thai</key>
@@ -424,22 +540,46 @@
     <string>three.glif</string>
     <key>three-thai</key>
     <string>three-thai.glif</string>
+    <key>three-thai.tnum</key>
+    <string>three-thai.tnum.glif</string>
     <key>three.tnum</key>
     <string>three.tnum.glif</string>
     <key>toPatak-thai</key>
     <string>toP_atak-thai.glif</string>
     <key>toTao-thai</key>
     <string>toT_ao-thai.glif</string>
+    <key>trademark</key>
+    <string>trademark.glif</string>
     <key>two</key>
     <string>two.glif</string>
     <key>two-thai</key>
     <string>two-thai.glif</string>
+    <key>two-thai.tnum</key>
+    <string>two-thai.tnum.glif</string>
     <key>two.tnum</key>
     <string>two.tnum.glif</string>
     <key>u</key>
     <string>u.glif</string>
+    <key>uacute</key>
+    <string>uacute.glif</string>
+    <key>ucircumflex</key>
+    <string>ucircumflex.glif</string>
+    <key>udieresis</key>
+    <string>udieresis.glif</string>
+    <key>ugrave</key>
+    <string>ugrave.glif</string>
     <key>underscore</key>
     <string>underscore.glif</string>
+    <key>uni00AD</key>
+    <string>uni00A_D_.glif</string>
+    <key>uni200B</key>
+    <string>uni200B_.glif</string>
+    <key>uni200C</key>
+    <string>uni200C_.glif</string>
+    <key>uni200D</key>
+    <string>uni200D_.glif</string>
+    <key>uni2060</key>
+    <string>uni2060.glif</string>
     <key>v</key>
     <string>v.glif</string>
     <key>w</key>
@@ -452,6 +592,10 @@
     <string>y.glif</string>
     <key>yamakkan-thai</key>
     <string>yamakkan-thai.glif</string>
+    <key>yamakkan-thai.left</key>
+    <string>yamakkan-thai.left.glif</string>
+    <key>yen</key>
+    <string>yen.glif</string>
     <key>yoYak-thai</key>
     <string>yoY_ak-thai.glif</string>
     <key>yoYing-thai</key>
@@ -464,6 +608,8 @@
     <string>zero.glif</string>
     <key>zero-thai</key>
     <string>zero-thai.glif</string>
+    <key>zero-thai.tnum</key>
+    <string>zero-thai.tnum.glif</string>
     <key>zero.tnum</key>
     <string>zero.tnum.glif</string>
   </dict>

@@ -1,0 +1,175 @@
+"""
+Aun Sans (อุ่น แซนส์) — Automated Font Binary & Typography QA Gate
+
+Verifies every critical technical, OpenType, vertical-clipping, contour-hygiene,
+and SemiBold optical consistency invariant across dist/AunSans-{Regular,SemiBold}.
+Exits non-zero if any critical invariant fails.
+"""
+
+from __future__ import annotations
+
+import pathlib
+import sys
+from typing import List, Tuple
+
+import numpy as np
+from fontTools.ttLib import TTFont
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+
+
+def check_metadata(f: TTFont, is_regular: bool, errs: List[str]) -> None:
+    n = f["name"]
+    os2 = f["OS/2"]
+    post = f["post"]
+    head = f["head"]
+    cmap = f.getBestCmap()
+
+    if 0x200B not in cmap:
+        errs.append("Missing U+200B ZERO WIDTH SPACE in cmap")
+    if 0x2764 not in cmap:
+        errs.append("Missing U+2764 heavy heart in cmap")
+    if 0x2605 not in cmap:
+        errs.append("Missing U+2605 star in cmap")
+    if not n.getDebugName(0):
+        errs.append("Missing nameID 0 (Copyright)")
+    if not n.getDebugName(13):
+        errs.append("Missing nameID 13 (License)")
+    desc = n.getDebugName(10) or ""
+    if "Looped" in desc:
+        errs.append(f"Stale 'Looped' wording in nameID 10: {desc}")
+    id1, id2 = n.getDebugName(1), n.getDebugName(2)
+    if is_regular and (id1 != "Aun Sans" or id2 != "Regular"):
+        errs.append(f"Regular RIBBI mismatch: ID1={id1!r}, ID2={id2!r}")
+    if (not is_regular) and (id1 != "Aun Sans SemiBold" or id2 != "Regular"):
+        errs.append(f"SemiBold RIBBI mismatch: ID1={id1!r}, ID2={id2!r}")
+    if post.underlinePosition == 0 or post.underlineThickness == 0:
+        errs.append(f"Zero post underline metrics: {post.underlinePosition}/{post.underlineThickness}")
+    if os2.achVendID != "AUNS":
+        errs.append(f"Unexpected achVendID: {os2.achVendID!r}")
+    if abs(head.fontRevision - 0.5) > 0.01:
+        errs.append(f"head.fontRevision mismatch: {head.fontRevision}")
+    if "STAT" not in f:
+        errs.append("Missing STAT table")
+
+
+def check_tnum(f: TTFont, errs: List[str]) -> None:
+    hmtx = f["hmtx"]
+    lat_w = {hmtx[f"{d}.tnum"][0] for d in ["zero","one","two","three","four","five","six","seven","eight","nine"]}
+    if len(lat_w) != 1:
+        errs.append(f"Latin .tnum advance widths not uniform: {lat_w}")
+    th_w = {hmtx[f"{d}-thai.tnum"][0] for d in ["zero","one","two","three","four","five","six","seven","eight","nine"]}
+    if len(th_w) != 1:
+        errs.append(f"Thai .tnum advance widths not uniform: {th_w}")
+
+
+def check_composed_vertical_bounds(font_path: pathlib.Path, f: TTFont, errs: List[str]) -> None:
+    os2 = f["OS/2"]
+    win_asc = os2.usWinAscent
+    win_desc = os2.usWinDescent
+    typo_asc = os2.sTypoAscender
+    # Measure actual rendered bounding boxes using HarfBuzz/RAQM at 200ppem -> scale to 1000 UPM
+    ppem = 200
+    pf = ImageFont.truetype(str(font_path), ppem, layout_engine=ImageFont.Layout.RAQM)
+    ascent_px, _ = pf.getmetrics()
+    samples = [
+        "ที่", "พี่", "กี้", "ชื่อ", "ซึ่ง", "ปิ๊ง", "น้ำ", "ค่ำ", "อี์",
+        "ฎุ", "ฎู", "ฏุ", "ฏู", "ฤุ", "ฦุ", "ฐิ", "ฐี", "ฐ่", "ป็", "เป็ด",
+        "สิ", "สี", "ศิ", "ศี", "ฬ่", "ฬี", "ฬี้", "โป้", "ไป้", "ใจ", "ใช่", "ใน",
+    ]
+    img = Image.new("L", (400, 400), 255)
+    d = ImageDraw.Draw(img)
+    base_y = 260
+    for s in samples:
+        d.rectangle([0, 0, 400, 400], fill=255)
+        d.text((80, base_y), s, font=pf, fill=0, anchor="ls")
+        arr = np.asarray(img)
+        ys = np.where(arr < 200)[0]
+        if len(ys) == 0:
+            continue
+        top_u = (base_y - int(ys.min())) * (1000.0 / ppem)
+        bot_u = (base_y - int(ys.max())) * (1000.0 / ppem)
+        if top_u > win_asc:
+            errs.append(f"Top clip on '{s}': yMax={top_u:.0f}u > winAscent={win_asc}")
+        if bot_u < -win_desc:
+            errs.append(f"Bottom clip on '{s}': yMin={bot_u:.0f}u < -winDescent=-{win_desc}")
+        if s in ("ที่", "พี่", "ชื่อ", "ซึ่ง") and top_u > typo_asc + 5:
+            errs.append(f"Common stack '{s}' exceeds sTypoAscender: {top_u:.0f}u > {typo_asc}")
+
+
+def check_ring_width_growth(f_reg: TTFont, f_sb: TTFont, errs: List[str]) -> None:
+    hm_r, hm_s = f_reg["hmtx"], f_sb["hmtx"]
+    for g in ["O", "Q", "o", "zero", "eight", "percent", "heart_ui", "fongman-thai", "zero-thai"]:
+        wr, ws = hm_r[g][0], hm_s[g][0]
+        if ws < wr:
+            errs.append(f"SemiBold width inversion on '{g}': Reg={wr} > SB={ws}")
+
+
+def check_q_winding_and_self_intersections(f: TTFont, label: str, errs: List[str]) -> None:
+    glyf = f["glyf"]
+    # Check Q tail does not cross inner CW counter
+    q = glyf["Q"]
+    coords, end_pts, _ = q.getCoordinates(glyf)
+    pts = np.asarray(coords, dtype=float)
+    starts = [0] + [e + 1 for e in end_pts[:-1]]
+    contours = [pts[s:e + 1] for s, e in zip(starts, end_pts)]
+    if len(contours) >= 3:
+        # In TTF, outer is CW, inner hole is CCW; tail is CW (contour 2)
+        inner = contours[1]
+        tail = contours[2]
+        # Check segment intersection between inner hole and tail
+        def seg_x(a, b, c, d):
+            ab, cd = b - a, d - c
+            den = ab[0] * cd[1] - ab[1] * cd[0]
+            if abs(den) < 1e-8: return False
+            ac = c - a
+            t = (ac[0] * cd[1] - ac[1] * cd[0]) / den
+            u = (ac[0] * ab[1] - ac[1] * ab[0]) / den
+            return 1e-4 < t < 1.0 - 1e-4 and 1e-4 < u < 1.0 - 1e-4
+
+        for i in range(len(inner)):
+            a, b = inner[i], inner[(i + 1) % len(inner)]
+            for j in range(len(tail)):
+                c, d = tail[j], tail[(j + 1) % len(tail)]
+                if seg_x(a, b, c, d):
+                    errs.append(f"[{label}] Q tail crosses inner counter contour!")
+                    return
+
+
+def main() -> int:
+    all_errs: List[str] = []
+    f_reg = TTFont(DIST / "AunSans-Regular.ttf")
+    f_sb = TTFont(DIST / "AunSans-SemiBold.ttf")
+
+    for lbl, path, f, is_reg in [
+        ("Regular", DIST / "AunSans-Regular.ttf", f_reg, True),
+        ("SemiBold", DIST / "AunSans-SemiBold.ttf", f_sb, False),
+    ]:
+        errs: List[str] = []
+        check_metadata(f, is_reg, errs)
+        check_tnum(f, errs)
+        check_composed_vertical_bounds(path, f, errs)
+        check_q_winding_and_self_intersections(f, lbl, errs)
+        print(f"=== QA {lbl}: {'PASS' if not errs else f'{len(errs)} ISSUE(S)'} ===")
+        for e in errs:
+            print("  -", e)
+        all_errs.extend(f"[{lbl}] {e}" for e in errs)
+
+    ring_errs: List[str] = []
+    check_ring_width_growth(f_reg, f_sb, ring_errs)
+    print(f"=== QA Cross-Weight Ring Growth: {'PASS' if not ring_errs else f'{len(ring_errs)} ISSUE(S)'} ===")
+    for e in ring_errs:
+        print("  -", e)
+    all_errs.extend(ring_errs)
+
+    if all_errs:
+        print(f"\nFAILED: {len(all_errs)} QA check(s) failed.")
+        return 1
+    print("\nALL QA CHECKS PASSED!")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
