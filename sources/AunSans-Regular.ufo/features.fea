@@ -238,7 +238,7 @@ feature mkmk {
     pos mark saraUee-thai <anchor -90 842> mark @MC_tone;
     pos mark maiHanAkat-thai <anchor -97 824> mark @MC_tone;
     pos mark nikhahit-thai <anchor -98 792> mark @MC_tone;
-    pos mark maiTaikhu-thai <anchor -98 816> mark @MC_tone;
+    pos mark maiTaikhu-thai <anchor -98 852> mark @MC_tone;
     pos mark yamakkan-thai <anchor -98 792> mark @MC_tone;
     pos mark saraI-thai.left <anchor -218 784> mark @MC_tone;
     pos mark saraIi-thai.left <anchor -218 842> mark @MC_tone;
@@ -246,7 +246,7 @@ feature mkmk {
     pos mark saraUee-thai.left <anchor -218 842> mark @MC_tone;
     pos mark maiHanAkat-thai.left <anchor -223 824> mark @MC_tone;
     pos mark nikhahit-thai.left <anchor -224 792> mark @MC_tone;
-    pos mark maiTaikhu-thai.left <anchor -224 816> mark @MC_tone;
+    pos mark maiTaikhu-thai.left <anchor -224 852> mark @MC_tone;
     pos mark yamakkan-thai.left <anchor -224 792> mark @MC_tone;
     pos mark saraI-thai.narrow <anchor -57 784> mark @MC_tone;
     pos mark saraIi-thai.narrow <anchor -57 842> mark @MC_tone;

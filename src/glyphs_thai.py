@@ -872,18 +872,18 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     c_nik = superellipse_ring(0.0, 692.0, 56.0, 56.0, min(38.0, wv * 0.44), min(34.0, wh * 0.44), 2.1, 2.0)
     reg_above("nikhahit-thai", 0x0E4D, c_nik, top_y=792.0, make_left=True, right_inset=0.58 * wv, host_right_inset=0.58 * wv, left_scale_x=0.92)
 
-    # ็ maiTaikhu U+0E47 (right-justified cleanly over right stem + .left alternate for ป็/ฝ็/ฟ็/ฬ็!)
+    # ็ maiTaikhu U+0E47 (generous, clearly legible ๘-style arch + tall rising tail; .left alternate for ป็/เป็ด/ฝ็/ฟ็/ฬ็!)
     c_mtk = (
         stroke(cubic_chain([
-            ((40, 668), (38, 735), (102, 755), (158, 722)),
-            ((158, 722), (195, 700), (212, 665), (212, 638)),
-        ]), w_scale=0.62)
+            ((12, 682), (10, 764), (88, 792), (166, 756)),
+            ((166, 756), (218, 730), (242, 684), (242, 642)),
+        ]), "pillow", "pillow", w_scale=0.68)
         + stroke(cubic_chain([
-            ((40, 668), (65, 640), (125, 642), (165, 672)),
-            ((165, 672), (205, 702), (235, 745), (252, 788)),
-        ]), w_scale=0.58)
+            ((12, 682), (48, 638), (124, 640), (176, 680)),
+            ((176, 680), (228, 720), (264, 774), (284, 834)),
+        ]), "flat", "pillow", w_scale=0.64)
     )
-    reg_above("maiTaikhu-thai", 0x0E47, c_mtk, top_y=816.0, make_left=True, right_inset=58.0, left_scale_x=0.82)
+    reg_above("maiTaikhu-thai", 0x0E47, c_mtk, top_y=852.0, make_left=True, right_inset=66.0, left_scale_x=0.72)
 
     # ์ thanthakhat U+0E4C (elevated y=676..824 with right_inset=58 so ย+์ passes 100% on both Regular & SemiBold!)
     c_thk = stroke(cubic_chain([
