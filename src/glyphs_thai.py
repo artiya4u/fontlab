@@ -30,6 +30,7 @@ from engine import (
     fillet_polyline,
     fit_glyph,
     fit_mark,
+    line_path,
     scale_contours,
     soft_dot,
     superellipse_ring,
@@ -37,11 +38,8 @@ from engine import (
 )
 
 
-def _line(p0: Tuple[float, float], p1: Tuple[float, float], n: int = 8) -> np.ndarray:
-    return np.column_stack([
-        np.linspace(p0[0], p1[0], n),
-        np.linspace(p0[1], p1[1], n),
-    ])
+def _line(p0: Tuple[float, float], p1: Tuple[float, float], n: int = 8):
+    return line_path(p0, p1)
 
 
 def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
@@ -191,24 +189,26 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ])
             return stroke(pts, "pillow", "flat") + stroke(cup, "flat", "flat") + stroke(tail_pts, "flat", "pillow")
 
-    # 3) ค / ฅ / ศ family (pure smooth round dome with ZERO fake ก-beak + clean inner curved left shoulder — 100% distinct from ก!)
+    # 3) ค / ฅ / ศ family (strictly vertical lower stems rising cleanly into smooth round arch!)
     def kho_khwai_body(notched: bool = False, tail: bool = False) -> List[Contour]:
         lx = 42.0
         rx = 392.0
-        # Pure smooth convex outer dome from (lx, 0) up left, over wide round arch, down right — ZERO outward beak!
         if not notched:
             dome = cubic_chain([
-                ((lx, cv), (lx, 185), (lx, 375), (lx + 32, 478)),
-                ((lx + 32, 478), (lx + 80, B - 0.34 * wh), (rx - 80, B - 0.34 * wh), (rx - 32, 478)),
-                ((rx - 32, 478), (rx, 375), (rx, 185), (rx, cv)),
+                ((lx, cv), (lx, 120), (lx, 240), (lx, 345)),
+                ((lx, 345), (lx, 472), (lx + 68, B - 0.34 * wh), (0.5 * (lx + rx), B - 0.34 * wh)),
+                ((0.5 * (lx + rx), B - 0.34 * wh), (rx - 68, B - 0.34 * wh), (rx, 472), (rx, 345)),
+                ((rx, 345), (rx, 240), (rx, 120), (rx, cv)),
             ])
         else:
             mid = 0.5 * (lx + rx)
             dome = cubic_chain([
-                ((lx, cv), (lx, 185), (lx, 375), (lx + 26, 480)),
-                ((lx + 26, 480), (lx + 66, B - 0.34 * wh), (mid - 30, B - 0.34 * wh), (mid, B - 96)),
-                ((mid, B - 96), (mid + 30, B - 0.34 * wh), (rx - 66, B - 0.34 * wh), (rx - 26, 480)),
-                ((rx - 26, 480), (rx, 375), (rx, 185), (rx, cv)),
+                ((lx, cv), (lx, 120), (lx, 240), (lx, 345)),
+                ((lx, 345), (lx, 478), (lx + 52, B - 0.34 * wh), (mid - 42, B - 0.34 * wh)),
+                ((mid - 42, B - 0.34 * wh), (mid - 16, B - 0.34 * wh), (mid - 6, B - 60), (mid, B - 96)),
+                ((mid, B - 96), (mid + 6, B - 60), (mid + 16, B - 0.34 * wh), (mid + 42, B - 0.34 * wh)),
+                ((mid + 42, B - 0.34 * wh), (rx - 52, B - 0.34 * wh), (rx, 478), (rx, 345)),
+                ((rx, 345), (rx, 240), (rx, 120), (rx, cv)),
             ])
         # Clean MiSans inner-left curved ear descending gently inside the arch (like ค's loopless inner head!)
         inner_ear = stroke(cubic_chain([
@@ -233,20 +233,23 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ]), "flat", "flat", w_scale=0.84)
         if not notched:
             dome = cubic_chain([
-                ((lx + 6, cv + 16), (lx + 6, 255), (lx + 12, 452), (lx + 78, 520)),
-                ((lx + 78, 520), (lx + 155, B - 0.34 * wh), (rx - 98, B - 0.34 * wh), (rx - 30, 482)),
-                ((rx - 30, 482), (rx, 405), (rx, 240), (rx, cv)),
+                ((lx + 6, cv + 16), (lx + 6, 130), (lx + 6, 240), (lx + 6, 355)),
+                ((lx + 6, 355), (lx + 6, 476), (lx + 72, B - 0.34 * wh), (0.5 * (lx + 6 + rx), B - 0.34 * wh)),
+                ((0.5 * (lx + 6 + rx), B - 0.34 * wh), (rx - 68, B - 0.34 * wh), (rx, 476), (rx, 355)),
+                ((rx, 355), (rx, 240), (rx, 130), (rx, cv)),
             ])
             return bowl + stroke(dome, "pillow", "pillow")
         else:
             mid = 0.5 * (lx + rx)
             dome = cubic_chain([
-                ((lx + 6, cv + 16), (lx + 6, 255), (lx + 12, 454), (lx + 56, 518)),
-                ((lx + 56, 518), (lx + 96, B - 0.34 * wh), (mid - 26, B - 0.34 * wh), (mid, B - 134)),
-                ((mid, B - 134), (mid + 26, B - 0.34 * wh), (rx - 70, B - 0.34 * wh), (rx - 26, 480)),
-                ((rx - 26, 480), (rx, 405), (rx, 240), (rx, cv)),
+                ((lx + 6, cv + 16), (lx + 6, 130), (lx + 6, 240), (lx + 6, 355)),
+                ((lx + 6, 355), (lx + 6, 482), (lx + 62, B - 0.34 * wh), (mid - 42, B - 0.34 * wh)),
+                ((mid - 42, B - 0.34 * wh), (mid - 16, B - 0.34 * wh), (mid - 6, B - 80), (mid, B - 134)),
+                ((mid, B - 134), (mid + 6, B - 80), (mid + 16, B - 0.34 * wh), (mid + 42, B - 0.34 * wh)),
+                ((mid + 42, B - 0.34 * wh), (rx - 56, B - 0.34 * wh), (rx, 482), (rx, 355)),
+                ((rx, 355), (rx, 240), (rx, 130), (rx, cv)),
             ])
-            return bowl + stroke(dome, "pillow", "pillow", prof=[1.0, 0.96, 0.78, 0.96, 1.0])
+            return bowl + stroke(dome, "pillow", "pillow", prof=[1.0, 0.98, 0.78, 0.98, 1.0])
 
     # 5) บ / ป family (elegant MiSans-style บ: symmetrical warm rounded U-bowl with subtle top-left corner, zero spiky stick!)
     def bo_box(right_top: Optional[float] = None) -> List[Contour]:
@@ -518,8 +521,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     c_tph = (
         stroke(cubic_chain([
             ((lx_t + 6, 235), (lx_t + 54, 295), (lx_t + 168, 290), (lx_t + 198, 218)),
-            ((lx_t + 198, 218), (lx_t + 216, 158), (lx_t + 204, 62), (lx_t + 154, 20)),
-            ((lx_t + 154, 20), (lx_t + 102, -4 + 0.46 * wh), (lx_t + 36, 12), (lx_t + 6, 72)),
+            ((lx_t + 198, 218), (lx_t + 216, 158), (lx_t + 204, 58), (lx_t + 148, 18)),
+            ((lx_t + 148, 18), (lx_t + 104, -12 + 0.46 * wh), (lx_t + 36, 12), (lx_t + 6, 72)),
         ]), "flat", "flat", w_scale=0.84)
         + stroke(cubic_chain([
             ((lx_t + 6, cv + 18), (lx_t + 6, 220), (lx_t + 10, 448), (lx_t + 58, 515)),
@@ -754,9 +757,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     def sara_aa_shape(bottom_y: Optional[float] = None) -> List[Contour]:
         by = cv if bottom_y is None else bottom_y
         return stroke(cubic_chain([
-            ((22, B - 84), (78, B - 0.36 * wh), (195, B - 0.36 * wh), (255, B - 52)),
-            ((255, B - 52), (302, 465), (302, 355), (302, 220)),
-            ((302, 220), (302, 130), (302, 70), (302, by)),
+            ((22, B - 84), (78, B - 0.36 * wh), (190, B - 0.36 * wh), (242, B - 44)),
+            ((242, B - 44), (288, B - 88), (302, 435), (302, 345)),
+            ((302, 345), (302, 230), (302, 120), (302, by)),
         ]))
 
     reg(fit_glyph("saraAa-thai", 0x0E32, sara_aa_shape(), SB * 0.70, SB * 1.0))

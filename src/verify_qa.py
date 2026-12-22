@@ -138,6 +138,41 @@ def check_q_winding_and_self_intersections(f: TTFont, label: str, errs: List[str
                     return
 
 
+def check_point_efficiency(f: TTFont, label: str, errs: List[str]) -> None:
+    glyf = f["glyf"]
+    counts = [
+        len(glyf[n].coordinates)
+        for n in f.getGlyphOrder()
+        if hasattr(glyf[n], "coordinates") and len(glyf[n].coordinates) > 0
+    ]
+    avg = sum(counts) / max(1, len(counts))
+    if avg > 70.0:
+        errs.append(f"[{label}] Average TrueType points/glyph too high: {avg:.1f} > 70.0")
+    if len(glyf["I"].coordinates) > 20:
+        errs.append(f"[{label}] Glyph 'I' has too many points: {len(glyf['I'].coordinates)}")
+
+
+def check_vf_master_compatibility(errs: List[str]) -> None:
+    import ufoLib2
+    r = ufoLib2.Font.open(ROOT / "sources" / "AunSans-Regular.ufo")
+    s = ufoLib2.Font.open(ROOT / "sources" / "AunSans-SemiBold.ufo")
+    incompat: List[str] = []
+    for n in r.keys():
+        if n not in s:
+            incompat.append(n)
+            continue
+        rg, sg = r[n], s[n]
+        if len(rg.contours) != len(sg.contours):
+            incompat.append(n)
+            continue
+        for rc, sc in zip(rg.contours, sg.contours):
+            if len(rc.points) != len(sc.points) or [p.type for p in rc.points] != [p.type for p in sc.points]:
+                incompat.append(n)
+                break
+    if incompat:
+        errs.append(f"UFO Variable Font master mismatch on {len(incompat)} glyph(s): {incompat[:10]}")
+
+
 def main() -> int:
     all_errs: List[str] = []
     f_reg = TTFont(DIST / "AunSans-Regular.ttf")
@@ -152,6 +187,7 @@ def main() -> int:
         check_tnum(f, errs)
         check_composed_vertical_bounds(path, f, errs)
         check_q_winding_and_self_intersections(f, lbl, errs)
+        check_point_efficiency(f, lbl, errs)
         print(f"=== QA {lbl}: {'PASS' if not errs else f'{len(errs)} ISSUE(S)'} ===")
         for e in errs:
             print("  -", e)
@@ -159,7 +195,8 @@ def main() -> int:
 
     ring_errs: List[str] = []
     check_ring_width_growth(f_reg, f_sb, ring_errs)
-    print(f"=== QA Cross-Weight Ring Growth: {'PASS' if not ring_errs else f'{len(ring_errs)} ISSUE(S)'} ===")
+    check_vf_master_compatibility(ring_errs)
+    print(f"=== QA Cross-Weight & VF Master Compatibility: {'PASS' if not ring_errs else f'{len(ring_errs)} ISSUE(S)'} ===")
     for e in ring_errs:
         print("  -", e)
     all_errs.extend(ring_errs)
