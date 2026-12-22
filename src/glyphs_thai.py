@@ -143,33 +143,31 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ])
         return stroke(pts, cap_lb, cap_rb)
 
-    # 2) ข / ฃ / ช / ซ family (crisp MiSansTH flat-bottomed squircle corners + taut architectural tail!)
+    # 2) ข / ฃ / ช / ซ family (unified smooth curved cup base across ข ฃ ช ซ + taut architectural tail!)
     def kho_khai_body(notched: bool = False, tail: bool = False) -> List[Contour]:
         if not tail:
             lx = 50.0
             rx = 342.0 if notched else 322.0
+            mid = 0.5 * (lx + rx)
             yb = 0.46 * wh
-            cr = 44.0
             base_segs = [
-                ((lx, 285), (lx, 230), (lx, 175), (lx, yb + cr)),
-                ((lx, yb + cr), (lx, yb + cr * 0.38), (lx + cr * 0.38, yb), (lx + cr, yb)),
-                ((lx + cr, yb), (lx + cr + 30, yb), (rx - cr - 30, yb), (rx - cr, yb)),
-                ((rx - cr, yb), (rx - cr * 0.38, yb), (rx, yb + cr * 0.38), (rx, yb + cr)),
-                ((rx, yb + cr), (rx, 240), (rx, 380), (rx, B - cv)),
+                ((lx, 272), (lx, 94), (lx + 36, yb), (mid, yb)),
+                ((mid, yb), (rx - 34, yb), (rx, 88), (rx, 272)),
+                ((rx, 272), (rx, 380), (rx, 475), (rx, B - cv)),
             ]
             if not notched:
                 segs = [
                     ((42, B - 22), (92, B - 0.34 * wh), (142, B - 28), (136, 472)),
-                    ((136, 472), (128, 412), (lx, 365), (lx, 285)),
+                    ((136, 472), (128, 412), (lx, 365), (lx, 272)),
                 ] + base_segs
                 return stroke(cubic_chain(segs), "flat", "flat")
             else:
                 segs = [
                     ((24, B - 30), (52, B - 0.34 * wh), (86, B - 0.34 * wh), (108, B - 84)),
                     ((108, B - 84), (132, B - 0.34 * wh), (168, B - 0.34 * wh), (166, 484)),
-                    ((166, 484), (156, 418), (lx, 368), (lx, 285)),
+                    ((166, 484), (156, 418), (lx, 368), (lx, 272)),
                 ] + base_segs
-                return stroke(cubic_chain(segs), "flat", "flat", prof=[0.95, 0.78, 0.96, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+                return stroke(cubic_chain(segs), "flat", "flat", prof=[0.95, 0.78, 0.96, 1.0, 1.0, 1.0, 1.0])
         else:
             # Crisp high upper-left shoulder + taut squircle cup + clean formal rising tail!
             lx = 56.0
