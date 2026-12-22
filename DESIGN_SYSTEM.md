@@ -26,10 +26,10 @@ Most dating apps fall into one of two extremes:
 
 When Thai and English appear in the same sentence — e.g., **`Match กันแล้ว! Say hi to พลอย`** — users immediately notice if the two scripts were designed separately. Aun Sans enforces five quantitative harmony rules (stored in [spec/metrics.json](spec/metrics.json)):
 
-| Harmony Pillar | Latin (Compiled, scaled 0.90×W / 0.935×H) | Modern Loopless Thai (*ไม่มีหัว*) | Why This Creates the "Same-Font" Feeling |
+| Harmony Pillar | Latin (Compiled, scaled 0.96×W / 1.00×H) | Modern Loopless Thai (*ไม่มีหัว*, +3.5% UI scale) | Why This Creates the "Same-Font" Feeling |
 | :--- | :--- | :--- | :--- |
-| **1. Vertical Optical Scale** | `Cap = 673u`, `x-height = 496u`, `Asc = 711u` | `Body = 565u` (`113.9%` of x-height, `84.0%` of cap) | Thai has no uppercase/lowercase distinction. Setting Thai body ~69u taller than Latin x-height (and ~84% of Cap Height) equalizes perceived size in mixed Thai–English lines. |
-| **2. Color / Gray Value** | Regular stem `84u`, bar `72u`; SemiBold `120u / 98u` | Regular stem `80u` (`95.2%`), bar `69u`; SemiBold `113u` (`94.2%`) / `93u` | Thai glyphs pack denser internal strokes per em than Latin. Trimming Thai stems by ~5% prevents Thai paragraphs from looking darker than English. |
+| **1. Vertical Optical Scale** | `Cap = 720u`, `x-height = 530u`, `Asc = 760u` | `Body = 585u` (`110.4%` of x-height, `81.3%` of cap) | Matches MiSansTH / SF Pro / Inter at 16px (`12px H` / `10px ก`), with Thai body ~55u taller than Latin x-height so mixed lines equalize visually. |
+| **2. Color / Gray Value** | Regular stem `86u`, bar `74u`; SemiBold `124u / 102u` | Regular stem `82u` (`95.3%`), bar `71u`; SemiBold `114u` (`92.2%`) / `94u` | Thai glyphs pack denser internal strokes per em than Latin. Trimming Thai stems slightly keeps mixed paragraphs optically even. |
 | **3. Curve Tension** | Superellipse `n = 2.25` (`k = 0.626`) | Superellipse `n = 2.25` (`k = 0.626`) | Latin `O, o, e, c, d` and Thai `อ, ว, ด, ค, ม` share exact 4-cubic superellipse curvature. |
 | **4. Terminal & Corner DNA** | Pillowed `42%` terminal (`R = 26u` Reg / `34u` SB) | Pillowed `42%` terminal (`R = 26u` Reg / `34u` SB) | Open stroke ends (`r, c, s, t, l` and `ก, ป, ร, ล, เ, ไ`) share the same 2-cubic pillowed finish. |
 | **5. Signature Motif Echo** | Soft oval dots (`i, j, !, ?, .`), curved bottom-right foot on `l` & `t`, humanist double-story `a` | Softened beak on `ก`, clean open arches on `บ, น, ม, ข, อ`, crisp modern loopless numerals `๐–๙` | Warmth and legibility echo consistently across both scripts, including unambiguous `I / l / 1`. |
@@ -41,18 +41,18 @@ When Thai and English appear in the same sentence — e.g., **`Match กัน�
 Mobile UI frameworks (iOS UIKit/SwiftUI, Android Compose, Flutter, React Native) frequently clip tall Thai tone stacks (`ที่`, `พี่`, `ชื่อ`, `ซึ่ง`, `อี์`, `สี์`, `ฐี์`) or deep descenders (`ฎุ`, `ฏู`, `ฤุ`) inside buttons and single-line badges if vertical metrics are too tight.
 
 ```text
-+1110  ─────────────────  usWinAscent (Windows GDI hard top clip boundary)
-+1100  ─────────────────  sTypoAscender / hheaAscender (Zero-clip line-box ceiling)
-+1090  - - - - - - - - -  Tallest rare SemiBold stack peak (ฐี์ = 1090, สี์ = 1080; common ที่ = 1045)
- +745  ─────────────────  Thai Tall Tails (ป ฝ ฟ ฬ) & Leading Vowels (โ ใ ไ)
- +711  ─────────────────  Compiled Latin Ascender (b d f h k l)
- +673  ─────────────────  Compiled Latin Cap Height (H O M A, ฿)
- +565  ═════════════════  THAI BODY HEIGHT (ก ข ค บ พ ม น อ)  [113.9% of x-height]
- +496  ═════════════════  COMPILED LATIN X-HEIGHT (n o a e s r)
-    0  ═════════════════  SHARED BASELINE (Overshoot: -12u round)
- -225  ─────────────────  Compiled Latin Descender (g j p q y) & Thai Tails (ฎ ฏ ฤ ฦ)
- -370  ─────────────────  sTypoDescender / hheaDescender (Covers ฎุ/ฏู -345 & ฤุ/ฦุ -360 inside line box!)
- -400  ─────────────────  usWinDescent (Windows GDI hard bottom clip boundary)
++1145  ─────────────────  usWinAscent (Windows GDI hard top clip boundary)
++1135  ─────────────────  sTypoAscender / hheaAscender (Zero-clip line-box ceiling)
++1128  - - - - - - - - -  Tallest rare SemiBold stack peak (ฐี์ = 1128, สี์ = 1118; common ที่ = 1082)
+ +771  ─────────────────  Thai Tall Tails (ป ฝ ฟ ฬ) & Leading Vowels (โ ใ ไ)
+ +760  ─────────────────  Compiled Latin Ascender (b d f h k l)
+ +720  ─────────────────  Compiled Latin Cap Height (H O M A, ฿)
+ +585  ═════════════════  THAI BODY HEIGHT (ก ข ค บ พ ม น อ)  [110.4% of x-height]
+ +530  ═════════════════  COMPILED LATIN X-HEIGHT (n o a e s r)
+    0  ═════════════════  SHARED BASELINE (Overshoot: -14u round)
+ -240  ─────────────────  Compiled Latin Descender (g j p q y) & Thai Tails (ฎ ฏ ฤ ฦ)
+ -380  ─────────────────  sTypoDescender / hheaDescender (Covers ฎุ/ฏู & ฤุ/ฦุ inside line box!)
+ -415  ─────────────────  usWinDescent (Windows GDI hard bottom clip boundary)
 ```
 
 - **UPM:** `1000` (shared by Noto and MiSans; supports `.otf`/CFF, `.ttf`/TrueType, and `.woff2`).

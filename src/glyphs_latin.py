@@ -56,11 +56,10 @@ def _arc_superellipse(
 
 def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     glyphs: Dict[str, GlyphData] = {}
-    # Optical Latin-to-Thai harmonization: scale Latin body by (SX=0.90, SY=0.935)
-    # while pre-compensating stroke thickness so Latin matches Thai's visual size
-    # and weight (Thai ก/น ~1.04x Latin n advance, ~1.10x x-height, matching MiSansTH).
-    SX = 0.90
-    SY = 0.935
+    # Optical UI scale harmonized to standard UI fonts (MiSansTH / SF Pro / Inter):
+    # Compiled Latin Cap = 720u (72.0%), x-height = 530u (53.0%), Asc = 760u, Desc = -240u.
+    SX = 0.96
+    SY = 1.00
     wv = S.l_stem / SX
     wh = S.l_bar / SY
     sb_ring = 0.0 if S.wght == 400 else 15.0
@@ -1038,7 +1037,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         base_g = glyphs[base_name]
         bx0, _, bx1, by1 = contours_bbox(base_g.contours)
         cx = 0.5 * (bx0 + bx1)
-        top_ref = min(by1, 678.0) if base_name[0].isupper() else 505.0
+        top_ref = min(by1, 725.0) if base_name[0].isupper() else 538.0
         acc_c = _accent_contours(acc_kind, cx, top_ref)
         glyphs[gname] = GlyphData(gname, uni, base_g.width, base_g.contours + acc_c)
 

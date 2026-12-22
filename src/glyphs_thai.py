@@ -86,8 +86,18 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             "bottom": (x0 + bottom_ratio * w, bottom_y),
         }
 
+    # Uniform +3.5% optical UI scale brings Thai body to ~585u (58.5% UPM, matching MiSansTH 58.4%)
+    # while preserving all internal contour ratios, GPOS anchor geometry, and collision clearances!
+    TH_S = 1.035
+
     def reg(g: GlyphData) -> None:
-        glyphs[g.name] = g
+        glyphs[g.name] = GlyphData(
+            g.name,
+            g.unicode,
+            round(g.width * TH_S) if g.width else 0.0,
+            scale_contours(g.contours, TH_S, TH_S, ox=0.0, oy=0.0) if g.contours else [],
+            anchors={k: (round(vx * TH_S, 1), round(vy * TH_S, 1)) for k, (vx, vy) in g.anchors.items()},
+        )
 
     def reg_base(
         name: str,
@@ -992,8 +1002,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("maiyamok-thai", 0x0E46, c_mym, SB))
 
-    # ฿ baht U+0E3F (matched to actual scaled Latin cap height 673u + lighter SemiBold bars so 12px counters stay open!)
-    BH = S.cap_h * 0.935
+    # ฿ baht U+0E3F (matched to compiled 720u Latin cap height + lighter SemiBold bars so 12-15px counters stay open!)
+    BH = S.cap_h / TH_S
     b_y0 = 16.0
     b_y1 = BH - 16.0
     b_h = b_y1 - b_y0

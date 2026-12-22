@@ -215,8 +215,8 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
 
     def k_val(v: int) -> int:
         if v < 0:
-            return int(round(v * (0.85 if is_sb else 1.0)))
-        return int(round(v * (1.20 if is_sb else 1.0)))
+            return int(round(v * (0.88 if is_sb else 1.04)))
+        return int(round(v * (1.24 if is_sb else 1.04)))
 
     def cls_def(cname: str, members: List[str]) -> str:
         present = [m for m in members if m in glyphs]
@@ -329,10 +329,10 @@ def write_ufo(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str) -
     ufo.info.familyName = "Aun Sans"
     ufo.info.styleName = style.name
     ufo.info.unitsPerEm = 1000
-    ufo.info.ascender = 1100
-    ufo.info.descender = -370
-    ufo.info.capHeight = int(round(style.cap_h * 0.935))
-    ufo.info.xHeight = int(round(style.x_h * 0.935))
+    ufo.info.ascender = 1135
+    ufo.info.descender = -380
+    ufo.info.capHeight = int(round(style.cap_h))
+    ufo.info.xHeight = int(round(style.x_h))
     ufo.info.openTypeOS2WeightClass = style.wght
     ufo.info.openTypeOS2TypoAscender = 1070
     ufo.info.openTypeOS2TypoDescender = -320
@@ -429,9 +429,9 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
                 },
                 charStringsDict=charstrings,
                 privateDict={
-                    "defaultWidthX": 560,
+                    "defaultWidthX": 580,
                     "nominalWidthX": 0,
-                    "BlueValues": [-14, 0, 496, 512, 565, 578, 673, 687, 711, 725],
+                    "BlueValues": [-14, 0, 530, 545, 585, 598, 720, 734, 760, 774],
                     "StdHW": int(round(style.l_bar * 0.96)),
                     "StdVW": int(round(style.l_stem * 0.95)),
                 },
@@ -439,8 +439,8 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
             fb.setupHorizontalMetrics(metrics)
             fb.setupMaxp()
 
-        # Zero-clip mobile vertical metrics (+1100 / -370 line-box gives 10u+ cushion above ฐี์ and below ฤุ/ฎู!)
-        fb.setupHorizontalHeader(ascent=1100, descent=-370, lineGap=0)
+        # Zero-clip mobile vertical metrics (+1135 / -380 line-box gives headroom above ฐี์ and below ฤุ/ฎู!)
+        fb.setupHorizontalHeader(ascent=1135, descent=-380, lineGap=0)
 
         # OpenType RIBBI-compliant Naming table:
         # Regular uses ID1="Aun Sans", ID2="Regular"; non-RIBBI SemiBold uses
@@ -482,13 +482,13 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
             version=4,
             achVendID="AUNS",
             panose=panose,
-            sTypoAscender=1100,
-            sTypoDescender=-370,
+            sTypoAscender=1135,
+            sTypoDescender=-380,
             sTypoLineGap=0,
-            usWinAscent=1110,
-            usWinDescent=400,
-            sxHeight=int(round(style.x_h * 0.935)),
-            sCapHeight=int(round(style.cap_h * 0.935)),
+            usWinAscent=1145,
+            usWinDescent=415,
+            sxHeight=int(round(style.x_h)),
+            sCapHeight=int(round(style.cap_h)),
             usWeightClass=style.wght,
             fsSelection=fs_sel,
             fsType=0,

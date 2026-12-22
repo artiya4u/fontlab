@@ -1,22 +1,22 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="maiEk-thai.high" format="2">
-  <anchor x="-98" y="622" name="_top"/>
+  <anchor x="-105" y="644" name="_top"/>
   <outline>
     <contour>
-      <point x="-130.8" y="648.0" type="line" smooth="yes"/>
-      <point x="-130.8" y="635.2"/>
-      <point x="-123.0" y="631.1"/>
-      <point x="-98.4" y="631.1" type="curve" smooth="yes"/>
-      <point x="-73.8" y="631.1"/>
-      <point x="-66.0" y="635.2"/>
-      <point x="-66.0" y="648.0" type="curve" smooth="yes"/>
-      <point x="-66.0" y="790.8" type="line" smooth="yes"/>
-      <point x="-66.0" y="803.6"/>
-      <point x="-73.8" y="807.7"/>
-      <point x="-98.4" y="807.7" type="curve" smooth="yes"/>
-      <point x="-123.0" y="807.7"/>
-      <point x="-130.8" y="803.6"/>
-      <point x="-130.8" y="790.8" type="curve" smooth="yes"/>
+      <point x="-138.0" y="670.7" type="line" smooth="yes"/>
+      <point x="-138.0" y="657.5"/>
+      <point x="-129.9" y="653.2"/>
+      <point x="-104.6" y="653.2" type="curve" smooth="yes"/>
+      <point x="-79.4" y="653.2"/>
+      <point x="-71.3" y="657.5"/>
+      <point x="-71.3" y="670.7" type="curve" smooth="yes"/>
+      <point x="-71.3" y="818.5" type="line" smooth="yes"/>
+      <point x="-71.3" y="831.6"/>
+      <point x="-79.4" y="835.9"/>
+      <point x="-104.6" y="835.9" type="curve" smooth="yes"/>
+      <point x="-129.9" y="835.9"/>
+      <point x="-138.0" y="831.6"/>
+      <point x="-138.0" y="818.5" type="curve" smooth="yes"/>
     </contour>
   </outline>
 </glyph>

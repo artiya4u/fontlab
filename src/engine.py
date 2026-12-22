@@ -65,29 +65,29 @@ class StyleParams:
 REGULAR = StyleParams(
     name="Regular",
     wght=400,
-    l_stem=84.0,
-    l_bar=72.0,
-    t_stem=80.0,
-    t_bar=69.0,
+    l_stem=86.0,
+    l_bar=74.0,
+    t_stem=79.5,
+    t_bar=68.5,
     t_loop_wall=48.0,
     t_loop_outer_d=122.0,
     terminal_radius=26.0,
     sb_latin=54.0,
-    sb_thai=52.0,
+    sb_thai=55.0,
 )
 
 SEMIBOLD = StyleParams(
     name="SemiBold",
     wght=600,
-    l_stem=120.0,
-    l_bar=98.0,
-    t_stem=113.0,
-    t_bar=93.0,
+    l_stem=124.0,
+    l_bar=102.0,
+    t_stem=110.5,
+    t_bar=91.0,
     t_loop_wall=64.0,
     t_loop_outer_d=134.0,
     terminal_radius=34.0,
     sb_latin=50.0,
-    sb_thai=46.0,
+    sb_thai=50.0,
 )
 
 
