@@ -1,19 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="saraAe-thai" format="2">
-  <advance width="420"/>
+  <advance width="461"/>
   <unicode hex="0E41"/>
   <outline>
     <contour>
-      <point x="180.1" y="584.8" type="line"/>
-      <point x="65.2" y="584.8" type="line"/>
-      <point x="65.2" y="0.0" type="line"/>
-      <point x="180.1" y="0.0" type="line"/>
+      <point x="189.8" y="584.8" type="line"/>
+      <point x="75.0" y="584.8" type="line"/>
+      <point x="75.0" y="0.0" type="line"/>
+      <point x="189.8" y="0.0" type="line"/>
     </contour>
     <contour>
-      <point x="351.9" y="584.8" type="line"/>
-      <point x="237.0" y="584.8" type="line"/>
-      <point x="237.0" y="0.0" type="line"/>
-      <point x="351.9" y="0.0" type="line"/>
+      <point x="382.3" y="584.8" type="line"/>
+      <point x="267.4" y="584.8" type="line"/>
+      <point x="267.4" y="0.0" type="line"/>
+      <point x="382.3" y="0.0" type="line"/>
     </contour>
   </outline>
 </glyph>

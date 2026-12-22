@@ -109,7 +109,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(GlyphData(".notdef", None, 560, nd_box))
     reg(GlyphData(".null", None, 0, []))
     reg(GlyphData("CR", 0x000D, 0, []))
-    sp_w = 282 if S.wght == 400 else 300
+    sp_w = 296 if S.wght == 400 else 314
     reg(GlyphData("space", 0x0020, sp_w, []))
     reg(GlyphData("nbspace", 0x00A0, sp_w, []))
     reg(GlyphData("uni00AD", 0x00AD, 0, []))   # SOFT HYPHEN
