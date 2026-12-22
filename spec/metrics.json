@@ -56,22 +56,22 @@
       }
     },
     "os2AndHhea": {
-      "typoAscender": 1090,
-      "typoDescender": -360,
+      "typoAscender": 1100,
+      "typoDescender": -370,
       "typoLineGap": 0,
-      "winAscent": 1100,
+      "winAscent": 1110,
       "winDescent": 400,
-      "hheaAscender": 1090,
-      "hheaDescender": -360,
+      "hheaAscender": 1100,
+      "hheaDescender": -370,
       "hheaLineGap": 0,
       "useTypoMetrics": true,
       "underlinePosition": -100,
       "underlineThicknessRegular": 50,
       "underlineThicknessSemiBold": 65,
       "recommendedUiLineHeightRatio": {
-        "headings": 1.28,
+        "headings": 1.48,
         "bodyAndBio": 1.5,
-        "chatBubbles": 1.42
+        "chatBubbles": 1.48
       }
     }
   },
@@ -167,12 +167,12 @@
     }
   },
   "datingAppTypeScale": [
-    { "role": "Hero / Match Celebration", "sizePx": 32, "lineHeightPx": 40, "weight": 600, "trackingEm": -0.015 },
-    { "role": "Profile Name", "sizePx": 24, "lineHeightPx": 32, "weight": 600, "trackingEm": -0.01 },
-    { "role": "Section Heading", "sizePx": 18, "lineHeightPx": 26, "weight": 600, "trackingEm": -0.005 },
+    { "role": "Hero / Match Celebration", "sizePx": 32, "lineHeightPx": 47, "weight": 600, "trackingEm": -0.015 },
+    { "role": "Profile Name", "sizePx": 24, "lineHeightPx": 36, "weight": 600, "trackingEm": -0.01 },
+    { "role": "Section Heading", "sizePx": 18, "lineHeightPx": 27, "weight": 600, "trackingEm": -0.005 },
     { "role": "Body / Bio / Prompt Answer", "sizePx": 15, "lineHeightPx": 23, "weight": 400, "trackingEm": 0.0 },
-    { "role": "Chat Message Bubble", "sizePx": 15, "lineHeightPx": 21.5, "weight": 400, "trackingEm": 0.0 },
-    { "role": "Interest Pill / Tag", "sizePx": 13, "lineHeightPx": 18, "weight": 600, "trackingEm": 0.005 },
-    { "role": "Timestamp / Distance Meta", "sizePx": 12, "lineHeightPx": 17, "weight": 400, "trackingEm": 0.01 }
+    { "role": "Chat Message Bubble", "sizePx": 15, "lineHeightPx": 22.5, "weight": 400, "trackingEm": 0.0 },
+    { "role": "Interest Pill / Tag", "sizePx": 13, "lineHeightPx": 19, "weight": 600, "trackingEm": 0.005 },
+    { "role": "Timestamp / Distance Meta", "sizePx": 13, "lineHeightPx": 19, "weight": 400, "trackingEm": 0.01 }
   ]
 }

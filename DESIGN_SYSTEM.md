@@ -41,9 +41,9 @@ When Thai and English appear in the same sentence — e.g., **`Match กัน�
 Mobile UI frameworks (iOS UIKit/SwiftUI, Android Compose, Flutter, React Native) frequently clip tall Thai tone stacks (`ที่`, `พี่`, `ชื่อ`, `ซึ่ง`, `อี์`, `สี์`, `ฐี์`) or deep descenders (`ฎุ`, `ฏู`, `ฤุ`) inside buttons and single-line badges if vertical metrics are too tight.
 
 ```text
-+1100  ─────────────────  usWinAscent (Windows GDI hard top clip boundary)
-+1090  ─────────────────  sTypoAscender / hheaAscender (Zero-clip line-box ceiling)
-+1085  - - - - - - - - -  Tallest rare SemiBold stack peak (ฐี์ / สี์; common ที่ = 1047)
++1110  ─────────────────  usWinAscent (Windows GDI hard top clip boundary)
++1100  ─────────────────  sTypoAscender / hheaAscender (Zero-clip line-box ceiling)
++1090  - - - - - - - - -  Tallest rare SemiBold stack peak (ฐี์ = 1090, สี์ = 1080; common ที่ = 1045)
  +745  ─────────────────  Thai Tall Tails (ป ฝ ฟ ฬ) & Leading Vowels (โ ใ ไ)
  +711  ─────────────────  Compiled Latin Ascender (b d f h k l)
  +673  ─────────────────  Compiled Latin Cap Height (H O M A, ฿)
@@ -51,7 +51,7 @@ Mobile UI frameworks (iOS UIKit/SwiftUI, Android Compose, Flutter, React Native)
  +496  ═════════════════  COMPILED LATIN X-HEIGHT (n o a e s r)
     0  ═════════════════  SHARED BASELINE (Overshoot: -12u round)
  -225  ─────────────────  Compiled Latin Descender (g j p q y) & Thai Tails (ฎ ฏ ฤ ฦ)
- -360  ─────────────────  sTypoDescender / hheaDescender (Covers ฎุ / ฏู / ฤุ inside line box!)
+ -370  ─────────────────  sTypoDescender / hheaDescender (Covers ฎุ/ฏู -345 & ฤุ/ฦุ -360 inside line box!)
  -400  ─────────────────  usWinDescent (Windows GDI hard bottom clip boundary)
 ```
 
@@ -86,7 +86,7 @@ Full glyph inventory (315 glyphs) and feature rules are defined in [spec/glyph_i
 3. **`ccmp` — Tall-Tail Avoidance (`ป`, `ฝ`, `ฟ`, `ฬ`):**
    Substitutes condensed `.left` alternates for `ิ ี ึ ื ั ํ ็ ๎` (`เป็ด`, `ป็`, `ฝ็`, `ฟ็`, `ฬ็`, `ฬี่`) and shifts top anchors left so above-marks clear rising right stems without overhanging preceding consonants.
 4. **`ccmp` / `mark` / `mkmk` — Two-Tier Anchor Stacking & Compact `.low` / `.high` Marks:**
-   - Stacked tones use compact `.high` alternates (`่ ้ ๊ ๋ ์`) and below-vowels under `ฎ/ฏ/ฤ/ฦ` use compact `.low` alternates (`ุ ู`) so both top and bottom stacks stay inside `+1090 / -360`.
+   - Stacked tones use compact `.high` alternates (`่ ้ ๊ ๋ ์`) and below-vowels under `ฎ/ฏ/ฤ/ฦ` use compact `.low` alternates (`ุ ู`) so both top and bottom stacks stay inside `+1100 / -370`.
 5. **Thai Line-Breaking Controls:** Includes zero-width glyphs `U+200B` (ZWSP), `U+200C` (ZWNJ), `U+200D` (ZWJ), `U+2060` (WJ), and `U+00AD` (SHY).
 
 ### High-Craft UI & Brand Features (`P1–P2`)
@@ -99,15 +99,17 @@ Full glyph inventory (315 glyphs) and feature rules are defined in [spec/glyph_i
 
 ## 6. Dating App UI Type Scale
 
+> Use **≥1.45× line-height** for Thai headings inside containers that crop (`overflow: hidden`) so 3-tier stacked marks (`ที่`, `พี่`, `นี้`) never clip vertically.
+
 | UI Element | Size | Line Height | Weight | Tracking | Example |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Match Celebration** | `32px` | `40px` (`1.25`) | SemiBold `600` | `-0.015em` | `It's a Match! ใจตรงกันแล้ว ♥` |
-| **Profile Name & Age** | `24px` | `32px` (`1.33`) | SemiBold `600` | `-0.01em` | `Ploy (พลอย), 26` |
-| **Prompt Question** | `18px` | `26px` (`1.44`) | SemiBold `600` | `-0.005em` | `เดทแรกในฝันของคุณคือ...` |
+| **Match Celebration** | `32px` | `47px` (`1.48`) | SemiBold `600` | `-0.015em` | `It's a Match! ใจตรงกันแล้ว ♥` |
+| **Profile Name & Age** | `24px` | `36px` (`1.48`) | SemiBold `600` | `-0.01em` | `Ploy (พลอย), 26` |
+| **Prompt Question** | `18px` | `27px` (`1.50`) | SemiBold `600` | `-0.005em` | `เดทแรกในฝันของคุณคือ...` |
 | **Bio / Prompt Answer** | `15px` | `23px` (`1.53`) | Regular `400` | `0` | `จิบกาแฟช้าๆ ฟังเพลงอินดี้ แล้วเดินเล่นริมแม่น้ำ` |
-| **Chat Message Bubble** | `15px` | `21.5px` (`1.43`) | Regular `400` | `0` | `คืนนี้ว่างไหมคะ? Coffee after work?` |
-| **Interest Pill / Badge** | `13px` | `18px` (`1.38`) | SemiBold `600` | `+0.005em` | `Café Hopping • ฟังเพลงอินดี้` |
-| **Timestamp / Distance** | `13px` | `18px` (`1.38`) | Regular `400` | `+0.01em` | `2.4 km away • อ่านแล้ว 21:42` |
+| **Chat Message Bubble** | `15px` | `22.5px` (`1.50`) | Regular `400` | `0` | `คืนนี้ว่างไหมคะ? Coffee after work?` |
+| **Interest Pill / Badge** | `13px` | `19px` (`1.48`) | SemiBold `600` | `+0.005em` | `Café Hopping • ฟังเพลงอินดี้` |
+| **Timestamp / Distance** | `13px` | `19px` (`1.48`) | Regular `400` | `+0.01em` | `2.4 km away • อ่านแล้ว 21:42` |
 
 ---
 
@@ -115,6 +117,6 @@ Full glyph inventory (315 glyphs) and feature rules are defined in [spec/glyph_i
 
 - [src/engine.py](src/engine.py) — Analytical cubic Bezier vector stroke engine.
 - [src/build_font.py](src/build_font.py) — Compiles Regular (400) & SemiBold (600) into `.ufo`, `.ttf`, `.otf`, and `.woff2`.
-- [src/verify_qa.py](src/verify_qa.py) — Automated QA gate verifying metadata, RIBBI naming, `STAT`, zero-width controls, vertical clipping ceilings (`+1090 / -360`), `Q` winding, point efficiency, 315/315 VF master compatibility, and FreeType/RAQM rendering of every `.ttf`, `.otf`, and `.woff2` binary in `dist/`.
+- [src/verify_qa.py](src/verify_qa.py) — Automated QA gate verifying metadata, RIBBI naming, `STAT`, zero-width controls, vertical clipping ceilings (`+1100 / -370`), `Q` winding, point efficiency, 315/315 VF master compatibility, and FreeType/RAQM rendering of every `.ttf`, `.otf`, and `.woff2` binary in `dist/`.
 - [src/test_ocr.py](src/test_ocr.py) — Tesseract 5 Thai + English readability benchmark.
 - [spec/metrics.json](spec/metrics.json) & [spec/glyph_inventory.json](spec/glyph_inventory.json) — Machine-readable specs.

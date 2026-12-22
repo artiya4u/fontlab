@@ -248,9 +248,9 @@
     .hero h1 {
       margin: 0 0 8px;
       font-family: var(--test-font);
-      font-size: clamp(32px, 4.8vw, 52px);
+      font-size: clamp(30px, 4.8vw, 52px);
       font-weight: 600;
-      line-height: 1.18;
+      line-height: 1.38;
       letter-spacing: -0.02em;
     }
     .hero .subtitle {
@@ -450,15 +450,17 @@
       background: var(--soft);
       padding: 4px 10px;
       border-radius: 8px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     /* Playground Editors */
     .editor-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 16px;
     }
-    .editor-grid.split { grid-template-columns: 1fr 1fr; }
+    .editor-grid.split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .editor-pane {
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -466,6 +468,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
     .editor-pane-head {
       display: flex;
@@ -551,15 +554,17 @@
     .wf-sample {
       font-family: var(--test-font);
       white-space: nowrap;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
       text-overflow: ellipsis;
+      padding: 0.14em 0 0.06em;
       min-width: 0;
     }
 
     /* Shaping Lab */
     .lab-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
       gap: 16px;
     }
     .lab-card {
@@ -570,6 +575,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      min-width: 0;
     }
     .lab-card-head {
       display: flex;
@@ -773,14 +779,17 @@
       text-align: center;
     }
     .wc-card small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-    .wc-card .sample { font-family: var(--test-font); font-size: 46px; line-height: 1.2; }
+    .wc-card .sample { font-family: var(--test-font); font-size: 46px; line-height: 1.48; }
 
     /* Live Dating App UI Preview */
     .ui-showcase-grid {
       display: grid;
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
       gap: 24px;
       align-items: start;
+    }
+    .ui-showcase-grid > *, .hero > *, .glyph-layout > * {
+      min-width: 0;
     }
     .phone {
       width: 100%;
@@ -890,15 +899,22 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; padding: 24px; }
-      .editor-grid.split { grid-template-columns: 1fr; }
-      .glyph-layout { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: minmax(0, 1fr); padding: 24px; }
+      .editor-grid.split { grid-template-columns: minmax(0, 1fr); }
+      .glyph-layout { grid-template-columns: minmax(0, 1fr); }
       .inspector { position: static; }
-      .ui-showcase-grid { grid-template-columns: 1fr; }
+      .ui-showcase-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 600px) {
-      .wf-row { grid-template-columns: 1fr; gap: 4px; }
-      .diff-pair { grid-template-columns: 1fr; }
+      .wrap { padding: 16px 12px 64px; }
+      .topbar-inner { padding: 10px 12px; }
+      .hero { padding: 20px 16px; border-radius: 22px; }
+      .panel { padding: 18px 14px; border-radius: 20px; }
+      .wf-row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 10px 6px; }
+      .waterfall-input-row input { min-width: 0; width: 100%; }
+      #glyphSearch { min-width: 0 !important; width: 100%; margin-left: 0 !important; }
+      .diff-pair { grid-template-columns: minmax(0, 1fr); }
+      .btn { white-space: normal; text-align: center; }
     }
   </style>
 </head>
@@ -949,7 +965,7 @@
           <span class="pill accent">Regular 400 &amp; SemiBold 600</span>
           <span class="pill">315 Glyphs · v0.500</span>
           <span class="pill">Full Thai GSUB / GPOS</span>
-          <span class="pill">Zero-Clip +1090 / -360</span>
+          <span class="pill">Zero-Clip +1100 / -370</span>
           <span class="pill">SIL OFL-1.1</span>
         </div>
         <div class="hero-links">
@@ -1267,7 +1283,7 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
 
         <aside class="inspector" id="glyphInspector">
           <div class="loupe">
-            <div class="guide-line g-asc"><span>+1090 asc</span></div>
+            <div class="guide-line g-asc"><span>+1100 asc</span></div>
             <div class="guide-line g-cap"><span>+673 cap</span></div>
             <div class="guide-line g-thai"><span>+565 thai</span></div>
             <div class="guide-line g-x"><span>+496 x</span></div>
@@ -1356,8 +1372,8 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
             </div>
             <div class="spec-card">
               <small>Zero-Clip Vertical Metrics</small>
-              <strong>+1090 / -360 (1000 UPM)</strong>
-              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);"><code>USE_TYPO_METRICS</code> + <code>winAscent 1100 / winDescent 400</code> so top stacks (ที่ พี่ ชื่อ สี์ ฐี์) and ฎุ/ฏู stay inside the line box.</p>
+              <strong>+1100 / -370 (1000 UPM)</strong>
+              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);"><code>USE_TYPO_METRICS</code> + <code>winAscent 1110 / winDescent 400</code> so top stacks (ที่ พี่ ชื่อ สี์ ฐี์) and ฎุ/ฏู/ฤุ stay inside the line box.</p>
             </div>
             <div class="spec-card">
               <small>Soft Rounded Geometry</small>
@@ -1418,16 +1434,16 @@ body {
     };
 
     const WATERFALL_SCALES = [
-      { size: 64, role: "Display Hero", lh: 1.15 },
-      { size: 48, role: "Onboarding Title", lh: 1.2 },
-      { size: 32, role: "Match Celebration", lh: 1.25 },
-      { size: 24, role: "Profile Name", lh: 1.33 },
-      { size: 18, role: "Section Heading", lh: 1.44 },
-      { size: 15, role: "Bio & Chat Bubble", lh: 1.48 },
-      { size: 14, role: "Secondary Body", lh: 1.48 },
-      { size: 13, role: "Interest Pill / Tag", lh: 1.4 },
-      { size: 12, role: "Timestamp / Distance", lh: 1.4 },
-      { size: 11, role: "Micro Caption", lh: 1.4 }
+      { size: 64, role: "Display Hero", lh: 1.48 },
+      { size: 48, role: "Onboarding Title", lh: 1.48 },
+      { size: 32, role: "Match Celebration", lh: 1.48 },
+      { size: 24, role: "Profile Name", lh: 1.48 },
+      { size: 18, role: "Section Heading", lh: 1.5 },
+      { size: 15, role: "Bio & Chat Bubble", lh: 1.5 },
+      { size: 14, role: "Secondary Body", lh: 1.5 },
+      { size: 13, role: "Interest Pill / Tag", lh: 1.48 },
+      { size: 12, role: "Timestamp / Distance", lh: 1.48 },
+      { size: 11, role: "Micro Caption", lh: 1.48 }
     ];
 
     const COMBINING_MARKS = new Set([

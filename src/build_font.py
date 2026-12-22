@@ -310,8 +310,8 @@ def write_ufo(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str) -
     ufo.info.familyName = "Aun Sans"
     ufo.info.styleName = style.name
     ufo.info.unitsPerEm = 1000
-    ufo.info.ascender = 1090
-    ufo.info.descender = -360
+    ufo.info.ascender = 1100
+    ufo.info.descender = -370
     ufo.info.capHeight = int(round(style.cap_h * 0.935))
     ufo.info.xHeight = int(round(style.x_h * 0.935))
     ufo.info.openTypeOS2WeightClass = style.wght
@@ -420,8 +420,8 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
             fb.setupHorizontalMetrics(metrics)
             fb.setupMaxp()
 
-        # Zero-clip mobile vertical metrics (1090 / -360 line-box covers all top stacks & ฎุ/ฏู bottom stacks!)
-        fb.setupHorizontalHeader(ascent=1090, descent=-360, lineGap=0)
+        # Zero-clip mobile vertical metrics (+1100 / -370 line-box gives 10u+ cushion above ฐี์ and below ฤุ/ฎู!)
+        fb.setupHorizontalHeader(ascent=1100, descent=-370, lineGap=0)
 
         # OpenType RIBBI-compliant Naming table:
         # Regular uses ID1="Aun Sans", ID2="Regular"; non-RIBBI SemiBold uses
@@ -463,10 +463,10 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
             version=4,
             achVendID="AUNS",
             panose=panose,
-            sTypoAscender=1090,
-            sTypoDescender=-360,
+            sTypoAscender=1100,
+            sTypoDescender=-370,
             sTypoLineGap=0,
-            usWinAscent=1100,
+            usWinAscent=1110,
             usWinDescent=400,
             sxHeight=int(round(style.x_h * 0.935)),
             sCapHeight=int(round(style.cap_h * 0.935)),
