@@ -136,26 +136,28 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         if not tail:
             lx = 50.0
             rx = 342.0 if notched else 322.0
-            mid_k = 0.5 * (lx + rx)
+            yb = 0.46 * wh
+            cr = 78.0
             base_segs = [
-                ((lx, 305), (lx, 245), (lx, 185), (lx, 132)),
-                ((lx, 132), (lx, 44), (lx + 52, 0.46 * wh), (mid_k, 0.46 * wh)),
-                ((mid_k, 0.46 * wh), (rx - 52, 0.46 * wh), (rx, 44), (rx, 132)),
-                ((rx, 132), (rx, 240), (rx, 380), (rx, B - cv)),
+                ((lx, 285), (lx, 230), (lx, 175), (lx, yb + cr)),
+                ((lx, yb + cr), (lx, yb + cr * 0.35), (lx + cr * 0.35, yb), (lx + cr, yb)),
+                ((lx + cr, yb), (lx + cr + 30, yb), (rx - cr - 30, yb), (rx - cr, yb)),
+                ((rx - cr, yb), (rx - cr * 0.35, yb), (rx, yb + cr * 0.35), (rx, yb + cr)),
+                ((rx, yb + cr), (rx, 240), (rx, 380), (rx, B - cv)),
             ]
             if not notched:
                 segs = [
-                    ((42, B - 22), (92, B - 0.34 * wh), (144, B - 28), (138, 472)),
-                    ((138, 472), (132, 422), (lx, 384), (lx, 305)),
+                    ((42, B - 22), (92, B - 0.34 * wh), (142, B - 28), (136, 472)),
+                    ((136, 472), (128, 412), (lx, 365), (lx, 285)),
                 ] + base_segs
                 return stroke(cubic_chain(segs), "pillow", "pillow")
             else:
                 segs = [
                     ((24, B - 30), (52, B - 0.34 * wh), (86, B - 0.34 * wh), (108, B - 84)),
                     ((108, B - 84), (132, B - 0.34 * wh), (168, B - 0.34 * wh), (166, 484)),
-                    ((166, 484), (162, 434), (lx, 388), (lx, 305)),
+                    ((166, 484), (156, 418), (lx, 368), (lx, 285)),
                 ] + base_segs
-                return stroke(cubic_chain(segs), "pillow", "pillow", prof=[0.95, 0.78, 0.96, 1.0, 1.0, 1.0, 1.0, 1.0])
+                return stroke(cubic_chain(segs), "pillow", "pillow", prof=[0.95, 0.78, 0.96, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
         else:
             # PROVEN RC5 7/7 100% PASS: high compact upper-left shoulder + smooth round cup + crisp S-flare!
             lx = 56.0
@@ -163,7 +165,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             if not notched:
                 pts = cubic_chain([
                     ((44, B - 32), (82, B - 0.34 * wh), (138, B - 28), (130, 492)),
-                    ((130, 492), (122, 448), (lx + 10, 414), (lx, 260)),
+                    ((130, 492), (120, 428), (lx, 378), (lx, 272)),
                 ])
             else:
                 # Crisp open top V-notch on ซ (wider cup rx=366 + thinned valley pinch so ซ vs ช stays unmistakable in SemiBold!)
@@ -252,16 +254,19 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ])
             return bowl + stroke(dome, "pillow", "pillow", prof=[1.0, 0.98, 0.78, 0.98, 1.0])
 
-    # 5) บ / ป family (elegant MiSans-style บ: symmetrical warm rounded U-bowl with subtle top-left corner, zero spiky stick!)
+    # 5) บ / ป family (symmetrical warm rounded U-bowl with flat horizontal bottom edge — zero inside wave!)
     def bo_box(right_top: Optional[float] = None) -> List[Contour]:
         rt = (B - cv) if right_top is None else right_top
         lx = 48.0
         rx = 398.0
+        yb = 0.46 * wh
+        cr = 86.0
         pts = cubic_chain([
-            ((lx, B - cv), (lx, 320), (lx, 185), (lx, 128)),
-            ((lx, 128), (lx, 38), (lx + 62, 0.46 * wh), (223, 0.46 * wh)),
-            ((223, 0.46 * wh), (rx - 62, 0.46 * wh), (rx, 38), (rx, 128)),
-            ((rx, 128), (rx, 240), (rx, 380), (rx, rt)),
+            ((lx, B - cv), (lx, 320), (lx, 195), (lx, yb + cr)),
+            ((lx, yb + cr), (lx, yb + cr * 0.35), (lx + cr * 0.35, yb), (lx + cr, yb)),
+            ((lx + cr, yb), (lx + cr + 45, yb), (rx - cr - 45, yb), (rx - cr, yb)),
+            ((rx - cr, yb), (rx - cr * 0.35, yb), (rx, yb + cr * 0.35), (rx, yb + cr)),
+            ((rx, yb + cr), (rx, 240), (rx, 380), (rx, rt)),
         ])
         return stroke(pts)
 
