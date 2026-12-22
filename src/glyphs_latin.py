@@ -845,21 +845,21 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     ]), w_scale=0.90)
     reg(fit_glyph("ampersand", ord("&"), c_amp, SB * 0.85))
 
-    # @ (generous rounded bottom-right turn so SemiBold has ZERO square corner + wide open right channel!)
+    # @ (tucked round top-right stem start + generous bottom-right turn — ZERO square corners in Reg & SB!)
     at_r = 152.0 + sb_ring * 0.4
     at_sx = 365.0 + at_r - 0.36 * wv
     at_rx = 708.0 + sb_ring * 1.15
     c_at = (
         superellipse_ring(365, 350, at_r, 174, wv * 0.72, wh * 0.72, 2.2, 2.1)
         + stroke(cubic_chain([
-            ((at_sx, 496), (at_sx, 390), (at_sx, 310), (at_sx, 275)),
+            ((at_sx, 405), (at_sx, 360), (at_sx, 310), (at_sx, 275)),
             ((at_sx, 275), (at_sx, 206), (at_sx + 46, 174), (600, 174)),
             ((600, 174), (668, 174), (at_rx, 242), (at_rx, 380)),
             ((at_rx, 380), (at_rx, 585), (562, H - 12), (370, H - 12)),
             ((370, H - 12), (155, H - 12), (35, 555), (35, 355)),
             ((35, 355), (35, 115), (175, -42), (385, -42)),
             ((385, -42), (485, -42), (565, -14), (620, 24)),
-        ]), "flat", "pillow", w_scale=0.72)
+        ]), "round", "pillow", w_scale=0.72)
     )
     reg(fit_glyph("at", ord("@"), c_at, SB * 0.85))
 

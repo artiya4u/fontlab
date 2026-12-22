@@ -77,10 +77,10 @@ feature ccmp {
     sub @thai_tall_tail [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai maiTaikhu-thai yamakkan-thai]' by [saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left maiTaikhu-thai.left yamakkan-thai.left];
   } thai_tall_tail_above;
 
-  # 3b. Narrow above-vowels over narrow consonants (ร ร.ss01 ง) so ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไงี่ never collide!
+  # 3b. Narrow above-vowels over narrow consonants (ร ร.ss01 ง ว) so ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ศวิ/ฮวิ/รีวิว/ไงี่ never collide!
   lookup thai_narrow_above {
     lookupflag 0;
-    sub [roRua-thai roRua-thai.ss01 ngoNgu-thai] [saraI-thai saraIi-thai saraUe-thai saraUee-thai]' by [saraI-thai.narrow saraIi-thai.narrow saraUe-thai.narrow saraUee-thai.narrow];
+    sub [roRua-thai roRua-thai.ss01 ngoNgu-thai woWaen-thai] [saraI-thai saraIi-thai saraUe-thai saraUee-thai]' by [saraI-thai.narrow saraIi-thai.narrow saraUe-thai.narrow saraUee-thai.narrow];
   } thai_narrow_above;
 
   # 4. Compact .high tone marks when stacked above an above-vowel
