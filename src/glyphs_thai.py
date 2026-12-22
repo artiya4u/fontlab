@@ -136,11 +136,12 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         if not tail:
             lx = 50.0
             rx = 342.0 if notched else 322.0
+            mid_k = 0.5 * (lx + rx)
             base_segs = [
-                ((lx, 305), (lx, 170), (lx, 60), (lx + 54, 0.46 * wh)),
-                ((lx + 54, 0.46 * wh), (lx + 116, 0.46 * wh), (rx - 76, 0.46 * wh), (rx - 32, 0.46 * wh)),
-                ((rx - 32, 0.46 * wh), (rx - 4, 0.46 * wh), (rx, 0.46 * wh + 32), (rx, 130)),
-                ((rx, 130), (rx, 290), (rx, 435), (rx, B - cv)),
+                ((lx, 305), (lx, 245), (lx, 185), (lx, 132)),
+                ((lx, 132), (lx, 44), (lx + 52, 0.46 * wh), (mid_k, 0.46 * wh)),
+                ((mid_k, 0.46 * wh), (rx - 52, 0.46 * wh), (rx, 44), (rx, 132)),
+                ((rx, 132), (rx, 240), (rx, 380), (rx, B - cv)),
             ]
             if not notched:
                 segs = [
