@@ -947,9 +947,9 @@
         </p>
         <div class="hero-meta">
           <span class="pill accent">Regular 400 &amp; SemiBold 600</span>
-          <span class="pill">305 Glyphs · v0.500</span>
+          <span class="pill">315 Glyphs · v0.500</span>
           <span class="pill">Full Thai GSUB / GPOS</span>
-          <span class="pill">Zero-Clip +1070 / -320</span>
+          <span class="pill">Zero-Clip +1090 / -360</span>
           <span class="pill">SIL OFL-1.1</span>
         </div>
         <div class="hero-links">
@@ -1230,10 +1230,10 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
         <div class="lab-card">
           <div class="lab-card-head">
             <span class="lab-card-title">10. Thai Digits &amp; v0.5 Craft QA</span>
-            <span class="lab-tag">๐–๙ · ใ · I l 1 · Latin-1</span>
+            <span class="lab-tag">๐–๙ · ใ · ไร้ · Nordic</span>
           </div>
-          <div class="lab-sample" data-send="๐ ๑ ๒ ๓ ๔ ๕ ๖ ๗ ๘ ๙ · พ.ศ. ๒๕๖๙&#10;ใ ใจ ใช่ ใน • โป้ ไป้ โฟ ไฟ • ฐิ ฐี สิ สี ศิ ศี ฬี ฬี้ • ฎุ ฏุ&#10;I l 1 Il • ฿1,250 • Café Niño Straße Zürich • £ ¥ ° © ® ™ ★ ♥ ❤">ใจ ใช่ ใน · โป้ ไป้ · I l 1 · ฿1,250 · Café Niño ★ ❤</div>
-          <div class="lab-note">Verifies open SemiBold <code>ใ</code>, zero collisions on <code>โป้/ไป้/ฬี/ฐี/สิ</code>, curved <code>l</code> vs <code>I</code>, lighter <code>฿</code> bars, Thai digits, and Western Latin-1 + UI symbols.</div>
+          <div class="lab-sample" data-send="๐ ๑ ๒ ๓ ๔ ๕ ๖ ๗ ๘ ๙ · พ.ศ. ๒๕๖๙&#10;ใ ใจ ใช่ ใน • ไร้ ไรี่ ใรี่ โรี่ โป้ ไป้ • ฐี สี ศี ฬี่ • ฎุ ฏู&#10;I l 1 Il • ฿1,250 • São Paulo Ångström Søren Æther ★ ♥ ❤">ใจ ใช่ ใน · ไร้ ไรี่ ฬี่ · São Paulo Ångström Søren</div>
+          <div class="lab-note">Verifies open SemiBold <code>ใ</code>, zero collisions on <code>ไร้/ไรี่/ใรี่/โรี่/ฬี่/โป้/ไป้</code>, curved <code>l</code> vs <code>I</code>, lighter <code>฿</code> bars, Thai digits, and Western European + Nordic Latin-1.</div>
         </div>
       </div>
     </section>
@@ -1243,9 +1243,9 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
       <div class="panel-head">
         <div>
           <h2>Glyph Map &amp; Metrics Inspector</h2>
-          <p>Browse all 251 printable Unicode characters in Aun Sans (305 total glyphs including shaping alternates, tabular numerals, and zero-width Thai controls). Click any glyph to inspect its vertical metrics and weight contrast.</p>
+          <p>Browse all 261 printable Unicode characters in Aun Sans (315 total glyphs including shaping alternates, tabular numerals, and zero-width Thai controls). Click any glyph to inspect its vertical metrics and weight contrast.</p>
         </div>
-        <span class="pill" id="glyphCountBadge">251 glyphs</span>
+        <span class="pill" id="glyphCountBadge">261 glyphs</span>
       </div>
 
       <div class="glyph-controls">
@@ -1267,7 +1267,7 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
 
         <aside class="inspector" id="glyphInspector">
           <div class="loupe">
-            <div class="guide-line g-asc"><span>+1070 asc</span></div>
+            <div class="guide-line g-asc"><span>+1090 asc</span></div>
             <div class="guide-line g-cap"><span>+673 cap</span></div>
             <div class="guide-line g-thai"><span>+565 thai</span></div>
             <div class="guide-line g-x"><span>+496 x</span></div>
@@ -1356,8 +1356,8 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
             </div>
             <div class="spec-card">
               <small>Zero-Clip Vertical Metrics</small>
-              <strong>+1070 / -320 (1000 UPM)</strong>
-              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);"><code>USE_TYPO_METRICS</code> + <code>winAscent 1095 / winDescent 430</code> so 3-tier top stacks (ที่ พี่ ชื่อ ซึ่ง อี์) and ฎุ/ฏุ never clip.</p>
+              <strong>+1090 / -360 (1000 UPM)</strong>
+              <p style="margin:6px 0 0; font-size:13px; color:var(--muted);"><code>USE_TYPO_METRICS</code> + <code>winAscent 1100 / winDescent 400</code> so top stacks (ที่ พี่ ชื่อ สี์ ฐี์) and ฎุ/ฏู stay inside the line box.</p>
             </div>
             <div class="spec-card">
               <small>Soft Rounded Geometry</small>
@@ -1461,18 +1461,20 @@ body {
     const THAI_DIGIT_NAMES = ["zero","one","two","three","four","five","six","seven","eight","nine"];
 
     const LATIN_ACCENTED = [
-      [0x00C0,"Agrave"],[0x00C1,"Aacute"],[0x00C2,"Acircumflex"],[0x00C4,"Adieresis"],
-      [0x00C7,"Ccedilla"],[0x00C8,"Egrave"],[0x00C9,"Eacute"],[0x00CA,"Ecircumflex"],
-      [0x00CB,"Edieresis"],[0x00CC,"Igrave"],[0x00CD,"Iacute"],[0x00CE,"Icircumflex"],
-      [0x00CF,"Idieresis"],[0x00D1,"Ntilde"],[0x00D2,"Ograve"],[0x00D3,"Oacute"],
-      [0x00D4,"Ocircumflex"],[0x00D6,"Odieresis"],[0x00D9,"Ugrave"],[0x00DA,"Uacute"],
-      [0x00DB,"Ucircumflex"],[0x00DC,"Udieresis"],[0x00DF,"germandbls"],
-      [0x00E0,"agrave"],[0x00E1,"aacute"],[0x00E2,"acircumflex"],[0x00E4,"adieresis"],
-      [0x00E7,"ccedilla"],[0x00E8,"egrave"],[0x00E9,"eacute"],[0x00EA,"ecircumflex"],
-      [0x00EB,"edieresis"],[0x00EC,"igrave"],[0x00ED,"iacute"],[0x00EE,"icircumflex"],
-      [0x00EF,"idieresis"],[0x00F1,"ntilde"],[0x00F2,"ograve"],[0x00F3,"oacute"],
-      [0x00F4,"ocircumflex"],[0x00F6,"odieresis"],[0x00F9,"ugrave"],[0x00FA,"uacute"],
-      [0x00FB,"ucircumflex"],[0x00FC,"udieresis"],[0x0131,"dotlessi"]
+      [0x00C0,"Agrave"],[0x00C1,"Aacute"],[0x00C2,"Acircumflex"],[0x00C3,"Atilde"],
+      [0x00C4,"Adieresis"],[0x00C5,"Aring"],[0x00C6,"AE"],[0x00C7,"Ccedilla"],
+      [0x00C8,"Egrave"],[0x00C9,"Eacute"],[0x00CA,"Ecircumflex"],[0x00CB,"Edieresis"],
+      [0x00CC,"Igrave"],[0x00CD,"Iacute"],[0x00CE,"Icircumflex"],[0x00CF,"Idieresis"],
+      [0x00D1,"Ntilde"],[0x00D2,"Ograve"],[0x00D3,"Oacute"],[0x00D4,"Ocircumflex"],
+      [0x00D5,"Otilde"],[0x00D6,"Odieresis"],[0x00D8,"Oslash"],[0x00D9,"Ugrave"],
+      [0x00DA,"Uacute"],[0x00DB,"Ucircumflex"],[0x00DC,"Udieresis"],[0x00DF,"germandbls"],
+      [0x00E0,"agrave"],[0x00E1,"aacute"],[0x00E2,"acircumflex"],[0x00E3,"atilde"],
+      [0x00E4,"adieresis"],[0x00E5,"aring"],[0x00E6,"ae"],[0x00E7,"ccedilla"],
+      [0x00E8,"egrave"],[0x00E9,"eacute"],[0x00EA,"ecircumflex"],[0x00EB,"edieresis"],
+      [0x00EC,"igrave"],[0x00ED,"iacute"],[0x00EE,"icircumflex"],[0x00EF,"idieresis"],
+      [0x00F1,"ntilde"],[0x00F2,"ograve"],[0x00F3,"oacute"],[0x00F4,"ocircumflex"],
+      [0x00F5,"otilde"],[0x00F6,"odieresis"],[0x00F8,"oslash"],[0x00F9,"ugrave"],
+      [0x00FA,"uacute"],[0x00FB,"ucircumflex"],[0x00FC,"udieresis"],[0x0131,"dotlessi"]
     ];
 
     const ASCII_PUNCT = [

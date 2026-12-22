@@ -10,7 +10,7 @@
     "designGrid": 10,
     "intendedUse": [
       "Dating app full UI (headings, profile bios, chat messages, buttons, match banners)",
-      "Mixed Thai-English inline text at 11px-64px"
+      "Mixed Thai-English inline text at 13px-64px"
     ]
   },
   "verticalMetrics": {
@@ -46,23 +46,23 @@
       },
       "toneMarkLevel2Zone": {
         "bottom": 825,
-        "top": 1059,
-        "notes": "Compact .high stacked tone marks above above-vowels (e.g. ที่ พี่ ชื่อ ซึ่ง อี์), staying safely below +1070 typoAscender"
+        "top": 1085,
+        "notes": "Compact .high stacked tone marks above above-vowels (e.g. ที่ พี่ ชื่อ ซึ่ง อี์ สี์ ฐี์), staying safely below +1090 typoAscender"
       },
       "belowVowelZone": {
         "top": -40,
-        "bottom": -415,
-        "notes": "Standard ุ ู ฺ plus compact .low below-vowels beneath ฎ ฏ ฤ ฦ staying safely above -430 winDescent"
+        "bottom": -355,
+        "notes": "Standard ุ ู ฺ plus compact .low below-vowels beneath ฎ ฏ ฤ ฦ staying safely inside -360 typoDescender and -400 winDescent"
       }
     },
     "os2AndHhea": {
-      "typoAscender": 1070,
-      "typoDescender": -320,
+      "typoAscender": 1090,
+      "typoDescender": -360,
       "typoLineGap": 0,
-      "winAscent": 1095,
-      "winDescent": 430,
-      "hheaAscender": 1070,
-      "hheaDescender": -320,
+      "winAscent": 1100,
+      "winDescent": 400,
+      "hheaAscender": 1090,
+      "hheaDescender": -360,
       "hheaLineGap": 0,
       "useTypoMetrics": true,
       "underlinePosition": -100,
@@ -114,7 +114,7 @@
     }
   },
   "weightSystem": {
-    "architecture": "Static parametric masters (Regular 400 + SemiBold 600) with STAT wght table",
+    "architecture": "Analytical cubic Bezier masters (Regular 400 + SemiBold 600) with 315/315 VF compatibility and STAT wght table",
     "shippedWeights": [
       {
         "name": "Regular",

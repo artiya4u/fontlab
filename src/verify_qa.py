@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import pathlib
 import sys
+import tempfile
 from typing import List, Tuple
 
 import numpy as np
@@ -75,10 +76,12 @@ def check_composed_vertical_bounds(font_path: pathlib.Path, f: TTFont, errs: Lis
     pf = ImageFont.truetype(str(font_path), ppem, layout_engine=ImageFont.Layout.RAQM)
     ascent_px, _ = pf.getmetrics()
     samples = [
-        "ที่", "พี่", "กี้", "ชื่อ", "ซึ่ง", "ปิ๊ง", "น้ำ", "ค่ำ", "อี์",
+        "ที่", "พี่", "กี้", "ชื่อ", "ซึ่ง", "ปิ๊ง", "น้ำ", "ค่ำ", "อี์", "สี์", "ฐี์",
         "ฎุ", "ฎู", "ฏุ", "ฏู", "ฤุ", "ฦุ", "ฐิ", "ฐี", "ฐ่", "ป็", "เป็ด",
-        "สิ", "สี", "ศิ", "ศี", "ฬ่", "ฬี", "ฬี้", "โป้", "ไป้", "ใจ", "ใช่", "ใน",
+        "สิ", "สี", "ศิ", "ศี", "ฬ่", "ฬี", "ฬี้", "โป้", "ไป้", "ไร้", "ไรี่", "ใรี่", "โรี่",
+        "ใจ", "ใช่", "ใน",
     ]
+    typo_desc = os2.sTypoDescender
     img = Image.new("L", (400, 400), 255)
     d = ImageDraw.Draw(img)
     base_y = 260
@@ -95,8 +98,10 @@ def check_composed_vertical_bounds(font_path: pathlib.Path, f: TTFont, errs: Lis
             errs.append(f"Top clip on '{s}': yMax={top_u:.0f}u > winAscent={win_asc}")
         if bot_u < -win_desc:
             errs.append(f"Bottom clip on '{s}': yMin={bot_u:.0f}u < -winDescent=-{win_desc}")
-        if s in ("ที่", "พี่", "ชื่อ", "ซึ่ง") and top_u > typo_asc + 5:
-            errs.append(f"Common stack '{s}' exceeds sTypoAscender: {top_u:.0f}u > {typo_asc}")
+        if s in ("ที่", "พี่", "ชื่อ", "ซึ่ง", "สี์", "ฐี์") and top_u > typo_asc + 5:
+            errs.append(f"Top stack '{s}' exceeds sTypoAscender: {top_u:.0f}u > {typo_asc}")
+        if s in ("ฎุ", "ฎู", "ฏุ", "ฏู", "ฤุ", "ฦุ") and bot_u < typo_desc - 5:
+            errs.append(f"Bottom stack '{s}' exceeds sTypoDescender: {bot_u:.0f}u < {typo_desc}")
 
 
 def check_ring_width_growth(f_reg: TTFont, f_sb: TTFont, errs: List[str]) -> None:
@@ -152,6 +157,30 @@ def check_point_efficiency(f: TTFont, label: str, errs: List[str]) -> None:
         errs.append(f"[{label}] Glyph 'I' has too many points: {len(glyf['I'].coordinates)}")
 
 
+def check_all_dist_binaries_render(errs: List[str]) -> None:
+    """Open and render EVERY compiled binary in dist/ (.ttf, .otf, .woff2) via FreeType/RAQM."""
+    test_str = "Aun Sans อุ่น แซนส์ ที่ ฎุ ไร้ Café Ångström"
+    for p in sorted(DIST.iterdir()):
+        if p.suffix not in (".ttf", ".otf", ".woff2"):
+            continue
+        try:
+            tf_font = TTFont(p)
+            if p.suffix == ".woff2":
+                # Decompress woff2 to a temp sfnt so FreeType/PIL can render and verify it
+                with tempfile.NamedTemporaryFile(suffix=".ttf", delete=True) as tmp:
+                    tf_font.flavor = None
+                    tf_font.save(tmp.name)
+                    pf = ImageFont.truetype(tmp.name, 48, layout_engine=ImageFont.Layout.RAQM)
+                    bb = pf.getbbox(test_str)
+            else:
+                pf = ImageFont.truetype(str(p), 48, layout_engine=ImageFont.Layout.RAQM)
+                bb = pf.getbbox(test_str)
+            if not bb or (bb[2] - bb[0]) < 100 or (bb[3] - bb[1]) < 20:
+                errs.append(f"Binary '{p.name}' rendered empty/invalid bbox: {bb}")
+        except Exception as exc:
+            errs.append(f"Binary '{p.name}' failed to open/render in FreeType: {exc}")
+
+
 def check_vf_master_compatibility(errs: List[str]) -> None:
     import ufoLib2
     r = ufoLib2.Font.open(ROOT / "sources" / "AunSans-Regular.ufo")
@@ -196,7 +225,8 @@ def main() -> int:
     ring_errs: List[str] = []
     check_ring_width_growth(f_reg, f_sb, ring_errs)
     check_vf_master_compatibility(ring_errs)
-    print(f"=== QA Cross-Weight & VF Master Compatibility: {'PASS' if not ring_errs else f'{len(ring_errs)} ISSUE(S)'} ===")
+    check_all_dist_binaries_render(ring_errs)
+    print(f"=== QA Cross-Weight, VF & All dist/ Binaries: {'PASS' if not ring_errs else f'{len(ring_errs)} ISSUE(S)'} ===")
     for e in ring_errs:
         print("  -", e)
     all_errs.extend(ring_errs)

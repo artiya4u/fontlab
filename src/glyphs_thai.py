@@ -394,7 +394,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     ]))
     reg_base("choChan-thai", 0x0E08, c_ch, lsb=SB * 0.78, rsb=SB * 0.88)
 
-    # 9. ฉ choChing U+0E09 (open crisp left mouth + harmonized lower-right loop with น & ณ — stays open on SemiBold!)
+    # 9. ฉ choChing U+0E09 (open crisp left mouth + strictly G1-smooth bottom bowl — zero corners!)
     rx_ch = 390.0
     c_ching = (
         stroke(cubic_chain([
@@ -403,10 +403,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((rx_ch, 315), (rx_ch, 185), (rx_ch, 95), (rx_ch, cv)),
         ]), "pillow", "pillow")
         + stroke(cubic_chain([
-            ((58, 228), (56, 138), (60, 68), (112, 22)),
-            ((112, 22), (150, 0.46 * wh), (218, 0.46 * wh), (266, 0.46 * wh)),
-            ((266, 0.46 * wh), (rx_ch - 58, 0.46 * wh), (rx_ch - 20, 108), (rx_ch, 228)),
-        ]), "pillow", "flat", prof=[0.92, 0.96, 0.96, 0.84])
+            ((58, 228), (58, 96), (112, 0.46 * wh), (218, 0.46 * wh)),
+            ((218, 0.46 * wh), (rx_ch - 68, 0.46 * wh), (rx_ch - 20, 108), (rx_ch, 228)),
+        ]), "pillow", "flat", prof=[0.92, 0.96, 0.84])
     )
     reg_base("choChing-thai", 0x0E09, c_ching, lsb=SB * 1.10, rsb=SB)
 
@@ -448,7 +447,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((282, -210 + 0.44 * wh), (219, -210 + 0.44 * wh), (194, -155), (226, -96)),
         ]), "flat", "pillow", w_scale=0.82)
     )
-    reg_base("doChada-thai", 0x0E0E, c_dc, lsb=SB * 0.60, rsb=SB, bottom_y=-198.0)
+    reg_base("doChada-thai", 0x0E0E, c_dc, lsb=SB * 0.60, rsb=SB, bottom_y=-176.0)
 
     # 15. ฏ toPatak U+0E0F (authentic Thai outward ภ-foot + wide open double-wave ω descender, crisp in SemiBold & small UI!)
     yb_tp = -192.0 + 0.44 * wh
@@ -462,7 +461,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((186, yb_tp), (138, yb_tp), (124, yb_tp + 44), (154, -84)),
         ]), "flat", "pillow", w_scale=0.72, prof=[0.96, 1.0, 0.78, 1.0, 0.94])
     )
-    reg_base("toPatak-thai", 0x0E0F, c_tp, lsb=SB * 0.60, rsb=SB, bottom_y=-198.0)
+    reg_base("toPatak-thai", 0x0E0F, c_tp, lsb=SB * 0.60, rsb=SB, bottom_y=-176.0)
 
     # 16. ฐ thoThan U+0E10 + thoThan-thai.less (MiSans-inspired loopless ฐ: crisp จ-body + compact top-right flick + open downward-cupped ω ฐาน!)
     def tho_than_top(y_lift: float = 0.0) -> List[Contour]:
@@ -684,17 +683,17 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("hoHip-thai", 0x0E2B, c_ho)
 
-    # 42. ฬ loChula U+0E2C (poised 1.11x ก width matching พ/ฟ + crisp waving top flag that clears both ฬ่/ฬี/ฬี้ and จุฬา!)
+    # 42. ฬ loChula U+0E2C (poised 1.11x ก width matching พ/ฟ + crisp waving top flag with extra SemiBold clearance for ฬี่!)
     rx_lc = 496.0
     c_lc = (
         pho_w_body(low_peak=False, right_top=ASC - 15.0)
         + stroke(cubic_chain([
-            ((rx_lc, ASC - 20), (rx_lc, ASC + 38), (rx_lc - 34, ASC + 54), (rx_lc - 62, ASC + 26)),
-            ((rx_lc - 62, ASC + 26), (rx_lc - 74, ASC + 8), (rx_lc - 54, ASC - 22), (rx_lc - 16, ASC - 14)),
-            ((rx_lc - 16, ASC - 14), (rx_lc + 24, ASC - 2), (rx_lc + 50, ASC + 26), (rx_lc + 68, ASC + 56)),
-        ]), "flat", "pillow", w_scale=0.75 if S.wght == 400 else 0.72)
+            ((rx_lc, ASC - 20), (rx_lc, ASC + 38), (rx_lc - 30, ASC + 54), (rx_lc - 56, ASC + 26)),
+            ((rx_lc - 56, ASC + 26), (rx_lc - 68, ASC + 8), (rx_lc - 48, ASC - 22), (rx_lc - 10, ASC - 14)),
+            ((rx_lc - 10, ASC - 14), (rx_lc + 28, ASC - 2), (rx_lc + 54, ASC + 26), (rx_lc + 72, ASC + 56)),
+        ]), "flat", "pillow", w_scale=0.75 if S.wght == 400 else 0.70)
     )
-    reg_base("loChula-thai", 0x0E2C, c_lc, lsb=SB * 0.72, rsb=-4.0, top_right_inset=228.0 + 0.85 * wv)
+    reg_base("loChula-thai", 0x0E2C, c_lc, lsb=SB * 0.72, rsb=-4.0, top_right_inset=242.0 + 0.88 * wv)
 
     reg_base("oAng-thai", 0x0E2D, o_ang_body(tail=False), lsb=SB, rsb=SB * 0.88, top_right_inset=0.68 * wv)
     reg_base("hoNokhuk-thai", 0x0E2E, o_ang_body(tail=True), rsb=-14.0, top_right_inset=156.0 + 0.35 * wv, bottom_ratio=0.60)
@@ -720,15 +719,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     ]))
     reg(fit_glyph("saraO-thai", 0x0E42, c_so, SB * 0.15, -20.0))
 
-    # ใ U+0E43 (generous wide-open top spiral that NEVER clogs in Regular or SemiBold + smooth bottom foot!)
+    # ใ U+0E43 (generous wide-open top spiral that NEVER clogs + clean straight vertical foot with ZERO nick!)
     sx_mm = 248.0
     c_mm = stroke(cubic_chain([
-        ((sx_mm + 24, 0.48 * wh), (sx_mm + 8, 0.48 * wh), (sx_mm, 0.48 * wh + 18), (sx_mm, 86)),
-        ((sx_mm, 86), (sx_mm, 315), (sx_mm, 515), (sx_mm, 646)),
+        ((sx_mm, cv), (sx_mm, 240), (sx_mm, 460), (sx_mm, 646)),
         ((sx_mm, 646), (sx_mm, ASC + 30), (sx_mm - 102, ASC + 36), (sx_mm - 178, ASC - 16)),
         ((sx_mm - 178, ASC - 16), (sx_mm - 224, ASC - 74), (sx_mm - 202, ASC - 188), (sx_mm - 106, ASC - 194)),
         ((sx_mm - 106, ASC - 194), (sx_mm - 48, ASC - 198), (sx_mm - 18, ASC - 156), (sx_mm - 42, ASC - 106)),
-    ]), "pillow", "pillow", prof=[1.0, 1.0, 0.88, 0.74, 0.68, 0.64])
+    ]), "pillow", "pillow", prof=[1.0, 0.96, 0.80, 0.70, 0.64])
     reg(fit_glyph("saraAiMaimuan-thai", 0x0E43, c_mm, -14.0, SB * 0.68))
 
     # ไ U+0E44 (AUTHENTIC MiSans ไม้มลาย; balanced rsb so ไป้/ไฟ never collide!)
@@ -775,13 +773,13 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ko_arch(x0=40.0, x1=335.0, left_bottom=115.0, right_bottom=DESC + cv, cap_lb="flat")
         + stroke(cubic_chain([((40, 128), (40, 48), (78, 0.48 * wh), (142, 0.48 * wh))]), "flat", "pillow")
     )
-    reg_base("ru-thai", 0x0E24, c_ru, lsb=SB * 0.68, rsb=SB, bottom_y=-212.0)
+    reg_base("ru-thai", 0x0E24, c_ru, lsb=SB * 0.68, rsb=SB, bottom_y=-188.0)
 
     c_lu = (
         ko_arch(x0=88.0, x1=385.0, left_bottom=115.0, right_bottom=DESC + cv, cap_lb="flat")
         + stroke(cubic_chain([((88, 128), (88, 48), (58, 0.48 * wh), (12, 0.48 * wh))]), "flat", "pillow")
     )
-    reg_base("lu-thai", 0x0E26, c_lu, lsb=SB * 0.60, rsb=SB, bottom_y=-212.0)
+    reg_base("lu-thai", 0x0E26, c_lu, lsb=SB * 0.60, rsb=SB, bottom_y=-188.0)
 
     # ------------------------------------------------------------------
     # ABOVE-BASE COMBINING VOWELS & MARKS — Unified Right-Justified System!
@@ -903,16 +901,12 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(fit_mark("maiEk-thai", 0x0E48, c_ek, {"_top": (-0.13 * wv, 592.0)}, anchor_x_target=("_top", native_top_x)))
     reg(fit_mark("maiEk-thai.high", None, scale_contours(c_ek, 0.92, 0.86, ox=0.0, oy=648.0), {"_top": (0.0, 622.0)}, anchor_x_target=("_top", native_top_x)))
 
-    # ้ maiTho U+0E49 (crisp right-justified arch + graceful rising tail; compact .high so กี้ stays zero-clip!)
-    c_tho = (
-        stroke(cubic_chain([
-            ((12, 742), (24, 788), (78, 794), (108, 754)),
-            ((108, 754), (124, 728), (118, 682), (108, 650)),
-        ]), "pillow", "flat", w_scale=0.70)
-        + stroke(cubic_chain([
-            ((108, 660), (162, 660), (218, 682), (262, 768)),
-        ]), "flat", "pillow", w_scale=0.70)
-    )
+    # ้ maiTho U+0E49 (single continuous smooth arch-to-tail stroke — ZERO rough join; compact .high!)
+    c_tho = stroke(cubic_chain([
+        ((12, 744), (26, 790), (80, 794), (108, 750)),
+        ((108, 750), (128, 718), (94, 654), (128, 656)),
+        ((128, 656), (176, 658), (226, 686), (262, 768)),
+    ]), "pillow", "pillow", w_scale=0.70)
     x0_t, _, x1_t, _ = contours_bbox(c_tho)
     reg(fit_mark("maiTho-thai", 0x0E49, c_tho, {"_top": (x1_t - 68.0, 592.0)}, anchor_x_target=("_top", native_top_x)))
     c_tho_hi = scale_contours(c_tho, 0.94, 0.90, ox=x1_t, oy=648.0)
@@ -945,8 +939,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         cx = 0.5 * (x0 + x1)
         reg(fit_mark(name, uni, c, {"_bottom": (cx, -20.0)}))
         if make_low:
-            # Compact .low shifted upward by +30u so ฎุ/ฏุ/ฤุ sit snugly ~35u beneath descenders with zero clipping!
-            c_lo = translate_contours(scale_contours(c, 0.88, 0.82, ox=cx, oy=-90.0), 0.0, 28.0)
+            # Compact .low shifted upward by +38u so ฎุ/ฎู/ฏุ/ฏู/ฤุ stay cleanly inside -360 sTypoDescender!
+            c_lo = translate_contours(scale_contours(c, 0.86, 0.78, ox=cx, oy=-90.0), 0.0, 38.0)
             reg(fit_mark(f"{name}.low", None, c_lo, {"_bottom": (cx, -20.0)}))
 
     # ุ saraU U+0E38 (crisp 90u white gap below baseline: y=-92..-248)

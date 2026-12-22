@@ -2,10 +2,10 @@
   "meta": {
     "family": "Aun Sans",
     "version": "0.500",
-    "totalGlyphCount": 305,
-    "encodedUnicodeCount": 259,
-    "printableUnicodeCount": 251,
-    "encoding": "Unicode BMP (Basic Latin + Western Latin-1 + Complete Thai + UI Symbols + Zero-Width Controls)"
+    "totalGlyphCount": 315,
+    "encodedUnicodeCount": 269,
+    "printableUnicodeCount": 261,
+    "encoding": "Unicode BMP (Basic Latin + Western European & Nordic Latin-1 + Complete Thai + UI Symbols + Zero-Width Controls)"
   },
   "controlGlyphs": {
     "description": "20 anchor glyphs locking cross-script harmony between humanist Latin and Modern Loopless Thai.",
@@ -31,12 +31,12 @@
         }
       },
       "latin1AccentedAndExtended": {
-        "count": 43,
+        "count": 56,
         "glyphs": [
-          "À","Á","Â","Ä","Ç","È","É","Ê","Ë","Ì","Í","Î","Ï","Ñ","Ò","Ó","Ô","Ö","Ù","Ú","Û","Ü",
-          "ß","à","á","â","ä","ç","è","é","ê","ë","ì","í","î","ï","ñ","ò","ó","ô","ö","ù","ú","û","ü","ı"
+          "À","Á","Â","Ã","Ä","Å","Æ","Ç","È","É","Ê","Ë","Ì","Í","Î","Ï","Ñ","Ò","Ó","Ô","Õ","Ö","Ø","Ù","Ú","Û","Ü",
+          "ß","à","á","â","ã","ä","å","æ","ç","è","é","ê","ë","ì","í","î","ï","ñ","ò","ó","ô","õ","ö","ø","ù","ú","û","ü","ı"
         ],
-        "notes": "46 glyphs covering French, German, Spanish, Italian, and Portuguese accents plus dotlessi (U+0131) and ß (U+00DF)."
+        "notes": "56 glyphs covering French, German, Spanish, Italian, Portuguese, and Nordic (Danish/Norwegian/Swedish) alphabets plus dotlessi (U+0131) and ß (U+00DF)."
       },
       "digits": {
         "range": "U+0030-U+0039",

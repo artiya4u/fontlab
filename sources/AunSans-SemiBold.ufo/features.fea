@@ -2,7 +2,7 @@ languagesystem DFLT dflt;
 languagesystem latn dflt;
 languagesystem thai dflt;
 
-@GDEF_Base = [space nbspace dottedCircle A B C D E F G H I J K L M N O P Q R S T U V W X Y Z a a.ss01 b c d e eacute f g h i j k l m n o p q r s t u v w x y z zero zero.tnum one one.tnum two two.tnum three three.tnum four four.tnum five five.tnum six six.tnum seven seven.tnum eight eight.tnum nine nine.tnum period comma colon semicolon exclam question hyphen endash emdash underscore quotesingle quotedbl quoteleft quoteright quotedblleft quotedblright grave parenleft parenright bracketleft bracketright braceleft braceright less greater plus equal multiply slash backslash bar asciicircum asciitilde asterisk numbersign dollar percent ampersand at Euro bullet ellipsis nbhyphen minus periodcentered degree sterling yen copyright registered trademark arrowright heart_ui heavyheart blackstar dotlessi Agrave Aacute Acircumflex Adieresis Ccedilla Egrave Eacute Ecircumflex Edieresis Igrave Iacute Icircumflex Idieresis Ntilde Ograve Oacute Ocircumflex Odieresis Ugrave Uacute Ucircumflex Udieresis agrave aacute acircumflex adieresis ccedilla egrave ecircumflex edieresis igrave iacute icircumflex idieresis ntilde ograve oacute ocircumflex odieresis ugrave uacute ucircumflex udieresis germandbls koKai-thai khoKhai-thai khoKhuat-thai khoKhwai-thai khoKhon-thai khoRakhang-thai ngoNgu-thai choChan-thai choChing-thai choChang-thai soSo-thai choChoe-thai yoYing-thai yoYing-thai.less doChada-thai toPatak-thai thoThan-thai thoThan-thai.less thoNangmontho-thai thoPhuthao-thai noNen-thai doDek-thai toTao-thai thoThung-thai thoThahan-thai thoThong-thai noNu-thai boBaimai-thai poPla-thai phoPhung-thai foFa-thai phoPhan-thai foFan-thai phoSamphao-thai moMa-thai yoYak-thai roRua-thai roRua-thai.ss01 loLing-thai loLing-thai.ss01 woWaen-thai soSala-thai soRusi-thai soSua-thai soSua-thai.ss01 hoHip-thai loChula-thai oAng-thai hoNokhuk-thai saraE-thai saraAe-thai saraO-thai saraAiMaimuan-thai saraAiMaimalai-thai saraA-thai saraAa-thai lakkhangyao-thai saraAm-thai ru-thai lu-thai paiyannoi-thai maiyamok-thai baht-thai fongman-thai angkhankhu-thai khomut-thai zero-thai zero-thai.tnum one-thai one-thai.tnum two-thai two-thai.tnum three-thai three-thai.tnum four-thai four-thai.tnum five-thai five-thai.tnum six-thai six-thai.tnum seven-thai seven-thai.tnum eight-thai eight-thai.tnum nine-thai nine-thai.tnum];
+@GDEF_Base = [space nbspace dottedCircle A B C D E F G H I J K L M N O P Q R S T U V W X Y Z a a.ss01 b c d e eacute f g h i j k l m n o p q r s t u v w x y z zero zero.tnum one one.tnum two two.tnum three three.tnum four four.tnum five five.tnum six six.tnum seven seven.tnum eight eight.tnum nine nine.tnum period comma colon semicolon exclam question hyphen endash emdash underscore quotesingle quotedbl quoteleft quoteright quotedblleft quotedblright grave parenleft parenright bracketleft bracketright braceleft braceright less greater plus equal multiply slash backslash bar asciicircum asciitilde asterisk numbersign dollar percent ampersand at Euro bullet ellipsis nbhyphen minus periodcentered degree sterling yen copyright registered trademark arrowright heart_ui heavyheart blackstar dotlessi Agrave Aacute Acircumflex Atilde Adieresis Aring Ccedilla Egrave Eacute Ecircumflex Edieresis Igrave Iacute Icircumflex Idieresis Ntilde Ograve Oacute Ocircumflex Otilde Odieresis Ugrave Uacute Ucircumflex Udieresis agrave aacute acircumflex atilde adieresis aring ccedilla egrave ecircumflex edieresis igrave iacute icircumflex idieresis ntilde ograve oacute ocircumflex otilde odieresis ugrave uacute ucircumflex udieresis Oslash oslash AE ae germandbls koKai-thai khoKhai-thai khoKhuat-thai khoKhwai-thai khoKhon-thai khoRakhang-thai ngoNgu-thai choChan-thai choChing-thai choChang-thai soSo-thai choChoe-thai yoYing-thai yoYing-thai.less doChada-thai toPatak-thai thoThan-thai thoThan-thai.less thoNangmontho-thai thoPhuthao-thai noNen-thai doDek-thai toTao-thai thoThung-thai thoThahan-thai thoThong-thai noNu-thai boBaimai-thai poPla-thai phoPhung-thai foFa-thai phoPhan-thai foFan-thai phoSamphao-thai moMa-thai yoYak-thai roRua-thai roRua-thai.ss01 loLing-thai loLing-thai.ss01 woWaen-thai soSala-thai soRusi-thai soSua-thai soSua-thai.ss01 hoHip-thai loChula-thai oAng-thai hoNokhuk-thai saraE-thai saraAe-thai saraO-thai saraAiMaimuan-thai saraAiMaimalai-thai saraA-thai saraAa-thai lakkhangyao-thai saraAm-thai ru-thai lu-thai paiyannoi-thai maiyamok-thai baht-thai fongman-thai angkhankhu-thai khomut-thai zero-thai zero-thai.tnum one-thai one-thai.tnum two-thai two-thai.tnum three-thai three-thai.tnum four-thai four-thai.tnum five-thai five-thai.tnum six-thai six-thai.tnum seven-thai seven-thai.tnum eight-thai eight-thai.tnum nine-thai nine-thai.tnum];
 @GDEF_Ligature = [f_i f_l lakkhangyao-thai.lig];
 @GDEF_Mark = [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai maiTaikhu-thai yamakkan-thai saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left maiTaikhu-thai.left yamakkan-thai.left maiEk-thai maiTho-thai maiTri-thai maiChattawa-thai thanthakhat-thai maiEk-thai.high maiTho-thai.high maiTri-thai.high maiChattawa-thai.high thanthakhat-thai.high saraU-thai saraUu-thai phinthu-thai saraU-thai.low saraUu-thai.low];
 @thai_tall_tail = [poPla-thai foFa-thai foFan-thai loChula-thai];
@@ -157,7 +157,7 @@ feature mark {
     pos base soSua-thai <anchor 360 606> mark @MC_top;
     pos base soSua-thai.ss01 <anchor 392 606> mark @MC_top;
     pos base hoHip-thai <anchor 430 588> mark @MC_top;
-    pos base loChula-thai <anchor 312 588> mark @MC_top;
+    pos base loChula-thai <anchor 298 588> mark @MC_top;
     pos base oAng-thai <anchor 434 588> mark @MC_top;
     pos base hoNokhuk-thai <anchor 396 588> mark @MC_top;
     pos base ru-thai <anchor 407 588> mark @MC_top;
@@ -174,14 +174,14 @@ feature mark {
     pos base khoRakhang-thai <anchor 427 -20> mark @MC_bottom;
     pos base ngoNgu-thai <anchor 270 -20> mark @MC_bottom;
     pos base choChan-thai <anchor 368 -20> mark @MC_bottom;
-    pos base choChing-thai <anchor 386 -20> mark @MC_bottom;
+    pos base choChing-thai <anchor 385 -20> mark @MC_bottom;
     pos base choChang-thai <anchor 385 -20> mark @MC_bottom;
     pos base soSo-thai <anchor 409 -20> mark @MC_bottom;
     pos base choChoe-thai <anchor 578 -20> mark @MC_bottom;
     pos base yoYing-thai <anchor 517 -245> mark @MC_bottom;
     pos base yoYing-thai.less <anchor 517 -20> mark @MC_bottom;
-    pos base doChada-thai <anchor 402 -198> mark @MC_bottom;
-    pos base toPatak-thai <anchor 402 -198> mark @MC_bottom;
+    pos base doChada-thai <anchor 402 -176> mark @MC_bottom;
+    pos base toPatak-thai <anchor 402 -176> mark @MC_bottom;
     pos base thoThan-thai <anchor 243 -196> mark @MC_bottom;
     pos base thoThan-thai.less <anchor 243 -20> mark @MC_bottom;
     pos base thoNangmontho-thai <anchor 448 -20> mark @MC_bottom;
@@ -212,11 +212,11 @@ feature mark {
     pos base soSua-thai <anchor 420 -20> mark @MC_bottom;
     pos base soSua-thai.ss01 <anchor 458 -20> mark @MC_bottom;
     pos base hoHip-thai <anchor 387 -20> mark @MC_bottom;
-    pos base loChula-thai <anchor 492 -20> mark @MC_bottom;
+    pos base loChula-thai <anchor 494 -20> mark @MC_bottom;
     pos base oAng-thai <anchor 399 -20> mark @MC_bottom;
     pos base hoNokhuk-thai <anchor 373 -20> mark @MC_bottom;
-    pos base ru-thai <anchor 367 -212> mark @MC_bottom;
-    pos base lu-thai <anchor 374 -212> mark @MC_bottom;
+    pos base ru-thai <anchor 367 -188> mark @MC_bottom;
+    pos base lu-thai <anchor 374 -188> mark @MC_bottom;
   } mark_bottom_base;
 } mark;
 
@@ -241,17 +241,19 @@ feature mkmk {
   } mkmk_tone_over_vowel;
 } mkmk;
 
-@K_A = [A Agrave Aacute Acircumflex Adieresis];
-@K_O = [O Ograve Oacute Ocircumflex Odieresis Q C Ccedilla G D];
+@K_A = [A Agrave Aacute Acircumflex Atilde Adieresis Aring AE];
+@K_O = [O Ograve Oacute Ocircumflex Otilde Odieresis Oslash Q C Ccedilla G D];
 @K_U = [U Ugrave Uacute Ucircumflex Udieresis];
-@K_a = [a a.ss01 agrave aacute acircumflex adieresis];
-@K_e = [e eacute egrave ecircumflex edieresis o ograve oacute ocircumflex odieresis c ccedilla d q];
+@K_a = [a a.ss01 agrave aacute acircumflex atilde adieresis aring ae];
+@K_e = [e eacute egrave ecircumflex edieresis o ograve oacute ocircumflex otilde odieresis oslash c ccedilla d q];
 @K_u = [u ugrave uacute ucircumflex udieresis];
 @K_punct = [period comma ellipsis];
 @K_rquote = [quoteright quotedblright];
 @K_rclose = [parenright bracketright braceright];
 @K_thai_tail = [soSala-thai soSua-thai soSua-thai.ss01 hoNokhuk-thai loChula-thai];
 @K_thai_lead_high = [saraO-thai saraAiMaimalai-thai];
+@K_thai_lead_all = [saraO-thai saraAiMaimuan-thai saraAiMaimalai-thai];
+@K_thai_narrow_ro = [roRua-thai roRua-thai.ss01];
 @K_thai_tall_or_beak = [poPla-thai foFa-thai foFan-thai phoPhan-thai loChula-thai];
 
 feature kern {
@@ -362,6 +364,9 @@ feature kern {
     pos @K_thai_tail saraAa-thai 26;
     pos choChang-thai saraAa-thai 17;
     pos @K_thai_lead_high @K_thai_tall_or_beak 34;
+    pos saraAiMaimalai-thai @K_thai_narrow_ro 77;
+    pos saraAiMaimuan-thai @K_thai_narrow_ro 67;
+    pos saraO-thai @K_thai_narrow_ro 55;
     pos saraO-thai koKai-thai -8;
     pos saraAiMaimalai-thai koKai-thai -8;
   } kern_pairs;

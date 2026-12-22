@@ -216,17 +216,19 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         return f"{cname} = [{' '.join(present)}];" if present else ""
 
     kern_classes = [
-        ("@K_A", ["A", "Agrave", "Aacute", "Acircumflex", "Adieresis"]),
-        ("@K_O", ["O", "Ograve", "Oacute", "Ocircumflex", "Odieresis", "Q", "C", "Ccedilla", "G", "D"]),
+        ("@K_A", ["A", "Agrave", "Aacute", "Acircumflex", "Atilde", "Adieresis", "Aring", "AE"]),
+        ("@K_O", ["O", "Ograve", "Oacute", "Ocircumflex", "Otilde", "Odieresis", "Oslash", "Q", "C", "Ccedilla", "G", "D"]),
         ("@K_U", ["U", "Ugrave", "Uacute", "Ucircumflex", "Udieresis"]),
-        ("@K_a", ["a", "a.ss01", "agrave", "aacute", "acircumflex", "adieresis"]),
-        ("@K_e", ["e", "eacute", "egrave", "ecircumflex", "edieresis", "o", "ograve", "oacute", "ocircumflex", "odieresis", "c", "ccedilla", "d", "q"]),
+        ("@K_a", ["a", "a.ss01", "agrave", "aacute", "acircumflex", "atilde", "adieresis", "aring", "ae"]),
+        ("@K_e", ["e", "eacute", "egrave", "ecircumflex", "edieresis", "o", "ograve", "oacute", "ocircumflex", "otilde", "odieresis", "oslash", "c", "ccedilla", "d", "q"]),
         ("@K_u", ["u", "ugrave", "uacute", "ucircumflex", "udieresis"]),
         ("@K_punct", ["period", "comma", "ellipsis"]),
         ("@K_rquote", ["quoteright", "quotedblright"]),
         ("@K_rclose", ["parenright", "bracketright", "braceright"]),
         ("@K_thai_tail", ["soSala-thai", "soSua-thai", "soSua-thai.ss01", "hoNokhuk-thai", "loChula-thai"]),
         ("@K_thai_lead_high", ["saraO-thai", "saraAiMaimalai-thai"]),
+        ("@K_thai_lead_all", ["saraO-thai", "saraAiMaimuan-thai", "saraAiMaimalai-thai"]),
+        ("@K_thai_narrow_ro", ["roRua-thai", "roRua-thai.ss01"]),
         ("@K_thai_tall_or_beak", ["poPla-thai", "foFa-thai", "foFan-thai", "phoPhan-thai", "loChula-thai"]),
     ]
 
@@ -275,8 +277,11 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         ("@K_thai_tail", "@K_rclose", 42),
         ("@K_thai_tail", "saraAa-thai", 22),
         ("choChang-thai", "saraAa-thai", 14),
-        # Thai protective positive kerns: โ/ไ before tall-tail/outward-beak consonants (prevents โป้ / ไป้ / โฟ / ไฟ touching!)
+        # Thai protective positive kerns: โ/ใ/ไ before tall-tail/beak & narrow ร (prevents โป้/ไป้/ไร้/ไรี่/ใรี่/โรี่ collisions!)
         ("@K_thai_lead_high", "@K_thai_tall_or_beak", 28),
+        ("saraAiMaimalai-thai", "@K_thai_narrow_ro", 64),
+        ("saraAiMaimuan-thai", "@K_thai_narrow_ro", 56),
+        ("saraO-thai", "@K_thai_narrow_ro", 46),
         ("saraO-thai", "koKai-thai", -10),
         ("saraAiMaimalai-thai", "koKai-thai", -10),
     ]
@@ -305,8 +310,8 @@ def write_ufo(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str) -
     ufo.info.familyName = "Aun Sans"
     ufo.info.styleName = style.name
     ufo.info.unitsPerEm = 1000
-    ufo.info.ascender = 1070
-    ufo.info.descender = -320
+    ufo.info.ascender = 1090
+    ufo.info.descender = -360
     ufo.info.capHeight = int(round(style.cap_h * 0.935))
     ufo.info.xHeight = int(round(style.x_h * 0.935))
     ufo.info.openTypeOS2WeightClass = style.wght
@@ -408,15 +413,15 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
                     "defaultWidthX": 560,
                     "nominalWidthX": 0,
                     "BlueValues": [-14, 0, 496, 512, 565, 578, 673, 687, 711, 725],
-                    "StdHW": [int(round(style.l_bar * 0.96))],
-                    "StdVW": [int(round(style.l_stem * 0.95))],
+                    "StdHW": int(round(style.l_bar * 0.96)),
+                    "StdVW": int(round(style.l_stem * 0.95)),
                 },
             )
             fb.setupHorizontalMetrics(metrics)
             fb.setupMaxp()
 
-        # Zero-clip mobile vertical metrics (1070 ascender covers all 3-tier Thai stacks like ที่/พี่/ชื่อ/ซึ่ง!)
-        fb.setupHorizontalHeader(ascent=1070, descent=-320, lineGap=0)
+        # Zero-clip mobile vertical metrics (1090 / -360 line-box covers all top stacks & ฎุ/ฏู bottom stacks!)
+        fb.setupHorizontalHeader(ascent=1090, descent=-360, lineGap=0)
 
         # OpenType RIBBI-compliant Naming table:
         # Regular uses ID1="Aun Sans", ID2="Regular"; non-RIBBI SemiBold uses
@@ -458,11 +463,11 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
             version=4,
             achVendID="AUNS",
             panose=panose,
-            sTypoAscender=1070,
-            sTypoDescender=-320,
+            sTypoAscender=1090,
+            sTypoDescender=-360,
             sTypoLineGap=0,
-            usWinAscent=1095,
-            usWinDescent=430,
+            usWinAscent=1100,
+            usWinDescent=400,
             sxHeight=int(round(style.x_h * 0.935)),
             sCapHeight=int(round(style.cap_h * 0.935)),
             usWeightClass=style.wght,
