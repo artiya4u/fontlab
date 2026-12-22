@@ -394,13 +394,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     ]))
     reg_base("choChan-thai", 0x0E08, c_ch, lsb=SB * 0.78, rsb=SB * 0.88)
 
-    # 9. ฉ choChing U+0E09 (open crisp left mouth + strictly G1-smooth bottom bowl — zero corners!)
+    # 9. ฉ choChing U+0E09 (open crisp left mouth + strictly G1-smooth top arch & bottom bowl — zero corners!)
     rx_ch = 390.0
+    ch_top = B - 0.34 * wh
     c_ching = (
         stroke(cubic_chain([
-            ((82, 500), (130, B - 0.34 * wh), (248, B - 0.34 * wh), (rx_ch - 68, B - 30)),
-            ((rx_ch - 68, B - 30), (rx_ch - 14, 492), (rx_ch, 425), (rx_ch, 315)),
-            ((rx_ch, 315), (rx_ch, 185), (rx_ch, 95), (rx_ch, cv)),
+            ((82, 500), (118, ch_top), (178, ch_top), (230, ch_top)),
+            ((230, ch_top), (332, ch_top), (rx_ch, 488), (rx_ch, 350)),
+            ((rx_ch, 350), (rx_ch, 220), (rx_ch, 110), (rx_ch, cv)),
         ]), "pillow", "pillow")
         + stroke(cubic_chain([
             ((58, 228), (58, 96), (112, 0.46 * wh), (218, 0.46 * wh)),
@@ -798,9 +799,11 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         c: List[Contour],
         top_y: float = 782.0,
         make_left: bool = False,
+        make_narrow: bool = False,
         right_inset: float = 36.0,
         host_right_inset: Optional[float] = None,
         left_scale_x: float = 0.76,
+        narrow_scale_x: float = 0.66,
     ):
         x0, _, x1, _ = contours_bbox(c)
         ax = x1 - right_inset
@@ -814,6 +817,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             lhx = (lx1 - host_right_inset * left_scale_x) if host_right_inset is not None else lax
             anc_l = {"_top": (lax, 588.0), "top": (lhx, top_y + sb_mkmk_lift)}
             reg(fit_mark(f"{name}.left", None, c_left, anc_l, anchor_x_target=("_top", native_top_x - 126.0)))
+        if make_narrow:
+            # Compact above-vowel for narrow ร/ง so ริ/รี/รึ/รือ stay inside ร's span (clears ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไงี่!)
+            c_nar = scale_contours(c, narrow_scale_x, 0.96, ox=x1, oy=645.0)
+            nx0, _, nx1, _ = contours_bbox(c_nar)
+            nax = nx1 - right_inset * narrow_scale_x - 36.0
+            nhx = (nx1 - host_right_inset * narrow_scale_x) if host_right_inset is not None else (nx1 - right_inset * narrow_scale_x)
+            anc_n = {"_top": (nax, 588.0), "top": (nhx, top_y + sb_mkmk_lift)}
+            reg(fit_mark(f"{name}.narrow", None, c_nar, anc_n, anchor_x_target=("_top", native_top_x)))
 
     # ิ saraI U+0E34 (WIDE sleek dome 348u right-justified flush with consonant right stem!)
     def sara_i_base() -> List[Contour]:
@@ -826,15 +837,15 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         )
 
     c_i = sara_i_base()
-    reg_above("saraI-thai", 0x0E34, c_i, top_y=784.0, make_left=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv)
+    reg_above("saraI-thai", 0x0E34, c_i, top_y=784.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv)
 
     # ี saraIi U+0E35 (wide sleek dome + crisp vertical right stem; wv-proportional inset keeps ท→ี→่ in one straight column on both weights!)
     c_ii = c_i + stroke(_line((338, 648), (338, 784)), "flat", "pillow", w_scale=0.72)
-    reg_above("saraIi-thai", 0x0E35, c_ii, top_y=842.0, make_left=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv)
+    reg_above("saraIi-thai", 0x0E35, c_ii, top_y=842.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv)
 
     # ึ saraUe U+0E36 (wide sleek dome + crisp open top-right circle with protected eye on SemiBold)
     c_ue = c_i + superellipse_ring(306.0, 754.0, 46.0, 46.0, min(32.0, wv * 0.40), min(30.0, wh * 0.40), 2.1, 2.0)
-    reg_above("saraUe-thai", 0x0E36, c_ue, top_y=828.0, make_left=True, right_inset=0.54 * wv, host_right_inset=0.48 * wv)
+    reg_above("saraUe-thai", 0x0E36, c_ue, top_y=828.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.48 * wv)
 
     # ื saraUee U+0E37 (wide sleek dome + two crisp parallel right ticks to y=784!)
     c_uee = (
@@ -842,7 +853,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         + stroke(_line((242, 654), (242, 784)), "flat", "pillow", w_scale=0.64)
         + stroke(_line((338, 648), (338, 784)), "flat", "pillow", w_scale=0.64)
     )
-    reg_above("saraUee-thai", 0x0E37, c_uee, top_y=842.0, make_left=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv)
+    reg_above("saraUee-thai", 0x0E37, c_uee, top_y=842.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv)
 
     # ั maiHanAkat U+0E31 (PROVEN W210 100% PASS on จังหวะ/สวัสดี/ครับ/กัน across Regular & SemiBold!)
     c_mha = stroke(cubic_chain([

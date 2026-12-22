@@ -2,7 +2,7 @@
   "meta": {
     "family": "Aun Sans",
     "version": "0.500",
-    "totalGlyphCount": 315,
+    "totalGlyphCount": 319,
     "encodedUnicodeCount": 269,
     "printableUnicodeCount": 261,
     "encoding": "Unicode BMP (Basic Latin + Western European & Nordic Latin-1 + Complete Thai + UI Symbols + Zero-Width Controls)"
@@ -93,8 +93,9 @@
       },
       "shapingAlternatesAndLigatures": {
         "description": "Unencoded glyphs essential for high-craft Thai OpenType shaping (GSUB/GPOS).",
-        "count": 32,
+        "count": 36,
         "glyphs": [
+          {"name": "saraI-thai.narrow..saraUee-thai.narrow", "feature": "ccmp", "purpose": "Compact above-vowels over narrow ร/ง preventing left collisions in ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไงี่"},
           {"name": "yoYing-thai.less", "feature": "ccmp", "purpose": "ญ without detached bottom foot before ุ/ู/ฺ"},
           {"name": "thoThan-thai.less", "feature": "ccmp", "purpose": "ฐ without bottom base before ุ/ู/ฺ"},
           {"name": "saraI-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ิ over ป/ฝ/ฟ/ฬ"},

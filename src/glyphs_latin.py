@@ -332,12 +332,13 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # ------------------------------------------------------------------
     # LOWERCASE a-z
     # ------------------------------------------------------------------
-    # a (warm humanist double-story 'a' — strictly vertical right stem + G1-smooth lower bowl!)
+    # a (warm humanist double-story 'a' — strictly G1-smooth top arch, vertical right stem & smooth bowl!)
+    a_top = X + OV - 0.45 * wh
     a_bot = -OV + 0.45 * wh
     c = (
         stroke(cubic_chain([
-            ((65, X - 68), (125, X + OV - 0.45 * wh), (245, X + OV - 0.45 * wh), (318, X - 22)),
-            ((318, X - 22), (376, X - 58), (392, X - 125), (392, 330)),
+            ((65, X - 68), (105, a_top), (168, a_top), (222, a_top)),
+            ((222, a_top), (336, a_top), (392, X - 72), (392, 330)),
             ((392, 330), (392, 220), (392, 110), (392, cv)),
         ]))
         + stroke(cubic_chain([
@@ -844,17 +845,17 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     ]), w_scale=0.90)
     reg(fit_glyph("ampersand", ord("&"), c_amp, SB * 0.85))
 
-    # @ (strictly G1-smooth bottom-right loop turn + zero horn bump + wide open SemiBold right channel!)
+    # @ (generous rounded bottom-right turn so SemiBold has ZERO square corner + wide open right channel!)
     at_r = 152.0 + sb_ring * 0.4
     at_sx = 365.0 + at_r - 0.36 * wv
-    at_rx = 696.0 + sb_ring
+    at_rx = 708.0 + sb_ring * 1.15
     c_at = (
         superellipse_ring(365, 350, at_r, 174, wv * 0.72, wh * 0.72, 2.2, 2.1)
         + stroke(cubic_chain([
-            ((at_sx, 496), (at_sx, 360), (at_sx, 270), (at_sx, 240)),
-            ((at_sx, 240), (at_sx, 198), (at_sx + 34, 180), (586, 180)),
-            ((586, 180), (656, 180), (at_rx, 244), (at_rx, 380)),
-            ((at_rx, 380), (at_rx, 585), (555, H - 12), (370, H - 12)),
+            ((at_sx, 496), (at_sx, 390), (at_sx, 310), (at_sx, 275)),
+            ((at_sx, 275), (at_sx, 206), (at_sx + 46, 174), (600, 174)),
+            ((600, 174), (668, 174), (at_rx, 242), (at_rx, 380)),
+            ((at_rx, 380), (at_rx, 585), (562, H - 12), (370, H - 12)),
             ((370, H - 12), (155, H - 12), (35, 555), (35, 355)),
             ((35, 355), (35, 115), (175, -42), (385, -42)),
             ((385, -42), (485, -42), (565, -14), (620, 24)),
@@ -1064,6 +1065,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("AE", 0x00C6, c_AE, SB * 0.55, SB * 0.75))
 
+    ae_top = X + OV - 0.45 * wh
     ae_bot = -OV + 0.45 * wh
     ae_j = 368.0
     e2_cx = ae_j + 178.0
@@ -1073,8 +1075,8 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     e2_rbot = e2_bar_y - 0.5 * wh * 0.92
     c_ae = (
         stroke(cubic_chain([
-            ((55, X - 68), (112, X + OV - 0.45 * wh), (235, X + OV - 0.45 * wh), (312, X - 22)),
-            ((312, X - 22), (356, X - 56), (ae_j, X - 125), (ae_j, 330)),
+            ((55, X - 68), (96, ae_top), (158, ae_top), (210, ae_top)),
+            ((210, ae_top), (318, ae_top), (ae_j, X - 72), (ae_j, 330)),
             ((ae_j, 330), (ae_j, 220), (ae_j, 110), (ae_j, cv)),
         ]))
         + stroke(cubic_chain([

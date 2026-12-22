@@ -4,9 +4,9 @@ languagesystem thai dflt;
 
 @GDEF_Base = [space nbspace dottedCircle A B C D E F G H I J K L M N O P Q R S T U V W X Y Z a a.ss01 b c d e eacute f g h i j k l m n o p q r s t u v w x y z zero zero.tnum one one.tnum two two.tnum three three.tnum four four.tnum five five.tnum six six.tnum seven seven.tnum eight eight.tnum nine nine.tnum period comma colon semicolon exclam question hyphen endash emdash underscore quotesingle quotedbl quoteleft quoteright quotedblleft quotedblright grave parenleft parenright bracketleft bracketright braceleft braceright less greater plus equal multiply slash backslash bar asciicircum asciitilde asterisk numbersign dollar percent ampersand at Euro bullet ellipsis nbhyphen minus periodcentered degree sterling yen copyright registered trademark arrowright heart_ui heavyheart blackstar dotlessi Agrave Aacute Acircumflex Atilde Adieresis Aring Ccedilla Egrave Eacute Ecircumflex Edieresis Igrave Iacute Icircumflex Idieresis Ntilde Ograve Oacute Ocircumflex Otilde Odieresis Ugrave Uacute Ucircumflex Udieresis agrave aacute acircumflex atilde adieresis aring ccedilla egrave ecircumflex edieresis igrave iacute icircumflex idieresis ntilde ograve oacute ocircumflex otilde odieresis ugrave uacute ucircumflex udieresis Oslash oslash AE ae germandbls koKai-thai khoKhai-thai khoKhuat-thai khoKhwai-thai khoKhon-thai khoRakhang-thai ngoNgu-thai choChan-thai choChing-thai choChang-thai soSo-thai choChoe-thai yoYing-thai yoYing-thai.less doChada-thai toPatak-thai thoThan-thai thoThan-thai.less thoNangmontho-thai thoPhuthao-thai noNen-thai doDek-thai toTao-thai thoThung-thai thoThahan-thai thoThong-thai noNu-thai boBaimai-thai poPla-thai phoPhung-thai foFa-thai phoPhan-thai foFan-thai phoSamphao-thai moMa-thai yoYak-thai roRua-thai roRua-thai.ss01 loLing-thai loLing-thai.ss01 woWaen-thai soSala-thai soRusi-thai soSua-thai soSua-thai.ss01 hoHip-thai loChula-thai oAng-thai hoNokhuk-thai saraE-thai saraAe-thai saraO-thai saraAiMaimuan-thai saraAiMaimalai-thai saraA-thai saraAa-thai lakkhangyao-thai saraAm-thai ru-thai lu-thai paiyannoi-thai maiyamok-thai baht-thai fongman-thai angkhankhu-thai khomut-thai zero-thai zero-thai.tnum one-thai one-thai.tnum two-thai two-thai.tnum three-thai three-thai.tnum four-thai four-thai.tnum five-thai five-thai.tnum six-thai six-thai.tnum seven-thai seven-thai.tnum eight-thai eight-thai.tnum nine-thai nine-thai.tnum];
 @GDEF_Ligature = [f_i f_l lakkhangyao-thai.lig];
-@GDEF_Mark = [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai maiTaikhu-thai yamakkan-thai saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left maiTaikhu-thai.left yamakkan-thai.left maiEk-thai maiTho-thai maiTri-thai maiChattawa-thai thanthakhat-thai maiEk-thai.high maiTho-thai.high maiTri-thai.high maiChattawa-thai.high thanthakhat-thai.high saraU-thai saraUu-thai phinthu-thai saraU-thai.low saraUu-thai.low];
+@GDEF_Mark = [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai maiTaikhu-thai yamakkan-thai saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left maiTaikhu-thai.left yamakkan-thai.left saraI-thai.narrow saraIi-thai.narrow saraUe-thai.narrow saraUee-thai.narrow maiEk-thai maiTho-thai maiTri-thai maiChattawa-thai thanthakhat-thai maiEk-thai.high maiTho-thai.high maiTri-thai.high maiChattawa-thai.high thanthakhat-thai.high saraU-thai saraUu-thai phinthu-thai saraU-thai.low saraUu-thai.low];
 @thai_tall_tail = [poPla-thai foFa-thai foFan-thai loChula-thai];
-@thai_above_vowels = [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai maiTaikhu-thai yamakkan-thai saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left maiTaikhu-thai.left yamakkan-thai.left];
+@thai_above_vowels = [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai maiTaikhu-thai yamakkan-thai saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left maiTaikhu-thai.left yamakkan-thai.left saraI-thai.narrow saraIi-thai.narrow saraUe-thai.narrow saraUee-thai.narrow];
 @thai_below_triggers = [saraU-thai saraUu-thai phinthu-thai];
 
 table GDEF {
@@ -29,6 +29,10 @@ markClass maiHanAkat-thai.left <anchor -224 588> @MC_top;
 markClass nikhahit-thai.left <anchor -224 588> @MC_top;
 markClass maiTaikhu-thai.left <anchor -224 588> @MC_top;
 markClass yamakkan-thai.left <anchor -224 588> @MC_top;
+markClass saraI-thai.narrow <anchor -98 588> @MC_top;
+markClass saraIi-thai.narrow <anchor -98 588> @MC_top;
+markClass saraUe-thai.narrow <anchor -98 588> @MC_top;
+markClass saraUee-thai.narrow <anchor -98 588> @MC_top;
 markClass maiEk-thai <anchor -98 592> @MC_top;
 markClass maiTho-thai <anchor -98 592> @MC_top;
 markClass maiTri-thai <anchor -98 592> @MC_top;
@@ -72,6 +76,12 @@ feature ccmp {
     lookupflag 0;
     sub @thai_tall_tail [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai maiTaikhu-thai yamakkan-thai]' by [saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left maiTaikhu-thai.left yamakkan-thai.left];
   } thai_tall_tail_above;
+
+  # 3b. Narrow above-vowels over narrow consonants (ร ร.ss01 ง) so ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไงี่ never collide!
+  lookup thai_narrow_above {
+    lookupflag 0;
+    sub [roRua-thai roRua-thai.ss01 ngoNgu-thai] [saraI-thai saraIi-thai saraUe-thai saraUee-thai]' by [saraI-thai.narrow saraIi-thai.narrow saraUe-thai.narrow saraUee-thai.narrow];
+  } thai_narrow_above;
 
   # 4. Compact .high tone marks when stacked above an above-vowel
   lookup thai_stacked_tones {
@@ -238,6 +248,10 @@ feature mkmk {
     pos mark nikhahit-thai.left <anchor -224 792> mark @MC_tone;
     pos mark maiTaikhu-thai.left <anchor -224 816> mark @MC_tone;
     pos mark yamakkan-thai.left <anchor -224 792> mark @MC_tone;
+    pos mark saraI-thai.narrow <anchor -57 784> mark @MC_tone;
+    pos mark saraIi-thai.narrow <anchor -57 842> mark @MC_tone;
+    pos mark saraUe-thai.narrow <anchor -59 828> mark @MC_tone;
+    pos mark saraUee-thai.narrow <anchor -57 842> mark @MC_tone;
   } mkmk_tone_over_vowel;
 } mkmk;
 
@@ -252,12 +266,51 @@ feature mkmk {
 @K_rclose = [parenright bracketright braceright];
 @K_thai_tail = [soSala-thai soSua-thai soSua-thai.ss01 hoNokhuk-thai loChula-thai];
 @K_thai_lead_high = [saraO-thai saraAiMaimalai-thai];
-@K_thai_lead_all = [saraO-thai saraAiMaimuan-thai saraAiMaimalai-thai];
-@K_thai_narrow_ro = [roRua-thai roRua-thai.ss01];
 @K_thai_tall_or_beak = [poPla-thai foFa-thai foFan-thai phoPhan-thai loChula-thai];
 
 feature kern {
-  lookup kern_pairs {
+  lookup kern_glyph_pairs {
+    lookupflag IgnoreMarks;
+    pos L T -34;
+    pos L V -34;
+    pos L Y -40;
+    pos L W -24;
+    pos L y -22;
+    pos T r -24;
+    pos T s -22;
+    pos T w -20;
+    pos T y -18;
+    pos T hyphen -24;
+    pos V y -14;
+    pos W y -12;
+    pos Y p -24;
+    pos F r -16;
+    pos K y -16;
+    pos K v -14;
+    pos r t -8;
+    pos r y -12;
+    pos r v -10;
+    pos f question 18;
+    pos seven four -22;
+    pos koKai-thai saraAa-thai -16;
+    pos thoThung-thai saraAa-thai -16;
+    pos phoSamphao-thai saraAa-thai -14;
+    pos roRua-thai saraAa-thai -20;
+    pos roRua-thai.ss01 saraAa-thai -20;
+    pos woWaen-thai saraAa-thai -18;
+    pos choChan-thai saraAa-thai -16;
+    pos choChang-thai saraAa-thai 14;
+    pos saraAiMaimalai-thai roRua-thai 64;
+    pos saraAiMaimalai-thai roRua-thai.ss01 64;
+    pos saraAiMaimuan-thai roRua-thai 56;
+    pos saraAiMaimuan-thai roRua-thai.ss01 56;
+    pos saraO-thai roRua-thai 46;
+    pos saraO-thai roRua-thai.ss01 46;
+    pos saraAiMaimalai-thai ngoNgu-thai 56;
+    pos saraO-thai koKai-thai -10;
+    pos saraAiMaimalai-thai koKai-thai -10;
+  } kern_glyph_pairs;
+  lookup kern_class_pairs {
     lookupflag IgnoreMarks;
     pos @K_A V -38;
     pos V @K_A -38;
@@ -278,38 +331,25 @@ feature kern {
     pos @K_A v -16;
     pos @K_A w -14;
     pos @K_A y -16;
-    pos L T -34;
-    pos L V -34;
-    pos L Y -40;
-    pos L W -24;
     pos L @K_e -18;
     pos L @K_a -12;
     pos L @K_u -14;
-    pos L y -22;
     pos L @K_rquote -28;
     pos T @K_e -34;
     pos T @K_a -32;
     pos T @K_u -24;
-    pos T r -24;
-    pos T s -22;
-    pos T w -20;
-    pos T y -18;
     pos T @K_punct -48;
-    pos T hyphen -24;
     pos V @K_a -26;
     pos V @K_e -28;
     pos V @K_u -18;
-    pos V y -14;
     pos V @K_punct -48;
     pos W @K_a -20;
     pos W @K_e -22;
     pos W @K_u -14;
-    pos W y -12;
     pos W @K_punct -38;
     pos Y @K_a -32;
     pos Y @K_e -34;
     pos Y @K_u -24;
-    pos Y p -24;
     pos Y @K_punct -52;
     pos P @K_A -32;
     pos P @K_a -22;
@@ -319,24 +359,17 @@ feature kern {
     pos F @K_a -24;
     pos F @K_e -22;
     pos F @K_u -14;
-    pos F r -16;
     pos F @K_punct -52;
     pos K @K_e -18;
     pos K @K_u -14;
-    pos K y -16;
-    pos K v -14;
     pos r @K_a -14;
     pos r @K_e -12;
-    pos r t -8;
-    pos r y -12;
-    pos r v -10;
     pos r @K_punct -35;
     pos t @K_e -10;
     pos t @K_a -8;
     pos f @K_e -12;
     pos f @K_a -10;
     pos f @K_rquote 24;
-    pos f question 18;
     pos f @K_rclose 22;
     pos y @K_e -16;
     pos y @K_a -16;
@@ -351,23 +384,9 @@ feature kern {
     pos @K_e y -12;
     pos @K_a w -12;
     pos @K_a v -12;
-    pos seven four -22;
     pos seven @K_punct -38;
-    pos koKai-thai saraAa-thai -16;
-    pos thoThung-thai saraAa-thai -16;
-    pos phoSamphao-thai saraAa-thai -14;
-    pos roRua-thai saraAa-thai -20;
-    pos roRua-thai.ss01 saraAa-thai -20;
-    pos woWaen-thai saraAa-thai -18;
-    pos choChan-thai saraAa-thai -16;
     pos @K_thai_tail @K_rclose 42;
     pos @K_thai_tail saraAa-thai 22;
-    pos choChang-thai saraAa-thai 14;
     pos @K_thai_lead_high @K_thai_tall_or_beak 28;
-    pos saraAiMaimalai-thai @K_thai_narrow_ro 64;
-    pos saraAiMaimuan-thai @K_thai_narrow_ro 56;
-    pos saraO-thai @K_thai_narrow_ro 46;
-    pos saraO-thai koKai-thai -10;
-    pos saraAiMaimalai-thai koKai-thai -10;
-  } kern_pairs;
+  } kern_class_pairs;
 } kern;

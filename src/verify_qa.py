@@ -143,6 +143,49 @@ def check_q_winding_and_self_intersections(f: TTFont, label: str, errs: List[str
                     return
 
 
+def check_kerning_active(font_path: pathlib.Path, errs: List[str]) -> None:
+    """Verify via HarfBuzz/RAQM that critical kerning pairs actually take effect (not shadowed by class rules!)."""
+    pf = ImageFont.truetype(str(font_path), 1000, layout_engine=ImageFont.Layout.RAQM)
+    expected = [
+        ("ไร", +1), ("โร", +1), ("ใร", +1), ("ไง", +1), ("ไป", +1), ("โป", +1),
+        ("AV", -1), ("To", -1), ("กา", -1), ("ถา", -1), ("ภา", -1),
+    ]
+    for pair, sign in expected:
+        w_on = pf.getlength(pair)
+        w_off = pf.getlength(pair, features=["-kern"])
+        delta = w_on - w_off
+        if sign > 0 and delta <= 10:
+            errs.append(f"Positive kern rule inactive on '{pair}': delta={delta:.1f}u")
+        elif sign < 0 and delta >= -5:
+            errs.append(f"Negative kern rule inactive on '{pair}': delta={delta:.1f}u")
+
+
+def check_adjacent_collisions(font_path: pathlib.Path, errs: List[str]) -> None:
+    """Render adjacent glyph groups into separate 200ppem masks using exact shaped advances and assert 0 ink overlap."""
+    ppem = 200
+    pf = ImageFont.truetype(str(font_path), ppem, layout_engine=ImageFont.Layout.RAQM)
+    # (left_cluster, right_cluster, full_word_context_for_advance)
+    pairs = [
+        ("ศ", "รี"), ("ศิ", "ริ"), ("ฟ", "รี"), ("ป", "ริ"),
+        ("ช", "รี"), ("ส", "ริ"), ("ไ", "ร้"), ("ไ", "รี่"),
+        ("ใ", "รี่"), ("โ", "รี่"), ("ไ", "งี่"), ("โ", "ป้"), ("ไ", "ป้"),
+    ]
+    base_y = 260
+    x0 = 80
+    for left, right in pairs:
+        # Compute exact advance of `left` inside `left + right` via shaped length delta
+        adv_left = pf.getlength(left + right) - pf.getlength(right)
+        img1 = Image.new("L", (460, 400), 255)
+        img2 = Image.new("L", (460, 400), 255)
+        ImageDraw.Draw(img1).text((x0, base_y), left, font=pf, fill=0, anchor="ls")
+        ImageDraw.Draw(img2).text((x0 + adv_left, base_y), right, font=pf, fill=0, anchor="ls")
+        m1 = np.asarray(img1) < 180
+        m2 = np.asarray(img2) < 180
+        overlap = int(np.sum(m1 & m2))
+        if overlap > 0:
+            errs.append(f"Ink collision in '{left + right}': {overlap} overlapping px @ {ppem}ppem")
+
+
 def check_point_efficiency(f: TTFont, label: str, errs: List[str]) -> None:
     glyf = f["glyf"]
     counts = [
@@ -215,6 +258,8 @@ def main() -> int:
         check_metadata(f, is_reg, errs)
         check_tnum(f, errs)
         check_composed_vertical_bounds(path, f, errs)
+        check_kerning_active(path, errs)
+        check_adjacent_collisions(path, errs)
         check_q_winding_and_self_intersections(f, lbl, errs)
         check_point_efficiency(f, lbl, errs)
         print(f"=== QA {lbl}: {'PASS' if not errs else f'{len(errs)} ISSUE(S)'} ===")

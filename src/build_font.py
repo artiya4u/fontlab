@@ -58,6 +58,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         "saraI-thai.left", "saraIi-thai.left", "saraUe-thai.left",
         "saraUee-thai.left", "maiHanAkat-thai.left", "nikhahit-thai.left",
         "maiTaikhu-thai.left", "yamakkan-thai.left",
+        "saraI-thai.narrow", "saraIi-thai.narrow", "saraUe-thai.narrow", "saraUee-thai.narrow",
     ]
     tone_marks = [
         "maiEk-thai", "maiTho-thai", "maiTri-thai", "maiChattawa-thai", "thanthakhat-thai",
@@ -128,6 +129,12 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         "    lookupflag 0;",
         "    sub @thai_tall_tail [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai maiTaikhu-thai yamakkan-thai]' by [saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left maiTaikhu-thai.left yamakkan-thai.left];",
         "  } thai_tall_tail_above;",
+        "",
+        "  # 3b. Narrow above-vowels over narrow consonants (ร ร.ss01 ง) so ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไงี่ never collide!",
+        "  lookup thai_narrow_above {",
+        "    lookupflag 0;",
+        "    sub [roRua-thai roRua-thai.ss01 ngoNgu-thai] [saraI-thai saraIi-thai saraUe-thai saraUee-thai]' by [saraI-thai.narrow saraIi-thai.narrow saraUe-thai.narrow saraUee-thai.narrow];",
+        "  } thai_narrow_above;",
         "",
         "  # 4. Compact .high tone marks when stacked above an above-vowel",
         "  lookup thai_stacked_tones {",
@@ -227,8 +234,6 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         ("@K_rclose", ["parenright", "bracketright", "braceright"]),
         ("@K_thai_tail", ["soSala-thai", "soSua-thai", "soSua-thai.ss01", "hoNokhuk-thai", "loChula-thai"]),
         ("@K_thai_lead_high", ["saraO-thai", "saraAiMaimalai-thai"]),
-        ("@K_thai_lead_all", ["saraO-thai", "saraAiMaimuan-thai", "saraAiMaimalai-thai"]),
-        ("@K_thai_narrow_ro", ["roRua-thai", "roRua-thai.ss01"]),
         ("@K_thai_tall_or_beak", ["poPla-thai", "foFa-thai", "foFan-thai", "phoPhan-thai", "loChula-thai"]),
     ]
 
@@ -277,23 +282,37 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         ("@K_thai_tail", "@K_rclose", 42),
         ("@K_thai_tail", "saraAa-thai", 22),
         ("choChang-thai", "saraAa-thai", 14),
-        # Thai protective positive kerns: โ/ใ/ไ before tall-tail/beak & narrow ร (prevents โป้/ไป้/ไร้/ไรี่/ใรี่/โรี่ collisions!)
+        # Thai protective positive kerns: โ/ใ/ไ before tall-tail/beak & narrow ร/ง (explicit glyph pairs so NO class rule shadows them!)
         ("@K_thai_lead_high", "@K_thai_tall_or_beak", 28),
-        ("saraAiMaimalai-thai", "@K_thai_narrow_ro", 64),
-        ("saraAiMaimuan-thai", "@K_thai_narrow_ro", 56),
-        ("saraO-thai", "@K_thai_narrow_ro", 46),
+        ("saraAiMaimalai-thai", "roRua-thai", 64),
+        ("saraAiMaimalai-thai", "roRua-thai.ss01", 64),
+        ("saraAiMaimuan-thai", "roRua-thai", 56),
+        ("saraAiMaimuan-thai", "roRua-thai.ss01", 56),
+        ("saraO-thai", "roRua-thai", 46),
+        ("saraO-thai", "roRua-thai.ss01", 46),
+        ("saraAiMaimalai-thai", "ngoNgu-thai", 56),
         ("saraO-thai", "koKai-thai", -10),
         ("saraAiMaimalai-thai", "koKai-thai", -10),
     ]
+    # Emit explicit glyph-to-glyph pairs FIRST in their own lookup so class rules NEVER shadow them!
+    glyph_kern = [(a, b, v) for (a, b, v) in kern_pairs if not a.startswith("@") and not b.startswith("@")]
+    class_kern = [(a, b, v) for (a, b, v) in kern_pairs if a.startswith("@") or b.startswith("@")]
+
     lines.append("feature kern {")
-    lines.append("  lookup kern_pairs {")
+    lines.append("  lookup kern_glyph_pairs {")
     lines.append("    lookupflag IgnoreMarks;")
-    for a, b, val in kern_pairs:
+    for a, b, val in glyph_kern:
+        if a in glyphs and b in glyphs:
+            lines.append(f"    pos {a} {b} {k_val(val)};")
+    lines.append("  } kern_glyph_pairs;")
+    lines.append("  lookup kern_class_pairs {")
+    lines.append("    lookupflag IgnoreMarks;")
+    for a, b, val in class_kern:
         a_ok = (a in class_names_active) if a.startswith("@") else (a in glyphs)
         b_ok = (b in class_names_active) if b.startswith("@") else (b in glyphs)
         if a_ok and b_ok:
             lines.append(f"    pos {a} {b} {k_val(val)};")
-    lines.append("  } kern_pairs;")
+    lines.append("  } kern_class_pairs;")
     lines.append("} kern;")
     lines.append("")
 

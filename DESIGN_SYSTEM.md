@@ -63,20 +63,20 @@ Mobile UI frameworks (iOS UIKit/SwiftUI, Android Compose, Flutter, React Native)
 
 ## 4. Weights, Analytical Bezier Engine & Variable Font Readiness
 
-Currently shipped as two production static weights (315 glyphs each) built by our **Analytical Cubic Bezier Engine** ([src/engine.py](src/engine.py)) with `STAT` axis metadata (`wght` 400 elidable / 600) and RIBBI-compliant naming:
+Currently shipped as two production static weights (319 glyphs each) built by our **Analytical Cubic Bezier Engine** ([src/engine.py](src/engine.py)) with `STAT` axis metadata (`wght` 400 elidable / 600) and RIBBI-compliant naming:
 
 | Weight | `wght` | Latin Stem / Bar | Thai Stem / Bar | Terminal Radius | Avg TT Pts/Glyph | Primary Dating App Role |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Regular** | 400 | `84u / 72u` | `80u / 69u` | `26u` | `~54` | **Core UI**, profile bios, chat messages, captions |
 | **SemiBold** | 600 | `120u / 98u` | `113u / 93u` | `34u` | `~55` | Profile names, primary CTAs, match headings, badges |
 
-> **Optical Counter Protection & Interpolation Compatibility:** Round rings (`O, Q, o, 0, 8, %, ♥, ๏, ๐`) expand slightly outward in SemiBold (`+15u` Latin / `+13u` Thai) so interior counters stay open and widths never invert. All **315/315 UFO glyphs** have identical contour and point structures across Regular and SemiBold (passing joint `cu2qu` quadratic conversion for future Variable Font compilation).
+> **Optical Counter Protection & Interpolation Compatibility:** Round rings (`O, Q, o, 0, 8, %, ♥, ๏, ๐`) expand slightly outward in SemiBold (`+15u` Latin / `+13u` Thai) so interior counters stay open and widths never invert. All **319/319 UFO glyphs** have identical contour and point structures across Regular and SemiBold (passing joint `cu2qu` quadratic conversion for future Variable Font compilation).
 
 ---
 
 ## 5. Thai & Bilingual OpenType Shaping (`GSUB` + `GPOS`)
 
-Full glyph inventory (315 glyphs) and feature rules are defined in [spec/glyph_inventory.json](spec/glyph_inventory.json) and verified automatically by [src/verify_qa.py](src/verify_qa.py):
+Full glyph inventory (319 glyphs) and feature rules are defined in [spec/glyph_inventory.json](spec/glyph_inventory.json) and verified automatically by [src/verify_qa.py](src/verify_qa.py):
 
 ### Mandatory Shaping Rules (`P0`)
 1. **`ccmp` — SARA AM (`ำ`) Decomposition:**
@@ -117,6 +117,6 @@ Full glyph inventory (315 glyphs) and feature rules are defined in [spec/glyph_i
 
 - [src/engine.py](src/engine.py) — Analytical cubic Bezier vector stroke engine.
 - [src/build_font.py](src/build_font.py) — Compiles Regular (400) & SemiBold (600) into `.ufo`, `.ttf`, `.otf`, and `.woff2`.
-- [src/verify_qa.py](src/verify_qa.py) — Automated QA gate verifying metadata, RIBBI naming, `STAT`, zero-width controls, vertical clipping ceilings (`+1100 / -370`), `Q` winding, point efficiency, 315/315 VF master compatibility, and FreeType/RAQM rendering of every `.ttf`, `.otf`, and `.woff2` binary in `dist/`.
+- [src/verify_qa.py](src/verify_qa.py) — Automated QA gate verifying metadata, RIBBI naming, `STAT`, zero-width controls, vertical clipping ceilings (`+1100 / -370`), active GPOS kerning, zero adjacent ink collisions (`ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไร้/ไรี่/ใรี่/โรี่/ไงี่/โป้/ไป้`), `Q` winding, point efficiency, 319/319 VF master compatibility, and FreeType/RAQM rendering of every `.ttf`, `.otf`, and `.woff2` binary in `dist/`.
 - [src/test_ocr.py](src/test_ocr.py) — Tesseract 5 Thai + English readability benchmark.
 - [spec/metrics.json](spec/metrics.json) & [spec/glyph_inventory.json](spec/glyph_inventory.json) — Machine-readable specs.
