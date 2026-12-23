@@ -113,6 +113,9 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         if m in glyphs and "_top" in glyphs[m].anchors:
             ax, ay = glyphs[m].anchors["_top"]
             lines.append(f"markClass {m} <anchor {round(ax)} {round(ay)}> @MC_top;")
+        elif m in glyphs and "_mid" in glyphs[m].anchors:       # ็, centred on the letter
+            ax, ay = glyphs[m].anchors["_mid"]
+            lines.append(f"markClass {m} <anchor {round(ax)} {round(ay)}> @MC_mid;")
     for m in below_marks:
         if m in glyphs and "_bottom" in glyphs[m].anchors:
             ax, ay = glyphs[m].anchors["_bottom"]
@@ -214,7 +217,8 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         g = glyphs[name]
         if "top" in g.anchors:
             ax, ay = g.anchors["top"]
-            lines.append(f"    pos base {name} <anchor {round(ax)} {round(ay)}> mark @MC_top;")
+            mx, my = g.anchors["mid"]
+            lines.append(f"    pos base {name} <anchor {round(ax)} {round(ay)}> mark @MC_top <anchor {round(mx)} {round(my)}> mark @MC_mid;")
     lines.append("  } mark_top_base;")
     lines.append("")
     lines.append("  lookup mark_bottom_base {")

@@ -41,8 +41,8 @@ from engine import (
 )
 
 
-def right_edge_below(contours: List[Contour], y: float) -> float:
-    """Rightmost point of the outline between the baseline and height y."""
+def body_edges(contours: List[Contour], y: float) -> Tuple[float, float]:
+    """Leftmost and rightmost points of the outline between the baseline and height y."""
     xs, last = [], (0.0, 0.0)
     for contour in contours:
         for cmd, pts in contour:
@@ -56,7 +56,7 @@ def right_edge_below(contours: List[Contour], y: float) -> float:
                 q = [pts[0]]
             xs += [x for x, yy in q if 0.0 <= yy <= y]
             last = pts[-1]
-    return max(xs)
+    return min(xs), max(xs)
 
 
 def _line(p0: Tuple[float, float], p1: Tuple[float, float], n: int = 8):
@@ -106,6 +106,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         bottom_inset: float = 0.0,
         bottom_y: float = -20.0,
         top_y: float = 588.0,
+        mid: Optional[float] = None,
     ) -> Dict[str, Tuple[float, float]]:
         """
         Compute Thai GPOS anchors.
@@ -115,12 +116,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         (ช ซ ศ ส ฬ ฮ) consonants so marks right-justify cleanly left of the tail.
         ุ ู end where the letter's right leg stands: its right edge near the baseline,
         which is flush under a straight leg and slightly inside a round base.
+        ็ is centred on the body (tails left out), or on `mid` where one is given.
         """
         _, _, x1, _ = contours_bbox(contours)
         inset = (0.58 * wv) if top_right_inset is None else top_right_inset
         return {
             "top": (x1 - inset, top_y),
-            "bottom": (right_edge_below(contours, 110.0) - bottom_inset, bottom_y),
+            "mid": (0.5 * sum(body_edges(contours, 390.0)) if mid is None else mid, top_y),
+            "bottom": (body_edges(contours, 110.0)[1] - bottom_inset, bottom_y),
         }
 
     def reg(g: GlyphData) -> None:
@@ -149,10 +152,11 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         bottom_inset=0.0,
         bottom_y=-20.0,
         top_y=588.0,
+        mid=None,
     ):
         l = SB if lsb is None else lsb
         r = l if rsb is None else rsb
-        anc = base_anchors(c, top_right_inset=top_right_inset, bottom_inset=bottom_inset, bottom_y=bottom_y, top_y=top_y)
+        anc = base_anchors(c, top_right_inset=top_right_inset, bottom_inset=bottom_inset, bottom_y=bottom_y, top_y=top_y, mid=mid)
         reg(fit_glyph(name, uni, c, l, r, anchors=anc))
 
     # ------------------------------------------------------------------
@@ -500,7 +504,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ]), hood(374.0, 0.0, HOOD_DEG)), "flat", FALL)
 
     c_ch = cho_body()
-    reg_base("choChan-thai", 0x0E08, c_ch, lsb=SB * 0.78, rsb=SB * 0.88, top_right_inset=0.58 * wv + S.by(15.0, 18.0))   # centred, as on อ
+    reg_base("choChan-thai", 0x0E08, c_ch, lsb=SB * 0.78, rsb=SB * 0.88, top_right_inset=0.58 * wv + S.by(15.0, 18.0),   # centred, as on อ
+             mid=0.5 * (contours_bbox(c_ch)[0] + contours_bbox(c_ch)[2]))
 
     # 9. ฉ choChing U+0E09 (exact exp=2.38 superellipse top arch & smooth lower bowl matching Latin 'c'/'o'!)
     rx_ch = 390.0
@@ -529,15 +534,15 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         tho_half(0.0)
         + mo_right_loop(x_mid, x_end)
     )
-    reg_base("choChoe-thai", 0x0E0C, c_zh, lsb=SB * 0.68, rsb=SB)
+    reg_base("choChoe-thai", 0x0E0C, c_zh, lsb=SB * 0.68, rsb=SB, mid=0.5 * (x_mid + x_end))
 
     # 13. ญ yoYing U+0E0D + yoYing-thai.less
     c_yy_top = tho_half(YU + 30.0) + u_curve(x_mid, x_end, YU + 60.0, B)
     c_yy_foot = stroke(cubic_chain([
         ((518, -108), (490, -168), (394, -178), (290, -155)),
     ]), LEVEL, UPRIGHT, w_scale=0.78)
-    reg_base("yoYing-thai", 0x0E0D, c_yy_top + c_yy_foot, lsb=SB * 0.68, rsb=SB, bottom_y=-245.0)
-    reg_base("yoYing-thai.less", None, c_yy_top, lsb=SB * 0.68, rsb=SB, bottom_y=-20.0)
+    reg_base("yoYing-thai", 0x0E0D, c_yy_top + c_yy_foot, lsb=SB * 0.68, rsb=SB, bottom_y=-245.0, mid=0.5 * (x_mid + x_end))
+    reg_base("yoYing-thai.less", None, c_yy_top, lsb=SB * 0.68, rsb=SB, bottom_y=-20.0, mid=0.5 * (x_mid + x_end))
 
     # 14. ฎ doChada U+0E0E (authentic Thai outward ภ-foot + clean curved descender)
     dc_yb = -210 + 0.44 * wh
@@ -604,7 +609,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # 18. ฒ thoPhuthao U+0E12 (exact ต body via do_dek_body + identical บ/ม bottom-right U-curve!)
     mx_t = 392.0
     c_tph = do_dek_body(notched=True, rx=mx_t) + mo_right_loop(mx_t, mx_t + 306.0)
-    reg_base("thoPhuthao-thai", 0x0E12, c_tph)
+    reg_base("thoPhuthao-thai", 0x0E12, c_tph, mid=mx_t + 153.0)
 
     # 19. ณ noNen U+0E13 (ถ half + harmonized น-style lower right curve!)
     c_nn = (
@@ -612,7 +617,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         + no_left_loop(x_mid, x_end, YU + 60.0)
         + stroke(_line((x_end, B), (x_end, 0.0)))
     )
-    reg_base("noNen-thai", 0x0E13, c_nn, lsb=SB * 0.68, rsb=SB)
+    reg_base("noNen-thai", 0x0E13, c_nn, lsb=SB * 0.68, rsb=SB, mid=0.5 * (x_mid + x_end))
 
     reg_base("doDek-thai", 0x0E14, do_dek_body(notched=False), lsb=SB * 0.90, rsb=SB * 0.98)
     reg_base("toTao-thai", 0x0E15, do_dek_body(notched=True), lsb=SB * 0.90, rsb=SB * 0.98)
@@ -994,7 +999,16 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ((156.0, mtk_hump), (174.0, mtk_hump), (188.0, mtk_yb), (218.0, mtk_yb)),
         ((218.0, mtk_yb), (238.0, mtk_yb), (254.0, mtk_yb), (mtk_rx, mtk_yb)),
     ]), "flat", "flat", w_scale=mtk_ws, prof=[1.0, 1.0, 0.96, 0.96, 0.92, 1.0, 1.0])
-    reg_above("maiTaikhu-thai", 0x0E47, c_mtk, top_y=860.0, make_left=True, right_inset=54.0, left_scale_x=0.96, left_scale_y=1.0, left_shift_x=24.0)
+    reg_above("maiTaikhu-thai", 0x0E47, c_mtk, top_y=860.0, make_left=True, right_inset=54.0, left_scale_x=0.96, left_scale_y=1.0, left_shift_x=S.by(6.0, -4.0, -14.0))
+    # Over ordinary letters ็ hangs from the middle of the body, not from the right edge
+    mtk = glyphs["maiTaikhu-thai"]
+    mx0, _, mx1, _ = contours_bbox(mtk.contours)
+    mtk_dx = -(SB + 175.0 + 0.5 * wv) * TH_SX - 0.5 * (mx0 + mx1)      # default place without GPOS
+    mtk_c = 0.5 * (mx0 + mx1) + mtk_dx
+    glyphs["maiTaikhu-thai"] = GlyphData(
+        mtk.name, mtk.unicode, 0.0, translate_contours(mtk.contours, mtk_dx, 0.0),
+        anchors={"_mid": (mtk_c, mtk.anchors["_top"][1]), "top": (mtk.anchors["top"][0] + mtk_dx, mtk.anchors["top"][1])},
+    )
 
     # ์ thanthakhat U+0E4C (crisp architectural r-hook — flat-cut vertical foot & horizontal top bar!)
     tm_yb = S.by(650.0, 644.0)

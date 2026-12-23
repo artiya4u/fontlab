@@ -147,7 +147,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     for i in range(12):
         ang = i * (2 * math.pi / 12)
         dc += soft_dot(280 + 210 * math.cos(ang), 280 + 210 * math.sin(ang), 58)
-    reg(GlyphData("dottedCircle", 0x25CC, 560, dc, anchors={"top": (280.0, 595.0), "bottom": (280.0, -20.0)}))
+    reg(GlyphData("dottedCircle", 0x25CC, 560, dc, anchors={"top": (280.0, 595.0), "mid": (280.0, 595.0), "bottom": (280.0, -20.0)}))
 
     # ------------------------------------------------------------------
     # UPPERCASE A-Z
