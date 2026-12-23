@@ -893,15 +893,18 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("percent", ord("%"), c_pct, SB * 0.8))
 
-    # & (clean open lower-right crossing foot!)
-    c_amp = stroke(cubic_chain([
-        ((508, 22), (382, 148), (195, 340), (145, 458)),
-        ((145, 458), (104, 560), (150, H - 10), (244, H - 10)),
-        ((244, H - 10), (336, H - 10), (368, 565), (305, 472)),
-        ((305, 472), (240, 380), (45, 290), (45, 154)),
-        ((45, 154), (45, 54), (116, -OV + 0.5 * wh), (218, -OV + 0.5 * wh)),
-        ((218, -OV + 0.5 * wh), (338, -OV + 0.5 * wh), (430, 144), (484, 292)),
-    ]), RISE, FALL, w_scale=0.90)
+    # & (round top loop, wide lower bowl, and a leg with the level foot of R and K)
+    a_t, a_b = H + 8.0 - 0.5 * wh, -OV + 0.5 * wh          # top and bottom of the skeleton
+    c_amp = scale_contours(stroke(cubic_chain([
+        ((566, 0), (436, 143), (226, 373), (166, 439)),
+        ((166, 439), (130, 479), (114, 512), (114, 556)),
+        ((114, 556), (114, 636), (172, a_t), (254, a_t)),
+        ((254, a_t), (336, a_t), (394, 640), (394, 566)),
+        ((394, 566), (394, 482), (326, 430), (240, 380)),
+        ((240, 380), (118, 309), (46, 262), (46, 168)),
+        ((46, 168), (46, 64), (126, a_b), (234, a_b)),
+        ((234, a_b), (388, a_b), (488, 142), (502, 340)),
+    ]), "horiz", "cut:0", w_scale=S.by(0.97, 0.95, 0.94)), S.by(1.0, 1.04, 1.06), 1.0)
     reg(fit_glyph("ampersand", ord("&"), c_amp, SB * 0.85))
 
     # @ (tucked round top-right stem start + generous bottom-right turn — ZERO square corners in Reg & SB!)
