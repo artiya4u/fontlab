@@ -302,7 +302,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             right_leg = stroke(_line((rx, 0), (rx, right_top)), "flat", "flat")
             return left_leg + diag_l + diag_r + right_leg
         else:
-            # Pure sleek 4-leg slanted W matching Latin 'w' & MiSansTH พ/ฟ/ฬ (harmonized leg slant angles!)
+            # Pure sleek 4-leg slanted W matching Latin 'w' & MiSansTH พ/ฟ/ฬ (straight right tail on ฟ/ฬ — zero elbow kink!)
             lx = 36.0
             rx = 508.0
             blx = lx + 104.0
@@ -312,12 +312,11 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             left_leg = stroke(_line((lx, B), (blx - 10, 0)), "horiz", "horiz", w_scale=0.97)
             diag_l = stroke(_line((blx + 12, 0), (mid - 10, peak_h)), "horiz", "horiz", w_scale=0.92)
             diag_r = stroke(_line((mid + 10, peak_h), (brx - 12, 0)), "horiz", "horiz", w_scale=0.92)
+            right_top_x = (brx + 10.0) + (rx - (brx + 10.0)) * (right_top / B)
             right_leg = stroke(
-                fillet_polyline([(brx + 10, 0), (rx, B), (rx, right_top)], [0, 18, 0])
-                if right_top > B
-                else _line((brx + 10, 0), (rx, right_top)),
+                _line((brx + 10, 0), (right_top_x, right_top)),
                 "horiz",
-                "horiz" if right_top <= B else "flat",
+                "horiz",
                 w_scale=0.97,
             )
             return left_leg + diag_l + diag_r + right_leg
@@ -632,7 +631,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base("phoPhung-thai", 0x0E1C, pho_w_body(low_peak=True, right_top=B - cv))
     reg_base("foFa-thai", 0x0E1D, pho_w_body(low_peak=True, right_top=744.0 - cv), top_right_inset=134.0 + 0.85 * wv)
     reg_base("phoPhan-thai", 0x0E1E, pho_w_body(low_peak=False, right_top=B - cv), lsb=SB * 0.52, rsb=SB * 0.62)
-    reg_base("foFan-thai", 0x0E1F, pho_w_body(low_peak=False, right_top=744.0 - cv), lsb=SB * 0.52, rsb=SB * 0.78, top_right_inset=134.0 + 0.85 * wv)
+    reg_base("foFan-thai", 0x0E1F, pho_w_body(low_peak=False, right_top=744.0 - cv), lsb=SB * 0.52, rsb=SB * 0.62, top_right_inset=168.0 + 0.85 * wv)
 
     # 32. ภ phoSamphao U+0E20
     c_ps = (
@@ -732,17 +731,18 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("hoHip-thai", 0x0E2B, c_ho)
 
-    # 42. ฬ loChula U+0E2C (harmonized slanted พ/ฟ width + crisp waving top flag with SemiBold clearance for ฬี่!)
-    rx_lc = 508.0
+    # 42. ฬ loChula U+0E2C (straight slanted right tail matching ฟ + crisp waving top flag with SemiBold clearance for ฬี่!)
+    lc_top = ASC - 15.0
+    rx_lc = 414.0 + 94.0 * (lc_top / B)
     c_lc = (
-        pho_w_body(low_peak=False, right_top=ASC - 15.0)
+        pho_w_body(low_peak=False, right_top=lc_top)
         + stroke(cubic_chain([
-            ((rx_lc, ASC - 20), (rx_lc, ASC + 38), (rx_lc - 30, ASC + 54), (rx_lc - 56, ASC + 26)),
-            ((rx_lc - 56, ASC + 26), (rx_lc - 68, ASC + 8), (rx_lc - 48, ASC - 22), (rx_lc - 10, ASC - 14)),
-            ((rx_lc - 10, ASC - 14), (rx_lc + 28, ASC - 2), (rx_lc + 54, ASC + 26), (rx_lc + 72, ASC + 56)),
+            ((rx_lc, ASC - 20), (rx_lc + 6, ASC + 38), (rx_lc - 26, ASC + 54), (rx_lc - 54, ASC + 26)),
+            ((rx_lc - 54, ASC + 26), (rx_lc - 66, ASC + 8), (rx_lc - 46, ASC - 22), (rx_lc - 8, ASC - 14)),
+            ((rx_lc - 8, ASC - 14), (rx_lc + 30, ASC - 2), (rx_lc + 56, ASC + 26), (rx_lc + 74, ASC + 56)),
         ]), "flat", "pillow", w_scale=0.75 if S.wght == 400 else 0.70)
     )
-    reg_base("loChula-thai", 0x0E2C, c_lc, lsb=SB * 0.72, rsb=-4.0, top_right_inset=242.0 + 0.88 * wv)
+    reg_base("loChula-thai", 0x0E2C, c_lc, lsb=SB * 0.72, rsb=-4.0, top_right_inset=272.0 + 0.88 * wv)
 
     reg_base("oAng-thai", 0x0E2D, o_ang_body(tail=False), lsb=SB, rsb=SB * 0.92, top_right_inset=0.68 * wv)
     reg_base("hoNokhuk-thai", 0x0E2E, o_ang_body(tail=True), rsb=16.0, top_right_inset=156.0 + 0.35 * wv, bottom_ratio=0.60)
