@@ -23,7 +23,7 @@ A crisp, neutral, formal humanist sans-serif typeface (inspired by **Open Sans**
 - `sources/` — Editable, 319/319 interpolation-compatible UFO v3 masters (`AunSans-Regular.ufo`, `AunSans-SemiBold.ufo`)
 - `src/` — Analytical cubic Bezier engine (`engine.py`), Latin & Thai glyph builders, OpenType compiler, automated QA gate (`verify_qa.py`), specimen & UI showcase renderers, and OCR benchmark (`test_ocr.py`)
 - `spec/` — Machine-readable design metrics (`metrics.json`) and glyph inventory (`glyph_inventory.json`)
-- `blueprint/` — Archived v0.1 concept page (`glyph_blueprint.html`); does not describe the current design
+- `blueprint/` — Glyph Blueprint page (`glyph_blueprint.html`): heights, every outline with its points and handles, shared parts and Thai shaping, drawn from the current masters (`glyph_data.js` is rewritten by every build)
 - `specimen/` — HarfBuzz-rendered PNG proofs (`ui_examples.png`, `proof_dating_ui.png`, `proof_glyph_grid.png`), interactive 4-screen dating app UI (`dating_app_ui.html`), and live browser tester (`live_specimen.html`)
 - `index.html` — Live interactive webfont tester & glyph inspector hosted on GitHub Pages
 - `DESIGN_SYSTEM.md` — Full bilingual typography specification

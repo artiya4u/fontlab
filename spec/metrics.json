@@ -150,8 +150,8 @@
     },
     "tailedConsonants": {
       "glyphs": ["ส", "ศ", "ฬ", "ฐ"],
-      "topYRegular": "594-602",
-      "topYSemiBold": "606-616",
+      "topYRegular": "594",
+      "topYSemiBold": "606",
       "notes": "Lifted and shifted left to clear rising tails/flicks in both Regular and SemiBold."
     },
     "tallAscendingTailConsonant": {

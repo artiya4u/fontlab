@@ -22,6 +22,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import newTable
 from fontTools.ttLib.tables import ttProgram
 
+import render_blueprint
 from engine import REGULAR, SEMIBOLD, GlyphData, StyleParams, draw_contours_to_pen
 from glyphs_latin import build_latin_glyphs
 from glyphs_thai import build_thai_glyphs
@@ -429,7 +430,7 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
                 privateDict={
                     "defaultWidthX": 580,
                     "nominalWidthX": 0,
-                    "BlueValues": [-14, 0, 530, 545, 585, 598, 720, 734, 760, 774],
+                    "BlueValues": [-14, 0, 530, 544, 570, 580, 720, 734, 760, 774],
                     "StdHW": int(round(style.l_bar * 0.96)),
                     "StdVW": int(round(style.l_stem * 0.95)),
                 },
@@ -558,6 +559,7 @@ def build_all() -> None:
         print(f"  UFO:   {ufo_path}")
         for fmt, p in bins.items():
             print(f"  {fmt.upper():5s}: {p} ({p.stat().st_size:,} bytes)")
+    print(f"Blueprint data: {render_blueprint.main()}")
 
 
 if __name__ == "__main__":

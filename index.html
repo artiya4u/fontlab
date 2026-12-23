@@ -494,9 +494,15 @@
       letter-spacing: 0em;
       font-weight: 400;
     }
+    /* A line on the baseline of every text line: half the line height plus (1135 - 380) / 2 units */
     .editor-surface.baseline-bg {
-      background-image: linear-gradient(to bottom, transparent calc(100% - 1px), color-mix(in srgb, var(--rose) 22%, transparent) calc(100% - 1px));
-      background-size: 100% 1em;
+      background-image: linear-gradient(to bottom,
+        transparent calc(0.5lh + 0.3775em),
+        color-mix(in srgb, var(--rose) 45%, transparent) calc(0.5lh + 0.3775em) calc(0.5lh + 0.3775em + 1px),
+        transparent calc(0.5lh + 0.3775em + 1px));
+      background-size: 100% 1lh;
+      background-origin: content-box;
+      background-clip: content-box;
     }
     .editor-footer {
       display: flex;
@@ -702,31 +708,40 @@
       border-radius: 20px;
       padding: 18px;
     }
+    /* One scale for the glyph and its guides: 1000 font units = --em, y = 0 sits at --base */
     .loupe {
+      --em: 160px;
+      --base: 192px;
       position: relative;
-      height: 220px;
+      height: 264px;
       border-radius: 16px;
       background: var(--card);
       border: 1px solid var(--border);
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       margin-bottom: 14px;
     }
     .loupe-glyph {
-      font-family: var(--test-font);
-      font-size: 132px;
-      line-height: 1;
-      position: relative;
+      position: absolute;
+      inset: 0 0 auto;
       z-index: 2;
-      transform: translateY(14px);
+      font-family: var(--test-font);
+      font-size: var(--em);
+      line-height: 0;
+      text-align: center;
+      white-space: nowrap;
     }
-    /* Metric Guide Lines calibrated to 1000 UPM inside 220px loupe */
+    /* An empty inline-block stands on the text baseline, which pins it to --base in any font */
+    .loupe-glyph::before {
+      content: "";
+      display: inline-block;
+      height: var(--base);
+    }
+    /* Each guide line gives its height in font units as --v */
     .guide-line {
       position: absolute;
       left: 0;
       right: 0;
+      top: calc(var(--base) - var(--v) * var(--em) / 1000);
       border-top: 1px dashed;
       pointer-events: none;
       z-index: 1;
@@ -734,21 +749,23 @@
     .guide-line span {
       position: absolute;
       right: 6px;
-      top: -13px;
+      top: 0;
+      transform: translateY(-50%);
       font-family: var(--mono-font);
-      font-size: 9.5px;
-      opacity: 0.85;
+      font-size: 10.5px;
+      line-height: 1.2;
       background: var(--card);
       padding: 0 3px;
     }
-    .g-asc  { top: 18px;  border-color: var(--guide-asc);  color: var(--rose); }
-    .g-cap  { top: 58px;  border-color: var(--guide-cap);  color: var(--teal); }
-    .g-thai { top: 79px;  border-color: var(--guide-thai); color: #c77b24; }
-    .g-x    { top: 84px;  border-color: var(--guide-x);    color: #7254a8; }
+    .guide-line span.left { right: auto; left: 6px; }
+    .g-asc  {  border-color: var(--guide-asc);  color: var(--rose); }
+    .g-cap  {  border-color: var(--guide-cap);  color: var(--teal); }
+    .g-thai {  border-color: var(--guide-thai); color: #c77b24; }
+    .g-x    {  border-color: var(--guide-x);    color: #7254a8; }
     body[data-theme="dark"] .g-thai { color: #f0a44b; }
     body[data-theme="dark"] .g-x    { color: #b89cf0; }
-    .g-base { top: 154px; border-color: var(--guide-base); color: var(--ink); border-top-style: solid; }
-    .g-desc { top: 186px; border-color: var(--guide-asc);  color: var(--rose); }
+    .g-base { border-color: var(--guide-base); color: var(--ink); border-top-style: solid; }
+    .g-desc { border-color: var(--guide-asc);  color: var(--rose); }
 
     .inspector-meta {
       display: grid;
@@ -1283,12 +1300,13 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
 
         <aside class="inspector" id="glyphInspector">
           <div class="loupe">
-            <div class="guide-line g-asc"><span>+1135 asc</span></div>
-            <div class="guide-line g-cap"><span>+720 cap</span></div>
-            <div class="guide-line g-thai"><span>+585 thai</span></div>
-            <div class="guide-line g-x"><span>+530 x</span></div>
-            <div class="guide-line g-base"><span>0 base</span></div>
-            <div class="guide-line g-desc"><span>-240 desc</span></div>
+            <div class="guide-line g-asc" style="--v:1135"><span>1135 top</span></div>
+            <div class="guide-line g-cap" style="--v:720"><span>720 cap</span></div>
+            <div class="guide-line g-thai" style="--v:570"><span class="left">570 Thai</span></div>
+            <div class="guide-line g-x" style="--v:530"><span>530 x</span></div>
+            <div class="guide-line g-base" style="--v:0"><span>0 base</span></div>
+            <div class="guide-line g-desc" style="--v:-240"><span>-240 desc</span></div>
+            <div class="guide-line g-asc" style="--v:-380"><span>-380 bottom</span></div>
             <div class="loupe-glyph" id="loupeChar">ก</div>
           </div>
 

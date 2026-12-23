@@ -56,7 +56,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     wv = S.t_stem / CIRC_X  # pre-scale vertical stem so compiled vertical stem == S.t_stem * TH_SY
     wh = S.t_bar            # compiled horizontal bar == S.t_bar * TH_SY
     cv = cap_ext(wv, "flat")
-    B = S.t_body_h         # 565u Thai body height (compiled ~585u)
+    B = S.t_body_h         # 565u Thai body height (compiled 570u)
     ASC = S.asc_h          # 760u tall tails (ป ฝ ฟ โ ใ ไ)
     DESC = S.desc_h        # -240u descending tails (ฎ ฏ ฤ ฦ)
     SB = S.sb_thai         # 66u Reg / 62u SB -> compiled 74.6u / 70.1u
