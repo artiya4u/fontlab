@@ -3,18 +3,16 @@
   <advance width="576"/>
   <outline>
     <contour>
-      <point x="146.9" y="629.9" type="line"/>
-      <point x="146.9" y="522.1" type="line"/>
-      <point x="306.5" y="662.4" type="line"/>
-      <point x="286.1" y="671.8"/>
-      <point x="265.5" y="681.1"/>
-      <point x="245.0" y="690.5" type="curve"/>
+      <point x="331.0" y="700.0" type="line"/>
+      <point x="245.0" y="700.0" type="line"/>
       <point x="245.0" y="0.0" type="line"/>
       <point x="331.0" y="0.0" type="line"/>
-      <point x="331.0" y="690.5" type="line" smooth="yes"/>
-      <point x="331.0" y="730.3"/>
-      <point x="284.3" y="745.6"/>
-      <point x="255.6" y="725.4" type="curve"/>
+    </contour>
+    <contour>
+      <point x="141.1" y="616.8" type="line"/>
+      <point x="141.1" y="531.2" type="line"/>
+      <point x="305.9" y="631.1" type="line"/>
+      <point x="270.1" y="695.0" type="line"/>
     </contour>
     <contour>
       <point x="141.1" y="73.9" type="line"/>

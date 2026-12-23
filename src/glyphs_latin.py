@@ -648,16 +648,23 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # 0 (taut Open Sans / MiSans superellipse tension)
     d0_rx = 245.0 + sb_ring
     digit_contours.append(superellipse_ring(d0_rx, DH * 0.5, d0_rx, DH * 0.5 + OV, wv * 0.96, wh * 0.96, 2.38, 2.28))
-    # 1
-    c_one = stroke(fillet_polyline([(48, DH - 124), (195, DH), (195, 0)], [0, 10, 0]), "vert", "flat")
+    # 1 (clean straight stem + tucked angled flag — zero top apex bump!)
+    c_one = (
+        stroke(_line((195, DH), (195, 0)))
+        + stroke(_line((42, DH - 126), (195, DH - 0.48 * wh)), "vert", "flat", w_scale=0.92)
+    )
     c_one_tnum = c_one + stroke(_line((42, 0.5 * wh), (348, 0.5 * wh)), "flat", "flat", w_scale=0.92)
     digit_contours.append(c_one)
-    # 2
-    digit_contours.append(stroke(cubic_chain([
-        ((40, DH - 135), (88, DH + OV - 0.45 * wh), (245, DH + OV - 0.45 * wh), (345, DH - 48)),
-        ((345, DH - 48), (435, DH - 120), (425, DH - 265), (320, 330)),
-        ((320, 330), (225, 225), (100, 115), (35, 0.5 * wh)),
-    ]), "pillow", "flat") + stroke(_line((35, 0.5 * wh), (425, 0.5 * wh)), "flat", "pillow"))
+    # 2 (dead-flat 'horiz' diagonal foot on y=0 + tucked horizontal bottom bar — zero step or overhang!)
+    d2_xd = 68.0
+    digit_contours.append(
+        stroke(cubic_chain([
+            ((40, DH - 135), (88, DH + OV - 0.45 * wh), (245, DH + OV - 0.45 * wh), (345, DH - 48)),
+            ((345, DH - 48), (435, DH - 120), (425, DH - 265), (320, 330)),
+            ((320, 330), (236, 232), (146, 118), (d2_xd, 0.0)),
+        ]), "flat", "horiz")
+        + stroke(_line((d2_xd + 36.0, 0.5 * wh), (425, 0.5 * wh)), "flat", "flat")
+    )
     # 3 (G1-smooth upper/lower bowls with exact horizontal/vertical extrema — zero corners or spurs!)
     d3_top = DH + OV - 0.45 * wh
     d3_bot = -OV + 0.45 * wh
@@ -676,14 +683,14 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         stroke(fillet_polyline([(314, DH), (18, 210), (440, 210)], [0, 10, 0]), "horiz", "flat")
         + stroke(_line((330, DH), (330, 0)))
     )
-    # 5
+    # 5 (clean 'horiz'-cut left stem + tucked belly join — zero left-waist notch!)
     digit_contours.append(
-        stroke(fillet_polyline([(395, DH - 0.5 * wh), (72, DH - 0.5 * wh), (56, DH * 0.53)], [0, 24, 0]), "pillow", "flat")
+        stroke(fillet_polyline([(398, DH - 0.5 * wh), (78, DH - 0.5 * wh), (60, 344)], [0, 12, 0]), "flat", "horiz")
         + stroke(cubic_chain([
-            ((56, DH * 0.53), (125, DH * 0.59), (255, DH * 0.60), (342, DH * 0.53)),
-            ((342, DH * 0.53), (432, DH * 0.46), (440, 195), (382, 86)),
+            ((62, 376), (132, 416), (255, 420), (344, 372)),
+            ((344, 372), (432, 322), (440, 195), (382, 86)),
             ((382, 86), (322, -OV + 0.45 * wh), (155, -OV + 0.45 * wh), (36, 76)),
-        ]), "flat", "pillow")
+        ]), "flat", "flat")
     )
     # 6 (tucked inner tail — zero spur!)
     digit_contours.append(stroke(cubic_chain([
