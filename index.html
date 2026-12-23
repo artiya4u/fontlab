@@ -1109,6 +1109,7 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
             <div id="comparePickerWrap" style="display:none; align-items:center; gap:6px;">
               <select class="select-input" id="compareFontSelect" aria-label="Comparison font" style="padding:3px 10px; font-size:12px;">
                 <option value="noto">Noto Sans Thai (Google Fonts)</option>
+                <option value="misans">MiSans Thai (from Xiaomi)</option>
                 <option value="sarabun">Sarabun (Google Fonts)</option>
                 <option value="ibm">IBM Plex Sans Thai (Google Fonts)</option>
                 <option value="system">System UI Thai (sans-serif)</option>
@@ -1116,6 +1117,10 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
             </div>
           </div>
           <div class="editor-surface" id="editor2" contenteditable="true" spellcheck="false"></div>
+          <div id="compareCredit" style="display:none; padding:8px 16px; font-size:12px; color:var(--muted);">
+            This pane uses MiSans, © Xiaomi, loaded from Xiaomi's own font server for comparison only. It is not part of Aun Sans.
+            <a href="https://hyperos.mi.com/font/en/" target="_blank" rel="noopener">MiSans and its licence</a>
+          </div>
         </div>
       </div>
 
@@ -1448,7 +1453,7 @@ body {
       <a href="https://github.com/artiya4u/fontlab" target="_blank" rel="noopener">GitHub Repository</a>
     </div>
     <div style="flex-basis:100%; font-size:12px;">
-      Design inspired by MiSans and Open Sans. Aun Sans is an independent typeface with its own outlines, not affiliated with or endorsed by Xiaomi.
+      Design inspired by MiSans and Open Sans. Aun Sans is an independent typeface with its own outlines, not affiliated with or endorsed by Xiaomi. The Compare Font view can show MiSans, © Xiaomi, loaded from Xiaomi's server.
     </div>
   </footer>
 
@@ -1723,23 +1728,33 @@ body {
     }
 
     // =========================================================================
-    // Google Font On-Demand Loader (Only when user picks Compare Font)
+    // Comparison Font On-Demand Loader (Only when user picks Compare Font)
+    // MiSans: its licence does not allow handing out the font files, so never add them to this repo.
+    // Xiaomi allows embedding if the page says MiSans is used (see #compareCredit). wght = its own named weights.
     // =========================================================================
     const COMPARE_FONTS = {
       noto:    { family: '"Noto Sans Thai", "Noto Sans", sans-serif', href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&family=Noto+Sans:wght@400;600&display=swap", label: "Noto Sans Thai" },
       sarabun: { family: '"Sarabun", sans-serif', href: "https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap", label: "Sarabun" },
       ibm:     { family: '"IBM Plex Sans Thai", "IBM Plex Sans", sans-serif', href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap", label: "IBM Plex Sans Thai" },
+      misans:  { family: '"MiSans Thai VF", "MiSans Latin VF", sans-serif', href: ["Thai", "Latin"].map(s => `https://cdn-font.hyperos.mi.com/font/css?family=MiSans_${s}_VF:VF:${s}&display=swap`), label: "MiSans Thai", wght: { 400: 330, 500: 380, 600: 520, 700: 630 } },
       system:  { family: '-apple-system, BlinkMacSystemFont, "Sukhumvit Set", "Thonburi", "Leelawadee UI", sans-serif', href: null, label: "System UI Thai" }
     };
 
     function ensureCompareFontLoaded(key) {
       const entry = COMPARE_FONTS[key];
       if (!entry || !entry.href || state.loadedGoogleFonts.has(key)) return;
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = entry.href;
-      document.head.appendChild(link);
       state.loadedGoogleFonts.add(key);
+      [].concat(entry.href).forEach(href => {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = href;
+        link.onerror = () => {
+          link.remove();
+          state.loadedGoogleFonts.delete(key);
+          showToast(`Could not load ${entry.label}`);
+        };
+        document.head.appendChild(link);
+      });
     }
 
     // =========================================================================
@@ -1764,6 +1779,8 @@ body {
       editor2.classList.toggle("baseline-bg", state.guides);
 
       const fam = activeFamilyDisplay();
+      editor2.style.fontVariationSettings = "";
+      document.getElementById("compareCredit").style.display = "none";
       if (state.mode === "single") {
         editorGrid.classList.remove("split");
         pane2.style.display = "none";
@@ -1789,6 +1806,11 @@ body {
         editor1.style.fontWeight = state.weight;
         editor2.style.fontWeight = state.weight;
         editor2.style.fontFamily = cmp.family;
+        if (cmp.wght) {
+          const lo = Math.floor(state.weight / 100) * 100, a = cmp.wght[lo], b = cmp.wght[lo + 100] ?? a;
+          editor2.style.fontVariationSettings = `"wght" ${Math.round(a + (b - a) * (state.weight - lo) / 100)}`;
+        }
+        document.getElementById("compareCredit").style.display = cmpKey === "misans" ? "block" : "none";
         pane1Label.textContent = `${fam} (${state.weight})`;
         pane2Label.textContent = `Compare (${state.weight}):`;
         if (editor2.innerText !== editor1.innerText) editor2.innerText = editor1.innerText;
