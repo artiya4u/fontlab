@@ -958,68 +958,95 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_above("maiTaikhu-thai", 0x0E47, c_mtk, top_y=848.0, make_left=True, right_inset=66.0, left_scale_x=1.0, left_scale_y=1.0, left_shift_x=28.0)
 
-    # ์ thanthakhat U+0E4C (elevated y=676..824 with right_inset=58 so ย+์ passes 100% on both Regular & SemiBold!)
+    # ์ thanthakhat U+0E4C (crisp MiSansTH architectural r-hook — flat-cut vertical foot & horizontal top bar!)
+    tm_yb = 650.0 if S.wght == 400 else 644.0
+    thk_ws = 0.82 if S.wght == 400 else 0.78
+    thk_h = wh * thk_ws
+    thk_top = (788.0 if S.wght == 400 else 800.0) - 0.5 * thk_h
+    thk_end_x = 158.0 if S.wght == 400 else 174.0
     c_thk = stroke(cubic_chain([
-        ((58, 676), (58, 738), (66, 796), (118, 820)),
-        ((118, 820), (154, 834), (196, 826), (228, 804)),
-    ]), w_scale=0.62)
+        ((0.0, tm_yb), (0.0, tm_yb + 26.0), (0.0, thk_top - 48.0), (0.0, thk_top - 40.0)),
+        ((0.0, thk_top - 40.0), (0.0, thk_top - 10.0), (26.0, thk_top), (64.0, thk_top)),
+        ((64.0, thk_top), (104.0, thk_top), (132.0, thk_top), (thk_end_x, thk_top)),
+    ]), "flat", "flat", w_scale=thk_ws)
     x0, _, x1, _ = contours_bbox(c_thk)
-    reg(fit_mark("thanthakhat-thai", 0x0E4C, c_thk, {"_top": (x1 - 58.0, 592.0)}, anchor_x_target=("_top", native_top_x)))
-    c_thk_hi = scale_contours(c_thk, 0.88, 0.84, ox=x1, oy=676.0)
+    reg(fit_mark("thanthakhat-thai", 0x0E4C, c_thk, {"_top": (x1 - 54.0, 592.0)}, anchor_x_target=("_top", native_top_x)))
+    c_thk_hi = scale_contours(c_thk, 0.92, 0.90, ox=x1, oy=tm_yb)
     _, _, x1h, _ = contours_bbox(c_thk_hi)
-    reg(fit_mark("thanthakhat-thai.high", None, c_thk_hi, {"_top": (x1h - 52.0, 622.0)}, anchor_x_target=("_top", native_top_x)))
+    reg(fit_mark("thanthakhat-thai.high", None, c_thk_hi, {"_top": (x1h - 50.0, 616.0)}, anchor_x_target=("_top", native_top_x)))
 
     # ๎ yamakkan U+0E4E (+ .left alternate for tall-tail consonants)
     c_yam = stroke(cubic_chain([
         ((0, 675), (50, 740), (110, 740), (150, 690)),
         ((150, 690), (190, 642), (245, 642), (285, 705)),
-    ]), w_scale=0.60)
+    ]), "flat", "flat", w_scale=0.60)
     reg_above("yamakkan-thai", 0x0E4E, c_yam, top_y=792.0, make_left=True, right_inset=70.0, left_scale_x=0.80)
 
     # ------------------------------------------------------------------
-    # 4 THAI TONE MARKS (่ ้ ๊ ๋) — ALL Right-Justified Flush Over Right Stem!
+    # 4 THAI TONE MARKS (่ ้ ๊ ๋) — Razor-Clean MiSansTH Architectural Forms!
     # ------------------------------------------------------------------
     def reg_tone(name: str, uni: int, c: List[Contour], right_inset: float):
         x0, _, x1, _ = contours_bbox(c)
         reg(fit_mark(name, uni, c, {"_top": (x1 - right_inset, 592.0)}, anchor_x_target=("_top", native_top_x)))
-        c_hi = scale_contours(c, 0.92, 0.88, ox=x1, oy=648.0)
+        c_hi = scale_contours(c, 0.92, 0.88, ox=x1, oy=tm_yb)
         _, _, x1h, _ = contours_bbox(c_hi)
-        reg(fit_mark(f"{name}.high", None, c_hi, {"_top": (x1h - right_inset * 0.92, 626.0)}, anchor_x_target=("_top", native_top_x)))
+        reg(fit_mark(f"{name}.high", None, c_hi, {"_top": (x1h - right_inset * 0.92, 622.0)}, anchor_x_target=("_top", native_top_x)))
 
-    # ่ maiEk U+0E48 (crisp flat-cut column flush with consonant right stem; .high stays well below winAscent!)
-    c_ek = stroke(_line((0, 640), (0, 826)), "flat", "flat", w_scale=0.88)
+    # ่ maiEk U+0E48 (crisp flat-cut column flush with consonant right stem!)
+    c_ek = stroke(_line((0.0, tm_yb), (0.0, 822.0 if S.wght == 400 else 832.0)), "flat", "flat", w_scale=0.86)
     reg(fit_mark("maiEk-thai", 0x0E48, c_ek, {"_top": (-0.13 * wv, 592.0)}, anchor_x_target=("_top", native_top_x)))
-    reg(fit_mark("maiEk-thai.high", None, scale_contours(c_ek, 0.92, 0.86, ox=0.0, oy=640.0), {"_top": (0.0, 622.0)}, anchor_x_target=("_top", native_top_x)))
+    reg(fit_mark("maiEk-thai.high", None, scale_contours(c_ek, 0.92, 0.86, ox=0.0, oy=tm_yb), {"_top": (0.0, 620.0)}, anchor_x_target=("_top", native_top_x)))
 
-    # ้ maiTho U+0E49 (crisp structured geometric MiSansTH ไม้โท — taut arch + flat floor + clean angled right tick!)
-    c_tho = stroke(cubic_chain([
-        ((14, 750), (34, 792), (90, 792), (104, 744)),
-        ((104, 744), (114, 710), (96, 660), (126, 660)),
-        ((126, 660), (172, 660), (220, 672), (248, 766)),
-    ]), "flat", "flat", w_scale=0.70)
-    x0_t, _, x1_t, _ = contours_bbox(c_tho)
-    reg(fit_mark("maiTho-thai", 0x0E49, c_tho, {"_top": (x1_t - 68.0, 592.0)}, anchor_x_target=("_top", native_top_x)))
-    c_tho_hi = scale_contours(c_tho, 0.94, 0.90, ox=x1_t, oy=648.0)
-    _, _, x1_th, _ = contours_bbox(c_tho_hi)
-    reg(fit_mark("maiTho-thai.high", None, c_tho_hi, {"_top": (x1_th - 68.0 * 0.94, 626.0)}, anchor_x_target=("_top", native_top_x)))
+    # ้ maiTho U+0E49 (crisp MiSansTH architectural step-hook: smooth top-left shoulder + 100% flush flat bottom bar!)
+    tho_ws = 0.82 if S.wght == 400 else 0.78
+    tho_w = wv * tho_ws
+    tho_h = wh * tho_ws
+    tho_ybar = tm_yb + 0.5 * tho_h
+    tho_ytop = (816.0 if S.wght == 400 else 834.0) - 0.5 * tho_h
+    tho_kx = 76.0 if S.wght == 400 else 86.0
+    tho_end = 278.0 if S.wght == 400 else 300.0
+    c_tho = (
+        stroke(cubic_chain([
+            ((0.0, tho_ytop), (44.0, tho_ytop), (tho_kx, tho_ytop - 8.0), (tho_kx, tho_ybar)),
+            ((tho_kx, tho_ybar), (tho_kx, tho_ybar - 8.0), (tho_kx, tm_yb + 8.0), (tho_kx, tm_yb)),
+        ]), "flat", "flat", w_scale=tho_ws)
+        + stroke(_line((tho_kx - 0.5 * tho_w, tho_ybar), (tho_end, tho_ybar)), "flat", "flat", w_scale=tho_ws)
+    )
+    reg_tone("maiTho-thai", 0x0E49, c_tho, right_inset=78.0 if S.wght == 400 else 84.0)
 
-    # ๊ maiTri U+0E4A (authentic compact two-legged Thai ๗-style double-arch + crisp right flick, y<=816!)
+    # ๊ maiTri U+0E4A (crisp MiSansTH structured double-arch + 100% flush right horizontal foot!)
+    tri_ws = 0.72 if S.wght == 400 else 0.64
+    tri_w = wv * tri_ws
+    tri_h = wh * tri_ws
+    tri_ybar = tm_yb + 0.5 * tri_h
+    tri_top = (824.0 if S.wght == 400 else 838.0) - 0.5 * tri_h
+    tri_val = tri_top - (64.0 if S.wght == 400 else 56.0)
+    tri_mid = 112.0 if S.wght == 400 else 122.0
+    tri_rx = 2.0 * tri_mid
+    tri_end = tri_rx + (78.0 if S.wght == 400 else 84.0)
     c_tri = (
         stroke(cubic_chain([
-            ((16, 648), (6, 694), (6, 756), (54, 782)),
-            ((54, 782), (84, 782), (98, 752), (104, 722)),
-            ((104, 722), (110, 752), (124, 782), (154, 782)),
-            ((154, 782), (200, 772), (206, 740), (206, 648)),
-        ]), "pillow", "pillow", w_scale=0.60)
-        + stroke(cubic_chain([
-            ((202, 754), (232, 780), (254, 800), (268, 814)),
-        ]), "flat", "pillow", w_scale=0.58)
+            ((0.0, tm_yb), (0.0, tm_yb + 46.0), (0.0, tri_top - 48.0), (0.0, tri_top - 36.0)),
+            ((0.0, tri_top - 36.0), (0.0, tri_top), (30.0, tri_top), (tri_mid * 0.50, tri_top)),
+            ((tri_mid * 0.50, tri_top), (tri_mid * 0.84, tri_top), (tri_mid, tri_top - 12.0), (tri_mid, tri_val)),
+            ((tri_mid, tri_val), (tri_mid, tri_top - 12.0), (tri_mid * 1.16, tri_top), (tri_mid * 1.50, tri_top)),
+            ((tri_mid * 1.50, tri_top), (tri_rx - 30.0, tri_top), (tri_rx, tri_top), (tri_rx, tri_top - 36.0)),
+            ((tri_rx, tri_top - 36.0), (tri_rx, tri_top - 48.0), (tri_rx, tm_yb + 46.0), (tri_rx, tm_yb)),
+        ]), "flat", "flat", w_scale=tri_ws, prof=[1.0, 1.0, 0.96, 0.86, 0.96, 1.0, 1.0])
+        + stroke(_line((tri_rx - 0.5 * tri_w, tri_ybar), (tri_end, tri_ybar)), "flat", "flat", w_scale=tri_ws)
     )
-    reg_tone("maiTri-thai", 0x0E4A, c_tri, right_inset=76.0)
+    reg_tone("maiTri-thai", 0x0E4A, c_tri, right_inset=108.0 if S.wght == 400 else 114.0)
 
-    # ๋ maiChattawa U+0E4B (right-justified cleanly over right stem!)
-    c_chatt = stroke(_line((0, 736), (180, 736)), w_scale=0.62) + stroke(_line((90, 650), (90, 822)), w_scale=0.62)
-    reg_tone("maiChattawa-thai", 0x0E4B, c_chatt, right_inset=90.0)
+    # ๋ maiChattawa U+0E4B (crisp flat-cut architectural + cross matched to MiSansTH!)
+    ch_ws = 0.78 if S.wght == 400 else 0.74
+    ch_span = 204.0 if S.wght == 400 else 224.0
+    ch_h = 188.0 if S.wght == 400 else 202.0
+    ch_yc = tm_yb + 0.5 * ch_h
+    c_chatt = (
+        stroke(_line((0.0, ch_yc), (ch_span, ch_yc)), "flat", "flat", w_scale=ch_ws)
+        + stroke(_line((0.5 * ch_span, tm_yb), (0.5 * ch_span, tm_yb + ch_h)), "flat", "flat", w_scale=ch_ws)
+    )
+    reg_tone("maiChattawa-thai", 0x0E4B, c_chatt, right_inset=0.5 * ch_span)
 
     # ------------------------------------------------------------------
     # BELOW-BASE VOWELS (ุ ู ฺ) — CRISP White Gap & Zero-Clip .low Variants!

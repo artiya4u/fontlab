@@ -38,11 +38,11 @@ markClass maiTho-thai <anchor -141 597> @MC_top;
 markClass maiTri-thai <anchor -141 597> @MC_top;
 markClass maiChattawa-thai <anchor -141 597> @MC_top;
 markClass thanthakhat-thai <anchor -141 597> @MC_top;
-markClass maiEk-thai.high <anchor -141 628> @MC_top;
-markClass maiTho-thai.high <anchor -141 632> @MC_top;
-markClass maiTri-thai.high <anchor -141 632> @MC_top;
-markClass maiChattawa-thai.high <anchor -141 632> @MC_top;
-markClass thanthakhat-thai.high <anchor -141 628> @MC_top;
+markClass maiEk-thai.high <anchor -141 626> @MC_top;
+markClass maiTho-thai.high <anchor -141 628> @MC_top;
+markClass maiTri-thai.high <anchor -141 628> @MC_top;
+markClass maiChattawa-thai.high <anchor -141 628> @MC_top;
+markClass thanthakhat-thai.high <anchor -141 622> @MC_top;
 markClass saraU-thai <anchor -249 -20> @MC_bottom;
 markClass saraUu-thai <anchor -249 -20> @MC_bottom;
 markClass phinthu-thai <anchor -249 -20> @MC_bottom;
@@ -53,11 +53,11 @@ markClass maiTho-thai <anchor -141 597> @MC_tone;
 markClass maiTri-thai <anchor -141 597> @MC_tone;
 markClass maiChattawa-thai <anchor -141 597> @MC_tone;
 markClass thanthakhat-thai <anchor -141 597> @MC_tone;
-markClass maiEk-thai.high <anchor -141 628> @MC_tone;
-markClass maiTho-thai.high <anchor -141 632> @MC_tone;
-markClass maiTri-thai.high <anchor -141 632> @MC_tone;
-markClass maiChattawa-thai.high <anchor -141 632> @MC_tone;
-markClass thanthakhat-thai.high <anchor -141 628> @MC_tone;
+markClass maiEk-thai.high <anchor -141 626> @MC_tone;
+markClass maiTho-thai.high <anchor -141 628> @MC_tone;
+markClass maiTri-thai.high <anchor -141 628> @MC_tone;
+markClass maiChattawa-thai.high <anchor -141 628> @MC_tone;
+markClass thanthakhat-thai.high <anchor -141 622> @MC_tone;
 
 feature ccmp {
   # 1. Decompose SARA AM (ำ) into nikhahit (ํ) + saraAa (า) so tone marks center cleanly
