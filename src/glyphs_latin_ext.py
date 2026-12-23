@@ -293,7 +293,7 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
     glyphs["dotlessj"] = GlyphData("dotlessj", 0x0237, j.width, [c for c in j.contours if contours_bbox([c])[1] < X - 100])
 
     # Bars through a stem: Ð Đ đ Ħ ħ Ŧ ŧ
-    bar_k = 0.84
+    bar_k = pick(0.84, 0.76, 0.72)
     x0 = box("D")[0]
     for name, uni in (("Eth", 0x00D0), ("Dcroat", 0x0110)):
         put(name, uni, "D", line(x0 - 54, H * 0.52, x0 + wv + pick(142, 128), H * 0.52, k=bar_k), dl=18)
@@ -322,8 +322,8 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
     def hacek(name, uni, base, x, room):
         c = translate_contours(scale_contours(wedge(), 1.0, 1.10), x, ASC - 165)
         put(name, uni, base, c, dr=room)
-    hacek("dcaron", 0x010F, "d", box("d")[2] + pick(76, 82), pick(74, 88))
-    hacek("lcaron", 0x013E, "l", stem_l("l") + 0.5 * wv + pick(76, 82), pick(62, 74))
+    hacek("dcaron", 0x010F, "d", box("d")[2] + pick(76, 94, 102), pick(74, 98, 112))
+    hacek("lcaron", 0x013E, "l", stem_l("l") + 0.5 * wv + pick(76, 94, 102), pick(62, 86, 98))
     hacek("tcaron", 0x0165, "t", stem_l("l") - box("l")[0] + box("t")[0] + 115 * 0.96 + pick(84, 92), pick(34, 60))
     hacek("Lcaron", 0x013D, "L", stem_l("L") + 0.5 * wv + pick(120, 124), 0)
 

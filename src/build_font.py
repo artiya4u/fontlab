@@ -71,7 +71,6 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         "saraI-thai.left", "saraIi-thai.left", "saraUe-thai.left",
         "saraUee-thai.left", "maiHanAkat-thai.left", "nikhahit-thai.left",
         "maiTaikhu-thai.left", "yamakkan-thai.left",
-        "saraI-thai.narrow", "saraIi-thai.narrow", "saraUe-thai.narrow", "saraUee-thai.narrow",
     ]
     tone_marks = [
         "maiEk-thai", "maiTho-thai", "maiTri-thai", "maiChattawa-thai", "thanthakhat-thai",
@@ -349,6 +348,9 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         ("saraO-thai", "roRua-thai.ss01", 46),
         ("saraAiMaimuan-thai", "ngoNgu-thai", 56),
         ("saraAiMaimalai-thai", "ngoNgu-thai", 56),
+        ("saraO-thai", "thoNangmontho-thai", 34),
+        ("saraAiMaimuan-thai", "thoNangmontho-thai", 34),
+        ("saraAiMaimalai-thai", "thoNangmontho-thai", 34),
         ("saraO-thai", "koKai-thai", -10),
         ("saraAiMaimuan-thai", "koKai-thai", -10),
         ("saraAiMaimalai-thai", "koKai-thai", -10),

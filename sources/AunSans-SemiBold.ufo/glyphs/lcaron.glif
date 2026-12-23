@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="lcaron" format="2">
-  <advance width="340"/>
+  <advance width="352"/>
   <unicode hex="013E"/>
   <outline>
     <contour>
@@ -24,10 +24,10 @@
       <point x="193.5" y="135.0" type="curve" smooth="yes"/>
     </contour>
     <contour>
-      <point x="338.9" y="760.0" type="line"/>
-      <point x="244.1" y="760.0" type="line"/>
-      <point x="216.1" y="595.0" type="line"/>
-      <point x="310.9" y="595.0" type="line"/>
+      <point x="350.9" y="760.0" type="line"/>
+      <point x="256.1" y="760.0" type="line"/>
+      <point x="228.1" y="595.0" type="line"/>
+      <point x="322.9" y="595.0" type="line"/>
     </contour>
   </outline>
 </glyph>

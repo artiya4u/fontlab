@@ -677,7 +677,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     c_fl = (
         f_stroke(244.0)
         + stroke(_line((-10, X - 0.5 * wh), (250, X - 0.5 * wh)))
-        + build_l_stem(350.0)
+        + build_l_stem(S.by(350.0, 360.0, 368.0))
     )
     reg(fit_glyph("f_l", None, c_fl, SB * 0.65, SB * 0.72))
 

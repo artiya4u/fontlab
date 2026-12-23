@@ -2,7 +2,7 @@
   "meta": {
     "family": "Aun Sans",
     "version": "2.0.5",
-    "totalGlyphCount": 651,
+    "totalGlyphCount": 647,
     "encodedUnicodeCount": 579,
     "printableUnicodeCount": 571,
     "encoding": "Unicode BMP (Basic Latin + Latin-1 + Latin Extended-A + Vietnamese + Complete Thai + UI Symbols + Zero-Width Controls)"
@@ -146,9 +146,8 @@
       },
       "shapingAlternatesAndLigatures": {
         "description": "Unencoded glyphs essential for high-craft Thai OpenType shaping (GSUB/GPOS).",
-        "count": 36,
+        "count": 32,
         "glyphs": [
-          {"name": "saraI-thai.narrow..saraUee-thai.narrow", "feature": null, "purpose": "Unused compact above-vowels, kept in the font but not substituted by any feature; ิ ี ึ ื now use one size over all consonants"},
           {"name": "yoYing-thai.less", "feature": "ccmp", "purpose": "ญ without detached bottom foot before ุ/ู/ฺ"},
           {"name": "thoThan-thai.less", "feature": "ccmp", "purpose": "ฐ without bottom base before ุ/ู/ฺ"},
           {"name": "saraI-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ิ over ป/ฝ/ฟ"},

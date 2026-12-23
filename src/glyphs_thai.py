@@ -599,7 +599,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ((218, -68), (236, -124), (262, -162), (300, -162)),
         ((300, -162), (340, -162), (370, -128), (392, -68)),
     ]), LEVEL, LEVEL, w_scale=0.72, prof=[0.95, 1.0, 0.78, 1.0, 0.95])
-    tail_top_y = S.by(594.0, 606.0)
+    tail_top_y = S.by(594.0, 606.0, 602.0)
     reg_base(
         "thoThan-thai", 0x0E10, tho_than_top(26.0) + c_tt_base,
         lsb=SB * 0.78, rsb=14.0, bottom_y=-196.0,
@@ -671,7 +671,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((274, 362), (358, 338), (366, 266), (366, 182)),
             ((366, 182), (366, 62), (310, YB), (206, YB)),
             ((206, YB), (104, YB), (56, 56), (56, 152)),
-            ((56, 152), (56, 196), (56, 230), (56, 262)),
+            ((56, 152), (56, 196), (56, 220), (56, S.by(262.0, 246.0, 238.0))),
         ]), UPRIGHT, "flat")
     )
     reg_base("thoThong-thai", 0x0E18, c_thong)
@@ -919,15 +919,13 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         c: List[Contour],
         top_y: float = 782.0,
         make_left: bool = False,
-        make_narrow: bool = False,
         right_inset: float = 36.0,
         host_right_inset: Optional[float] = None,
         left_scale_x: float = 0.76,
         left_scale_y: float = 0.96,
         left_shift_x: float = 0.0,
-        narrow_scale_x: float = 0.66,
         out: float = 0.0,                                      # hang this far further right (not over ป ฝ ฟ)
-        drawn: Optional[Dict[str, List[Contour]]] = None,      # .left / .narrow drawn to size, so lines keep their thickness
+        drawn: Optional[Dict[str, List[Contour]]] = None,      # .left drawn to size, so lines keep their thickness
     ):
         drawn = drawn or {}
         x0, _, x1, _ = contours_bbox(c)
@@ -942,14 +940,6 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             lhx = (lx1 - host_right_inset * left_scale_x + left_shift_x) if host_right_inset is not None else lax
             anc_l = {"_top": (lax, 588.0), "top": (lhx, top_y + sb_mkmk_lift)}
             reg(fit_mark(f"{name}.left", None, c_left, anc_l, anchor_x_target=("_top", native_top_x - 126.0)))
-        if make_narrow:
-            # Compact above-vowel for narrow ร/ง so ริ/รี/รึ/รือ stay inside ร's span (clears ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไงี่!)
-            c_nar = drawn.get("narrow") or scale_contours(c, narrow_scale_x, 0.96, ox=x1, oy=645.0)
-            nx0, _, nx1, _ = contours_bbox(c_nar)
-            nax = nx1 - right_inset * narrow_scale_x - 36.0
-            nhx = (nx1 - host_right_inset * narrow_scale_x) if host_right_inset is not None else (nx1 - right_inset * narrow_scale_x)
-            anc_n = {"_top": (nax, 588.0), "top": (nhx, top_y + sb_mkmk_lift)}
-            reg(fit_mark(f"{name}.narrow", None, c_nar, anc_n, anchor_x_target=("_top", native_top_x)))
 
     # ิ / ี / ึ / ื (one bar; the ticks and the ring stand on its right end)
     si_w = S.by(358.0, 378.0)
@@ -957,7 +947,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     si_ym = si_yb + 0.5 * MARK_H
     si_yt = si_yb + MARK_H
     si_tick = S.by(828.0, 838.0, 848.0)            # top of the ticks
-    LEFT_W, NARROW_W = 0.92 * si_w, 0.66 * si_w    # over ป ฝ ฟ and over ร ง
+    LEFT_W = 0.92 * si_w                           # over ป ฝ ฟ
 
     def i_bar(w: float = si_w, end_x: float = si_w) -> List[Contour]:
         return mark_stroke(_line((si_w - w, si_ym), (end_x, si_ym)))
@@ -965,17 +955,17 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     def i_tick(x: float, t: float) -> List[Contour]:
         return mark_stroke(_line((x, si_yb), (x, si_tick)), t)
 
-    si_args = dict(make_left=True, make_narrow=True, left_scale_x=0.92, left_scale_y=1.0)
+    si_args = dict(make_left=True, left_scale_x=0.92, left_scale_y=1.0)
 
     reg_above("saraI-thai", 0x0E34, i_bar(), top_y=S.by(772.0, 774.0, 778.0), right_inset=0.54 * wv, host_right_inset=0.44 * wv,
-              drawn={"left": i_bar(LEFT_W), "narrow": i_bar(NARROW_W)}, **si_args)
+              drawn={"left": i_bar(LEFT_W)}, **si_args)
 
     # ี saraIi U+0E35 (bar + tick flush with its right end)
     def ii(w: float, t: float = 1.0) -> List[Contour]:
         return i_bar(w) + i_tick(si_w - 0.5 * wv * t, t)
 
     reg_above("saraIi-thai", 0x0E35, ii(si_w), top_y=S.by(836.0, 838.0, 842.0), right_inset=0.54 * wv, host_right_inset=0.44 * wv,
-              drawn={"left": ii(LEFT_W), "narrow": ii(NARROW_W)}, **si_args)
+              drawn={"left": ii(LEFT_W)}, **si_args)
 
     # ึ saraUe U+0E36 (bar running into an open ring)
     # The hole has to stay open at 16 px, or จึง reads as จัง: the ring line is lighter than the leg
@@ -988,8 +978,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     def ue(w: float) -> List[Contour]:
         return i_bar(w, ue_cx) + superellipse_ring(ue_cx, ue_cy, ue_rx, ue_ry, ue_sw / CIRC_X, ue_sw, 2.02, 2.0)
 
-    reg_above("saraUe-thai", 0x0E36, ue(si_w), top_y=S.by(856.0, 862.0, 868.0), right_inset=0.64 * wv, host_right_inset=0.54 * wv,
-              drawn={"left": ue(LEFT_W), "narrow": ue(NARROW_W)}, **si_args)
+    reg_above("saraUe-thai", 0x0E36, ue(si_w), top_y=S.by(872.0, 876.0, 876.0), right_inset=0.64 * wv, host_right_inset=0.54 * wv,
+              drawn={"left": ue(LEFT_W)}, **si_args)
 
     # ื saraUee U+0E37 (bar + two ticks with an open gap between them)
     def uee(w: float, t: float, gap: float) -> List[Contour]:
@@ -998,7 +988,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     uee_t, uee_gap = S.by(0.94, 0.90, 0.86), S.by(62.0, 74.0, 84.0)
     reg_above("saraUee-thai", 0x0E37, uee(si_w, uee_t, uee_gap), top_y=S.by(836.0, 838.0, 842.0), right_inset=0.54 * wv, host_right_inset=0.44 * wv,
-              drawn={"left": uee(LEFT_W, uee_t, uee_gap), "narrow": uee(NARROW_W, S.by(0.84, 0.74, 0.68), S.by(56.0, 58.0, 60.0))}, **si_args)
+              drawn={"left": uee(LEFT_W, uee_t, uee_gap)}, **si_args)
 
     # ั maiHanAkat U+0E31 (crisp architectural L-bar — compact ~280u width & clear upturned left hook!)
     mha_h = MARK_H
@@ -1015,7 +1005,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # ํ nikhahit U+0E4D (crisp confident geometric open circle matching ึ!)
     c_nik = superellipse_ring(0.0, 736.0, nik_ry / CIRC_X, nik_ry, nik_sw / CIRC_X, nik_sw, 2.02, 2.0)
-    reg_above("nikhahit-thai", 0x0E4D, c_nik, top_y=830.0, make_left=True, right_inset=0.68 * wv, host_right_inset=0.68 * wv, left_scale_x=0.96, left_scale_y=1.0)
+    reg_above("nikhahit-thai", 0x0E4D, c_nik, top_y=S.by(846.0, 848.0, 848.0), make_left=True, right_inset=0.68 * wv, host_right_inset=0.68 * wv, left_scale_x=0.96, left_scale_y=1.0)
 
     # ็ maiTaikhu U+0E47 (crisp structured open-counter ไม้ไต่คู้ — stays 100% open & razor-clean in SemiBold!)
     mtk_ws = S.by(0.80, 0.72, 0.65)
@@ -1297,16 +1287,17 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     thai_digit_list.append(("one-thai", 0x0E51, c_d1, SB * 0.85, SB * 0.85))
 
     # ๒ (2)
+    d2 = S.by(0.0, 14.0, 22.0)           # a wider right side keeps the inner hook open
     c_d2 = stroke(cubic_chain([
         ((48, 610), (48, 440), (48, 270), (48, 168)),
         ((48, 168), (48, 48), (118, yb_d), (258, yb_d)),
-        ((258, yb_d), (402, yb_d), (464, 48), (464, 178)),
-        ((464, 178), (464, 315), (446, 444), (382, 444)),
-        ((382, 444), (340, 444), (320, 392), (304, 342)),
-        ((304, 342), (288, 392), (268, 442), (224, 442)),
+        ((258, yb_d), (402 + d2, yb_d), (464 + d2, 48), (464 + d2, 178)),
+        ((464 + d2, 178), (464 + d2, 315), (446 + d2, 444), (382 + d2, 444)),
+        ((382 + d2, 444), (340 + d2, 444), (320 + d2, 392), (304 + d2, 342)),
+        ((304 + d2, 342), (288 + d2, 392), (268, 442), (224, 442)),
         ((224, 442), (176, 442), (176, 340), (196, 246)),
         ((196, 246), (208, 198), (234, 184), (274, 184)),
-    ]), "pillow", "pillow", w_scale=dg_ws, prof=[0.98, 1.0, 1.0, 0.96, 0.78, 0.94, 0.90, 0.86, 0.86])
+    ]), "pillow", "pillow", w_scale=dg_ws, prof=[0.98, 1.0, 1.0, 0.96, S.by(0.78, 0.68, 0.64), S.by(0.94, 0.86, 0.82), S.by(0.90, 0.80, 0.76), S.by(0.86, 0.76, 0.72), S.by(0.86, 0.80, 0.76)])
     thai_digit_list.append(("two-thai", 0x0E52, c_d2, SB * 0.85, SB * 0.85))
 
     # ๓ (3)
@@ -1355,7 +1346,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         + stroke(cubic_chain([
             ((212, 446), (154, 476), (152, 594), (236, 612)),
             ((236, 612), (324, 626), (342, 514), (264, 448)),
-        ]), "flat", "flat", w_scale=0.66)
+        ]), "flat", "flat", w_scale=S.by(0.66, 0.58, 0.55))
     )
     thai_digit_list.append(("five-thai", 0x0E55, c_d5, SB * 0.85, SB * 0.78))
 

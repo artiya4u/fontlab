@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="dcaron" format="2">
-  <advance width="715"/>
+  <advance width="725"/>
   <unicode hex="010F"/>
   <outline>
     <contour>
@@ -62,10 +62,10 @@
       <point x="557.7" y="0.0" type="line"/>
     </contour>
     <contour>
-      <point x="703.1" y="760.0" type="line"/>
-      <point x="608.3" y="760.0" type="line"/>
-      <point x="580.3" y="595.0" type="line"/>
-      <point x="675.1" y="595.0" type="line"/>
+      <point x="715.1" y="760.0" type="line"/>
+      <point x="620.3" y="760.0" type="line"/>
+      <point x="592.3" y="595.0" type="line"/>
+      <point x="687.1" y="595.0" type="line"/>
     </contour>
   </outline>
 </glyph>

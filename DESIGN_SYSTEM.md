@@ -77,7 +77,7 @@ Mobile UI frameworks (iOS UIKit/SwiftUI, Android Compose, Flutter, React Native)
 
 ## 4. Weights, Analytical Bezier Engine & Variable Font
 
-Shipped as four separate weights and one variable font (651 glyphs each), built by our **Analytical Cubic Bezier Engine** ([src/engine.py](src/engine.py)):
+Shipped as four separate weights and one variable font (647 glyphs each), built by our **Analytical Cubic Bezier Engine** ([src/engine.py](src/engine.py)):
 
 | Weight | `wght` | Latin Stem / Bar | Thai Stem / Bar | Source | Primary Role |
 | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -86,7 +86,7 @@ Shipped as four separate weights and one variable font (651 glyphs each), built 
 | **SemiBold** | 600 | `124u / 109u` | `121u / 106u` | drawn | Profile names, primary CTAs, match headings, badges |
 | **Bold** | 700 | `143u / 125u` | `139u / 121u` | drawn | Large headlines, strong emphasis |
 
-- **Masters:** Regular, SemiBold and Bold have identical contours and points in all 651 glyphs. Medium is the exact middle of Regular and SemiBold.
+- **Masters:** Regular, SemiBold and Bold have identical contours and points in all 647 glyphs. Medium is the exact middle of Regular and SemiBold.
 - **Variable font:** `AunSans-Variable` has one `wght` axis from 400 to 700. At 400, 500, 600 and 700 it matches the separate files. It has its own family name, `Aun Sans Variable`.
 - **Naming:** Regular and Bold are one linked family, so the **B** button in office apps uses the real Bold. `STAT` names every weight.
 - **Weight settings:** `S.by(regular, semibold, bold)` holds every optical value. Without a Bold value, Bold continues the line from Regular through SemiBold.
@@ -96,7 +96,7 @@ Shipped as four separate weights and one variable font (651 glyphs each), built 
 
 ## 5. Thai & Bilingual OpenType Shaping (`GSUB` + `GPOS`)
 
-Full glyph inventory (651 glyphs) and feature rules are defined in [spec/glyph_inventory.json](spec/glyph_inventory.json) and verified automatically by [src/verify_qa.py](src/verify_qa.py):
+Full glyph inventory (647 glyphs) and feature rules are defined in [spec/glyph_inventory.json](spec/glyph_inventory.json) and verified automatically by [src/verify_qa.py](src/verify_qa.py):
 
 ### Mandatory Shaping Rules (`P0`)
 1. **`ccmp` — SARA AM (`ำ`) Decomposition:**
@@ -107,7 +107,7 @@ Full glyph inventory (651 glyphs) and feature rules are defined in [spec/glyph_i
    Substitutes condensed `.left` alternates for `ิ ี ึ ื ั ํ ็ ๎` (`เป็ด`, `ป็`, `ฝ็`, `ฟ็`, `ฟี่`) and shifts top anchors left so above-marks clear rising right stems without overhanging preceding consonants. `ฬ` stops at body height, so it takes full-size marks shifted left of its tail, like `ส` and `ศ`.
 4. **`ccmp` / `mark` / `mkmk` — Two-Tier Anchor Stacking & Compact `.low` / `.high` Marks:**
    - Stacked tones use compact `.high` alternates (`่ ้ ๊ ๋ ์`) and below-vowels under `ฎ/ฏ/ฤ/ฦ` use compact `.low` alternates (`ุ ู`) so both top and bottom stacks stay inside `+1135 / -380`.
-5. **Uniform Above-Vowels:** `ิ ี ึ ื` keep one size over every consonant, including narrow `ร ง ว`. Letter spacing and protective kerning keep `ศรี`, `ฟรี` and `ปริญญา` clear. (`.narrow` glyphs remain in the font but no feature uses them.)
+5. **Uniform Above-Vowels:** `ิ ี ึ ื` keep one size over every consonant, including narrow `ร ง ว`. Letter spacing and protective kerning keep `ศรี`, `ฟรี` and `ปริญญา` clear.
 6. **Thai Line-Breaking Controls:** Includes zero-width glyphs `U+200B` (ZWSP), `U+200C` (ZWNJ), `U+200D` (ZWJ), `U+2060` (WJ), and `U+00AD` (SHY).
 
 ### Latin Accents
