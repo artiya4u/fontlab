@@ -35,8 +35,8 @@ from glyphs_thai import build_thai_glyphs
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC_UFO_DIR = ROOT / "sources"
 DIST_DIR = ROOT / "dist"
-VERSION_MAJOR = 0
-VERSION_MINOR = 5
+VERSION_MAJOR = 2
+VERSION_MINOR = 0
 VERSION_STR = f"{VERSION_MAJOR}.{VERSION_MINOR}00"
 FONT_REV = float(VERSION_STR)
 COPYRIGHT_STR = "Copyright (c) 2026 Aun Sans Project"
