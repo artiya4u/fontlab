@@ -282,7 +282,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((mid, yb), (mid + hw_u * 0.60, yb), (rx, yb + 58), (rx, yb + 192)),
             ((rx, yb + 192), (rx, 280), (rx, 380), (rx, rt)),
         ])
-        return stroke(pts)
+        return stroke(pts, "flat", "flat")
 
     # 6) ผ / ฝ / พ / ฟ family (crisp tucked leg joins & inner diagonals matched to Latin w!)
     def pho_w_body(low_peak: bool, right_top: float) -> List[Contour]:
@@ -651,25 +651,27 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("moMa-thai", 0x0E21, c_mo)
 
-    # 34. ย yoYak U+0E22 (generous open counter + crisp two-tier waist + identical continuous U-curve as บ/ป/U!)
-    if S.wght == 400:
-        rx_y, y_indent, y_mid, cp_lo, y_prof = 394.0, 160.0, 344.0, 66.0, None
-    else:
-        rx_y, y_indent, y_mid, cp_lo, y_prof = 412.0, 174.0, 348.0, 68.0, [1.0, 0.86, 1.0]
-    lx_y = 44.0
+    # 34. ย yoYak U+0E22 (exact identical บ/ป/ษ superellipse U-bottom & width + crisp elevated two-tier waist!)
+    lx_y = 48.0
+    rx_y = 398.0
     mid_y = 0.5 * (lx_y + rx_y)
     hw_y = 0.5 * (rx_y - lx_y)
     yb_y = -6.0 + 0.46 * wh
+    y_u = yb_y + 192.0
+    if S.wght == 400:
+        y_indent, y_mid = 176.0, 362.0
+    else:
+        y_indent, y_mid = 176.0, 368.0
     c_yo = (
         stroke(cubic_chain([
-            ((68, B), (68, 438), (82, 376), (y_indent, y_mid)),
-            ((y_indent, y_mid), (cp_lo, y_mid - 34), (lx_y, 248), (lx_y, yb_y + 178)),
-        ]), "flat", "flat", prof=y_prof)
+            ((66, B), (66, 464), (86, 396), (y_indent, y_mid)),
+        ]), "flat", "flat", prof=[1.0, 0.88])
         + stroke(cubic_chain([
-            ((lx_y, yb_y + 182), (lx_y, yb_y + 56), (mid_y - hw_y * 0.60, yb_y), (mid_y, yb_y)),
-            ((mid_y, yb_y), (mid_y + hw_y * 0.60, yb_y), (rx_y, yb_y + 58), (rx_y, yb_y + 192)),
-            ((rx_y, yb_y + 192), (rx_y, 285), (rx_y, 395), (rx_y, B)),
-        ]), "flat", "flat")
+            ((y_indent, y_mid), (lx_y + 18.0, y_mid - 16.0), (lx_y, y_u + 84.0), (lx_y, y_u)),
+            ((lx_y, y_u), (lx_y, yb_y + 58.0), (mid_y - hw_y * 0.60, yb_y), (mid_y, yb_y)),
+            ((mid_y, yb_y), (mid_y + hw_y * 0.60, yb_y), (rx_y, yb_y + 58.0), (rx_y, y_u)),
+            ((rx_y, y_u), (rx_y, 280.0), (rx_y, 380.0), (rx_y, B)),
+        ]), "flat", "flat", prof=[0.88, 1.0, 1.0, 1.0, 1.0])
     )
     reg_base("yoYak-thai", 0x0E22, c_yo)
 
@@ -887,32 +889,47 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             anc_n = {"_top": (nax, 588.0), "top": (nhx, top_y + sb_mkmk_lift)}
             reg(fit_mark(f"{name}.narrow", None, c_nar, anc_n, anchor_x_target=("_top", native_top_x)))
 
-    # ิ saraI U+0E34 (sleek low-profile formal MiSansTH wing — ~405u uniform width across น/ว/ร/ง!)
-    def sara_i_base() -> List[Contour]:
-        return (
-            stroke(cubic_chain([
-                ((0, 646), (20, 690), (88, 704), (158, 704)),
-                ((158, 704), (228, 704), (296, 690), (316, 646)),
-            ]), "flat", "flat", w_scale=0.64)
-            + stroke(_line((-4, 646), (320, 646)), "flat", "flat", w_scale=0.62)
-        )
+    # ิ / ี / ึ / ื — Razor-clean MiSansTH architectural geometry (100% flush bar-to-tick joins, zero steps or clogged slits!)
+    si_w = 358.0 if S.wght == 400 else 378.0
+    si_h = 0.88 * wh
+    si_yb = 648.0 if S.wght == 400 else 642.0
+    si_ym = si_yb + 0.5 * si_h
+    si_yt = si_yb + si_h
 
-    c_i = sara_i_base()
-    reg_above("saraI-thai", 0x0E34, c_i, top_y=770.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv, left_scale_x=0.92, left_scale_y=1.0)
+    def sara_i_bar(end_x: float = si_w) -> List[Contour]:
+        return stroke(_line((0.0, si_ym), (end_x, si_ym)), "flat", "flat", w_scale=0.88)
 
-    # ี saraIi U+0E35 (sleek formal wing + crisp vertical right tick!)
-    c_ii = c_i + stroke(_line((304, 648), (304, 788)), "flat", "flat", w_scale=0.72)
+    c_i = sara_i_bar()
+    reg_above("saraI-thai", 0x0E34, c_i, top_y=772.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv, left_scale_x=0.92, left_scale_y=1.0)
+
+    # ี saraIi U+0E35 (bar + 100% right-flush vertical tick — merges cleanly into 1 razor-sharp contour!)
+    ii_w_scale = 0.78
+    ii_tick_w = wv * ii_w_scale
+    ii_tick_x = si_w - 0.5 * ii_tick_w
+    c_ii = c_i + stroke(_line((ii_tick_x, si_yb), (ii_tick_x, 808.0)), "flat", "flat", w_scale=ii_w_scale)
     reg_above("saraIi-thai", 0x0E35, c_ii, top_y=834.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv, left_scale_x=0.92, left_scale_y=1.0)
 
-    # ึ saraUe U+0E36 (sleek formal wing + crisp geometric circular ring!)
-    c_ue = c_i + superellipse_ring(274.0, 744.0, 45.0 / CIRC_X, 45.0, min(32.0, wv * 0.42), min(30.0, wh * 0.42), 2.05, 2.0)
-    reg_above("saraUe-thai", 0x0E36, c_ue, top_y=820.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.48 * wv, left_scale_x=0.92, left_scale_y=1.0)
+    # ึ saraUe U+0E36 (bar tucked seamlessly into open circular ring — zero stub & open counter in SemiBold!)
+    ue_ry = 64.0 if S.wght == 400 else 73.0
+    ue_rx = ue_ry / CIRC_X
+    ue_sw = 40.0 if S.wght == 400 else 48.0
+    ue_cx = si_w - ue_rx + 14.0
+    ue_cy = si_yt + ue_ry - (18.0 if S.wght == 400 else 28.0)
+    c_ue = (
+        sara_i_bar(ue_cx)
+        + superellipse_ring(ue_cx, ue_cy, ue_rx, ue_ry, ue_sw / CIRC_X, ue_sw, 2.02, 2.0)
+    )
+    reg_above("saraUe-thai", 0x0E36, c_ue, top_y=832.0, make_left=True, make_narrow=True, right_inset=0.64 * wv, host_right_inset=0.54 * wv, left_scale_x=0.92, left_scale_y=1.0)
 
-    # ื saraUee U+0E37 (sleek formal wing + two crisp parallel right ticks!)
+    # ื saraUee U+0E37 (bar + twin parallel vertical ticks, right tick 100% flush with bar right edge!)
+    uee_w_scale = 0.66
+    uee_tick_w = wv * uee_w_scale
+    uee_rx = si_w - 0.5 * uee_tick_w
+    uee_lx = uee_rx - (1.42 * wv if S.wght == 400 else 1.24 * wv)
     c_uee = (
         c_i
-        + stroke(_line((214, 654), (214, 788)), "flat", "flat", w_scale=0.64)
-        + stroke(_line((304, 648), (304, 788)), "flat", "flat", w_scale=0.64)
+        + stroke(_line((uee_lx, si_yb), (uee_lx, 808.0)), "flat", "flat", w_scale=uee_w_scale)
+        + stroke(_line((uee_rx, si_yb), (uee_rx, 808.0)), "flat", "flat", w_scale=uee_w_scale)
     )
     reg_above("saraUee-thai", 0x0E37, c_uee, top_y=834.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv, left_scale_x=0.92, left_scale_y=1.0)
 
