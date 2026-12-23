@@ -139,7 +139,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         "    sub saraAm-thai by nikhahit-thai saraAa-thai;",
         "  } thai_decompose_am;",
         "",
-        "  # 2. Remove detached bottom foot on ญ and ฐ before below-vowels (resilient to Tone+BelowVowel order)",
+        "  # 2. Drop the lower part of ญ and ฐ before below-vowels (resilient to Tone+BelowVowel order)",
         "  lookup thai_removable_foot {",
         "    lookupflag UseMarkFilteringSet @thai_below_triggers;",
         "    sub [yoYing-thai thoThan-thai]' @thai_below_triggers by [yoYing-thai.less thoThan-thai.less];",

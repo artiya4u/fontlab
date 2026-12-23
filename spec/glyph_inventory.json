@@ -148,7 +148,7 @@
         "description": "Unencoded glyphs essential for high-craft Thai OpenType shaping (GSUB/GPOS).",
         "count": 32,
         "glyphs": [
-          {"name": "yoYing-thai.less", "feature": "ccmp", "purpose": "ญ without detached bottom foot before ุ/ู/ฺ"},
+          {"name": "yoYing-thai.less", "feature": "ccmp", "purpose": "ญ without its lower tail before ุ/ู/ฺ"},
           {"name": "thoThan-thai.less", "feature": "ccmp", "purpose": "ฐ without bottom base before ุ/ู/ฺ"},
           {"name": "saraI-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ิ over ป/ฝ/ฟ"},
           {"name": "saraIi-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ี over ป/ฝ/ฟ"},

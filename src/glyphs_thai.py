@@ -570,9 +570,12 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # 13. ญ yoYing U+0E0D + yoYing-thai.less
     c_yy_top = tho_half(YU + 30.0) + u_curve(x_mid, x_end, YU + 60.0, B)
-    c_yy_foot = stroke(cubic_chain([
-        ((518, -108), (490, -168), (394, -178), (290, -155)),
-    ]), LEVEL, UPRIGHT, w_scale=0.78)
+    yy_yb = -198.0 + 0.45 * wh                     # as deep as ฎ
+    c_yy_foot = stroke(cubic_chain([               # the right leg runs on below the baseline and turns left
+        ((x_end, YU), (x_end, 100.0), (x_end, 20.0), (x_end, -30.0)),
+        ((x_end, -30.0), (x_end, yy_yb + 26.0), (x_end - 44.0, yy_yb), (x_end - 122.0, yy_yb)),
+        ((x_end - 122.0, yy_yb), (x_end - 158.0, yy_yb), (x_end - 190.0, yy_yb + 4.0), (x_end - 222.0, yy_yb + 12.0)),
+    ]), "flat", UPRIGHT, prof=[1.0, 1.0, 1.0, 0.96, 0.90, 0.86, 0.86])
     reg_base("yoYing-thai", 0x0E0D, c_yy_top + c_yy_foot, lsb=SB * 0.68, rsb=SB, bottom_y=-245.0, mid=0.5 * (x_mid + x_end))
     reg_base("yoYing-thai.less", None, c_yy_top, lsb=SB * 0.68, rsb=SB, bottom_y=-20.0, mid=0.5 * (x_mid + x_end))
 
@@ -584,7 +587,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         + stroke(cubic_chain([
             ((422, -70), (422, dc_yb + 34), (386, dc_yb), (322, dc_yb)),
             ((322, dc_yb), (300, dc_yb), (285, dc_yb), (270, dc_yb)),
-            ((270, dc_yb), (212, dc_yb), (188, dc_yb + 22), (194, -86)),
+            ((270, dc_yb), (216, dc_yb), (194, dc_yb + 26), (194, S.by(-80.0, -66.0, -58.0))),
         ]), "flat", LEVEL, w_scale=0.82, prof=[1.22, 1.20, 1.08, 1.0, 1.0, 0.98, 0.84])
     )
     reg_base("doChada-thai", 0x0E0E, c_dc, lsb=SB * 0.50, rsb=SB, bottom_y=-176.0 - S.by(30.0, 30.0, 16.0), bottom_inset=100.0)

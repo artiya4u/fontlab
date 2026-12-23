@@ -79,7 +79,7 @@ feature ccmp {
     sub saraAm-thai by nikhahit-thai saraAa-thai;
   } thai_decompose_am;
 
-  # 2. Remove detached bottom foot on ญ and ฐ before below-vowels (resilient to Tone+BelowVowel order)
+  # 2. Drop the lower part of ญ and ฐ before below-vowels (resilient to Tone+BelowVowel order)
   lookup thai_removable_foot {
     lookupflag UseMarkFilteringSet @thai_below_triggers;
     sub [yoYing-thai thoThan-thai]' @thai_below_triggers by [yoYing-thai.less thoThan-thai.less];
@@ -236,7 +236,7 @@ feature mark {
     pos base choChang-thai <anchor 479 -20> mark @MC_bottom;
     pos base soSo-thai <anchor 479 -20> mark @MC_bottom;
     pos base choChoe-thai <anchor 819 -20> mark @MC_bottom;
-    pos base yoYing-thai <anchor 819 -247> mark @MC_bottom;
+    pos base yoYing-thai <anchor 838 -247> mark @MC_bottom;
     pos base yoYing-thai.less <anchor 819 -20> mark @MC_bottom;
     pos base doChada-thai <anchor 472 -208> mark @MC_bottom;
     pos base toPatak-thai <anchor 472 -192> mark @MC_bottom;
