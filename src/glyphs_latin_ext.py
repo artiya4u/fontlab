@@ -674,7 +674,7 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
         glyphs[name] = GlyphData(name, uni, g.width, translate_contours(g.contours, 0.0, low))
 
     cx = 0.5 * (box("c")[0] + box("c")[2]) + 6
-    put("cent", 0x00A2, "c", line(cx, X + 88, cx, -88, k=0.72), dr=10)
+    put("cent", 0x00A2, "c", line(cx, X + 88, cx, -88, k=pick(0.82, 0.70, 0.64)), dr=10)
     d = glyphs["dcroat"]
     dx0, _, dx1, _ = box("dcroat")
     glyphs["dong"] = GlyphData("dong", 0x20AB, d.width, d.contours + line(dx0 + 20, -112, dx1 - 48, -112, k=0.84))

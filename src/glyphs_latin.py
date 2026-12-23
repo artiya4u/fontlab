@@ -304,14 +304,15 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # S (nodes on the true extrema, tangents continuous through the spine)
     S_top = H + OV - 0.5 * wh
     S_bot = -OV + 0.5 * wh
-    c = stroke(cubic_chain([
+    s_curve = [
         ((415, S_top - 67), (378, S_top - 16), (322, S_top), (246, S_top)),
         ((246, S_top), (134, S_top), (66, H - 100), (66, H - 190)),
         ((66, H - 190), (66, 430), (150, 402), (245, 366)),
         ((245, 366), (345, 328), (430, 288), (430, 192)),
         ((430, 192), (430, 96), (348, S_bot), (232, S_bot)),
         ((232, S_bot), (152, S_bot), (84, S_bot + 12), (45, S_bot + 63)),
-    ]), RISE, RISE)
+    ]
+    c = stroke(cubic_chain(s_curve), RISE, RISE)
     reg(fit_glyph("S", ord("S"), c, SB * 0.78))
 
     # T
@@ -873,15 +874,11 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("numbersign", ord("#"), airy(c_hash), SB * 0.85))
 
+    # $ (the curve of S with a bar through it)
+    bar_sw = S.by(0.82, 0.70, 0.64)                        # lighter in heavy weights so the white inside stays open
     c_dollar = (
-        stroke(cubic_chain([
-            ((385, H - 115), (335, H - 35), (225, H - 35), (145, H - 55)),
-            ((145, H - 55), (58, H - 85), (42, H - 180), (85, H - 252)),
-            ((85, H - 252), (128, H - 322), (265, H * 0.49), (345, H * 0.40)),
-            ((345, H * 0.40), (435, H * 0.30), (435, 148), (372, 78)),
-            ((372, 78), (305, 18), (128, 15), (42, 95)),
-        ]), RISE, RISE, w_scale=0.92)
-        + stroke(_line((225, H + 40), (225, -55)), w_scale=0.72)
+        scale_contours(stroke(cubic_chain(s_curve), RISE, RISE, w_scale=S.by(1.0, 0.96, 0.94)), S.by(1.0, 1.03, 1.05), 1.0, ox=238.0)
+        + stroke(_line((238, H + 88), (238, -88)), w_scale=bar_sw)
     )
     reg(fit_glyph("dollar", ord("$"), c_dollar, SB * 0.85))
 
