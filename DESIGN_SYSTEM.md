@@ -23,7 +23,7 @@ A dating app is mostly reading: names, bios, chat bubbles and timestamps, usuall
    - `ฌ ญ ณ` are built from two equal halves, the first like `ถ` with the same foot, as wide as the second.
    - `ผ ฝ ย` share a flat head flag that stands for the loop. `ท น ม บ` have the same inner width, and so does the base of `ฆ`.
    - `ุ ู` end on the letter's right leg (slightly inside a round base), and marks over `ช ซ ศ ส ฐ ฮ ฬ` sit over the low part of the tail.
-   - `ค ฅ ศ ด ต ฒ` share one dome, `จ ฐ` share one body, and `ส ศ ฮ ฬ ฐ` share one tail.
+   - `ค ฅ ศ ด ต ฒ` share one dome and one short loop hint: a curved ear on `ค ฅ ศ`, the same shape turned upside down as a bottom hook on `ด ต ฒ`. `จ ฐ` share one body, and `ส ศ ฮ ฬ ฐ` share one tail.
    - `เ แ โ ใ ไ ถ ฤ` share one stem and level foot, mirrored on `ภ ฦ ฎ ฏ`. Tall Thai digits (`๒ ๔ ๕ ๖ ๗ ๘ ๙`) all end in a level cut at the top.
    - `B P R` (and `฿`) use one bowl construction with level runs like `D`, `M N` share flat stems with horizontally cut diagonals, `r` uses the shoulder of `n`, `u` is `n` turned half a circle, and `l t` share one foot.
 6. **Shared Measures:** Every round Latin lowercase letter reaches `544u` and `-14u`; every round Thai consonant reaches `580u` and about `-9u`. Straight stems keep one left side bearing (`73u` Regular, `70u` SemiBold) in both Latin cases. Thai digits use one stroke weight (90% of the letters) and one shoulder height (`505u`).

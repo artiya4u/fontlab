@@ -347,21 +347,18 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             c += right_tail(rx)
         return c
 
-    # 4) ด / ต / ฒ family (single continuous razor-clean lower loop + identical ค/ฅ upper dome & notch!)
+    # 4) ด / ต / ฒ family (short bottom hook for the loop + the upper dome and notch of ค ฅ)
     def do_dek_body(notched: bool = False, rx: float = 412.0) -> List[Contour]:
         lx = 42.0
         yb_d = YB
-        y_bar = 294.0
-        loop_rx = lx + (214.0 if rx >= 400.0 else 198.0)
-        loop_mid = lx + (116.0 if rx >= 400.0 else 108.0)
-        dome_segs, dome_prof = thai_dome_segs(lx, rx, y_bar, notched)
-        loop_segs = [
-            ((lx + 108.0, y_bar), (lx + 166.0, y_bar), (loop_rx, y_bar), (loop_rx, 232.0)),
-            ((loop_rx, 232.0), (loop_rx, 130.0), (loop_mid + 66.0, yb_d), (loop_mid, yb_d)),
-            ((loop_mid, yb_d), (lx + 38.0, yb_d), (lx, 114.0), (lx, y_bar)),
-        ]
-        loop_prof = [0.88, 0.90, 0.94]
-        return node_stroke(loop_segs + dome_segs, loop_prof + dome_prof)
+        dome_segs, dome_prof = thai_dome_segs(lx, rx, 294.0, notched)
+        # The loop hint of ค turned upside down: a short hook with the same cut
+        hook = stroke(cubic_chain([
+            ((lx, 298.0), (lx, 262.0), (lx, 226.0), (lx, 190.0)),
+            ((lx, 190.0), (lx, 66.0), (lx + 42.0, yb_d), (lx + 100.0, yb_d)),
+            ((lx + 100.0, yb_d), (lx + 140.0, yb_d), (lx + 176.0, yb_d + 18.0), (lx + 198.0, yb_d + 60.0)),
+        ]), "flat", FALL)
+        return node_stroke(dome_segs, dome_prof) + hook
 
     # 5) บ / ป / ษ family (continuous smooth superellipse U-curve harmonized directly to Latin 'U'!)
     def bo_box(right_top: Optional[float] = None) -> List[Contour]:
