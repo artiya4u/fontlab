@@ -95,17 +95,17 @@
         "description": "Unencoded glyphs essential for high-craft Thai OpenType shaping (GSUB/GPOS).",
         "count": 36,
         "glyphs": [
-          {"name": "saraI-thai.narrow..saraUee-thai.narrow", "feature": "ccmp", "purpose": "Compact above-vowels over narrow ร/ง preventing left collisions in ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไงี่"},
+          {"name": "saraI-thai.narrow..saraUee-thai.narrow", "feature": null, "purpose": "Unused compact above-vowels, kept in the font but not substituted by any feature; ิ ี ึ ื now use one size over all consonants"},
           {"name": "yoYing-thai.less", "feature": "ccmp", "purpose": "ญ without detached bottom foot before ุ/ู/ฺ"},
           {"name": "thoThan-thai.less", "feature": "ccmp", "purpose": "ฐ without bottom base before ุ/ู/ฺ"},
-          {"name": "saraI-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ิ over ป/ฝ/ฟ/ฬ"},
-          {"name": "saraIi-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ี over ป/ฝ/ฟ/ฬ"},
-          {"name": "saraUe-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ึ over ป/ฝ/ฟ/ฬ"},
-          {"name": "saraUee-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ื over ป/ฝ/ฟ/ฬ"},
-          {"name": "maiHanAkat-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ั over ป/ฝ/ฟ/ฬ"},
-          {"name": "nikhahit-thai.left", "feature": "ccmp", "purpose": "Left-shifted ํ (from decomposed ำ) over ป/ฝ/ฟ/ฬ"},
-          {"name": "maiTaikhu-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ็ over ป/ฝ/ฟ/ฬ (เป็ด, ป็, ฟ็)"},
-          {"name": "yamakkan-thai.left", "feature": "ccmp", "purpose": "Left-shifted ๎ over ป/ฝ/ฟ/ฬ"},
+          {"name": "saraI-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ิ over ป/ฝ/ฟ"},
+          {"name": "saraIi-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ี over ป/ฝ/ฟ"},
+          {"name": "saraUe-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ึ over ป/ฝ/ฟ"},
+          {"name": "saraUee-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ื over ป/ฝ/ฟ"},
+          {"name": "maiHanAkat-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ั over ป/ฝ/ฟ"},
+          {"name": "nikhahit-thai.left", "feature": "ccmp", "purpose": "Left-shifted ํ (from decomposed ำ) over ป/ฝ/ฟ"},
+          {"name": "maiTaikhu-thai.left", "feature": "ccmp", "purpose": "Condensed left-shifted ็ over ป/ฝ/ฟ (เป็ด, ป็, ฟ็)"},
+          {"name": "yamakkan-thai.left", "feature": "ccmp", "purpose": "Left-shifted ๎ over ป/ฝ/ฟ"},
           {"name": "maiEk-thai.high", "feature": "ccmp", "purpose": "Compact ่ stacked above above-vowel"},
           {"name": "maiTho-thai.high", "feature": "ccmp", "purpose": "Compact ้ stacked above above-vowel"},
           {"name": "maiTri-thai.high", "feature": "ccmp", "purpose": "Compact ๊ stacked above above-vowel"},
@@ -137,7 +137,7 @@
     {
       "tag": "ccmp",
       "priority": "P0 (Mandatory)",
-      "description": "Decompose U+0E33 (SARA AM) into U+0E4D + U+0E32. Swap ญ/ฐ to .less via mark filtering before below-vowels. Swap tall-tail above-marks (including ็/๎) over ป/ฝ/ฟ/ฬ. Swap .high tones and .low below-vowels."
+      "description": "Decompose U+0E33 (SARA AM) into U+0E4D + U+0E32. Swap ญ/ฐ to .less via mark filtering before below-vowels. Swap tall-tail above-marks (including ็/๎) over ป/ฝ/ฟ. Swap .high tones and .low below-vowels."
     },
     {
       "tag": "mark",

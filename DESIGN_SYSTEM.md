@@ -2,23 +2,26 @@
 
 > **Family Name:** **Aun Sans** (*อุ่น แซนส์* — *อุ่น* = warm, cozy, intimate in Thai)  
 > **Scripts:** Harmonized Latin (English + Western European & Nordic Latin-1) & Modern Loopless Thai (*ไม่มีหัว*)  
-> **Style:** Soft Rounded Humanist Sans (inspired by MiSans & Noto Sans Thai cross-script harmony)  
+> **Style:** Crisp, neutral humanist sans (inspired by Open Sans & MiSans; all outlines are original)  
 > **License:** [SIL Open Font License 1.1](LICENSE)  
-> **Primary Use:** Full Dating App UI (Headings, Match Screens, Profile Bios, Chat Bubbles, Chips & Timestamps; recommended minimum **13px** for Thai copy)
+> **Primary Use:** Dating app UI and general product UI (Headings, Match Screens, Profile Bios, Chat Bubbles, Chips & Timestamps; recommended minimum **13px** for Thai copy)
 
 ---
 
-## 1. Design Philosophy: Warmth Without Losing Crisp UI Legibility
+## 1. Design Philosophy: Crisp, Neutral & Easy to Read
 
-Most dating apps fall into one of two extremes:
-- **Cold corporate sans** (neutral grotesque / geometric) → readable, but feels transactional like a banking app.
-- **Overly sweet script / comic rounded** (pure semicircular sausage-caps or cursive) → loses readability in chat messages and feels juvenile rather than genuinely romantic.
+A dating app is mostly reading: names, bios, chat bubbles and timestamps, usually in mixed Thai and English at 13–18px. **Aun Sans** puts legibility first and stays out of the way of the content. Warmth comes from open, rounded curves rather than from decoration.
 
-**Aun Sans** occupies the warm middle ground — **approachable, intimate, and modern**, pairing humanist Latin with clean **Modern Loopless Thai (*ไม่มีหัว*)**:
-
-1. **Pillowed Soft Terminals (not cartoon round):** Instead of a full `50%` semicircular cap on every stroke end, terminals use a **`42%` pillowed corner radius** with a gentle convex crown. This feels tactile and affectionate at `32px` ("It's a Match!") yet crisp and trustworthy at `13–15px` chat text.
-2. **Open Modern Loopless Thai (*ไม่มีหัว*):** Clean loopless geometry removes heavy internal knots that clog on compact mobile displays, preserving generous open counters (`ใ`, `อ`, `ด`, `ต`, `ย`, `ข`, `ฐ`, `๐–๙`) from 13px up in both Regular and SemiBold.
-3. **Subtle Humanist Modulation (~14% stroke contrast):** Horizontal strokes are lighter than vertical stems (`72u` vs `84u` in Latin Regular; `69u` vs `80u` in Thai Regular; `98u` vs `120u` and `93u` vs `113u` in SemiBold), giving the typeface organic breathing room and visual warmth.
+1. **Crisp Terminals:** Strokes end in clean cuts: perpendicular on curves (`c s S ร`), horizontal on diagonals (`v w x y พ ฟ`) and vertical on hooks (`f j l r t`). Corners that turn inside a stroke (`E L Z 5 7 ผ`) get a small fillet.
+2. **Smooth, Continuous Curves:** Curved letters place their points at the true top, bottom and sides, and neighbouring segments share the same tangent, so `S s 2 5 6 9 ร` show no corners at large sizes.
+3. **Open Modern Loopless Thai (*ไม่มีหัว*):** Loopless forms avoid small closed knots that fill in on phone screens. Look-alikes keep a clear difference: the raised join on `น` against the round base of `บ`, the notch on `ต` against the plain dome of `ด`, and the short middle peak, top bar and tail flick of `ฬ` against the tall straight stem of `ฟ`.
+4. **Low Stroke Contrast (~10–12%):** Horizontal strokes are slightly lighter than vertical stems (`77u` vs `86u` in Latin Regular; `109u` vs `124u` in Latin SemiBold), which keeps an even gray in long text.
+5. **Shared Parts:** Letters of one family start and end the same way because they are built from the same parts in `src/glyphs_thai.py` and `src/glyphs_latin.py`:
+   - `บ ป ษ ญ` share one round base, and `น ณ` use the exact mirror of the loop on `ม ฆ ฌ ฒ`. Their tops are all flat cuts at body height.
+   - `ข ฃ ช ซ` share one cup, `ข ช` share a flat head, and `ฃ ซ ฆ ฑ` share a notched head.
+   - `ค ฅ ศ ด ต ฒ` share one dome, `จ ฐ` share one body, and `ส ศ ฮ ฬ ฐ` share one tail.
+   - `เ แ โ ใ` share one straight stem and foot. Tall Thai digits (`๒ ๔ ๕ ๖ ๗ ๘ ๙`) all end in a level cut at the top.
+   - `B P R` (and `฿`) use one bowl construction with level runs like `D`, `M N` share flat stems with horizontally cut diagonals, `r` uses the shoulder of `n`, and `l t` share one foot.
 
 ---
 
@@ -26,13 +29,15 @@ Most dating apps fall into one of two extremes:
 
 When Thai and English appear in the same sentence — e.g., **`Match กันแล้ว! Say hi to พลอย`** — users immediately notice if the two scripts were designed separately. Aun Sans enforces five quantitative harmony rules (stored in [spec/metrics.json](spec/metrics.json)):
 
-| Harmony Pillar | Latin (Compiled, scaled 0.96×W / 1.00×H) | Modern Loopless Thai (*ไม่มีหัว*, +3.5% UI scale) | Why This Creates the "Same-Font" Feeling |
+| Harmony Pillar | Latin | Modern Loopless Thai (*ไม่มีหัว*) | Why It Matters |
 | :--- | :--- | :--- | :--- |
-| **1. Vertical Optical Scale** | `Cap = 720u`, `x-height = 530u`, `Asc = 760u` | `Body = 585u` (`110.4%` of x-height, `81.3%` of cap) | Matches MiSansTH / SF Pro / Inter at 16px (`12px H` / `10px ก`), with Thai body ~55u taller than Latin x-height so mixed lines equalize visually. |
-| **2. Color / Gray Value** | Regular stem `86u`, bar `74u`; SemiBold `124u / 102u` | Regular stem `82u` (`95.3%`), bar `71u`; SemiBold `114u` (`92.2%`) / `94u` | Thai glyphs pack denser internal strokes per em than Latin. Trimming Thai stems slightly keeps mixed paragraphs optically even. |
-| **3. Curve Tension** | Superellipse `n = 2.25` (`k = 0.626`) | Superellipse `n = 2.25` (`k = 0.626`) | Latin `O, o, e, c, d` and Thai `อ, ว, ด, ค, ม` share exact 4-cubic superellipse curvature. |
-| **4. Terminal & Corner DNA** | Pillowed `42%` terminal (`R = 26u` Reg / `34u` SB) | Pillowed `42%` terminal (`R = 26u` Reg / `34u` SB) | Open stroke ends (`r, c, s, t, l` and `ก, ป, ร, ล, เ, ไ`) share the same 2-cubic pillowed finish. |
-| **5. Signature Motif Echo** | Soft oval dots (`i, j, !, ?, .`), curved bottom-right foot on `l` & `t`, humanist double-story `a` | Softened beak on `ก`, clean open arches on `บ, น, ม, ข, อ`, crisp modern loopless numerals `๐–๙` | Warmth and legibility echo consistently across both scripts, including unambiguous `I / l / 1`. |
+| **1. Vertical Optical Scale** | `Cap = 720u`, `x-height = 530u`, `Asc = 760u` | `Body = 570u` flat, `580u` round (`107.5%` of x-height, `79.2%` of cap) | Thai has no upper/lowercase. A body `40u` taller than the Latin x-height makes the two scripts look the same size in one line. |
+| **2. Color / Gray Value** | Regular stem `86u`, bar `77u`; SemiBold `124u / 109u` | Regular stem `85u` (`98.8%`), bar `76u`; SemiBold `121u` (`97.6%`) / `106u` | Near-equal stems keep mixed paragraphs even; Thai is trimmed slightly because its letters are denser. |
+| **3. Curve Tension** | Superellipse `n = 2.38` (`k = 0.660`) | Same tension, applied to `อ ว` and the round domes and bowls | `o c e` and `อ ว ด ค` read as one family. |
+| **4. Terminals & Corners** | Flat, horizontal or vertical cuts; small corner fillets | Same cuts and fillets | Stroke ends match across scripts in words like `Say hi to พลอย`. |
+| **5. Shared Shapes** | `s`, `u`, `n`, `a`, `w` | `ร` ↔ `s`, `น` ↔ `u`, `ท` ↔ `n`, `ล ส` ↔ `a`, `พ` ↔ `w` | Related letters share their construction, while `I / l / 1` stay distinct. |
+
+> Values are measured from the compiled fonts. Latin is drawn at `0.96×` width and `1.00×` height; Thai is drawn on a `565u` body and compiled at `1.13×` width and `1.009×` height.
 
 ---
 
@@ -42,21 +47,23 @@ Mobile UI frameworks (iOS UIKit/SwiftUI, Android Compose, Flutter, React Native)
 
 ```text
 +1145  ─────────────────  usWinAscent (Windows GDI hard top clip boundary)
-+1135  ─────────────────  sTypoAscender / hheaAscender (Zero-clip line-box ceiling)
-+1128  - - - - - - - - -  Tallest rare SemiBold stack peak (ฐี์ = 1128, สี์ = 1118; common ที่ = 1082)
- +771  ─────────────────  Thai Tall Tails (ป ฝ ฟ ฬ) & Leading Vowels (โ ใ ไ)
- +760  ─────────────────  Compiled Latin Ascender (b d f h k l)
- +720  ─────────────────  Compiled Latin Cap Height (H O M A, ฿)
- +585  ═════════════════  THAI BODY HEIGHT (ก ข ค บ พ ม น อ)  [110.4% of x-height]
- +530  ═════════════════  COMPILED LATIN X-HEIGHT (n o a e s r)
-    0  ═════════════════  SHARED BASELINE (Overshoot: -14u round)
- -240  ─────────────────  Compiled Latin Descender (g j p q y) & Thai Tails (ฎ ฏ ฤ ฦ)
- -380  ─────────────────  sTypoDescender / hheaDescender (Covers ฎุ/ฏู & ฤุ/ฦุ inside line box!)
++1135  ─────────────────  sTypoAscender / hheaAscender (line-box ceiling)
++1066  - - - - - - - - -  Tallest rare SemiBold stack (ฐี๊ = 1066, ฬี้ = 1064; common ที่ = 1041)
+ +839  ─────────────────  Leading Vowels (โ up to 824 Reg / 839 SB; ใ ไ slightly lower)
+ +760  ─────────────────  Latin Ascender (b d f h k l)
+ +751  ─────────────────  Thai Tall Tails (ป ฝ ฟ)
+ +720  ─────────────────  Latin Cap Height (H E T, ฿)
+ +570  ═════════════════  THAI BODY HEIGHT (บ น พ ม; round tops ก อ reach 580)  [107.5% of x-height]
+ +530  ═════════════════  LATIN X-HEIGHT (x v z; round tops reach 544)
+    0  ═════════════════  SHARED BASELINE (round overshoot: -14u Latin / about -10u Thai)
+ -240  ─────────────────  Latin Descender (g j p q y) & ฤ ฦ (-242); ฎ -211, ฏ -188
+ -350  - - - - - - - - -  Deepest stacks (ฤุ ฦุ = -350, ฏู = -349, ฎุ = -338)
+ -380  ─────────────────  sTypoDescender / hheaDescender (line-box floor)
  -415  ─────────────────  usWinDescent (Windows GDI hard bottom clip boundary)
 ```
 
-- **UPM:** `1000` (shared by Noto and MiSans; supports `.otf`/CFF, `.ttf`/TrueType, and `.woff2`).
-- **Line Gap:** `0`, with `USE_TYPO_METRICS` (`fsSelection` bit 7) enabled and verified across all compiled binaries by [src/verify_qa.py](src/verify_qa.py).
+- **UPM:** `1000` (supports `.otf`/CFF, `.ttf`/TrueType, and `.woff2`).
+- **Natural line height:** `1.515` (`1135 + 380`). **Line Gap:** `0`, with `USE_TYPO_METRICS` (`fsSelection` bit 7) enabled and verified across all compiled binaries by [src/verify_qa.py](src/verify_qa.py).
 - **Underline:** `underlinePosition = -100`, `underlineThickness = 50` (Regular) / `65` (SemiBold).
 
 ---
@@ -65,10 +72,10 @@ Mobile UI frameworks (iOS UIKit/SwiftUI, Android Compose, Flutter, React Native)
 
 Currently shipped as two production static weights (319 glyphs each) built by our **Analytical Cubic Bezier Engine** ([src/engine.py](src/engine.py)) with `STAT` axis metadata (`wght` 400 elidable / 600) and RIBBI-compliant naming:
 
-| Weight | `wght` | Latin Stem / Bar | Thai Stem / Bar | Terminal Radius | Avg TT Pts/Glyph | Primary Dating App Role |
+| Weight | `wght` | Latin Stem / Bar | Thai Stem / Bar | Corner Fillet | Avg TT Pts/Glyph | Primary Role |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Regular** | 400 | `84u / 72u` | `80u / 69u` | `26u` | `~54` | **Core UI**, profile bios, chat messages, captions |
-| **SemiBold** | 600 | `120u / 98u` | `113u / 93u` | `34u` | `~55` | Profile names, primary CTAs, match headings, badges |
+| **Regular** | 400 | `86u / 77u` | `85u / 76u` | `8–12u` | `~39` | **Core UI**, profile bios, chat messages, captions |
+| **SemiBold** | 600 | `124u / 109u` | `121u / 106u` | `8–12u` | `~40` | Profile names, primary CTAs, match headings, badges |
 
 > **Optical Counter Protection & Interpolation Compatibility:** Round rings (`O, Q, o, 0, 8, %, ♥, ๏, ๐`) expand slightly outward in SemiBold (`+15u` Latin / `+13u` Thai) so interior counters stay open and widths never invert. All **319/319 UFO glyphs** have identical contour and point structures across Regular and SemiBold (passing joint `cu2qu` quadratic conversion for future Variable Font compilation).
 
@@ -83,33 +90,34 @@ Full glyph inventory (319 glyphs) and feature rules are defined in [spec/glyph_i
    `sub saraAm-thai by nikhahit-thai saraAa-thai;` so tone marks (`่ ้ ๊ ๋`) stack cleanly above `ํ` in `น้ำ`, `ค่ำ`, `จำ`, `สำคัญ`.
 2. **`ccmp` — Removable Foot Alternates (`ญ`, `ฐ`) with Mark Filtering:**
    Uses `UseMarkFilteringSet @thai_below_triggers` so `ญ` and `ฐ` swap to `.less` even when an above-vowel or tone mark intervenes (`หญิง`, `ฐาน`, `กตัญญู`), with explicit `lookupflag 0;` resets on subsequent lookups.
-3. **`ccmp` — Tall-Tail Avoidance (`ป`, `ฝ`, `ฟ`, `ฬ`):**
-   Substitutes condensed `.left` alternates for `ิ ี ึ ื ั ํ ็ ๎` (`เป็ด`, `ป็`, `ฝ็`, `ฟ็`, `ฬ็`, `ฬี่`) and shifts top anchors left so above-marks clear rising right stems without overhanging preceding consonants.
+3. **`ccmp` — Tall-Tail Avoidance (`ป`, `ฝ`, `ฟ`):**
+   Substitutes condensed `.left` alternates for `ิ ี ึ ื ั ํ ็ ๎` (`เป็ด`, `ป็`, `ฝ็`, `ฟ็`, `ฟี่`) and shifts top anchors left so above-marks clear rising right stems without overhanging preceding consonants. `ฬ` stops at body height, so it takes full-size marks shifted left of its tail, like `ส` and `ศ`.
 4. **`ccmp` / `mark` / `mkmk` — Two-Tier Anchor Stacking & Compact `.low` / `.high` Marks:**
-   - Stacked tones use compact `.high` alternates (`่ ้ ๊ ๋ ์`) and below-vowels under `ฎ/ฏ/ฤ/ฦ` use compact `.low` alternates (`ุ ู`) so both top and bottom stacks stay inside `+1100 / -370`.
-5. **Thai Line-Breaking Controls:** Includes zero-width glyphs `U+200B` (ZWSP), `U+200C` (ZWNJ), `U+200D` (ZWJ), `U+2060` (WJ), and `U+00AD` (SHY).
+   - Stacked tones use compact `.high` alternates (`่ ้ ๊ ๋ ์`) and below-vowels under `ฎ/ฏ/ฤ/ฦ` use compact `.low` alternates (`ุ ู`) so both top and bottom stacks stay inside `+1135 / -380`.
+5. **Uniform Above-Vowels:** `ิ ี ึ ื` keep one size over every consonant, including narrow `ร ง ว`. Letter spacing and protective kerning keep `ศรี`, `ฟรี` and `ปริญญา` clear. (`.narrow` glyphs remain in the font but no feature uses them.)
+6. **Thai Line-Breaking Controls:** Includes zero-width glyphs `U+200B` (ZWSP), `U+200C` (ZWNJ), `U+200D` (ZWJ), `U+2060` (WJ), and `U+00AD` (SHY).
 
 ### High-Craft UI & Brand Features (`P1–P2`)
 - **`kern`:** Class-based optical kerning across Latin (including Western European & Nordic accents and `a.ss01`), punctuation (`T, V, Y, y. v.`), Thai pairs (`ก/ถ/ภ/ร + า`), and protective positive kerns (`(ศ)`, `(ส)`, `[ฮ]`, `ศาก`, `โป้`, `ไป้`, `โฟ`, `ไฟ`, `ไร้`, `ไรี่`, `ใรี่`, `โรี่`) scaled for SemiBold.
-- **`tnum`:** Tabular numerals for both Latin (`0–9`, `540u` scaled width) and Thai (`๐–๙`, `620u` width).
+- **`tnum`:** Tabular numerals for both Latin (`0–9`, `576u` width) and Thai (`๐–๙`, `701u` width).
 - **`liga`:** Standard `fi`, `fl`, plus Thai `ฤๅ` / `ฦๅ` ligatures.
-- **`ss01` (Romantic Display Set):** Single-story soft `a` plus expressive flared curves on `ล, ส, ร`.
+- **`ss01` (Display Alternates):** Single-story `a` plus wider, more open forms of `ล, ส, ร`.
 
 ---
 
 ## 6. Dating App UI Type Scale
 
-> Use **≥1.45× line-height** for Thai headings inside containers that crop (`overflow: hidden`) so 3-tier stacked marks (`ที่`, `พี่`, `นี้`) never clip vertically.
+> Use **≥1.46× line-height** for Thai in single-line containers that crop (`overflow: hidden`). At `1.46` the box still reaches about `+1107 / -352`, enough for the tallest (`ฐี๊`) and deepest (`ฤุ`) stacks.
 
 | UI Element | Size | Line Height | Weight | Tracking | Example |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Match Celebration** | `32px` | `47px` (`1.48`) | SemiBold `600` | `-0.015em` | `It's a Match! ใจตรงกันแล้ว ♥` |
-| **Profile Name & Age** | `24px` | `36px` (`1.48`) | SemiBold `600` | `-0.01em` | `Ploy (พลอย), 26` |
+| **Profile Name & Age** | `24px` | `36px` (`1.50`) | SemiBold `600` | `-0.01em` | `Ploy (พลอย), 26` |
 | **Prompt Question** | `18px` | `27px` (`1.50`) | SemiBold `600` | `-0.005em` | `เดทแรกในฝันของคุณคือ...` |
 | **Bio / Prompt Answer** | `15px` | `23px` (`1.53`) | Regular `400` | `0` | `จิบกาแฟช้าๆ ฟังเพลงอินดี้ แล้วเดินเล่นริมแม่น้ำ` |
 | **Chat Message Bubble** | `15px` | `22.5px` (`1.50`) | Regular `400` | `0` | `คืนนี้ว่างไหมคะ? Coffee after work?` |
-| **Interest Pill / Badge** | `13px` | `19px` (`1.48`) | SemiBold `600` | `+0.005em` | `Café Hopping • ฟังเพลงอินดี้` |
-| **Timestamp / Distance** | `13px` | `19px` (`1.48`) | Regular `400` | `+0.01em` | `2.4 km away • อ่านแล้ว 21:42` |
+| **Interest Pill / Badge** | `13px` | `19px` (`1.46`) | SemiBold `600` | `+0.005em` | `Café Hopping • ฟังเพลงอินดี้` |
+| **Timestamp / Distance** | `13px` | `19px` (`1.46`) | Regular `400` | `+0.01em` | `2.4 km away • อ่านแล้ว 21:42` |
 
 ---
 
@@ -117,6 +125,6 @@ Full glyph inventory (319 glyphs) and feature rules are defined in [spec/glyph_i
 
 - [src/engine.py](src/engine.py) — Analytical cubic Bezier vector stroke engine.
 - [src/build_font.py](src/build_font.py) — Compiles Regular (400) & SemiBold (600) into `.ufo`, `.ttf`, `.otf`, and `.woff2`.
-- [src/verify_qa.py](src/verify_qa.py) — Automated QA gate verifying metadata, RIBBI naming, `STAT`, zero-width controls, vertical clipping ceilings (`+1100 / -370`), active GPOS kerning, zero adjacent ink collisions (`ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไร้/ไรี่/ใรี่/โรี่/ไงี่/โป้/ไป้`), `Q` winding, point efficiency, 319/319 VF master compatibility, and FreeType/RAQM rendering of every `.ttf`, `.otf`, and `.woff2` binary in `dist/`.
+- [src/verify_qa.py](src/verify_qa.py) — Automated QA gate verifying metadata, RIBBI naming, `STAT`, zero-width controls, vertical clipping ceilings (`+1135 / -380`), active GPOS kerning, zero adjacent ink collisions (`ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไร้/ไรี่/ใรี่/โรี่/ไงี่/โป้/ไป้`), `Q` winding, point efficiency, 319/319 VF master compatibility, and FreeType/RAQM rendering of every `.ttf`, `.otf`, and `.woff2` binary in `dist/`.
 - [src/test_ocr.py](src/test_ocr.py) — Tesseract 5 Thai + English readability benchmark.
 - [spec/metrics.json](spec/metrics.json) & [spec/glyph_inventory.json](spec/glyph_inventory.json) — Machine-readable specs.

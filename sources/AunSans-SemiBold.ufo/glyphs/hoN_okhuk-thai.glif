@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="hoNokhuk-thai" format="2">
-  <advance width="669"/>
+  <advance width="661"/>
   <unicode hex="0E2E"/>
-  <anchor x="432" y="593" name="top"/>
-  <anchor x="419" y="-20" name="bottom"/>
+  <anchor x="447" y="593" name="top"/>
+  <anchor x="415" y="-20" name="bottom"/>
   <outline>
     <contour>
       <point x="304.9" y="246.0" type="line"/>
@@ -47,20 +47,20 @@
       <point x="191.6" y="246.0" type="line"/>
     </contour>
     <contour>
-      <point x="407.0" y="472.4" type="curve"/>
-      <point x="501.0" y="432.3" type="line"/>
-      <point x="523.5" y="474.2"/>
-      <point x="550.1" y="515.6"/>
-      <point x="584.9" y="550.4" type="curve" smooth="yes"/>
-      <point x="602.6" y="568.0"/>
-      <point x="624.7" y="587.7"/>
-      <point x="650.9" y="594.6" type="curve"/>
-      <point x="623.3" y="682.8" type="line"/>
-      <point x="577.5" y="671.6"/>
-      <point x="539.1" y="643.1"/>
-      <point x="507.9" y="612.3" type="curve" smooth="yes"/>
-      <point x="466.1" y="571.0"/>
-      <point x="433.9" y="522.4"/>
+      <point x="439.9" y="525.4" type="curve"/>
+      <point x="513.4" y="469.5" type="line"/>
+      <point x="536.8" y="494.0"/>
+      <point x="560.7" y="518.1"/>
+      <point x="585.5" y="541.6" type="curve" smooth="yes"/>
+      <point x="604.8" y="560.0"/>
+      <point x="624.6" y="578.0"/>
+      <point x="645.1" y="595.2" type="curve"/>
+      <point x="579.4" y="658.0" type="line"/>
+      <point x="557.2" y="639.5"/>
+      <point x="536.1" y="620.2"/>
+      <point x="515.3" y="600.6" type="curve" smooth="yes"/>
+      <point x="489.4" y="576.1"/>
+      <point x="464.3" y="551.0"/>
     </contour>
   </outline>
 </glyph>

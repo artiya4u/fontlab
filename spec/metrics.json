@@ -2,7 +2,7 @@
   "meta": {
     "workingFamilyName": "Aun Sans",
     "workingThaiName": "อุ่น แซนส์",
-    "tagline": "Warm Soft-Rounded Latin & Modern Loopless Thai (ไม่มีหัว) for Romantic App UI",
+    "tagline": "Crisp, Neutral Latin & Modern Loopless Thai (ไม่มีหัว) for Dating App & Product UI",
     "version": "0.500",
     "license": "SIL Open Font License 1.1",
     "vendorID": "AUNS",
@@ -29,30 +29,34 @@
       "overshootRound": 14
     },
     "thai": {
-      "bodyHeight": 585,
-      "bodyToCompiledXHeightRatio": 1.104,
-      "bodyToCompiledCapHeightRatio": 0.813,
-      "ascenderTailHeight": 771,
-      "descenderTailDepth": -219,
+      "designSpaceBodyHeight": 565,
+      "compileScaleX": 1.13,
+      "compileScaleY": 1.009,
+      "bodyHeight": 570,
+      "bodyHeightRound": 580,
+      "bodyToCompiledXHeightRatio": 1.075,
+      "bodyToCompiledCapHeightRatio": 0.792,
+      "ascenderTailHeight": 751,
+      "descenderTailDepth": -242,
       "aboveVowelZone": {
-        "bottom": 612,
-        "top": 805,
-        "notes": "Holds ิ ี ึ ื ั ็ ํ ๎ above the 565u Thai body"
+        "bottom": 626,
+        "top": 868,
+        "notes": "Holds ิ ี ึ ื ั ็ ํ ๎ above the 570u Thai body"
       },
       "toneMarkLevel1Zone": {
-        "bottom": 618,
-        "top": 845,
+        "bottom": 650,
+        "top": 854,
         "notes": "Tone marks (่ ้ ๊ ๋) directly above base consonant (e.g. ก่ ก้)"
       },
       "toneMarkLevel2Zone": {
         "bottom": 825,
-        "top": 1085,
-        "notes": "Compact .high stacked tone marks above above-vowels (e.g. ที่ พี่ ชื่อ ซึ่ง อี์ สี์ ฐี์), staying safely below +1090 typoAscender"
+        "top": 1066,
+        "notes": "Compact .high stacked tone marks above above-vowels (e.g. ที่ พี่ ชื่อ ซึ่ง อี์ สี์ ฐี์), staying safely below +1135 typoAscender"
       },
       "belowVowelZone": {
         "top": -40,
-        "bottom": -355,
-        "notes": "Standard ุ ู ฺ plus compact .low below-vowels beneath ฎ ฏ ฤ ฦ staying safely inside -360 typoDescender and -400 winDescent"
+        "bottom": -350,
+        "notes": "Standard ุ ู ฺ plus compact .low below-vowels beneath ฎ ฏ ฤ ฦ staying safely inside -380 typoDescender and -415 winDescent"
       }
     },
     "os2AndHhea": {
@@ -77,40 +81,40 @@
   },
   "crossScriptDNA": {
     "aestheticKeywords": [
-      "pillow-soft",
-      "warm",
-      "intimate",
-      "approachable",
+      "crisp",
+      "neutral",
+      "humanist",
+      "open",
       "modern-loopless",
       "clean-legible"
     ],
     "thaiStyle": "modern-loopless",
     "curveTension": {
-      "superellipseExponent": 2.25,
-      "bezierHandleRatio": 0.57,
-      "notes": "Soft rounded humanist curvature shared between Latin O/o/e/c and Modern Loopless Thai อ/ว/ด/ค/ม."
+      "superellipseExponent": 2.38,
+      "bezierHandleRatio": 0.66,
+      "notes": "Humanist superellipse curvature shared between Latin O/o/e/c and Modern Loopless Thai อ/ว/ด/ค/ม."
     },
     "terminalTreatment": {
-      "style": "soft-pillowed-rounded",
-      "latinTerminalRadiusRatio": 0.42,
-      "thaiTerminalRadiusRatio": 0.42,
-      "outerCornerRadiusRegular": 26,
-      "outerCornerRadiusSemiBold": 34,
-      "notes": "42% pillowed terminals feel warm and romantic without full semicircular comic caps."
+      "style": "crisp-cut",
+      "curveTerminals": "perpendicular",
+      "diagonalTerminals": "horizontal",
+      "hookTerminals": "vertical",
+      "cornerFilletRange": [8, 12],
+      "notes": "Clean cuts shared by both scripts; only corners that turn inside a stroke are filleted."
     },
     "opticalWeightCompensation": {
-      "thaiToLatinVerticalStemRatioRegular": 0.952,
-      "thaiToLatinVerticalStemRatioSemiBold": 0.942,
-      "latinStrokeContrastRegular": 0.857,
-      "thaiStrokeContrastRegular": 0.863,
-      "notes": "Trimming Thai vertical stems by ~5% relative to Latin equalizes perceived visual gray value in mixed paragraphs."
+      "thaiToLatinVerticalStemRatioRegular": 0.988,
+      "thaiToLatinVerticalStemRatioSemiBold": 0.976,
+      "latinStrokeContrastRegular": 0.895,
+      "thaiStrokeContrastRegular": 0.894,
+      "notes": "Trimming Thai vertical stems by ~1-2% relative to Latin equalizes perceived visual gray value in mixed paragraphs."
     },
-    "punctuationAndAffectionateDetails": {
-      "dotShape": "soft-organic-oval",
+    "punctuationAndDetails": {
+      "dotShape": "round",
       "latinDoubleStoryA": true,
       "latinSingleStoryG": true,
       "latinCurvedFootL": true,
-      "stylisticSet01": "Romantic Display Alternates (single-story a, gently flared curves on ล/ส/ร)"
+      "stylisticSet01": "Display Alternates (single-story a, wider open forms of ล/ส/ร)"
     }
   },
   "weightSystem": {
@@ -119,24 +123,22 @@
       {
         "name": "Regular",
         "wght": 400,
-        "latinVerticalStem": 84,
-        "latinHorizontalStroke": 72,
-        "thaiVerticalStem": 80,
-        "thaiHorizontalStroke": 69,
-        "terminalRadius": 26,
-        "defaultSidebearingLatin": 46,
-        "defaultSidebearingThai": 44
+        "latinVerticalStem": 86,
+        "latinHorizontalStroke": 77,
+        "thaiVerticalStem": 85,
+        "thaiHorizontalStroke": 76,
+        "defaultSidebearingLatin": 66,
+        "defaultSidebearingThai": 66
       },
       {
         "name": "SemiBold",
         "wght": 600,
-        "latinVerticalStem": 120,
-        "latinHorizontalStroke": 98,
-        "thaiVerticalStem": 113,
-        "thaiHorizontalStroke": 93,
-        "terminalRadius": 34,
-        "defaultSidebearingLatin": 46,
-        "defaultSidebearingThai": 44
+        "latinVerticalStem": 124,
+        "latinHorizontalStroke": 109,
+        "thaiVerticalStem": 121,
+        "thaiHorizontalStroke": 106,
+        "defaultSidebearingLatin": 63,
+        "defaultSidebearingThai": 62
       }
     ]
   },
@@ -147,19 +149,19 @@
       "bottom": { "x": "xMin + 0.76 * w", "y": -20 }
     },
     "tailedConsonants": {
-      "glyphs": ["ส", "ศ", "ฐ"],
+      "glyphs": ["ส", "ศ", "ฬ", "ฐ"],
       "topYRegular": "594-602",
       "topYSemiBold": "606-616",
       "notes": "Lifted and shifted left to clear rising tails/flicks in both Regular and SemiBold."
     },
     "tallAscendingTailConsonant": {
-      "glyphs": ["ป", "ฝ", "ฟ", "ฬ"],
+      "glyphs": ["ป", "ฝ", "ฟ"],
       "notes": "Shifted left and paired with condensed .left above-marks (including ็ and ๎) to prevent right-tail collision and left overhang."
     },
     "descendingBaseConsonant": {
       "glyphs": ["ฎ", "ฏ", "ฤ", "ฦ"],
-      "bottomY": "-198 to -212",
-      "notes": "Paired with compact .low below-vowels (ุ/ู) so bottom stacks stay above -430 winDescent."
+      "bottomY": "-178 to -190",
+      "notes": "Paired with compact .low below-vowels (ุ/ู) so bottom stacks stay above -380 typoDescender."
     },
     "removableFootConsonant": {
       "glyphs": ["ญ", "ฐ"],

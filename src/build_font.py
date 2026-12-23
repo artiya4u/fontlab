@@ -77,7 +77,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         if name not in all_marks and name not in ligatures and name not in non_base
     ]
 
-    tall_tail = [g for g in ("poPla-thai", "foFa-thai", "foFan-thai", "loChula-thai") if g in glyphs]
+    tall_tail = [g for g in ("poPla-thai", "foFa-thai", "foFan-thai") if g in glyphs]
 
     lines.append(f"@GDEF_Base = [{' '.join(bases)}];")
     lines.append(f"@GDEF_Ligature = [{' '.join(ligatures)}];")
@@ -124,7 +124,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         "    sub [yoYing-thai thoThan-thai]' @thai_below_triggers by [yoYing-thai.less thoThan-thai.less];",
         "  } thai_removable_foot;",
         "",
-        "  # 3. Shift above-vowels (including ็ and ๎) left over tall-tail consonants (ป ฝ ฟ ฬ)",
+        "  # 3. Shift above-vowels (including ็ and ๎) left over tall-tail consonants (ป ฝ ฟ)",
         "  lookup thai_tall_tail_above {",
         "    lookupflag 0;",
         "    sub @thai_tall_tail [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai maiTaikhu-thai yamakkan-thai]' by [saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left maiTaikhu-thai.left yamakkan-thai.left];",
@@ -510,7 +510,7 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
                 ],
             }],
         )
-        # Standard Google Fonts / MiSans non-hinting prep + gasp tables for TTF/WOFF2:
+        # Standard Google Fonts non-hinting prep + gasp tables for TTF/WOFF2:
         # enables symmetric grayscale AA and prevents FreeType auto-hinter from
         # independently shifting base consonant stems vs zero-width Thai marks (±1px drift).
         if is_ttf:

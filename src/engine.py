@@ -677,7 +677,7 @@ def make_cap_segments(
     around `end_pt` (toward `out_dir`) to `end_pt - left_n * half_w`:
       - 'flat':      1 perpendicular straight cut
       - 'horiz':     1 horizontal cut flush at y = end_pt[1] (for diagonal legs A/V/W/X/Y/K/7/พ/ฟ)
-      - 'vert':      1 vertical cut flush at x = end_pt[0] (for Open Sans/MiSans arch terminals)
+      - 'vert':      1 vertical cut flush at x = end_pt[0] (for arch terminals)
       - 'round':     2 symmetric circular cubics
       - 'pillow':    2 symmetric superelliptical (p=2.85) cubics
       - 'soft_flat': 2 symmetric superelliptical (p=4.2) cubics
