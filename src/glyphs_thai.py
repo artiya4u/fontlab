@@ -293,6 +293,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ])
         return stroke(pts, cap_lb, cap_rb)
 
+    # Outward foot of ภ ฎ ฏ ฦ: it must pass the beak above it, or ภ reads as ก in small text
+    FOOT_L = 76.0
+
     # 2) ข / ฃ / ช / ซ family (unified smooth curved cup base across ข ฃ ช ซ + taut architectural tail!)
     def kho_khai_body(notched: bool = False, tail: bool = False) -> List[Contour]:
         lx = 50.0
@@ -558,20 +561,20 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     dc_yb = -210 + 0.44 * wh
     c_dc = (
         ko_arch(x0=88.0, x1=422.0, left_bottom=150.0, right_bottom=-75.0, cap_lb="flat", cap_rb="flat")
-        + foot(88.0, 190.0, 38.0, -1.0)
+        + foot(88.0, 190.0, FOOT_L, -1.0)
         + stroke(cubic_chain([
             ((422, -70), (422, dc_yb + 34), (386, dc_yb), (322, dc_yb)),
             ((322, dc_yb), (300, dc_yb), (285, dc_yb), (270, dc_yb)),
             ((270, dc_yb), (212, dc_yb), (188, dc_yb + 22), (194, -86)),
         ]), "flat", LEVEL, w_scale=0.82, prof=[1.22, 1.20, 1.08, 1.0, 1.0, 0.98, 0.84])
     )
-    reg_base("doChada-thai", 0x0E0E, c_dc, lsb=SB * 0.60, rsb=SB, bottom_y=-176.0, bottom_inset=100.0)
+    reg_base("doChada-thai", 0x0E0E, c_dc, lsb=SB * 0.50, rsb=SB, bottom_y=-176.0, bottom_inset=100.0)
 
     # 15. ฏ toPatak U+0E0F (authentic Thai outward ภ-foot + wide open double-wave ω descender, crisp in SemiBold & small UI!)
     yb_tp = -192.0 + 0.44 * wh
     c_tp = (
         ko_arch(x0=88.0, x1=422.0, left_bottom=150.0, right_bottom=-75.0, cap_lb="flat", cap_rb="flat")
-        + foot(88.0, 190.0, 38.0, -1.0)
+        + foot(88.0, 190.0, FOOT_L, -1.0)
         + stroke(cubic_chain([
             ((422, -70), (422, yb_tp + 32), (392, yb_tp), (336, yb_tp)),
             ((336, yb_tp), (298, yb_tp), (278, yb_tp + 38), (262, -88)),
@@ -579,7 +582,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((186, yb_tp), (132, yb_tp), (112, yb_tp + 26), (122, -78)),
         ]), "flat", LEVEL, w_scale=0.72, prof=[1.39, 1.34, 1.04, 1.0, 0.86, 0.80, 0.94, 1.0, 0.98, 0.84])
     )
-    reg_base("toPatak-thai", 0x0E0F, c_tp, lsb=SB * 0.60, rsb=SB, bottom_y=-176.0, bottom_inset=100.0)
+    reg_base("toPatak-thai", 0x0E0F, c_tp, lsb=SB * 0.50, rsb=SB, bottom_y=-176.0, bottom_inset=100.0)
 
     # 16. ฐ thoThan U+0E10 + thoThan-thai.less (loopless ฐ: crisp จ-body + compact top-right flick + open downward-cupped ω ฐาน!)
     def tho_than_top(y_lift: float = 0.0) -> List[Contour]:
@@ -681,10 +684,10 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # 32. ภ phoSamphao U+0E20
     c_ps = (
-        ko_arch(x0=88.0, x1=442.0, left_bottom=150.0, cap_lb="flat")
-        + foot(88.0, 190.0, 38.0, -1.0)
+        ko_arch(x0=88.0, x1=434.0, left_bottom=150.0, cap_lb="flat")
+        + foot(88.0, 190.0, FOOT_L, -1.0)
     )
-    reg_base("phoSamphao-thai", 0x0E20, c_ps, lsb=SB * 0.60, rsb=SB)
+    reg_base("phoSamphao-thai", 0x0E20, c_ps, lsb=SB * 0.50, rsb=SB)
 
     # 33. ม moMa U+0E21 (exact บ/ป/ษ/ย width & identical bottom-right superellipse U-curve!)
     c_mo = stroke(_line((48.0, B), (48.0, 0.0)), "flat", "flat") + mo_right_loop(48.0, 398.0)
@@ -882,9 +885,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     c_lu = (
         ko_arch(x0=88.0, x1=422.0, left_bottom=150.0, right_bottom=DESC + cv, cap_lb="flat")
-        + foot(88.0, 190.0, 38.0, -1.0)
+        + foot(88.0, 190.0, FOOT_L, -1.0)
     )
-    reg_base("lu-thai", 0x0E26, c_lu, lsb=SB * 0.60, rsb=SB, bottom_y=-188.0)
+    reg_base("lu-thai", 0x0E26, c_lu, lsb=SB * 0.50, rsb=SB, bottom_y=-188.0)
 
     # ------------------------------------------------------------------
     # ABOVE-BASE COMBINING VOWELS & MARKS — Unified Right-Justified System!
