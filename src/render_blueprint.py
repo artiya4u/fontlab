@@ -2,7 +2,7 @@
 """
 Export the current outlines, widths and anchors for the Glyph Blueprint page.
 
-Reads both UFO masters and writes blueprint/glyph_data.js, which
+Reads the three UFO masters and writes blueprint/glyph_data.js, which
 blueprint/glyph_blueprint.html draws from. build_font.py runs this after every
 build, so the page always shows the font that is in dist/.
 """
@@ -21,7 +21,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "blueprint" / "glyph_data.js"
-MASTERS = {"400": "AunSans-Regular.ufo", "600": "AunSans-SemiBold.ufo"}
+MASTERS = {"400": "AunSans-Regular.ufo", "600": "AunSans-SemiBold.ufo", "700": "AunSans-Bold.ufo"}
 
 
 def group_of(name: str, uni) -> str:

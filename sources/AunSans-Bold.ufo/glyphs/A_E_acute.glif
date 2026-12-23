@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="AEacute" format="2">
+  <advance width="874"/>
+  <unicode hex="01FC"/>
+  <anchor x="491" y="864" name="latnTop"/>
+  <anchor x="431" y="0" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="32.3" y="0.0" type="line"/>
+      <point x="187.8" y="0.0" type="line"/>
+      <point x="539.0" y="720.0" type="line"/>
+      <point x="383.6" y="720.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="191.6" y="290.5" type="line"/>
+      <point x="191.6" y="165.5" type="line"/>
+      <point x="465.2" y="165.5" type="line"/>
+      <point x="465.2" y="290.5" type="line"/>
+    </contour>
+    <contour>
+      <point x="820.3" y="595.0" type="line"/>
+      <point x="820.3" y="720.0" type="line"/>
+      <point x="393.7" y="720.0" type="line"/>
+      <point x="393.7" y="0.0" type="line"/>
+      <point x="829.9" y="0.0" type="line"/>
+      <point x="829.9" y="125.0" type="line"/>
+      <point x="536.6" y="125.0" type="line"/>
+      <point x="536.6" y="595.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="465.2" y="436.9" type="line"/>
+      <point x="465.2" y="311.9" type="line"/>
+      <point x="791.5" y="311.9" type="line"/>
+      <point x="791.5" y="436.9" type="line"/>
+    </contour>
+    <contour>
+      <point x="396.1" y="777.0" type="line"/>
+      <point x="518.1" y="777.0" type="line"/>
+      <point x="594.1" y="893.0" type="line"/>
+      <point x="472.1" y="893.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

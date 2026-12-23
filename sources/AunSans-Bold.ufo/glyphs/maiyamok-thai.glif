@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="maiyamok-thai" format="2">
+  <advance width="495"/>
+  <unicode hex="0E46"/>
+  <outline>
+    <contour>
+      <point x="252.9" y="294.4" type="curve"/>
+      <point x="252.9" y="415.9" type="line"/>
+      <point x="241.1" y="416.0"/>
+      <point x="223.5" y="416.4"/>
+      <point x="215.3" y="425.5" type="curve" smooth="yes"/>
+      <point x="208.4" y="433.1"/>
+      <point x="207.5" y="444.8"/>
+      <point x="207.5" y="454.0" type="curve" smooth="yes"/>
+      <point x="207.6" y="458.6"/>
+      <point x="206.6" y="454.4"/>
+      <point x="201.6" y="453.4" type="curve"/>
+      <point x="200.0" y="453.7"/>
+      <point x="231.3" y="458.2"/>
+      <point x="241.6" y="458.2" type="curve" smooth="yes"/>
+      <point x="253.1" y="458.2"/>
+      <point x="266.0" y="457.1"/>
+      <point x="273.0" y="447.8" type="curve" smooth="yes"/>
+      <point x="286.5" y="429.9"/>
+      <point x="287.0" y="404.0"/>
+      <point x="287.0" y="383.4" type="curve" smooth="yes"/>
+      <point x="287.0" y="-95.9" type="line"/>
+      <point x="426.7" y="-95.9" type="line"/>
+      <point x="426.7" y="383.4" type="line" smooth="yes"/>
+      <point x="426.7" y="432.0"/>
+      <point x="417.3" y="483.4"/>
+      <point x="383.1" y="522.7" type="curve" smooth="yes"/>
+      <point x="349.1" y="561.8"/>
+      <point x="296.1" y="579.8"/>
+      <point x="241.6" y="579.8" type="curve" smooth="yes"/>
+      <point x="204.1" y="579.8"/>
+      <point x="165.0" y="575.8"/>
+      <point x="131.9" y="558.9" type="curve" smooth="yes"/>
+      <point x="89.4" y="537.1"/>
+      <point x="67.8" y="497.0"/>
+      <point x="67.8" y="454.0" type="curve" smooth="yes"/>
+      <point x="67.8" y="411.4"/>
+      <point x="82.9" y="368.7"/>
+      <point x="117.6" y="338.3" type="curve" smooth="yes"/>
+      <point x="153.6" y="307.0"/>
+      <point x="203.6" y="294.4"/>
+    </contour>
+  </outline>
+</glyph>

@@ -2,7 +2,7 @@
 Aun Sans (อุ่น แซนส์) — Automated Font Binary & Typography QA Gate
 
 Verifies every critical technical, OpenType, vertical-clipping, contour-hygiene,
-and SemiBold optical consistency invariant across dist/AunSans-{Regular,SemiBold}.
+and cross-weight consistency invariant across the four weights and the variable font.
 Exits non-zero if any critical invariant fails.
 """
 
@@ -12,7 +12,7 @@ import pathlib
 import sys
 import tempfile
 import unicodedata
-from typing import List, Tuple
+from typing import Dict, List, Tuple
 
 import numpy as np
 from fontTools.ttLib import TTFont
@@ -20,9 +20,11 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
+WEIGHTS = {"Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}
+MASTERS = ("Regular", "SemiBold", "Bold")
 
 
-def check_metadata(f: TTFont, is_regular: bool, errs: List[str]) -> None:
+def check_metadata(f: TTFont, weight: str, errs: List[str]) -> None:
     n = f["name"]
     os2 = f["OS/2"]
     post = f["post"]
@@ -43,10 +45,17 @@ def check_metadata(f: TTFont, is_regular: bool, errs: List[str]) -> None:
     if "Looped" in desc:
         errs.append(f"Stale 'Looped' wording in nameID 10: {desc}")
     id1, id2 = n.getDebugName(1), n.getDebugName(2)
-    if is_regular and (id1 != "Aun Sans" or id2 != "Regular"):
-        errs.append(f"Regular RIBBI mismatch: ID1={id1!r}, ID2={id2!r}")
-    if (not is_regular) and (id1 != "Aun Sans SemiBold" or id2 != "Regular"):
-        errs.append(f"SemiBold RIBBI mismatch: ID1={id1!r}, ID2={id2!r}")
+    # Regular and Bold are one linked family; the other weights carry their name in ID1
+    want = ("Aun Sans", weight) if weight in ("Regular", "Bold") else (f"Aun Sans {weight}", "Regular")
+    if (id1, id2) != want:
+        errs.append(f"{weight} RIBBI mismatch: ID1={id1!r}, ID2={id2!r}")
+    if (n.getDebugName(16), n.getDebugName(17)) != ("Aun Sans", weight):
+        errs.append(f"{weight} typographic family mismatch: {n.getDebugName(16)!r}, {n.getDebugName(17)!r}")
+    if os2.usWeightClass != WEIGHTS[weight]:
+        errs.append(f"{weight} usWeightClass is {os2.usWeightClass}")
+    bold = weight == "Bold"
+    if bool(os2.fsSelection & 1 << 5) != bold or bool(os2.fsSelection & 1 << 6) == bold or bool(head.macStyle & 1) != bold:
+        errs.append(f"{weight} bold/regular flags disagree: fsSelection={os2.fsSelection:#x}, macStyle={head.macStyle}")
     if post.underlinePosition == 0 or post.underlineThickness == 0:
         errs.append(f"Zero post underline metrics: {post.underlinePosition}/{post.underlineThickness}")
     if os2.achVendID != "AUNS":
@@ -139,12 +148,43 @@ def check_extended_latin(font_path: pathlib.Path, f: TTFont, errs: List[str]) ->
             errs.append(f"'{ch}' differs from its typed-out form (letter + combining marks)")
 
 
-def check_ring_width_growth(f_reg: TTFont, f_sb: TTFont, errs: List[str]) -> None:
-    hm_r, hm_s = f_reg["hmtx"], f_sb["hmtx"]
-    for g in ["O", "Q", "o", "zero", "eight", "percent", "heart_ui", "fongman-thai", "zero-thai"]:
-        wr, ws = hm_r[g][0], hm_s[g][0]
-        if ws < wr:
-            errs.append(f"SemiBold width inversion on '{g}': Reg={wr} > SB={ws}")
+def check_weight_progression(fonts: Dict[str, TTFont], errs: List[str]) -> None:
+    """Stems get steadily heavier and ring glyphs never get narrower from Regular to Bold."""
+    names = list(WEIGHTS)
+    for light, heavy in zip(names, names[1:]):
+        a, b = fonts[light], fonts[heavy]
+        for g in ["O", "Q", "o", "zero", "eight", "percent", "heart_ui", "fongman-thai", "zero-thai"]:
+            if b["hmtx"][g][0] < a["hmtx"][g][0]:
+                errs.append(f"Width inversion on '{g}': {light}={a['hmtx'][g][0]} > {heavy}={b['hmtx'][g][0]}")
+        ga, gb = a["glyf"]["I"], b["glyf"]["I"]
+        if gb.xMax - gb.xMin < ga.xMax - ga.xMin + 10:
+            errs.append(f"{heavy} stem is not clearly heavier than {light}")
+
+
+def check_variable_font(errs: List[str]) -> None:
+    """The variable font must offer every weight and match the separate files at each one."""
+    path = DIST / "AunSans-Variable.ttf"
+    f = TTFont(path)
+    axis = f["fvar"].axes[0]
+    if (axis.axisTag, axis.minValue, axis.defaultValue, axis.maxValue) != ("wght", 400, 400, 700):
+        errs.append(f"Unexpected axis: {axis.axisTag} {axis.minValue}-{axis.maxValue}")
+    instances = {f["name"].getDebugName(i.subfamilyNameID): i.coordinates["wght"] for i in f["fvar"].instances}
+    if instances != WEIGHTS:
+        errs.append(f"Variable font instances: {instances}")
+    text = ["Hamburgefonstiv 0123456789", "Nguyễn Łukasz ď ģ ş", "ที่นี่ ชื่อ ซึ่ง น้ำ ปิ๊ง ฐี๊ ฎุ ญู", "ไร้ โป้ ใจ กา ถา To AV", "กขคฆงจฉชซฌญณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮ"]
+    var = ImageFont.truetype(str(path), 100, layout_engine=ImageFont.Layout.RAQM)
+    for weight, value in WEIGHTS.items():
+        var.set_variation_by_axes([value])
+        static = ImageFont.truetype(str(DIST / f"AunSans-{weight}.ttf"), 100, layout_engine=ImageFont.Layout.RAQM)
+        for t in text:
+            masks = []
+            for font in (var, static):
+                img = Image.new("L", (2600, 200), 0)
+                ImageDraw.Draw(img).text((40, 130), t, font=font, fill=255, anchor="ls")
+                masks.append(np.asarray(img, dtype=float))
+            diff = np.abs(masks[0] - masks[1]).sum() / masks[1].sum()
+            if diff > 0.03:
+                errs.append(f"Variable font at {value} differs from {weight} by {diff:.1%} on '{t}'")
 
 
 def check_q_winding_and_self_intersections(f: TTFont, label: str, errs: List[str]) -> None:
@@ -261,8 +301,12 @@ def check_all_dist_binaries_render(errs: List[str]) -> None:
 
 def check_vf_master_compatibility(errs: List[str]) -> None:
     import ufoLib2
-    r = ufoLib2.Font.open(ROOT / "sources" / "AunSans-Regular.ufo")
-    s = ufoLib2.Font.open(ROOT / "sources" / "AunSans-SemiBold.ufo")
+    r, *others = [ufoLib2.Font.open(ROOT / "sources" / f"AunSans-{m}.ufo") for m in MASTERS]
+    for s in others:
+        check_master_pair(r, s, errs)
+
+
+def check_master_pair(r, s, errs: List[str]) -> None:
     incompat: List[str] = []
     for n in r.keys():
         if n not in s:
@@ -277,20 +321,17 @@ def check_vf_master_compatibility(errs: List[str]) -> None:
                 incompat.append(n)
                 break
     if incompat:
-        errs.append(f"UFO Variable Font master mismatch on {len(incompat)} glyph(s): {incompat[:10]}")
+        errs.append(f"UFO master mismatch Regular / {s.info.styleName} on {len(incompat)} glyph(s): {incompat[:10]}")
 
 
 def main() -> int:
     all_errs: List[str] = []
-    f_reg = TTFont(DIST / "AunSans-Regular.ttf")
-    f_sb = TTFont(DIST / "AunSans-SemiBold.ttf")
+    fonts = {w: TTFont(DIST / f"AunSans-{w}.ttf") for w in WEIGHTS}
 
-    for lbl, path, f, is_reg in [
-        ("Regular", DIST / "AunSans-Regular.ttf", f_reg, True),
-        ("SemiBold", DIST / "AunSans-SemiBold.ttf", f_sb, False),
-    ]:
+    for lbl, f in fonts.items():
+        path = DIST / f"AunSans-{lbl}.ttf"
         errs: List[str] = []
-        check_metadata(f, is_reg, errs)
+        check_metadata(f, lbl, errs)
         check_tnum(f, errs)
         check_composed_vertical_bounds(path, f, errs)
         check_extended_latin(path, f, errs)
@@ -303,14 +344,15 @@ def main() -> int:
             print("  -", e)
         all_errs.extend(f"[{lbl}] {e}" for e in errs)
 
-    ring_errs: List[str] = []
-    check_ring_width_growth(f_reg, f_sb, ring_errs)
-    check_vf_master_compatibility(ring_errs)
-    check_all_dist_binaries_render(ring_errs)
-    print(f"=== QA Cross-Weight, VF & All dist/ Binaries: {'PASS' if not ring_errs else f'{len(ring_errs)} ISSUE(S)'} ===")
-    for e in ring_errs:
+    cross_errs: List[str] = []
+    check_weight_progression(fonts, cross_errs)
+    check_vf_master_compatibility(cross_errs)
+    check_variable_font(cross_errs)
+    check_all_dist_binaries_render(cross_errs)
+    print(f"=== QA Cross-Weight, Variable Font & All dist/ Binaries: {'PASS' if not cross_errs else f'{len(cross_errs)} ISSUE(S)'} ===")
+    for e in cross_errs:
         print("  -", e)
-    all_errs.extend(ring_errs)
+    all_errs.extend(cross_errs)
 
     if all_errs:
         print(f"\nFAILED: {len(all_errs)} QA check(s) failed.")

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="zero-thai" format="2">
+  <advance width="699"/>
+  <unicode hex="0E50"/>
+  <outline>
+    <contour>
+      <point x="631.7" y="247.7" type="curve" smooth="yes"/>
+      <point x="631.7" y="417.1"/>
+      <point x="535.7" y="504.5"/>
+      <point x="349.7" y="504.5" type="curve" smooth="yes"/>
+      <point x="163.7" y="504.5"/>
+      <point x="67.8" y="417.1"/>
+      <point x="67.8" y="247.7" type="curve" smooth="yes"/>
+      <point x="67.8" y="78.3"/>
+      <point x="163.7" y="-9.1"/>
+      <point x="349.7" y="-9.1" type="curve" smooth="yes"/>
+      <point x="535.7" y="-9.1"/>
+      <point x="631.7" y="78.3"/>
+    </contour>
+    <contour>
+      <point x="505.9" y="247.7" type="curve" smooth="yes"/>
+      <point x="505.9" y="154.3"/>
+      <point x="448.8" y="100.3"/>
+      <point x="349.7" y="100.3" type="curve" smooth="yes"/>
+      <point x="250.6" y="100.3"/>
+      <point x="193.6" y="154.3"/>
+      <point x="193.6" y="247.7" type="curve" smooth="yes"/>
+      <point x="193.6" y="341.1"/>
+      <point x="250.6" y="395.1"/>
+      <point x="349.7" y="395.1" type="curve" smooth="yes"/>
+      <point x="448.8" y="395.1"/>
+      <point x="505.9" y="341.1"/>
+    </contour>
+  </outline>
+</glyph>

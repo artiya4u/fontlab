@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ntilde" format="2">
+  <advance width="724"/>
+  <unicode hex="00D1"/>
+  <anchor x="362" y="886" name="latnTop"/>
+  <anchor x="362" y="0" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="67.3" y="0.0" type="line"/>
+      <point x="210.3" y="0.0" type="line"/>
+      <point x="210.3" y="720.0" type="line"/>
+      <point x="67.3" y="720.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="234.8" y="720.0" type="line"/>
+      <point x="88.5" y="720.0" type="line"/>
+      <point x="489.2" y="0.0" type="line"/>
+      <point x="635.5" y="0.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="656.7" y="720.0" type="line"/>
+      <point x="513.7" y="720.0" type="line"/>
+      <point x="513.7" y="0.0" type="line"/>
+      <point x="656.7" y="0.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="246.0" y="779.0" type="curve"/>
+      <point x="269.2" y="805.0"/>
+      <point x="285.4" y="817.0"/>
+      <point x="308.6" y="817.0" type="curve" smooth="yes"/>
+      <point x="343.4" y="817.0"/>
+      <point x="380.6" y="777.0"/>
+      <point x="415.4" y="777.0" type="curve" smooth="yes"/>
+      <point x="438.6" y="777.0"/>
+      <point x="454.8" y="789.0"/>
+      <point x="478.0" y="815.0" type="curve"/>
+      <point x="478.0" y="847.7"/>
+      <point x="478.0" y="880.4"/>
+      <point x="478.0" y="913.1" type="curve"/>
+      <point x="454.8" y="887.1"/>
+      <point x="438.6" y="875.1"/>
+      <point x="415.4" y="875.1" type="curve" smooth="yes"/>
+      <point x="380.6" y="875.1"/>
+      <point x="343.4" y="915.1"/>
+      <point x="308.6" y="915.1" type="curve" smooth="yes"/>
+      <point x="285.4" y="915.1"/>
+      <point x="269.2" y="903.1"/>
+      <point x="246.0" y="877.1" type="curve"/>
+      <point x="246.0" y="844.4"/>
+      <point x="246.0" y="811.7"/>
+    </contour>
+  </outline>
+</glyph>

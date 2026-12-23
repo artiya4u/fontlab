@@ -49,7 +49,7 @@ Mobile UI frameworks (iOS UIKit/SwiftUI, Android Compose, Flutter, React Native)
 ```text
 +1145  ─────────────────  usWinAscent (Windows GDI hard top clip boundary)
 +1135  ─────────────────  sTypoAscender / hheaAscender (line-box ceiling)
-+1066  - - - - - - - - -  Tallest rare SemiBold stack (ฐี๊ = 1066, ฬี้ = 1064; common ที่ = 1041)
++1084  - - - - - - - - -  Tallest rare Bold stack (ฐี๊ = 1084, ฬี้ = 1083; common ที่ = 1051)
  +839  ─────────────────  Leading Vowels (โ up to 824 Reg / 839 SB; ใ ไ slightly lower)
  +760  ─────────────────  Latin Ascender (b d f h k l)
  +751  ─────────────────  Thai Tall Tails (ป ฝ ฟ)
@@ -65,20 +65,26 @@ Mobile UI frameworks (iOS UIKit/SwiftUI, Android Compose, Flutter, React Native)
 
 - **UPM:** `1000` (supports `.otf`/CFF, `.ttf`/TrueType, and `.woff2`).
 - **Natural line height:** `1.515` (`1135 + 380`). **Line Gap:** `0`, with `USE_TYPO_METRICS` (`fsSelection` bit 7) enabled and verified across all compiled binaries by [src/verify_qa.py](src/verify_qa.py).
-- **Underline:** `underlinePosition = -100`, `underlineThickness = 50` (Regular) / `65` (SemiBold).
+- **Underline:** `underlinePosition = -100`, `underlineThickness = 50 / 58 / 65 / 72` from Regular to Bold.
 
 ---
 
-## 4. Weights, Analytical Bezier Engine & Variable Font Readiness
+## 4. Weights, Analytical Bezier Engine & Variable Font
 
-Currently shipped as two production static weights (651 glyphs each) built by our **Analytical Cubic Bezier Engine** ([src/engine.py](src/engine.py)) with `STAT` axis metadata (`wght` 400 elidable / 600) and RIBBI-compliant naming:
+Shipped as four separate weights and one variable font (651 glyphs each), built by our **Analytical Cubic Bezier Engine** ([src/engine.py](src/engine.py)):
 
-| Weight | `wght` | Latin Stem / Bar | Thai Stem / Bar | Outer Corners | Avg TT Pts/Glyph | Primary Role |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Regular** | 400 | `86u / 77u` | `85u / 76u` | sharp | `~41` | **Core UI**, profile bios, chat messages, captions |
-| **SemiBold** | 600 | `124u / 109u` | `121u / 106u` | sharp | `~41` | Profile names, primary CTAs, match headings, badges |
+| Weight | `wght` | Latin Stem / Bar | Thai Stem / Bar | Source | Primary Role |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Regular** | 400 | `86u / 77u` | `85u / 76u` | drawn | **Core UI**, profile bios, chat messages, captions |
+| **Medium** | 500 | `105u / 93u` | `103u / 91u` | blended | Buttons, chat names, labels |
+| **SemiBold** | 600 | `124u / 109u` | `121u / 106u` | drawn | Profile names, primary CTAs, match headings, badges |
+| **Bold** | 700 | `143u / 125u` | `139u / 121u` | drawn | Large headlines, strong emphasis |
 
-> **Optical Counter Protection & Interpolation Compatibility:** Round rings (`O, Q, o, 0, 8, %, ♥, ๏, ๐`) expand slightly outward in SemiBold (`+15u` Latin / `+13u` Thai) so interior counters stay open and widths never invert. All **651/651 UFO glyphs** have identical contour and point structures across Regular and SemiBold (passing joint `cu2qu` quadratic conversion for future Variable Font compilation).
+- **Masters:** Regular, SemiBold and Bold have identical contours and points in all 651 glyphs. Medium is the exact middle of Regular and SemiBold.
+- **Variable font:** `AunSans-Variable` has one `wght` axis from 400 to 700. At 400, 500, 600 and 700 it matches the separate files. It has its own family name, `Aun Sans Variable`.
+- **Naming:** Regular and Bold are one linked family, so the **B** button in office apps uses the real Bold. `STAT` names every weight.
+- **Weight settings:** `S.by(regular, semibold, bold)` holds every optical value. Without a Bold value, Bold continues the line from Regular through SemiBold.
+- **Open counters:** round rings (`O, Q, o, 0, 8, %, ♥, ๏, ๐`) get slightly wider with weight, and Bold draws `พ ฟ ฬ w W #` 5% wider with the same stem.
 
 ---
 
@@ -102,7 +108,7 @@ Full glyph inventory (651 glyphs) and feature rules are defined in [spec/glyph_i
 All accents are built in [src/glyphs_latin_ext.py](src/glyphs_latin_ext.py) from one shared set of marks:
 - **One gap:** every mark above starts `66u` (Regular) / `60u` (SemiBold) over the flat letter height: `530u` for lowercase, `720u` for capitals, `760u` over `h l`.
 - **One set of cuts:** `´ ` ˆ ˇ ˘ ˝` end in level cuts, `˜` ends upright. Mark strokes are 74% of the letter's stem and bar.
-- **Vietnamese stacks:** over `ˆ`, the acute and hook sit to the right and the grave to the left; the tilde sits on top. Over `˘`, every tone sits on top. The tallest stack is `Ẳ` at `1078u` (`Ǻ` reaches `1082u`), inside the `1135u` line box.
+- **Vietnamese stacks:** over `ˆ`, the acute and hook sit to the right and the grave to the left; the tilde sits on top. Over `˘`, every tone sits on top. The tallest stack is Bold `Ẳ` at `1092u`, inside the `1135u` line box.
 - **Below:** `̣` hangs `70u` / `62u` under the baseline; cedilla and ogonek grow out of the letter; `ģ` carries its comma on top.
 - **Upright carons:** `ď ľ ť Ľ` use a short slanted stroke instead of `ˇ`.
 - **`ccmp` / `mark` / `mkmk`:** typed-out accents (letter + combining mark) give the same result as the single character, and `i j` lose their dot under an accent.
@@ -135,7 +141,7 @@ All accents are built in [src/glyphs_latin_ext.py](src/glyphs_latin_ext.py) from
 ## 7. Build & Automated QA Pipeline
 
 - [src/engine.py](src/engine.py) — Analytical cubic Bezier vector stroke engine.
-- [src/build_font.py](src/build_font.py) — Compiles Regular (400) & SemiBold (600) into `.ufo`, `.ttf`, `.otf`, and `.woff2`.
+- [src/build_font.py](src/build_font.py) — Writes the three `.ufo` masters and the designspace, the four weights as `.ttf`, `.otf` and `.woff2`, and the variable font.
 - [src/glyphs_latin_ext.py](src/glyphs_latin_ext.py) — Accented letters, Vietnamese, combining marks, extra Latin letters and symbols.
 - [src/render_blueprint.py](src/render_blueprint.py) — Exports the outlines for the [Glyph Blueprint](blueprint/glyph_blueprint.html) page; runs at the end of every build.
 - [src/verify_qa.py](src/verify_qa.py) — Automated QA gate verifying metadata, RIBBI naming, `STAT`, zero-width controls, full Latin coverage, vertical clipping ceilings (`+1135 / -380`), active GPOS kerning, zero adjacent ink collisions (`ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไร้/ไรี่/ใรี่/โรี่/ไงี่/โป้/ไป้`), `Q` winding, point efficiency, 319/319 VF master compatibility, and FreeType/RAQM rendering of every `.ttf`, `.otf`, and `.woff2` binary in `dist/`.

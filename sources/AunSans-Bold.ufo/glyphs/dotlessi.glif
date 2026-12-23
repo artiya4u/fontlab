@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dotlessi" format="2">
+  <advance width="278"/>
+  <unicode hex="0131"/>
+  <anchor x="139" y="530" name="latnTop"/>
+  <anchor x="139" y="0" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="210.3" y="530.0" type="line"/>
+      <point x="67.3" y="530.0" type="line"/>
+      <point x="67.3" y="0.0" type="line"/>
+      <point x="210.3" y="0.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

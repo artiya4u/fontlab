@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="saraA-thai" format="2">
+  <advance width="386"/>
+  <unicode hex="0E30"/>
+  <outline>
+    <contour>
+      <point x="188.9" y="217.9" type="line"/>
+      <point x="57.6" y="217.9" type="line"/>
+      <point x="57.6" y="160.0" type="line" smooth="yes"/>
+      <point x="57.6" y="121.5"/>
+      <point x="79.7" y="86.8"/>
+      <point x="117.4" y="67.8" type="curve" smooth="yes"/>
+      <point x="147.9" y="52.6"/>
+      <point x="183.7" y="48.4"/>
+      <point x="218.2" y="48.4" type="curve" smooth="yes"/>
+      <point x="328.9" y="48.4" type="line"/>
+      <point x="328.9" y="162.8" type="line"/>
+      <point x="218.2" y="162.8" type="line" smooth="yes"/>
+      <point x="213.8" y="162.8"/>
+      <point x="183.6" y="161.7"/>
+      <point x="181.7" y="167.5" type="curve"/>
+      <point x="184.8" y="168.5"/>
+      <point x="188.9" y="159.3"/>
+      <point x="188.9" y="160.0" type="curve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="188.9" y="530.7" type="line"/>
+      <point x="57.6" y="530.7" type="line"/>
+      <point x="57.6" y="472.8" type="line" smooth="yes"/>
+      <point x="57.6" y="434.3"/>
+      <point x="79.7" y="399.6"/>
+      <point x="117.4" y="380.6" type="curve" smooth="yes"/>
+      <point x="147.9" y="365.4"/>
+      <point x="183.7" y="361.2"/>
+      <point x="218.2" y="361.2" type="curve" smooth="yes"/>
+      <point x="328.9" y="361.2" type="line"/>
+      <point x="328.9" y="475.5" type="line"/>
+      <point x="218.2" y="475.5" type="line" smooth="yes"/>
+      <point x="213.8" y="475.5"/>
+      <point x="183.6" y="474.5"/>
+      <point x="181.7" y="480.3" type="curve"/>
+      <point x="184.8" y="481.3"/>
+      <point x="188.9" y="472.1"/>
+      <point x="188.9" y="472.8" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

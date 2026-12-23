@@ -6,10 +6,8 @@
   <title>Aun Sans (อุ่น แซนส์) — Glyph Blueprint</title>
   <meta name="description" content="Outlines, metrics, shared parts and Thai shaping of Aun Sans, drawn from the current font files." />
   <style>
-    @font-face { font-family: "Aun Sans"; font-weight: 400; font-display: swap;
-      src: url("../dist/AunSans-Regular.woff2") format("woff2"), url("../dist/AunSans-Regular.ttf") format("truetype"); }
-    @font-face { font-family: "Aun Sans"; font-weight: 600; font-display: swap;
-      src: url("../dist/AunSans-SemiBold.woff2") format("woff2"), url("../dist/AunSans-SemiBold.ttf") format("truetype"); }
+    @font-face { font-family: "Aun Sans"; font-weight: 400 700; font-display: swap;
+      src: url("../dist/AunSans-Variable.woff2") format("woff2"), url("../dist/AunSans-Variable.ttf") format("truetype"); }
 
     :root {
       --bg: #fdf8f5; --card: #ffffff; --soft: #faf1ec; --canvas: #fffdfb;
@@ -20,6 +18,7 @@
       --w: 400;
     }
     body[data-w="600"] { --w: 600; }
+    body[data-w="700"] { --w: 700; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55; padding: 28px 20px 56px;
       font-family: "Aun Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -92,7 +91,7 @@
       <dl class="facts">
         <div><dd id="fVersion">–</dd><dt>Version</dt></div>
         <div><dd id="fTotal">–</dd><dt>Glyphs</dt></div>
-        <div><dd>400, 600</dd><dt>Weights</dt></div>
+        <div><dd>400–700</dd><dt>Weights</dt></div>
         <div><dd>1000</dd><dt>Units per em</dt></div>
       </dl>
     </header>
@@ -101,6 +100,7 @@
       <div class="seg" id="weights" role="group" aria-label="Weight">
         <button data-w="400" aria-pressed="true">Regular 400</button>
         <button data-w="600" aria-pressed="false">SemiBold 600</button>
+        <button data-w="700" aria-pressed="false">Bold 700</button>
       </div>
       <nav aria-label="Sections">
         <a href="#heights">Heights</a><a href="#outlines">Outlines</a><a href="#parts">Shared parts</a>
@@ -114,7 +114,7 @@
       <div class="frame" tabindex="0" role="group" aria-label="Height diagram, scrolls sideways on small screens">
         <svg id="metrics" viewBox="0 0 6060 1700" style="width:100%;min-width:900px" role="img" aria-label="Latin and Thai letters on the shared height lines"></svg>
       </div>
-      <p>Round letters pass the flat lines slightly so they look level: Latin curves reach <code>544</code> and <code>-14</code>, Thai curves reach <code>580</code> and about <code>-9</code>. The tallest mark stack is <code>1066</code> (<span lang="th">ฐี๊</span>, SemiBold), below the <code>1135</code> line-box limit.</p>
+      <p>Round letters pass the flat lines slightly so they look level: Latin curves reach <code>544</code> and <code>-14</code>, Thai curves reach <code>580</code> and about <code>-9</code>. The tallest mark stack is <code>1084</code> (<span lang="th">ฐี๊</span>, Bold), below the <code>1135</code> line-box limit.</p>
     </section>
 
     <section id="outlines">
@@ -165,13 +165,15 @@
 
     <section id="weights-table">
       <h2>Weights</h2>
-      <p>Both weights have the same number of points in the same order, so in-between weights can be made later.</p>
+      <p>Regular, SemiBold and Bold are drawn with the same points in the same order. Medium is the exact middle of Regular and SemiBold, and the variable font can show any weight from 400 to 700.</p>
       <div class="scroll">
         <table>
           <thead><tr><th>Weight</th><th>Latin stem</th><th>Latin bar</th><th>Thai stem</th><th>Thai bar</th><th>Use</th></tr></thead>
           <tbody>
             <tr><td>Regular 400</td><td>86</td><td>77</td><td>85</td><td>76</td><td>Bios, chat, captions</td></tr>
-            <tr><td>SemiBold 600</td><td>124</td><td>109</td><td>121</td><td>106</td><td>Names, buttons, headings</td></tr>
+            <tr><td>Medium 500</td><td>105</td><td>93</td><td>103</td><td>91</td><td>Buttons, chat names</td></tr>
+            <tr><td>SemiBold 600</td><td>124</td><td>109</td><td>121</td><td>106</td><td>Names, headings</td></tr>
+            <tr><td>Bold 700</td><td>143</td><td>125</td><td>139</td><td>121</td><td>Large headlines, strong emphasis</td></tr>
           </tbody>
         </table>
       </div>
@@ -240,7 +242,7 @@
         const guides = thai ? [[570, "570"], [0, "0"]] : [[720, "720"], [530, "530"], [0, "0"]];
         const svg = $("#big");
         svg.setAttribute("viewBox", `${x0} ${-top} ${x1 - x0} ${top - bot}`);
-        svg.setAttribute("aria-label", `Outline of ${g.n}, ${w === "400" ? "Regular" : "SemiBold"}`);
+        svg.setAttribute("aria-label", `Outline of ${g.n}, ${{ 400: "Regular", 600: "SemiBold", 700: "Bold" }[w]}`);
         svg.innerHTML =
           guides.map(([v, t]) => `<line x1="${x0 + 110}" x2="${x1}" y1="${-v}" y2="${-v}" stroke="${css(v ? "border" : "muted")}" stroke-width="2.5"/>` +
             `<text x="${x0 + 98}" y="${-v + 10}" text-anchor="end" font-size="28" fill="${css("muted")}">${t}</text>`).join("") +

@@ -146,12 +146,9 @@ def composite_specs() -> List[Tuple[str, int, str, List[str]]]:
 
 def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
     """Add the extended Latin glyphs to `glyphs`; return each letter's accented family."""
-    reg_w = S.wght == 400
+    pick = S.by
     wv, wh = S.l_stem, S.l_bar
     H, X, ASC, DESC, OV, SB = S.cap_h, S.x_h, S.asc_h, S.desc_h, S.overshoot, S.sb_latin
-
-    def pick(regular: float, semibold: float) -> float:
-        return regular if reg_w else semibold
 
     def stroke(pts, cap0="flat", cap1="flat", k=1.0, prof=None, join="round") -> List[Contour]:
         return expand_stroke(pts, wv * k, wh * k, cap0, cap1, width_profile=prof, join=join)
@@ -177,7 +174,7 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
     # ------------------------------------------------------------------
     aw, ah = S.l_stem * 0.74, S.l_bar * 0.74
     GAP = pick(66.0, 60.0)            # white between a flat letter top and the mark
-    dot_d = box("i")[3] - (X + 148.0 if reg_w else X + 142.0)
+    dot_d = box("i")[3] - (X + S.by(148.0, 142.0))
     dot_d = 2.0 * dot_d               # same dot as i j
 
     def mk(pts, cap0="flat", cap1="flat", k=1.0, join="round") -> List[Contour]:
@@ -613,7 +610,7 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
     # SUPERIORS & FRACTIONS (drawn from a heavier cut so the strokes keep their weight)
     # ------------------------------------------------------------------
     k = 0.60
-    target = pick(0.80, 0.76)
+    target = pick(0.80, 0.76, 0.69)
     heavy = build_latin_glyphs(replace(S, l_stem=S.l_stem * target / k, l_bar=S.l_bar * target / k))
 
     def small(name: str, sc: float = k, y: float = 0.0) -> List[Contour]:

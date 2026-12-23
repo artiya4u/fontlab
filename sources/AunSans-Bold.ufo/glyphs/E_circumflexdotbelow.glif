@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ecircumflexdotbelow" format="2">
+  <advance width="570"/>
+  <unicode hex="1EC6"/>
+  <anchor x="297" y="897" name="latnTop"/>
+  <anchor x="297" y="-195" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="508.4" y="595.0" type="line"/>
+      <point x="508.4" y="720.0" type="line"/>
+      <point x="67.3" y="720.0" type="line"/>
+      <point x="67.3" y="0.0" type="line"/>
+      <point x="527.6" y="0.0" type="line"/>
+      <point x="527.6" y="125.0" type="line"/>
+      <point x="210.3" y="125.0" type="line"/>
+      <point x="210.3" y="595.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="138.8" y="436.9" type="line"/>
+      <point x="138.8" y="311.9" type="line"/>
+      <point x="470.0" y="311.9" type="line"/>
+      <point x="470.0" y="436.9" type="line"/>
+    </contour>
+    <contour>
+      <point x="134.6" y="777.0" type="line"/>
+      <point x="272.2" y="777.0" type="line"/>
+      <point x="297.4" y="800.1" type="line"/>
+      <point x="322.6" y="777.0" type="line"/>
+      <point x="460.2" y="777.0" type="line"/>
+      <point x="297.4" y="925.9" type="line"/>
+    </contour>
+    <contour>
+      <point x="365.9" y="-126.5" type="curve" smooth="yes"/>
+      <point x="365.9" y="-88.7"/>
+      <point x="335.3" y="-58.0"/>
+      <point x="297.4" y="-58.0" type="curve" smooth="yes"/>
+      <point x="259.6" y="-58.0"/>
+      <point x="228.9" y="-88.7"/>
+      <point x="228.9" y="-126.5" type="curve" smooth="yes"/>
+      <point x="228.9" y="-164.3"/>
+      <point x="259.6" y="-195.0"/>
+      <point x="297.4" y="-195.0" type="curve" smooth="yes"/>
+      <point x="335.3" y="-195.0"/>
+      <point x="365.9" y="-164.3"/>
+    </contour>
+  </outline>
+</glyph>

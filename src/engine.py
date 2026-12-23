@@ -16,7 +16,7 @@ dense polygon resampling and ZERO Catmull-Rom faceting:
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
@@ -61,6 +61,19 @@ class StyleParams:
     below_top: float = -40.0
     below_bottom: float = -230.0
 
+    def by(self, regular: float, semibold: float, bold: Optional[float] = None) -> float:
+        """Value for this weight from its Regular (400), SemiBold (600) and Bold (700) settings.
+
+        Without a Bold setting, Bold continues the line from Regular through SemiBold.
+        """
+        if self.wght == 400:
+            return regular
+        if self.wght == 600:
+            return semibold
+        if bold is not None and self.wght > 600:
+            return semibold + (bold - semibold) * (self.wght - 600) / 100.0
+        return regular + (semibold - regular) * (self.wght - 400) / 200.0
+
 
 REGULAR = StyleParams(
     name="Regular",
@@ -88,6 +101,21 @@ SEMIBOLD = StyleParams(
     terminal_radius=10.0,
     sb_latin=63.0,
     sb_thai=62.0,
+)
+
+
+BOLD = StyleParams(
+    name="Bold",
+    wght=700,
+    l_stem=143.0,
+    l_bar=125.0,
+    t_stem=138.5,
+    t_bar=120.5,
+    t_loop_wall=72.0,
+    t_loop_outer_d=140.0,
+    terminal_radius=11.0,
+    sb_latin=61.0,
+    sb_thai=60.0,
 )
 
 
@@ -1594,3 +1622,38 @@ def fit_mark(
         contours=shifted,
         anchors=shifted_anchors,
     )
+
+
+def interpolate_style(name: str, wght: int, a: StyleParams, b: StyleParams) -> StyleParams:
+    """Style between two others, for weights that are blended instead of drawn."""
+    t = (wght - a.wght) / (b.wght - a.wght)
+    mixed = {
+        f.name: getattr(a, f.name) + (getattr(b, f.name) - getattr(a, f.name)) * t
+        for f in fields(a) if f.name not in ("name", "wght")
+    }
+    return StyleParams(name=name, wght=wght, **mixed)
+
+
+def interpolate_glyphs(a: Dict[str, GlyphData], b: Dict[str, GlyphData], t: float) -> Dict[str, GlyphData]:
+    """Blend two compatible masters point by point (outlines, widths and anchors)."""
+    def mix(p: float, q: float) -> float:
+        return p + (q - p) * t
+
+    def mix_pt(p: Point, q: Point) -> Point:
+        return round(mix(p[0], q[0]), 2), round(mix(p[1], q[1]), 2)
+
+    out: Dict[str, GlyphData] = {}
+    for name, ga in a.items():
+        gb = b[name]
+        contours = []
+        for ca, cb in zip(ga.contours, gb.contours, strict=True):
+            contours.append([
+                (cmd, tuple(mix_pt(p, q) for p, q in zip(pa, pb, strict=True)))
+                for (cmd, pa), (_, pb) in zip(ca, cb, strict=True)
+            ])
+        anchors = {k: mix_pt(v, gb.anchors[k]) for k, v in ga.anchors.items()}
+        # Half units go toward the first master, as they do in the variable font, so both set text to the same length
+        width = mix(ga.width, gb.width)
+        width = math.ceil(width - 0.5) if gb.width >= ga.width else math.floor(width + 0.5)
+        out[name] = GlyphData(name, ga.unicode, width, contours, anchors)
+    return out

@@ -6,21 +6,12 @@
   <title>Aun Sans (อุ่น แซนส์) — Interactive Font Tester &amp; Thai Shaping Lab</title>
   <meta name="description" content="Live interactive webfont tester, Thai OpenType shaping lab, glyph inspector, and dating app UI preview for Aun Sans (อุ่น แซนส์) — a bilingual Latin & Modern Loopless Thai typeface." />
   <style>
+    /* One variable file holds every weight from 400 to 700 */
     @font-face {
       font-family: "Aun Sans";
-      src: url("./dist/AunSans-Regular.woff2") format("woff2"),
-           url("./dist/AunSans-Regular.ttf") format("truetype"),
-           url("./dist/AunSans-Regular.otf") format("opentype");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Aun Sans";
-      src: url("./dist/AunSans-SemiBold.woff2") format("woff2"),
-           url("./dist/AunSans-SemiBold.ttf") format("truetype"),
-           url("./dist/AunSans-SemiBold.otf") format("opentype");
-      font-weight: 600;
+      src: url("./dist/AunSans-Variable.woff2") format("woff2"),
+           url("./dist/AunSans-Variable.ttf") format("truetype");
+      font-weight: 400 700;
       font-style: normal;
       font-display: swap;
     }
@@ -979,17 +970,19 @@
           Interactive live font tester for <strong>Aun Sans</strong> — a crisp, neutral humanist Latin &amp; Modern Loopless Thai (ไม่มีหัว) typeface for dating apps and everyday product UI, with room for tall Thai mark stacks and clear reading from 13px up.
         </p>
         <div class="hero-meta">
-          <span class="pill accent">Regular 400 &amp; SemiBold 600</span>
+          <span class="pill accent">4 Weights · Variable 400–700</span>
           <span class="pill">651 Glyphs · v0.500</span>
           <span class="pill">Full Thai GSUB / GPOS</span>
           <span class="pill">Zero-Clip +1135 / -380</span>
           <span class="pill">SIL OFL-1.1</span>
         </div>
         <div class="hero-links">
-          <a class="btn primary" href="./dist/AunSans-Regular.ttf" download>Download Regular .ttf</a>
-          <a class="btn primary" href="./dist/AunSans-SemiBold.ttf" download>Download SemiBold .ttf</a>
-          <a class="btn" href="./dist/AunSans-Regular.woff2" download>Regular .woff2</a>
-          <a class="btn" href="./dist/AunSans-SemiBold.woff2" download>SemiBold .woff2</a>
+          <a class="btn primary" href="./dist/AunSans-Variable.ttf" download>All weights in one .ttf</a>
+          <a class="btn primary" href="./dist/AunSans-Variable.woff2" download>All weights .woff2</a>
+          <a class="btn" href="./dist/AunSans-Regular.ttf" download>Regular .ttf</a>
+          <a class="btn" href="./dist/AunSans-Medium.ttf" download>Medium .ttf</a>
+          <a class="btn" href="./dist/AunSans-SemiBold.ttf" download>SemiBold .ttf</a>
+          <a class="btn" href="./dist/AunSans-Bold.ttf" download>Bold .ttf</a>
           <a class="btn soft" href="./specimen/dating_app_ui.html">4-Screen Dating UI</a>
           <a class="btn soft" href="./blueprint/glyph_blueprint.html">Glyph Blueprint</a>
         </div>
@@ -1023,8 +1016,16 @@
       <div class="toolbar">
         <div class="seg" id="weightSeg" role="group" aria-label="Font weight">
           <button class="active" data-weight="400">Regular 400</button>
+          <button data-weight="500">Medium 500</button>
           <button data-weight="600">SemiBold 600</button>
+          <button data-weight="700">Bold 700</button>
         </div>
+
+        <label class="ctrl">
+          Weight
+          <input type="range" id="weightRange" min="400" max="700" step="1" value="400" />
+          <strong id="weightVal">400</strong>
+        </label>
 
         <label class="ctrl">
           Size
@@ -1133,7 +1134,9 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
         </div>
         <div class="seg" id="wfWeightSeg">
           <button class="active" data-wf-weight="400">Regular 400</button>
+          <button data-wf-weight="500">Medium 500</button>
           <button data-wf-weight="600">SemiBold 600</button>
+          <button data-wf-weight="700">Bold 700</button>
         </div>
       </div>
 
@@ -1156,7 +1159,9 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
           <button class="btn active" id="labCcmpBtn">Thai ccmp: ON</button>
           <div class="seg" id="labWeightSeg">
             <button class="active" data-lab-weight="400">400</button>
+            <button data-lab-weight="500">500</button>
             <button data-lab-weight="600">600</button>
+            <button data-lab-weight="700">700</button>
           </div>
         </div>
       </div>
@@ -1328,8 +1333,16 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
               <div class="sample" id="inspW400" style="font-weight:400;">ก</div>
             </div>
             <div class="wc-card">
+              <small>Medium 500</small>
+              <div class="sample" id="inspW500" style="font-weight:500;">ก</div>
+            </div>
+            <div class="wc-card">
               <small>SemiBold 600</small>
               <div class="sample" id="inspW600" style="font-weight:600;">ก</div>
+            </div>
+            <div class="wc-card">
+              <small>Bold 700</small>
+              <div class="sample" id="inspW700" style="font-weight:700;">ก</div>
             </div>
           </div>
 
@@ -1410,8 +1423,8 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
             <strong style="display:block; font-size:14px; margin-bottom:6px;">CSS Quick Embed</strong>
             <pre style="margin:0; font-family:var(--mono-font); font-size:12px; overflow-x:auto; color:var(--ink); line-height:1.55;">@font-face {
   font-family: "Aun Sans";
-  src: url("./dist/AunSans-Regular.woff2") format("woff2");
-  font-weight: 400;
+  src: url("./dist/AunSans-Variable.woff2") format("woff2");
+  font-weight: 400 700; /* every weight in one file */
   font-display: swap;
 }
 body {
@@ -1648,6 +1661,7 @@ body {
     // =========================================================================
     // State
     // =========================================================================
+    const WEIGHT_NAMES = { 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold" };
     const state = {
       mode: "single",        // single | weights | compare
       weight: 400,
@@ -1754,7 +1768,7 @@ body {
         editorGrid.classList.remove("split");
         pane2.style.display = "none";
         editor1.style.fontWeight = state.weight;
-        pane1Label.textContent = `${fam} — ${state.weight === 600 ? "SemiBold 600" : "Regular 400"}`;
+        pane1Label.textContent = `${fam} — ${[WEIGHT_NAMES[state.weight], state.weight].filter(Boolean).join(" ")}`;
       } else if (state.mode === "weights") {
         editorGrid.classList.add("split");
         pane2.style.display = "flex";
@@ -1871,8 +1885,7 @@ body {
       document.getElementById("loupeChar").textContent = disp;
       document.getElementById("inspCode").textContent = hex;
       document.getElementById("inspName").textContent = g.name;
-      document.getElementById("inspW400").textContent = disp;
-      document.getElementById("inspW600").textContent = disp;
+      for (const w of [400, 500, 600, 700]) document.getElementById("inspW" + w).textContent = disp;
 
       const ctxWrap = document.getElementById("inspMarkContext");
       const ctxSamples = document.getElementById("inspMarkSamples");
@@ -1902,11 +1915,10 @@ body {
       try {
         const buffer = await file.arrayBuffer();
         const familyId = "CustomTestFont_" + (++customFontCounter);
-        const face400 = new FontFace(familyId, buffer.slice(0), { weight: "400" });
-        const face600 = new FontFace(familyId, buffer.slice(0), { weight: "600" });
-        await Promise.all([face400.load(), face600.load()]);
-        document.fonts.add(face400);
-        document.fonts.add(face600);
+        // One face for the whole range: a variable font changes weight, a static one stays as it is
+        const face = new FontFace(familyId, buffer, { weight: "100 900" });
+        await face.load();
+        document.fonts.add(face);
 
         document.documentElement.style.setProperty("--test-font", `"${familyId}", "Aun Sans", sans-serif`);
         state.customFontName = file.name.replace(/\.[^.]+$/, "");
@@ -1950,13 +1962,17 @@ body {
     });
 
     // Weight Segmented Control
+    function setWeight(weight) {
+      state.weight = weight;
+      document.getElementById("weightRange").value = weight;
+      document.getElementById("weightVal").textContent = weight;
+      document.querySelectorAll("#weightSeg button").forEach(b => b.classList.toggle("active", Number(b.dataset.weight) === weight));
+      applyPlayground();
+    }
     document.querySelectorAll("#weightSeg button").forEach(btn => {
-      btn.onclick = () => {
-        state.weight = Number(btn.dataset.weight);
-        document.querySelectorAll("#weightSeg button").forEach(b => b.classList.toggle("active", b === btn));
-        applyPlayground();
-      };
+      btn.onclick = () => setWeight(Number(btn.dataset.weight));
     });
+    document.getElementById("weightRange").oninput = (e) => setWeight(Number(e.target.value));
 
     // Alignment
     document.querySelectorAll("#alignSeg button").forEach(btn => {
@@ -2137,7 +2153,7 @@ body {
         const loaded = [...document.fonts].filter(f => f.family.replace(/["']/g, "") === "Aun Sans" && f.status === "loaded");
         const el = document.getElementById("fontLoadStatus");
         if (loaded.length > 0) {
-          el.textContent = `✓ Aun Sans loaded (${loaded.map(f => f.weight).join(" & ")})`;
+          el.textContent = `✓ Aun Sans loaded (${loaded.map(f => f.weight.replace(" ", "–")).join(" & ")})`;
           el.style.color = "var(--teal)";
         } else {
           el.textContent = "Aun Sans ready (serve via HTTP/Pages for WOFF2)";

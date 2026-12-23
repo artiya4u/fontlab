@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="zcaron" format="2">
+  <advance width="518"/>
+  <unicode hex="017E"/>
+  <anchor x="259" y="707" name="latnTop"/>
+  <anchor x="259" y="0" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="80.4" y="530.0" type="line"/>
+      <point x="80.4" y="405.0" type="line"/>
+      <point x="378.1" y="405.0" type="line"/>
+      <point x="378.1" y="530.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="464.5" y="530.0" type="line"/>
+      <point x="309.0" y="530.0" type="line"/>
+      <point x="49.7" y="0.0" type="line"/>
+      <point x="205.2" y="0.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="136.1" y="125.0" type="line"/>
+      <point x="136.1" y="0.0" type="line"/>
+      <point x="468.4" y="0.0" type="line"/>
+      <point x="468.4" y="125.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="233.9" y="735.9" type="line"/>
+      <point x="96.2" y="735.9" type="line"/>
+      <point x="259.1" y="587.0" type="line"/>
+      <point x="421.9" y="735.9" type="line"/>
+      <point x="284.2" y="735.9" type="line"/>
+      <point x="259.1" y="712.8" type="line"/>
+    </contour>
+  </outline>
+</glyph>

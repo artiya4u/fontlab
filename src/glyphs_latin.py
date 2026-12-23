@@ -63,7 +63,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     SY = 1.00
     wv = S.l_stem / SX
     wh = S.l_bar / SY
-    sb_ring = 0.0 if S.wght == 400 else 15.0
+    sb_ring = S.by(0.0, 15.0)
     cv = cap_ext(wv, "flat")
     ch = cap_ext(wh, "flat")
     H = S.cap_h
@@ -102,6 +102,13 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         "uni200B", "uni200C", "uni200D", "uni2060", "uni00AD",
     }
 
+    # Bold draws the densest letters 5% wider with the same stem, so their inner spaces stay open
+    room = S.by(1.0, 1.0, 1.05)
+    thin = 1.0 / room
+
+    def airy(c: List[Contour]) -> List[Contour]:
+        return c if room == 1.0 else scale_contours(c, room, 1.0)
+
     def reg(g: GlyphData) -> None:
         if g.name not in _NO_SCALE:
             g = GlyphData(
@@ -121,7 +128,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(GlyphData(".notdef", None, 560, nd_box))
     reg(GlyphData(".null", None, 0, []))
     reg(GlyphData("CR", 0x000D, 0, []))
-    sp_w = 296 if S.wght == 400 else 314
+    sp_w = S.by(296, 314)
     reg(GlyphData("space", 0x0020, sp_w, []))
     reg(GlyphData("nbspace", 0x00A0, sp_w, []))
     reg(GlyphData("uni00AD", 0x00AD, 0, []))   # SOFT HYPHEN
@@ -327,12 +334,12 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # W (crisp architectural 4-leg W with full cap-height center peak)
     c = (
-        stroke(_line((0, H), (148, 0)), "horiz", "horiz", w_scale=0.96)
-        + stroke(_line((170, 0), (324, H)), "horiz", "horiz", w_scale=0.94)
-        + stroke(_line((346, H), (500, 0)), "horiz", "horiz", w_scale=0.94)
-        + stroke(_line((522, 0), (670, H)), "horiz", "horiz", w_scale=0.96)
+        stroke(_line((0, H), (148, 0)), "horiz", "horiz", w_scale=0.96 * thin)
+        + stroke(_line((170, 0), (324, H)), "horiz", "horiz", w_scale=0.94 * thin)
+        + stroke(_line((346, H), (500, 0)), "horiz", "horiz", w_scale=0.94 * thin)
+        + stroke(_line((522, 0), (670, H)), "horiz", "horiz", w_scale=0.96 * thin)
     )
-    reg(fit_glyph("W", ord("W"), c, SB * 0.25))
+    reg(fit_glyph("W", ord("W"), airy(c), SB * 0.25))
 
     # X
     c = (
@@ -478,8 +485,8 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(fit_glyph("h", ord("h"), c, SB * 1.15, SB * 1.1))
 
     # i (crisp geometric circular dot)
-    dot_d = wv * (1.10 if S.wght == 400 else 0.98)
-    dot_y = X + (148.0 if S.wght == 400 else 142.0)
+    dot_d = wv * S.by(1.10, 0.98)
+    dot_y = X + S.by(148.0, 142.0)
     c = stroke(_line((0, X), (0, 0))) + soft_dot(0, dot_y, dot_d, aspect=1.0)
     reg(fit_glyph("i", ord("i"), c, SB * 1.05))
 
@@ -598,7 +605,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # t (compact crisp foot!)
     c = (
-        build_l_stem(115.0, top=ASC - 58, foot=66.0 if S.wght == 400 else 56.0)
+        build_l_stem(115.0, top=ASC - 58, foot=S.by(66.0, 56.0))
         + stroke(_line((0, X - 0.5 * wh), (248, X - 0.5 * wh)))
     )
     reg(fit_glyph("t", ord("t"), c, SB * 0.35, SB * 0.42))
@@ -624,12 +631,12 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # w (crisp 4-leg architectural w with full x-height center peak & airy SemiBold joints matching Thai พ!)
     c = (
-        stroke(_line((0, X), (130, 0)), "horiz", "horiz", w_scale=0.96)
-        + stroke(_line((154, 0), (280, X)), "horiz", "horiz", w_scale=0.92)
-        + stroke(_line((306, X), (432, 0)), "horiz", "horiz", w_scale=0.92)
-        + stroke(_line((456, 0), (586, X)), "horiz", "horiz", w_scale=0.96)
+        stroke(_line((0, X), (130, 0)), "horiz", "horiz", w_scale=0.96 * thin)
+        + stroke(_line((154, 0), (280, X)), "horiz", "horiz", w_scale=0.92 * thin)
+        + stroke(_line((306, X), (432, 0)), "horiz", "horiz", w_scale=0.92 * thin)
+        + stroke(_line((456, 0), (586, X)), "horiz", "horiz", w_scale=0.96 * thin)
     )
-    reg(fit_glyph("w", ord("w"), c, SB * 0.22))
+    reg(fit_glyph("w", ord("w"), airy(c), SB * 0.22))
 
     # x
     c = (
@@ -854,12 +861,12 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # # $ % & @ € • … ♥
     c_hash = (
-        stroke(_line((120, H - 30), (50, 30)), w_scale=0.88)
-        + stroke(_line((365, H - 30), (295, 30)), w_scale=0.88)
-        + stroke(_line((15, 485), (425, 485)), w_scale=0.85)
-        + stroke(_line((-10, 235), (400, 235)), w_scale=0.85)
+        stroke(_line((120, H - 30), (50, 30)), w_scale=0.88 * thin)
+        + stroke(_line((365, H - 30), (295, 30)), w_scale=0.88 * thin)
+        + stroke(_line((15, 485), (425, 485)), w_scale=0.85 * thin)
+        + stroke(_line((-10, 235), (400, 235)), w_scale=0.85 * thin)
     )
-    reg(fit_glyph("numbersign", ord("#"), c_hash, SB * 0.85))
+    reg(fit_glyph("numbersign", ord("#"), airy(c_hash), SB * 0.85))
 
     c_dollar = (
         stroke(cubic_chain([
@@ -918,10 +925,10 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(fit_glyph("Euro", 0x20AC, c_euro, SB * 0.85))
 
     # Controlled SemiBold scaling on bullet & ellipsis (anchored cleanly on baseline, wide pitch!)
-    bul_d = 176.0 if S.wght == 400 else 202.0
+    bul_d = S.by(176.0, 202.0)
     reg(fit_glyph("bullet", 0x2022, soft_dot(0, 305, bul_d), SB * 1.3))
-    ell_d = 108.0 if S.wght == 400 else 124.0
-    ell_pitch = 224.0 if S.wght == 400 else 252.0
+    ell_d = S.by(108.0, 124.0)
+    ell_pitch = S.by(224.0, 252.0)
     ell_y = 0.5 * ell_d + 2.0
     reg(fit_glyph(
         "ellipsis", 0x2026,
@@ -992,7 +999,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(fit_glyph("arrowright", 0x2192, c_arr, SB * 0.9))
 
     # Romantic rounded heart ♥ U+2665 & ❤ U+2764 (exact 6-cubic analytical contour!)
-    hsx = 1.0 if S.wght == 400 else 1.035
+    hsx = S.by(1.0, 1.035)
     heart_c = scale_contours([closed_cubic_contour([
         ((300, 38), (110, 175), (25, 315), (25, 455)),
         ((25, 455), (25, 610), (148, 675), (242, 622)),

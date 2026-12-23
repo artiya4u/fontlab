@@ -1,10 +1,11 @@
 """
 Aun Sans (อุ่น แซนส์) — OpenType Compiler & UFO / TTF / OTF / WOFF2 Builder
 
-Builds Regular (400) and SemiBold (600) masters from the parametric Latin +
-Modern Loopless Thai glyph builders, writes UFO v3 sources, compiles full Thai
-OpenType shaping (GDEF, ccmp, liga, tnum, ss01, mark, mkmk, kern), and
-exports production-ready .ttf, .otf, and .woff2 font binaries.
+Draws three masters (Regular 400, SemiBold 600, Bold 700) from the parametric
+Latin + Modern Loopless Thai glyph builders and blends Medium 500 from Regular
+and SemiBold. Writes UFO v3 sources with a designspace, compiles full Thai
+OpenType shaping (GDEF, ccmp, liga, tnum, ss01, mark, mkmk, kern), and exports
+one .ttf / .otf / .woff2 per weight plus one variable font (400-700).
 """
 
 from __future__ import annotations
@@ -13,17 +14,20 @@ import pathlib
 from typing import Dict, List, Tuple
 
 import ufoLib2
+from fontTools import varLib
+from fontTools.cu2qu.ufo import fonts_to_quadratic
+from fontTools.designspaceLib import AxisDescriptor, DesignSpaceDocument, InstanceDescriptor, SourceDescriptor
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
 from fontTools.otlLib.builder import buildStatTable
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
-from fontTools.ttLib import newTable
+from fontTools.ttLib import TTFont, newTable
 from fontTools.ttLib.tables import ttProgram
 
 import render_blueprint
-from engine import REGULAR, SEMIBOLD, GlyphData, StyleParams, draw_contours_to_pen
+from engine import BOLD, REGULAR, SEMIBOLD, GlyphData, StyleParams, draw_contours_to_pen, interpolate_glyphs, interpolate_style
 from glyphs_latin import build_latin_glyphs
 from glyphs_latin_ext import LATIN_MARKS_ABOVE, LATIN_MARKS_BELOW, Family, build_latin_ext
 from glyphs_thai import build_thai_glyphs
@@ -38,6 +42,11 @@ FONT_REV = float(VERSION_STR)
 COPYRIGHT_STR = "Copyright (c) 2026 Aun Sans Project"
 LICENSE_STR = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
 LICENSE_URL = "https://openfontlicense.org"
+
+# Weight -> OS/2 PANOSE weight digit, underline thickness
+WEIGHTS = {400: (5, 50), 500: (6, 58), 600: (7, 65), 700: (8, 72)}
+MASTERS = (REGULAR, SEMIBOLD, BOLD)
+MEDIUM = interpolate_style("Medium", 500, REGULAR, SEMIBOLD)
 
 
 # ---------------------------------------------------------------------------
@@ -244,14 +253,12 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
     lines.append("")
 
     # GPOS: kern (Class-Based Optical Latin + Thai Kerning, weight-calibrated)
-    # Slightly soften negative kerns on SemiBold (0.85x) so thick strokes keep clean air,
-    # while keeping positive tail-protection kerns full strength (1.15x on SemiBold)!
-    is_sb = style.wght >= 600
-
+    # Heavier weights soften negative kerns so thick strokes keep clean air, and widen
+    # the positive kerns that protect tails.
     def k_val(v: int) -> int:
         if v < 0:
-            return int(round(v * (0.88 if is_sb else 1.04)))
-        return int(round(v * (1.24 if is_sb else 1.04)))
+            return int(round(v * style.by(1.04, 0.88)))
+        return int(round(v * style.by(1.04, 1.24)))
 
     def cls_def(cname: str, members: List[str]) -> str:
         present = [m for m in members if m in glyphs]
@@ -372,8 +379,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
 # UFO Writer
 # ---------------------------------------------------------------------------
 
-def write_ufo(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str) -> pathlib.Path:
-    SRC_UFO_DIR.mkdir(parents=True, exist_ok=True)
+def make_ufo(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str) -> ufoLib2.Font:
     ufo = ufoLib2.Font()
     ufo.info.familyName = "Aun Sans"
     ufo.info.styleName = style.name
@@ -383,13 +389,13 @@ def write_ufo(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str) -
     ufo.info.capHeight = int(round(style.cap_h))
     ufo.info.xHeight = int(round(style.x_h))
     ufo.info.openTypeOS2WeightClass = style.wght
-    ufo.info.openTypeOS2TypoAscender = 1070
-    ufo.info.openTypeOS2TypoDescender = -320
+    ufo.info.openTypeOS2TypoAscender = 1135
+    ufo.info.openTypeOS2TypoDescender = -380
     ufo.info.openTypeOS2TypoLineGap = 0
-    ufo.info.openTypeOS2WinAscent = 1095
-    ufo.info.openTypeOS2WinDescent = 430
-    ufo.info.openTypeHheaAscender = 1070
-    ufo.info.openTypeHheaDescender = -320
+    ufo.info.openTypeOS2WinAscent = 1145
+    ufo.info.openTypeOS2WinDescent = 415
+    ufo.info.openTypeHheaAscender = 1135
+    ufo.info.openTypeHheaDescender = -380
     ufo.info.openTypeHheaLineGap = 0
     ufo.info.versionMajor = VERSION_MAJOR
     ufo.info.versionMinor = VERSION_MINOR
@@ -407,211 +413,276 @@ def write_ufo(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str) -
         for aname, (ax, ay) in gd.anchors.items():
             ug.appendAnchor({"name": aname, "x": round(ax), "y": round(ay)})
 
+    return ufo
+
+
+def write_ufo(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str) -> pathlib.Path:
+    SRC_UFO_DIR.mkdir(parents=True, exist_ok=True)
     out_path = SRC_UFO_DIR / f"AunSans-{style.name}.ufo"
-    ufo.save(out_path, overwrite=True)
+    make_ufo(style, glyphs, fea_text).save(out_path, overwrite=True)
     return out_path
+
+
+def make_designspace() -> DesignSpaceDocument:
+    """One weight axis with the three masters and the four named weights."""
+    doc = DesignSpaceDocument()
+    axis = AxisDescriptor()
+    axis.name, axis.tag = "Weight", "wght"
+    axis.minimum, axis.default, axis.maximum = 400, 400, 700
+    doc.addAxis(axis)
+    for style in MASTERS:
+        src = SourceDescriptor()
+        src.filename = f"AunSans-{style.name}.ufo"
+        src.name = f"AunSans-{style.name}"
+        src.familyName, src.styleName = "Aun Sans", style.name
+        src.location = {"Weight": style.wght}
+        doc.addSource(src)
+    for style in (REGULAR, MEDIUM, SEMIBOLD, BOLD):
+        inst = InstanceDescriptor()
+        inst.familyName, inst.styleName = "Aun Sans", style.name
+        inst.postScriptFontName = f"AunSans-{style.name}"
+        inst.location = {"Weight": style.wght}
+        doc.addInstance(inst)
+    return doc
 
 
 # ---------------------------------------------------------------------------
 # TTF / OTF / WOFF2 Compiler (via fontTools.fontBuilder)
 # ---------------------------------------------------------------------------
 
-def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str) -> Dict[str, pathlib.Path]:
-    DIST_DIR.mkdir(parents=True, exist_ok=True)
+def stat_value(style: StyleParams) -> dict:
+    value = {"value": style.wght, "name": style.name, "flags": 0x2 if style.wght == 400 else 0x0}
+    if style.wght == 400:
+        value["linkedValue"] = 700     # the B button in office apps goes to Bold
+    return value
+
+
+def make_font(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str, is_ttf: bool, quadratic=None) -> TTFont:
+    """Compile one weight. `quadratic` supplies ready TrueType outlines (needed for variable font masters)."""
+    panose_weight, underline = WEIGHTS[style.wght]
     glyph_order = [".notdef"] + [k for k in glyphs if k != ".notdef"]
     cmap = {gd.unicode: name for name, gd in glyphs.items() if gd.unicode is not None}
 
-    outputs: Dict[str, pathlib.Path] = {}
+    fb = FontBuilder(1000, isTTF=is_ttf)
+    fb.setupGlyphOrder(glyph_order)
+    fb.setupCharacterMap(cmap)
 
-    for is_ttf in (True, False):
-        fb = FontBuilder(1000, isTTF=is_ttf)
-        fb.setupGlyphOrder(glyph_order)
-        fb.setupCharacterMap(cmap)
-
-        if is_ttf:
-            glyf_dict = {}
-            for name in glyph_order:
-                gd = glyphs[name]
-                tt_pen = TTGlyphPen(None)
-                if gd.contours:
-                    cu2qu = Cu2QuPen(tt_pen, max_err=1.0, reverse_direction=True)
-                    draw_contours_to_pen(gd.contours, cu2qu)
-                g = tt_pen.glyph()
-                # Mark multi-contour overlapping strokes with OVERLAP_SIMPLE (0x40) per OpenType spec
-                if g.numberOfContours > 1 and getattr(g, "flags", None):
-                    g.flags[0] |= 0x40
-                glyf_dict[name] = g
-            fb.setupGlyf(glyf_dict)
-            metrics = {}
-            for name in glyph_order:
-                g = glyf_dict[name]
-                lsb = g.xMin if hasattr(g, "xMin") and g.numberOfContours != 0 else 0
-                metrics[name] = (int(round(glyphs[name].width)), int(lsb))
-            fb.setupHorizontalMetrics(metrics)
-            fb.setupMaxp()
-        else:
-            charstrings = {}
-            metrics = {}
-            for name in glyph_order:
-                gd = glyphs[name]
-                w = int(round(gd.width))
-                t2_pen = T2CharStringPen(w, None)
-                if gd.contours:
-                    draw_contours_to_pen(gd.contours, t2_pen)
-                charstrings[name] = t2_pen.getCharString()
-                if gd.contours:
-                    from engine import contours_bbox
-                    x0, _, _, _ = contours_bbox(gd.contours)
-                    lsb = int(round(x0))
-                else:
-                    lsb = 0
-                metrics[name] = (w, lsb)
-            fb.setupCFF(
-                psName=f"AunSans-{style.name}",
-                fontInfo={
-                    "FullName": f"Aun Sans {style.name}",
-                    "FamilyName": "Aun Sans",
-                    "Weight": style.name,
-                    "Notice": COPYRIGHT_STR,
-                    "UnderlinePosition": -100,
-                    "UnderlineThickness": 50 if style.wght == 400 else 65,
-                },
-                charStringsDict=charstrings,
-                privateDict={
-                    "defaultWidthX": 580,
-                    "nominalWidthX": 0,
-                    "BlueValues": [-14, 0, 530, 544, 570, 580, 720, 734, 760, 774],
-                    "StdHW": int(round(style.l_bar * 0.96)),
-                    "StdVW": int(round(style.l_stem * 0.95)),
-                },
-            )
-            fb.setupHorizontalMetrics(metrics)
-            fb.setupMaxp()
-
-        # Zero-clip mobile vertical metrics (+1135 / -380 line-box gives headroom above ฐี์ and below ฤุ/ฎู!)
-        fb.setupHorizontalHeader(ascent=1135, descent=-380, lineGap=0)
-
-        # OpenType RIBBI-compliant Naming table:
-        # Regular uses ID1="Aun Sans", ID2="Regular"; non-RIBBI SemiBold uses
-        # ID1="Aun Sans SemiBold", ID2="Regular" while keeping ID16="Aun Sans", ID17="SemiBold".
-        is_regular = style.wght == 400
-        name_strings = {
-            "copyright": COPYRIGHT_STR,
-            "familyName": "Aun Sans" if is_regular else f"Aun Sans {style.name}",
-            "styleName": "Regular",
-            "uniqueFontIdentifier": f"{VERSION_STR};AUNS;AunSans-{style.name}",
-            "fullName": f"Aun Sans {style.name}",
-            "version": f"Version {VERSION_STR}",
-            "psName": f"AunSans-{style.name}",
-            "typographicFamily": "Aun Sans",
-            "typographicSubfamily": style.name,
-            "description": "Crisp Humanist Latin & Modern Loopless Thai UI font for dating apps",
-            "licenseDescription": LICENSE_STR,
-            "licenseInfoURL": LICENSE_URL,
-        }
-        fb.setupNameTable(name_strings)
-
-        # OS/2 table with USE_TYPO_METRICS (bit 7) + REGULAR (bit 6, valid since ID2="Regular" & macStyle=0)
-        fs_sel = (1 << 7) | (1 << 6)
-        panose = {
-            "bFamilyType": 2,
-            "bSerifStyle": 11,
-            "bWeight": 5 if is_regular else 7,
-            "bProportion": 3,
-            "bContrast": 2,
-            "bStrokeVariation": 2,
-            "bArmStyle": 3,
-            "bLetterForm": 2,
-            "bMidline": 2,
-            "bXHeight": 4,
-        }
-        # Basic Latin, Latin-1, Extended-A, Extended-B, modifiers, combining marks, Thai, Extended Additional, punctuation
-        ul_ur1 = sum(1 << b for b in (0, 1, 2, 3, 5, 6, 24, 29, 31))
-        ul_ur2 = (1 << 1) | (1 << 5) | (1 << 16) | (1 << 23)   # Currency (33), Arrows (37), Geometric (48), Misc Symbols (55)
-        fb.setupOS2(
-            version=4,
-            achVendID="AUNS",
-            panose=panose,
-            sTypoAscender=1135,
-            sTypoDescender=-380,
-            sTypoLineGap=0,
-            usWinAscent=1145,
-            usWinDescent=415,
-            sxHeight=int(round(style.x_h)),
-            sCapHeight=int(round(style.cap_h)),
-            usWeightClass=style.wght,
-            fsSelection=fs_sel,
-            fsType=0,
-            ulUnicodeRange1=ul_ur1,
-            ulUnicodeRange2=ul_ur2,
-            # Western, Central European, Turkish, Baltic, Vietnamese, Thai
-            ulCodePageRange1=sum(1 << b for b in (0, 1, 4, 7, 8, 16)),
+    if is_ttf:
+        glyf_dict = {}
+        for name in glyph_order:
+            gd = glyphs[name]
+            tt_pen = TTGlyphPen(None)
+            if quadratic is not None:
+                quadratic[name].draw(tt_pen)
+            elif gd.contours:
+                cu2qu = Cu2QuPen(tt_pen, max_err=1.0, reverse_direction=True)
+                draw_contours_to_pen(gd.contours, cu2qu)
+            g = tt_pen.glyph()
+            # Mark multi-contour overlapping strokes with OVERLAP_SIMPLE (0x40) per OpenType spec
+            if g.numberOfContours > 1 and getattr(g, "flags", None):
+                g.flags[0] |= 0x40
+            glyf_dict[name] = g
+        fb.setupGlyf(glyf_dict)
+        metrics = {}
+        for name in glyph_order:
+            g = glyf_dict[name]
+            lsb = g.xMin if hasattr(g, "xMin") and g.numberOfContours != 0 else 0
+            metrics[name] = (int(round(glyphs[name].width)), int(lsb))
+        fb.setupHorizontalMetrics(metrics)
+        fb.setupMaxp()
+    else:
+        charstrings = {}
+        metrics = {}
+        for name in glyph_order:
+            gd = glyphs[name]
+            w = int(round(gd.width))
+            t2_pen = T2CharStringPen(w, None)
+            if gd.contours:
+                draw_contours_to_pen(gd.contours, t2_pen)
+            charstrings[name] = t2_pen.getCharString()
+            if gd.contours:
+                from engine import contours_bbox
+                x0, _, _, _ = contours_bbox(gd.contours)
+                lsb = int(round(x0))
+            else:
+                lsb = 0
+            metrics[name] = (w, lsb)
+        fb.setupCFF(
+            psName=f"AunSans-{style.name}",
+            fontInfo={
+                "FullName": f"Aun Sans {style.name}",
+                "FamilyName": "Aun Sans",
+                "Weight": style.name,
+                "Notice": COPYRIGHT_STR,
+                "UnderlinePosition": -100,
+                "UnderlineThickness": underline,
+            },
+            charStringsDict=charstrings,
+            privateDict={
+                "defaultWidthX": 580,
+                "nominalWidthX": 0,
+                "BlueValues": [-14, 0, 530, 544, 570, 580, 720, 734, 760, 774],
+                "StdHW": int(round(style.l_bar * 0.96)),
+                "StdVW": int(round(style.l_stem * 0.95)),
+            },
         )
-        fb.setupPost(underlinePosition=-100, underlineThickness=50 if is_regular else 65)
+        fb.setupHorizontalMetrics(metrics)
+        fb.setupMaxp()
 
-        font = fb.font
-        font["head"].fontRevision = FONT_REV
-        font["head"].macStyle = 0
+    # Zero-clip mobile vertical metrics (+1135 / -380 line-box gives headroom above ฐี์ and below ฤุ/ฎู!)
+    fb.setupHorizontalHeader(ascent=1135, descent=-380, lineGap=0)
 
-        # Minimal STAT table (wght axis: 400 Regular elidable, 600 SemiBold)
-        buildStatTable(
-            font,
-            axes=[{
-                "tag": "wght",
-                "name": "Weight",
-                "ordering": 0,
-                "values": [
-                    {"value": style.wght, "name": style.name, "flags": 0x2 if is_regular else 0x0},
-                ],
-            }],
-        )
-        # Standard Google Fonts non-hinting prep + gasp tables for TTF/WOFF2:
-        # enables symmetric grayscale AA and prevents FreeType auto-hinter from
-        # independently shifting base consonant stems vs zero-width Thai marks (±1px drift).
-        if is_ttf:
-            gasp = newTable("gasp")
-            gasp.gaspRange = {65535: 0x000F}
-            font["gasp"] = gasp
-            prep = newTable("prep")
-            prog = ttProgram.Program()
-            prog.fromAssembly([
-                "PUSHW[ ]", "511", "SCANCTRL[ ]",
-                "PUSHW[ ]", "4", "SCANTYPE[ ]",
-            ])
-            prep.program = prog
-            font["prep"] = prep
+    # OpenType RIBBI-compliant Naming table: Regular and Bold are one linked family
+    # (ID1="Aun Sans"), so the B button finds the real Bold. Medium and SemiBold use
+    # ID1="Aun Sans <Weight>", ID2="Regular", and ID16/ID17 group all four.
+    is_bold = style.wght == 700
+    linked = style.wght in (400, 700)
+    name_strings = {
+        "copyright": COPYRIGHT_STR,
+        "familyName": "Aun Sans" if linked else f"Aun Sans {style.name}",
+        "styleName": "Bold" if is_bold else "Regular",
+        "uniqueFontIdentifier": f"{VERSION_STR};AUNS;AunSans-{style.name}",
+        "fullName": f"Aun Sans {style.name}",
+        "version": f"Version {VERSION_STR}",
+        "psName": f"AunSans-{style.name}",
+        "typographicFamily": "Aun Sans",
+        "typographicSubfamily": style.name,
+        "description": "Crisp Humanist Latin & Modern Loopless Thai UI font for dating apps",
+        "licenseDescription": LICENSE_STR,
+        "licenseInfoURL": LICENSE_URL,
+    }
+    fb.setupNameTable(name_strings)
 
-        # Compile OpenType GDEF/GSUB/GPOS features
-        addOpenTypeFeaturesFromString(font, fea_text)
+    # OS/2 table with USE_TYPO_METRICS (bit 7) + BOLD (bit 5) or REGULAR (bit 6), matching ID2 and macStyle
+    fs_sel = (1 << 7) | (1 << 5 if is_bold else 1 << 6)
+    panose = {
+        "bFamilyType": 2,
+        "bSerifStyle": 11,
+        "bWeight": panose_weight,
+        "bProportion": 3,
+        "bContrast": 2,
+        "bStrokeVariation": 2,
+        "bArmStyle": 3,
+        "bLetterForm": 2,
+        "bMidline": 2,
+        "bXHeight": 4,
+    }
+    # Basic Latin, Latin-1, Extended-A, Extended-B, modifiers, combining marks, Thai, Extended Additional, punctuation
+    ul_ur1 = sum(1 << b for b in (0, 1, 2, 3, 5, 6, 24, 29, 31))
+    ul_ur2 = (1 << 1) | (1 << 5) | (1 << 16) | (1 << 23)   # Currency (33), Arrows (37), Geometric (48), Misc Symbols (55)
+    fb.setupOS2(
+        version=4,
+        achVendID="AUNS",
+        panose=panose,
+        sTypoAscender=1135,
+        sTypoDescender=-380,
+        sTypoLineGap=0,
+        usWinAscent=1145,
+        usWinDescent=415,
+        sxHeight=int(round(style.x_h)),
+        sCapHeight=int(round(style.cap_h)),
+        usWeightClass=style.wght,
+        fsSelection=fs_sel,
+        fsType=0,
+        ulUnicodeRange1=ul_ur1,
+        ulUnicodeRange2=ul_ur2,
+        # Western, Central European, Turkish, Baltic, Vietnamese, Thai
+        ulCodePageRange1=sum(1 << b for b in (0, 1, 4, 7, 8, 16)),
+    )
+    fb.setupPost(underlinePosition=-100, underlineThickness=underline)
 
-        ext = "ttf" if is_ttf else "otf"
-        out_path = DIST_DIR / f"AunSans-{style.name}.{ext}"
-        font.save(out_path)
-        outputs[ext] = out_path
+    font = fb.font
+    font["head"].fontRevision = FONT_REV
+    font["head"].macStyle = 1 if is_bold else 0
 
-        # Also export compressed WOFF2 from the TrueType outline (best cross-platform web hinting)
-        if is_ttf:
-            font.flavor = "woff2"
-            woff2_path = DIST_DIR / f"AunSans-{style.name}.woff2"
-            font.save(woff2_path)
-            outputs["woff2"] = woff2_path
+    # Minimal STAT table: this weight's place on the wght axis
+    buildStatTable(
+        font,
+        axes=[{
+            "tag": "wght",
+            "name": "Weight",
+            "ordering": 0,
+            "values": [stat_value(style)],
+        }],
+    )
+    # Standard Google Fonts non-hinting prep + gasp tables for TTF/WOFF2:
+    # enables symmetric grayscale AA and prevents FreeType auto-hinter from
+    # independently shifting base consonant stems vs zero-width Thai marks (±1px drift).
+    if is_ttf:
+        gasp = newTable("gasp")
+        gasp.gaspRange = {65535: 0x000F}
+        font["gasp"] = gasp
+        prep = newTable("prep")
+        prog = ttProgram.Program()
+        prog.fromAssembly([
+            "PUSHW[ ]", "511", "SCANCTRL[ ]",
+            "PUSHW[ ]", "4", "SCANTYPE[ ]",
+        ])
+        prep.program = prog
+        font["prep"] = prep
 
+    # Compile OpenType GDEF/GSUB/GPOS features
+    addOpenTypeFeaturesFromString(font, fea_text)
+    return font
+
+
+def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str) -> Dict[str, pathlib.Path]:
+    """Write the .ttf, .otf and .woff2 (from the TrueType outlines) of one weight."""
+    DIST_DIR.mkdir(parents=True, exist_ok=True)
+    outputs = {ext: DIST_DIR / f"AunSans-{style.name}.{ext}" for ext in ("ttf", "woff2", "otf")}
+    font = make_font(style, glyphs, fea_text, is_ttf=True)
+    font.save(outputs["ttf"])
+    font.flavor = "woff2"
+    font.save(outputs["woff2"])
+    make_font(style, glyphs, fea_text, is_ttf=False).save(outputs["otf"])
+    return outputs
+
+
+def compile_variable_font(masters: List[Tuple[StyleParams, Dict[str, GlyphData], str]]) -> Dict[str, pathlib.Path]:
+    """Merge the masters into one font with a wght axis from 400 to 700."""
+    ufos = [make_ufo(*m) for m in masters]
+    fonts_to_quadratic(ufos, max_err=1.0, reverse_direction=True)   # same points in every master
+    doc = make_designspace()
+    for src, master, ufo in zip(doc.sources, masters, ufos):
+        src.font = make_font(*master, is_ttf=True, quadratic=ufo)
+    font, _, _ = varLib.build(doc)
+
+    # Its own family name, so it can be installed next to the separate weights
+    names = font["name"]
+    for name_id, text in {
+        1: "Aun Sans Variable", 2: "Regular", 3: f"{VERSION_STR};AUNS;AunSansVariable", 4: "Aun Sans Variable",
+        6: "AunSansVariable-Regular", 16: "Aun Sans Variable", 17: "Regular", 25: "AunSansVariable",
+    }.items():
+        names.setName(text, name_id, 3, 1, 0x409)
+        if names.getName(name_id, 1, 0, 0):
+            names.setName(text, name_id, 1, 0, 0)
+    buildStatTable(font, axes=[{"tag": "wght", "name": "Weight", "ordering": 0, "values": [
+        stat_value(st) for st in (REGULAR, MEDIUM, SEMIBOLD, BOLD)]}])
+
+    outputs = {ext: DIST_DIR / f"AunSans-Variable.{ext}" for ext in ("ttf", "woff2")}
+    font.save(outputs["ttf"])
+    font.flavor = "woff2"
+    font.save(outputs["woff2"])
     return outputs
 
 
 def build_all() -> None:
-    for style in (REGULAR, SEMIBOLD):
-        latin = build_latin_glyphs(style)
-        family = build_latin_ext(style, latin)
-        thai = build_thai_glyphs(style)
-        glyphs = {**latin, **thai}
-        fea_text = generate_features_fea(glyphs, family, style)
-        ufo_path = write_ufo(style, glyphs, fea_text)
-        bins = compile_font_binaries(style, glyphs, fea_text)
-        print(f"Built {style.name} ({len(glyphs)} glyphs):")
-        print(f"  UFO:   {ufo_path}")
-        for fmt, p in bins.items():
-            print(f"  {fmt.upper():5s}: {p} ({p.stat().st_size:,} bytes)")
+    masters = []
+    for style in MASTERS:
+        glyphs = build_latin_glyphs(style)
+        family = build_latin_ext(style, glyphs)
+        glyphs.update(build_thai_glyphs(style))
+        masters.append((style, glyphs, generate_features_fea(glyphs, family, style)))
+    medium = interpolate_glyphs(masters[0][1], masters[1][1], 0.5)
+    weights = [masters[0], (MEDIUM, medium, generate_features_fea(medium, family, MEDIUM)), *masters[1:]]
+
+    for master in masters:
+        print(f"UFO: {write_ufo(*master)}")
+    make_designspace().write(SRC_UFO_DIR / "AunSans.designspace")
+    built = [(style.name, compile_font_binaries(style, glyphs, fea)) for style, glyphs, fea in weights]
+    built.append(("Variable", compile_variable_font(masters)))
+    for name, bins in built:
+        print(f"Built {name} ({len(medium)} glyphs): " + ", ".join(f"{p.name} {p.stat().st_size:,} bytes" for p in bins.values()))
     print(f"Blueprint data: {render_blueprint.main()}")
 
 

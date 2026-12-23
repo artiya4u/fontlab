@@ -71,7 +71,9 @@
       "useTypoMetrics": true,
       "underlinePosition": -100,
       "underlineThicknessRegular": 50,
+      "underlineThicknessMedium": 58,
       "underlineThicknessSemiBold": 65,
+      "underlineThicknessBold": 72,
       "recommendedUiLineHeightRatio": {
         "headings": 1.48,
         "bodyAndBio": 1.5,
@@ -118,7 +120,7 @@
     }
   },
   "weightSystem": {
-    "architecture": "Analytical cubic Bezier masters (Regular 400 + SemiBold 600) with 651/651 VF compatibility and STAT wght table",
+    "architecture": "Analytical cubic Bezier masters (Regular 400, SemiBold 600, Bold 700); Medium 500 blended; variable font with wght 400-700",
     "shippedWeights": [
       {
         "name": "Regular",
@@ -131,6 +133,16 @@
         "defaultSidebearingThai": 66
       },
       {
+        "name": "Medium",
+        "wght": 500,
+        "latinVerticalStem": 105,
+        "latinHorizontalStroke": 93,
+        "thaiVerticalStem": 103,
+        "thaiHorizontalStroke": 91,
+        "defaultSidebearingLatin": 64.5,
+        "defaultSidebearingThai": 64
+      },
+      {
         "name": "SemiBold",
         "wght": 600,
         "latinVerticalStem": 124,
@@ -139,6 +151,16 @@
         "thaiHorizontalStroke": 106,
         "defaultSidebearingLatin": 63,
         "defaultSidebearingThai": 62
+      },
+      {
+        "name": "Bold",
+        "wght": 700,
+        "latinVerticalStem": 143,
+        "latinHorizontalStroke": 125,
+        "thaiVerticalStem": 139,
+        "thaiHorizontalStroke": 121,
+        "defaultSidebearingLatin": 61,
+        "defaultSidebearingThai": 60
       }
     ]
   },

@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="saraUe-thai" format="2">
+  <unicode hex="0E36"/>
+  <anchor x="-149" y="593" name="_top"/>
+  <anchor x="-135" y="858" name="top"/>
+  <outline>
+    <contour>
+      <point x="-513.7" y="751.7" type="line"/>
+      <point x="-513.7" y="644.8" type="line"/>
+      <point x="-137.6" y="644.8" type="line"/>
+      <point x="-137.6" y="751.7" type="line"/>
+    </contour>
+    <contour>
+      <point x="-59.4" y="796.6" type="curve" smooth="yes"/>
+      <point x="-59.4" y="840.3"/>
+      <point x="-93.9" y="874.8"/>
+      <point x="-137.6" y="874.8" type="curve" smooth="yes"/>
+      <point x="-181.4" y="874.8"/>
+      <point x="-215.8" y="840.3"/>
+      <point x="-215.8" y="796.6" type="curve" smooth="yes"/>
+      <point x="-215.8" y="752.9"/>
+      <point x="-181.4" y="718.4"/>
+      <point x="-137.6" y="718.4" type="curve" smooth="yes"/>
+      <point x="-93.9" y="718.4"/>
+      <point x="-59.4" y="752.9"/>
+    </contour>
+    <contour>
+      <point x="-111.9" y="796.6" type="curve" smooth="yes"/>
+      <point x="-111.9" y="782.5"/>
+      <point x="-123.4" y="770.9"/>
+      <point x="-137.6" y="770.9" type="curve" smooth="yes"/>
+      <point x="-151.9" y="770.9"/>
+      <point x="-163.4" y="782.5"/>
+      <point x="-163.4" y="796.6" type="curve" smooth="yes"/>
+      <point x="-163.4" y="810.8"/>
+      <point x="-151.9" y="822.3"/>
+      <point x="-137.6" y="822.3" type="curve" smooth="yes"/>
+      <point x="-123.4" y="822.3"/>
+      <point x="-111.9" y="810.8"/>
+    </contour>
+  </outline>
+</glyph>
