@@ -171,15 +171,15 @@ feature mark {
     pos base dottedCircle <anchor 280 595> mark @MC_top <anchor 280 595> mark @MC_mid <anchor 280 595> mark @MC_tri <anchor 280 595> mark @MC_chattawa;
     pos base koKai-thai <anchor 523 593> mark @MC_top <anchor 332 593> mark @MC_mid <anchor 523 593> mark @MC_tri <anchor 523 593> mark @MC_chattawa;
     pos base khoKhai-thai <anchor 428 593> mark @MC_top <anchor 284 593> mark @MC_mid <anchor 428 593> mark @MC_tri <anchor 428 593> mark @MC_chattawa;
-    pos base khoKhuat-thai <anchor 451 593> mark @MC_top <anchor 296 593> mark @MC_mid <anchor 451 593> mark @MC_tri <anchor 451 593> mark @MC_chattawa;
+    pos base khoKhuat-thai <anchor 467 593> mark @MC_top <anchor 311 593> mark @MC_mid <anchor 467 593> mark @MC_tri <anchor 467 593> mark @MC_chattawa;
     pos base khoKhwai-thai <anchor 523 593> mark @MC_top <anchor 332 593> mark @MC_mid <anchor 523 593> mark @MC_tri <anchor 523 593> mark @MC_chattawa;
     pos base khoKhon-thai <anchor 523 593> mark @MC_top <anchor 332 593> mark @MC_mid <anchor 523 593> mark @MC_tri <anchor 523 593> mark @MC_chattawa;
-    pos base khoRakhang-thai <anchor 510 593> mark @MC_top <anchor 319 593> mark @MC_mid <anchor 510 593> mark @MC_tri <anchor 510 593> mark @MC_chattawa;
+    pos base khoRakhang-thai <anchor 528 593> mark @MC_top <anchor 337 593> mark @MC_mid <anchor 528 593> mark @MC_tri <anchor 528 593> mark @MC_chattawa;
     pos base ngoNgu-thai <anchor 409 593> mark @MC_top <anchor 256 593> mark @MC_mid <anchor 409 593> mark @MC_tri <anchor 409 593> mark @MC_chattawa;
     pos base choChan-thai <anchor 430 593> mark @MC_top <anchor 282 593> mark @MC_mid <anchor 430 593> mark @MC_tri <anchor 430 593> mark @MC_chattawa;
     pos base choChing-thai <anchor 474 593> mark @MC_top <anchor 299 593> mark @MC_mid <anchor 474 593> mark @MC_tri <anchor 474 593> mark @MC_chattawa;
     pos base choChang-thai <anchor 481 593> mark @MC_top <anchor 300 593> mark @MC_mid <anchor 481 593> mark @MC_tri <anchor 481 593> mark @MC_chattawa;
-    pos base soSo-thai <anchor 504 593> mark @MC_top <anchor 312 593> mark @MC_mid <anchor 504 593> mark @MC_tri <anchor 504 593> mark @MC_chattawa;
+    pos base soSo-thai <anchor 520 593> mark @MC_top <anchor 327 593> mark @MC_mid <anchor 520 593> mark @MC_tri <anchor 520 593> mark @MC_chattawa;
     pos base choChoe-thai <anchor 801 593> mark @MC_top <anchor 642 593> mark @MC_mid <anchor 801 593> mark @MC_tri <anchor 801 593> mark @MC_chattawa;
     pos base yoYing-thai <anchor 801 593> mark @MC_top <anchor 642 593> mark @MC_mid <anchor 801 593> mark @MC_tri <anchor 801 593> mark @MC_chattawa;
     pos base yoYing-thai.less <anchor 801 593> mark @MC_top <anchor 642 593> mark @MC_mid <anchor 801 593> mark @MC_tri <anchor 801 593> mark @MC_chattawa;
@@ -187,7 +187,7 @@ feature mark {
     pos base toPatak-thai <anchor 549 593> mark @MC_top <anchor 328 593> mark @MC_mid <anchor 549 593> mark @MC_tri <anchor 549 593> mark @MC_chattawa;
     pos base thoThan-thai <anchor 440 612> mark @MC_top <anchor 306 612> mark @MC_mid <anchor 440 612> mark @MC_tri <anchor 440 612> mark @MC_chattawa;
     pos base thoThan-thai.less <anchor 440 612> mark @MC_top <anchor 306 612> mark @MC_mid <anchor 440 612> mark @MC_tri <anchor 440 612> mark @MC_chattawa;
-    pos base thoNangmontho-thai <anchor 542 593> mark @MC_top <anchor 374 593> mark @MC_mid <anchor 542 593> mark @MC_tri <anchor 542 593> mark @MC_chattawa;
+    pos base thoNangmontho-thai <anchor 584 593> mark @MC_top <anchor 416 593> mark @MC_mid <anchor 584 593> mark @MC_tri <anchor 584 593> mark @MC_chattawa;
     pos base thoPhuthao-thai <anchor 862 593> mark @MC_top <anchor 699 593> mark @MC_mid <anchor 862 593> mark @MC_tri <anchor 862 593> mark @MC_chattawa;
     pos base noNen-thai <anchor 801 593> mark @MC_top <anchor 642 593> mark @MC_mid <anchor 801 593> mark @MC_tri <anchor 801 593> mark @MC_chattawa;
     pos base doDek-thai <anchor 532 593> mark @MC_top <anchor 333 593> mark @MC_mid <anchor 532 593> mark @MC_tri <anchor 532 593> mark @MC_chattawa;
@@ -225,16 +225,16 @@ feature mark {
   lookup mark_bottom_base {
     pos base dottedCircle <anchor 280 -20> mark @MC_bottom;
     pos base koKai-thai <anchor 594 -20> mark @MC_bottom;
-    pos base khoKhai-thai <anchor 479 -20> mark @MC_bottom;
-    pos base khoKhuat-thai <anchor 501 -20> mark @MC_bottom;
+    pos base khoKhai-thai <anchor 474 -20> mark @MC_bottom;
+    pos base khoKhuat-thai <anchor 510 -20> mark @MC_bottom;
     pos base khoKhwai-thai <anchor 594 -20> mark @MC_bottom;
     pos base khoKhon-thai <anchor 594 -20> mark @MC_bottom;
-    pos base khoRakhang-thai <anchor 551 -20> mark @MC_bottom;
+    pos base khoRakhang-thai <anchor 569 -20> mark @MC_bottom;
     pos base ngoNgu-thai <anchor 437 -20> mark @MC_bottom;
     pos base choChan-thai <anchor 497 -20> mark @MC_bottom;
     pos base choChing-thai <anchor 544 -20> mark @MC_bottom;
-    pos base choChang-thai <anchor 509 -20> mark @MC_bottom;
-    pos base soSo-thai <anchor 531 -20> mark @MC_bottom;
+    pos base choChang-thai <anchor 506 -20> mark @MC_bottom;
+    pos base soSo-thai <anchor 542 -20> mark @MC_bottom;
     pos base choChoe-thai <anchor 848 -20> mark @MC_bottom;
     pos base yoYing-thai <anchor 848 -247> mark @MC_bottom;
     pos base yoYing-thai.less <anchor 848 -20> mark @MC_bottom;
@@ -242,7 +242,7 @@ feature mark {
     pos base toPatak-thai <anchor 507 -192> mark @MC_bottom;
     pos base thoThan-thai <anchor 492 -198> mark @MC_bottom;
     pos base thoThan-thai.less <anchor 497 -20> mark @MC_bottom;
-    pos base thoNangmontho-thai <anchor 612 -20> mark @MC_bottom;
+    pos base thoNangmontho-thai <anchor 655 -20> mark @MC_bottom;
     pos base thoPhuthao-thai <anchor 908 -20> mark @MC_bottom;
     pos base noNen-thai <anchor 872 -20> mark @MC_bottom;
     pos base doDek-thai <anchor 603 -20> mark @MC_bottom;

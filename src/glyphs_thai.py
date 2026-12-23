@@ -183,6 +183,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     YT = B + 9.6 - 0.5 * wh                        # top of every round shoulder (compiled 580u)
     YU = YB + 192.0                                # where a base curve meets its straight stem
     Y_JOIN = S.by(216.0, 236.0)     # where a base curve joins a stem (น ณ ม ฌ ฒ ฆ)
+    JOIN_W = S.by(0.62, 0.52, 0.48)                # ... and how thin it is there, so the corner stays round and open
     HEAD_Y = B - 0.5 * wh                          # flat head flags sit flush with the body height
 
     def slant(edge_top: float, y1: float, edge_bot: float, y0: float, w_scale: float = 1.0) -> List[Contour]:
@@ -247,15 +248,26 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         return node_stroke([
             ((lx, left_top), (lx, YU + 0.66 * (left_top - YU)), (lx, YU + 0.33 * (left_top - YU)), (lx, YU)),
             ((lx, YU), (lx, YB + 58.0), (mid - hw * 0.60, YB), (mid, YB)),
-            ((mid, YB), (mid + hw * 0.42, YB), (x_end - hw * 0.28, 96.0), (x_end, Y_JOIN)),
-        ], [1.0, 1.0, 1.0, 0.78])
+            ((mid, YB), (mid + hw * 0.56, YB), (x_end - 6.0, YB + 66.0), (x_end, Y_JOIN)),
+        ], [1.0, 1.0, 1.0, JOIN_W])
 
-    def notch_head(x0: float, tilt: float = 6.0):
-        """Flat flag, valley and second bump shared by ฃ ซ ฆ ฑ. Ends at (x0 + 142, 474)."""
-        val = B - 98.0
+    HOOK = S.by(128.0, 144.0, 154.0)               # from the hook to the stem it joins, centre to centre
+
+    def hook_head(x: float) -> List[Contour]:
+        """Small open cup left of a head stem at x, shared by ฃ ซ ฆ ฑ. It stands for their notched loop."""
+        k = S.by(0.80, 0.66, 0.60)
+        x0, yb = x - HOOK, B - S.by(104.0, 112.0, 116.0)
+        return stroke(cubic_chain([
+            ((x0, B), (x0, B - 16.0), (x0, yb + 58.0), (x0, yb + 48.0)),
+            ((x0, yb + 48.0), (x0, yb + 14.0), (x0 + 22.0, yb), (x0 + 54.0, yb)),
+            ((x0 + 54.0, yb), (x0 + 84.0, yb), (x - 12.0, yb + 14.0), (x, yb + 56.0)),
+        ]), "flat", "flat", w_scale=k)
+
+    def head_neck(x: float, lx: float):
+        """Head stem from the body height, then the neck into the left side: ฃ ซ ฆ."""
         return [
-            ((x0, HEAD_Y), (x0 + 34.0, HEAD_Y), (x0 + 64.0, HEAD_Y), (x0 + 84.0, val)),
-            ((x0 + 84.0, val), (x0 + 108.0, HEAD_Y), (x0 + 142.0 + tilt, HEAD_Y), (x0 + 142.0, 474.0)),
+            ((x, B), (x, B - 24.0), (x, 504.0), (x, 484.0)),
+            ((x, 484.0), (x, 412.0), (lx, 372.0), (lx, 268.0)),
         ]
 
     TAIL_IN = 78.0 + 0.48 * wv                     # marks end here, over the low part of the tail
@@ -301,6 +313,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # Outward foot of ภ ฎ ฏ ฦ: it must pass the beak above it, or ภ reads as ก in small text
     FOOT_L = 76.0
 
+    HX = 162.0                                     # head stem of ฃ ซ ฆ
+
     # 2) ข / ฃ / ช / ซ family (unified smooth curved cup base across ข ฃ ช ซ + taut architectural tail!)
     def kho_khai_body(notched: bool = False, tail: bool = False) -> List[Contour]:
         lx = 50.0
@@ -308,9 +322,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         mid = 0.5 * (lx + rx)
         # Head: the same flat flag on all four letters
         if notched:
-            head = notch_head(28.0)
-            head.append(((170.0, 474.0), (160.0, 408.0), (lx, 368.0), (lx, 268.0)))
-            head_w = [0.95, 0.78, 0.96, 1.0]
+            head = head_neck(HX, lx)
+            head_w = [1.0, 1.0, 1.0]
         else:
             head = [
                 ((40.0, HEAD_Y), (92.0, HEAD_Y), (143.0, HEAD_Y), (136.0, 474.0)),
@@ -318,18 +331,21 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ]
             head_w = [1.0, 1.0, 1.0]
         # Cup: the same base on all four letters
+        hw = 0.5 * (rx - lx)
         cup = [
-            ((lx, 268.0), (lx, 92.0), (lx + 38.0, YB), (mid, YB)),
-            ((mid, YB), (rx - 38.0, YB), (rx, 92.0), (rx, 268.0)),
+            ((lx, 268.0), (lx, 244.0), (lx, YU + 18.0), (lx, YU)),
+            ((lx, YU), (lx, YB + 58.0), (mid - hw * 0.60, YB), (mid, YB)),
+            ((mid, YB), (mid + hw * 0.60, YB), (rx, YB + 58.0), (rx, YU)),
+            ((rx, YU), (rx, YU + 18.0), (rx, 244.0), (rx, 268.0)),
         ]
         if not tail:
             cup.append(((rx, 268.0), (rx, 368.0), (rx, 468.0), (rx, B)))
-            return node_stroke(head + cup, head_w + [1.0, 1.0, 1.0])
+            return node_stroke(head + cup, head_w + [1.0] * 5) + (hook_head(HX) if notched else [])
         cup += [
             ((rx, 268.0), (rx, 358.0), (rx - 48.0, 396.0), (rx - 48.0, 446.0)),
             ((rx - 48.0, 446.0), (rx - 48.0, 470.0), (rx + 10.0, B - 28.0), (rx + 64.0, B + 10.0)),
         ]
-        return node_stroke(head + cup, head_w + [1.0, 1.0, 0.92, 0.94], "flat", FALL)
+        return node_stroke(head + cup, head_w + [1.0, 1.0, 1.0, 1.0, 0.92, 0.94], "flat", FALL) + (hook_head(HX) if notched else [])
 
     # 3) Shared ค / ฅ / ศ / ด / ต / ฒ upper dome & notched twin-peak arch (100% identical upper part on ฅ/ต/ฒ and ค/ด!)
     def thai_dome_segs(lx: float, rx: float, y_left: float, notched: bool) -> Tuple[List[Tuple[Tuple[float, float], Tuple[float, float], Tuple[float, float], Tuple[float, float]]], List[float]]:
@@ -391,10 +407,10 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         mid = 0.5 * (x_start + rx)
         hw = 0.5 * (rx - x_start)
         return node_stroke([
-            ((x_start, Y_JOIN), (x_start + hw * 0.28, 96.0), (mid - hw * 0.42, YB), (mid, YB)),
+            ((x_start, Y_JOIN), (x_start + 6.0, YB + 66.0), (mid - hw * 0.56, YB), (mid, YB)),
             ((mid, YB), (mid + hw * 0.60, YB), (rx, YB + 58.0), (rx, YU)),
             ((rx, YU), (rx, 300.0), (rx, 400.0), (rx, B)),
-        ], [0.78, 1.0, 1.0, 1.0])
+        ], [JOIN_W, 1.0, 1.0, 1.0])
 
     # 6) ผ / ฝ / พ / ฟ family (crisp tucked leg joins & inner diagonals matched to Latin w!)
     def pho_w_body(low_peak: bool, right_top: float) -> List[Contour]:
@@ -489,9 +505,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # 6. ฆ khoRakhang U+0E06 (sleek poised top-left V-notch + vertical left drop + identical บ/ม bottom-right U-curve!)
     c_kr = (
-        node_stroke(notch_head(28.0) + [
-            ((170.0, 474.0), (160.0, 408.0), (52.0, 368.0), (52.0, 268.0)),
-        ], [0.95, 0.78, 0.96, 1.0])
+        node_stroke(head_neck(HX, 52.0), [1.0, 1.0, 1.0]) + hook_head(HX)
         + stroke(_line((52.0, 272.0), (52.0, 0.0)))
         + mo_right_loop(52.0, 408.0)
     )
@@ -613,9 +627,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # 17. ฑ thoNangmontho U+0E11 (crisp wide deep top-left M-notch that stays unmistakable even in SemiBold!)
     c_tn = (
-        node_stroke(notch_head(56.0, tilt=0.0) + [
-        ], [0.95, 0.78, 1.0])
-        + stroke(_line((198.0, 480.0), (198.0, 0.0)))
+        hook_head(198.0)
+        + stroke(_line((198.0, B), (198.0, 0.0)))
         + stroke(cubic_chain([
             ((198, 336), (244, YT), (326, YT), (394, YT)),
             ((394, YT), (482, YT), (512, 466), (512, 336)),
