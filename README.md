@@ -1,6 +1,6 @@
 # Aun Sans (อุ่น แซนส์) — Bilingual Latin & Modern Loopless Thai Font
 
-A crisp, neutral, formal humanist sans-serif typeface (modeled after **Open Sans** and **MiSans**) harmonizing **English / Western European & Nordic Latin** and **Modern Loopless Thai (*ไม่มีหัว*)** into a clean, engineered UI voice across interfaces, dashboards, editorial copy, and mobile apps.
+A crisp, neutral, formal humanist sans-serif typeface (inspired by **Open Sans** and **MiSans**) harmonizing **English / Western European & Nordic Latin** and **Modern Loopless Thai (*ไม่มีหัว*)** into a clean, engineered UI voice across interfaces, dashboards, editorial copy, and mobile apps.
 
 **Live Font Tester:** https://artiya4u.github.io/fontlab/
 

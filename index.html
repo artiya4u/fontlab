@@ -24,20 +24,6 @@
       font-style: normal;
       font-display: swap;
     }
-    @font-face {
-      font-family: "MiSans TH";
-      src: url("./specimen/fonts/MiSansTH-Regular.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "MiSans TH";
-      src: url("./specimen/fonts/MiSansTH-Semibold.woff2") format("woff2");
-      font-weight: 600;
-      font-style: normal;
-      font-display: swap;
-    }
 
     :root {
       --test-font: "Aun Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -1103,7 +1089,6 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
             <span id="pane2Label">Aun Sans — SemiBold 600</span>
             <div id="comparePickerWrap" style="display:none; align-items:center; gap:6px;">
               <select class="select-input" id="compareFontSelect" aria-label="Comparison font" style="padding:3px 10px; font-size:12px;">
-                <option value="misans">MiSans Thai (400 / 600)</option>
                 <option value="noto">Noto Sans Thai (Google Fonts)</option>
                 <option value="sarabun">Sarabun (Google Fonts)</option>
                 <option value="ibm">IBM Plex Sans Thai (Google Fonts)</option>
@@ -1116,7 +1101,7 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
       </div>
 
       <div class="editor-footer">
-        <span>Tip: Toggle <code>ccmp</code> off to compare raw vs shaped Thai marks, or switch to <strong>Compare Font</strong> to benchmark side-by-side against MiSans Thai or Noto Sans Thai.</span>
+        <span>Tip: Toggle <code>ccmp</code> off to compare raw vs shaped Thai marks, or switch to <strong>Compare Font</strong> to benchmark side-by-side against Noto Sans Thai or Sarabun.</span>
         <span id="fontLoadStatus">Checking webfont…</span>
       </div>
     </section>
@@ -1430,6 +1415,9 @@ body {
       <a href="./blueprint/glyph_blueprint.html">Glyph Blueprint</a>
       <a href="https://github.com/artiya4u/fontlab" target="_blank" rel="noopener">GitHub Repository</a>
     </div>
+    <div style="flex-basis:100%; font-size:12px;">
+      Design inspired by MiSans and Open Sans. Aun Sans is an independent typeface with its own outlines, not affiliated with or endorsed by Xiaomi.
+    </div>
   </footer>
 
   <div class="toast" id="toast">Copied!</div>
@@ -1645,7 +1633,6 @@ body {
     // Google Font On-Demand Loader (Only when user picks Compare Font)
     // =========================================================================
     const COMPARE_FONTS = {
-      misans:  { family: '"MiSans TH", sans-serif', href: null, label: "MiSans Thai" },
       noto:    { family: '"Noto Sans Thai", "Noto Sans", sans-serif', href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&family=Noto+Sans:wght@400;600&display=swap", label: "Noto Sans Thai" },
       sarabun: { family: '"Sarabun", sans-serif', href: "https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap", label: "Sarabun" },
       ibm:     { family: '"IBM Plex Sans Thai", "IBM Plex Sans", sans-serif', href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap", label: "IBM Plex Sans Thai" },
