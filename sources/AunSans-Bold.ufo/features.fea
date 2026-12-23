@@ -177,7 +177,7 @@ feature mark {
     pos base khoRakhang-thai <anchor 518 593> mark @MC_top <anchor 328 593> mark @MC_mid <anchor 518 593> mark @MC_tri <anchor 518 593> mark @MC_chattawa;
     pos base ngoNgu-thai <anchor 416 593> mark @MC_top <anchor 264 593> mark @MC_mid <anchor 416 593> mark @MC_tri <anchor 416 593> mark @MC_chattawa;
     pos base choChan-thai <anchor 432 593> mark @MC_top <anchor 288 593> mark @MC_mid <anchor 432 593> mark @MC_tri <anchor 432 593> mark @MC_chattawa;
-    pos base choChing-thai <anchor 576 593> mark @MC_top <anchor 376 593> mark @MC_mid <anchor 576 593> mark @MC_tri <anchor 576 593> mark @MC_chattawa;
+    pos base choChing-thai <anchor 478 593> mark @MC_top <anchor 306 593> mark @MC_mid <anchor 478 593> mark @MC_tri <anchor 478 593> mark @MC_chattawa;
     pos base choChang-thai <anchor 489 593> mark @MC_top <anchor 307 593> mark @MC_mid <anchor 489 593> mark @MC_tri <anchor 489 593> mark @MC_chattawa;
     pos base soSo-thai <anchor 489 593> mark @MC_top <anchor 307 593> mark @MC_mid <anchor 489 593> mark @MC_tri <anchor 489 593> mark @MC_chattawa;
     pos base choChoe-thai <anchor 807 593> mark @MC_top <anchor 649 593> mark @MC_mid <anchor 807 593> mark @MC_tri <anchor 807 593> mark @MC_chattawa;
@@ -232,7 +232,7 @@ feature mark {
     pos base khoRakhang-thai <anchor 568 -20> mark @MC_bottom;
     pos base ngoNgu-thai <anchor 452 -20> mark @MC_bottom;
     pos base choChan-thai <anchor 510 -20> mark @MC_bottom;
-    pos base choChing-thai <anchor 657 -20> mark @MC_bottom;
+    pos base choChing-thai <anchor 559 -20> mark @MC_bottom;
     pos base choChang-thai <anchor 518 -20> mark @MC_bottom;
     pos base soSo-thai <anchor 518 -20> mark @MC_bottom;
     pos base choChoe-thai <anchor 860 -20> mark @MC_bottom;
