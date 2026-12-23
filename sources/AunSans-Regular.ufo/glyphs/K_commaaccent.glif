@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Kcommaaccent" format="2">
+  <advance width="623"/>
+  <unicode hex="0136"/>
+  <anchor x="334" y="720" name="latnTop"/>
+  <anchor x="334" y="-187" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="72.9" y="0.0" type="line"/>
+      <point x="158.9" y="0.0" type="line"/>
+      <point x="158.9" y="720.0" type="line"/>
+      <point x="72.9" y="720.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="579.6" y="720.0" type="line"/>
+      <point x="468.2" y="720.0" type="line"/>
+      <point x="86.8" y="304.7" type="line"/>
+      <point x="145.0" y="246.8" type="line"/>
+    </contour>
+    <contour>
+      <point x="284.6" y="421.9" type="line"/>
+      <point x="219.7" y="370.1" type="line"/>
+      <point x="491.6" y="0.0" type="line"/>
+      <point x="594.5" y="0.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="382.6" y="-58.0" type="line"/>
+      <point x="316.8" y="-58.0" type="line"/>
+      <point x="288.8" y="-187.0" type="line"/>
+      <point x="354.6" y="-187.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

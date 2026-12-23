@@ -1,6 +1,6 @@
 # Aun Sans (อุ่น แซนส์) — Bilingual Latin & Modern Loopless Thai Font
 
-A crisp, neutral, formal humanist sans-serif typeface (inspired by **Open Sans** and **MiSans**) harmonizing **English / Western European & Nordic Latin** and **Modern Loopless Thai (*ไม่มีหัว*)** into a clean, engineered UI voice across interfaces, dashboards, editorial copy, and mobile apps.
+A crisp, neutral, formal humanist sans-serif typeface (inspired by **Open Sans** and **MiSans**) harmonizing **Latin for English, European languages and Vietnamese** and **Modern Loopless Thai (*ไม่มีหัว*)** into a clean, engineered UI voice across interfaces, dashboards, editorial copy, and mobile apps.
 
 **Live Font Tester:** https://artiya4u.github.io/fontlab/
 
@@ -11,16 +11,16 @@ A crisp, neutral, formal humanist sans-serif typeface (inspired by **Open Sans**
 ![Aun Sans Dating UI Proof](specimen/proof_dating_ui.png)
 
 ## Highlights (v0.500)
-- **Analytical Cubic Bezier Engine:** Direct analytical superellipses (`n = 2.38`), crisp flat / horizontal-cut / vertical-cut terminals, sharp outer corners, parallel straight-line offsetting, and Hermite-Schneider cubic fitting — averaging **~40 TrueType points/glyph** (`I` = 4 points; ~50 KB TTF, ~40 KB OTF, ~19 KB WOFF2) with **319/319 Variable-Font-compatible UFO masters**.
+- **Analytical Cubic Bezier Engine:** Direct analytical superellipses (`n = 2.38`), crisp flat / horizontal-cut / vertical-cut terminals, sharp outer corners, parallel straight-line offsetting, and Hermite-Schneider cubic fitting — averaging **~41 TrueType points/glyph** (`I` = 4 points; ~107 KB TTF, ~87 KB OTF, ~29 KB WOFF2) with **651/651 Variable-Font-compatible UFO masters**.
 - **True Cross-Script Harmony (Standard UI Scale):** Compiled Latin cap height (`720u`, 72.0%) and x-height (`530u`, 53.0%) optically sized like common UI fonts (such as MiSans, SF Pro and Inter: `12px H` / `10px ก` at 16px), paired with `570u` Thai body height (+7.5% over x-height) and matched Thai/Latin stem weight (`~85u` vs `86u` Regular; `~121u` vs `124u` SemiBold) with even, open spacing.
 - **Crisp Humanist Geometry:** Crisp flat terminals, horizontal-cut diagonal legs (`A V W X Y K k v w x y 4 7 พ ฟ`), small bottom feet on `เ แ โ ใ ไ`, wide open Thai counters (`TH_SX = 1.13`), authentic open-left `ธ`, curved `ข ฃ ช ซ` cup base, sleek low-profile `ิ ี ึ ื`, taut straight-tailed `Q` and `y`, compact crisp `l / t / r`, geometric circular dots, and unmistakable `I / l / 1` differentiation recommended from **13px and up** for Thai UI copy.
 - **Zero-Clip Mobile Metrics:** `1000 UPM`, `typoAscender +1135`, `typoDescender -380`, `winAscent 1145`, `winDescent 415`, `USE_TYPO_METRICS` enabled — verified via `src/verify_qa.py` so top stacks (`ที่`, `พี่`, `ชื่อ`, `ซึ่ง`, `อี์`, `สี์`, `ฐี์`) and deep bottom stacks (`ฎุ`, `ฎู`, `ฏุ`, `ฏู`, `ฤุ`) stay inside the line box on iOS, Android, and web.
 - **Full Thai & Bilingual OpenType Shaping:** Verified `GDEF`, `GSUB` (`ccmp`, `liga`, `ss01`, `tnum` for both Latin and Thai numerals), `GPOS` (`mark`, `mkmk`, explicit + class-based `kern`), and `STAT` (`wght` 400 / 600) — including `ำ → ํ + า` decomposition, removable lower feet (`ญ/ฐ.less`), tall-tail avoidance (`ป ฝ ฟ` + `็/๎`), uniform-width above-vowels (`ิ ี ึ ื` across `ว น ร ง` clearing `ศรี`, `ศิริ`, `ฟรี`, `ปริญญา`, `ชรี`, `สริ`, `ศวิ`, `ฮวิ`, `รีวิว`), zero-width Thai line-breaking controls (`U+200B/200C/200D/2060`), and Level-2 stacked tone marks.
-- **Extended Coverage (319 Glyphs):** Complete Thai block (44 consonants, vowels, marks, Thai digits `๐–๙`, currency `฿`, punctuation), Basic Latin + Western European & Nordic Latin-1 (`ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖØÙÚÛÜ`, `àáâãäåæçèéêëìíîïñòóôõöøùúûü`, `ß`, `ı`), and UI symbols (`£ ¥ € ° · © ® ™ − ‑ ★ ♥ ❤ →`).
+- **Extended Coverage (651 Glyphs):** Complete Thai block (44 consonants, vowels, marks, Thai digits `๐–๙`, currency `฿`, punctuation) and Latin for Western, Central and Northern European languages, Turkish, Azerbaijani, Romanian, Welsh and **Vietnamese** (`ễ ậ ở ữ`): all of Latin-1 and Latin Extended-A, the Vietnamese block, `Ș Ț Ə ẞ`, and combining accents that also work when typed separately. Symbols include `¿ ¡ « » „ ‚ § ¶ † ‰ ¼ ½ ¾ ª º ÷ ±`, `£ ¥ € ¢ ₫`, `© ® ™ ★ ♥ ❤ →`.
 
 ## Repository Structure
-- `dist/` — Compiled **Regular (400)** and **SemiBold (600)** fonts in `.ttf`, `.otf`, and `.woff2` (319 glyphs each)
-- `sources/` — Editable, 319/319 interpolation-compatible UFO v3 masters (`AunSans-Regular.ufo`, `AunSans-SemiBold.ufo`)
+- `dist/` — Compiled **Regular (400)** and **SemiBold (600)** fonts in `.ttf`, `.otf`, and `.woff2` (651 glyphs each)
+- `sources/` — Editable, 651/651 interpolation-compatible UFO v3 masters (`AunSans-Regular.ufo`, `AunSans-SemiBold.ufo`)
 - `src/` — Analytical cubic Bezier engine (`engine.py`), Latin & Thai glyph builders, OpenType compiler, automated QA gate (`verify_qa.py`), specimen & UI showcase renderers, and OCR benchmark (`test_ocr.py`)
 - `spec/` — Machine-readable design metrics (`metrics.json`) and glyph inventory (`glyph_inventory.json`)
 - `blueprint/` — Glyph Blueprint page (`glyph_blueprint.html`): heights, every outline with its points and handles, shared parts and Thai shaping, drawn from the current masters (`glyph_data.js` is rewritten by every build)

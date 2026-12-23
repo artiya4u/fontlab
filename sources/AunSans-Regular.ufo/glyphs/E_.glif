@@ -2,6 +2,8 @@
 <glyph name="E" format="2">
   <advance width="550"/>
   <unicode hex="0045"/>
+  <anchor x="289" y="720" name="latnTop"/>
+  <anchor x="289" y="0" name="latnBottom"/>
   <outline>
     <contour>
       <point x="485.5" y="643.0" type="line"/>

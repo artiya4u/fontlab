@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Gcircumflex" format="2">
+  <advance width="748"/>
+  <unicode hex="011C"/>
+  <anchor x="371" y="889" name="latnTop"/>
+  <anchor x="371" y="0" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="528.3" y="540.1" type="curve"/>
+      <point x="629.8" y="604.8" type="line"/>
+      <point x="572.4" y="696.1"/>
+      <point x="472.1" y="734.0"/>
+      <point x="370.8" y="734.0" type="curve"/>
+      <point x="158.5" y="733.9"/>
+      <point x="54.5" y="567.0"/>
+      <point x="54.4" y="360.0" type="curve" smooth="yes"/>
+      <point x="54.5" y="153.0"/>
+      <point x="158.5" y="-13.9"/>
+      <point x="370.8" y="-14.0" type="curve" smooth="yes"/>
+      <point x="557.9" y="-13.9"/>
+      <point x="671.8" y="118.5"/>
+      <point x="685.4" y="307.5" type="curve"/>
+      <point x="561.9" y="316.9" type="line"/>
+      <point x="553.5" y="193.4"/>
+      <point x="499.8" y="95.1"/>
+      <point x="370.8" y="95.0" type="curve"/>
+      <point x="222.6" y="95.1"/>
+      <point x="178.5" y="224.6"/>
+      <point x="178.5" y="360.0" type="curve" smooth="yes"/>
+      <point x="178.5" y="495.4"/>
+      <point x="222.6" y="624.9"/>
+      <point x="370.8" y="625.0" type="curve" smooth="yes"/>
+      <point x="436.0" y="625.0"/>
+      <point x="495.7" y="601.7"/>
+    </contour>
+    <contour>
+      <point x="399.6" y="378.5" type="line"/>
+      <point x="399.6" y="269.5" type="line"/>
+      <point x="563.2" y="269.5" type="line"/>
+      <point x="563.2" y="0.0" type="line"/>
+      <point x="687.3" y="0.0" type="line"/>
+      <point x="687.3" y="378.5" type="line"/>
+    </contour>
+    <contour>
+      <point x="217.0" y="780.0" type="line"/>
+      <point x="336.6" y="780.0" type="line"/>
+      <point x="370.8" y="811.3" type="line"/>
+      <point x="405.0" y="780.0" type="line"/>
+      <point x="524.6" y="780.0" type="line"/>
+      <point x="370.8" y="920.7" type="line"/>
+    </contour>
+  </outline>
+</glyph>

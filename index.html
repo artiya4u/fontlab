@@ -980,7 +980,7 @@
         </p>
         <div class="hero-meta">
           <span class="pill accent">Regular 400 &amp; SemiBold 600</span>
-          <span class="pill">319 Glyphs · v0.500</span>
+          <span class="pill">651 Glyphs · v0.500</span>
           <span class="pill">Full Thai GSUB / GPOS</span>
           <span class="pill">Zero-Clip +1135 / -380</span>
           <span class="pill">SIL OFL-1.1</span>
@@ -1082,6 +1082,7 @@
           <button class="btn sm" data-preset="pangram">Thai Pangram</button>
           <button class="btn sm" data-preset="paragraph">Mixed Bio</button>
           <button class="btn sm" data-preset="latin">Latin &amp; Kerning</button>
+          <button class="btn sm" data-preset="languages">Latin Languages</button>
           <button class="btn sm" data-preset="numbers">Time &amp; Digits</button>
         </div>
         <div class="chip-row">
@@ -1276,9 +1277,9 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
       <div class="panel-head">
         <div>
           <h2>Glyph Map &amp; Metrics Inspector</h2>
-          <p>Browse all 261 printable Unicode characters in Aun Sans (319 total glyphs including shaping alternates, tabular numerals, and zero-width Thai controls). Click any glyph to inspect its vertical metrics and weight contrast.</p>
+          <p>Browse all 571 printable Unicode characters in Aun Sans (651 total glyphs including shaping alternates, tabular numerals, and zero-width Thai controls). Click any glyph to inspect its vertical metrics and weight contrast.</p>
         </div>
-        <span class="pill" id="glyphCountBadge">261 glyphs</span>
+        <span class="pill" id="glyphCountBadge">571 glyphs</span>
       </div>
 
       <div class="glyph-controls">
@@ -1289,7 +1290,7 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
           <button class="btn sm" data-cat="thai-num">Thai Digits &amp; Punct</button>
           <button class="btn sm" data-cat="latin-upper">A–Z</button>
           <button class="btn sm" data-cat="latin-lower">a–z</button>
-          <button class="btn sm" data-cat="latin-acc">Latin-1 Accents</button>
+          <button class="btn sm" data-cat="latin-acc">Accented Latin</button>
           <button class="btn sm" data-cat="latin-num">0–9 &amp; Symbols</button>
         </div>
         <input type="text" class="text-input" id="glyphSearch" placeholder="Filter char, U+0E01, or name…" style="margin-left:auto; min-width:210px;" />
@@ -1451,6 +1452,7 @@ body {
       pangram: `เป็นมนุษย์สุดประเสริฐเลิศคุณค่า กว่าบรรดาฝูงสัตว์เดรัจฉาน\nจงฝ่าฟันพัฒนาวิชาการ อย่าล้างผลาญฤๅเข่นฆ่าบีฑาใคร\nนายสังฆภัณฑ์ เฮงพิทักษ์ฝั่งธนฯ ฐากูร ฌาน ชฎา ฎีกา ปรากฏ`,
       paragraph: `Coffee & Late-Night Talks ☕\nชอบเดินเล่นแถวอารีย์ ฟังเพลงอินดี้ ถ่ายรูปกล้องฟิล์ม แล้วก็นั่งคุยเรื่องหนังสือดี ๆ สักเล่ม — Looking for someone warm, curious, and easy to laugh with. ถ้าใจตรงกัน ทักมาคุยกันได้เลยนะ ♥`,
       latin: `The quick brown fox jumps over a lazy dog.\nAVATAR WAVE To Yo Tr Pf Va We — Crisp Open Humanist!\nfi fl office waffle • Café & Match • 0123456789 • €199 • ฿250`,
+      languages: `Tiếng Việt: Rất vui được gặp bạn, Nguyễn Thị Phượng!\nPolski: Zażółć gęślą jaźń · Čeština: Příliš žluťoučký kůň\nEspañol: ¿Qué tal, Íñigo? · Türkçe: İstanbul’da ılık bir gün\nMagyar: Árvíztűrő tükörfúrógép · Română: Știați că țara · Íslenska: Þórður`,
       numbers: `21:45 • 08:09 • 11:11 • 2.4 km away • Age 26\n฿199 • €49 • $12.50 • 98.0% OCR • ๑๒๓๔๕๖๗๘๙๐`
     };
 
@@ -1469,7 +1471,9 @@ body {
 
     const COMBINING_MARKS = new Set([
       0x0E31, 0x0E34, 0x0E35, 0x0E36, 0x0E37, 0x0E38, 0x0E39, 0x0E3A,
-      0x0E47, 0x0E48, 0x0E49, 0x0E4A, 0x0E4B, 0x0E4C, 0x0E4D, 0x0E4E
+      0x0E47, 0x0E48, 0x0E49, 0x0E4A, 0x0E4B, 0x0E4C, 0x0E4D, 0x0E4E,
+      0x0300, 0x0301, 0x0302, 0x0303, 0x0304, 0x0306, 0x0307, 0x0308, 0x0309, 0x030A,
+      0x030B, 0x030C, 0x0323, 0x0326, 0x0327, 0x0328
     ]);
 
     const THAI_CONS_NAMES = [
@@ -1498,37 +1502,94 @@ body {
     const THAI_DIGIT_NAMES = ["zero","one","two","three","four","five","six","seven","eight","nine"];
 
     const LATIN_ACCENTED = [
-      [0x00C0,"Agrave"],[0x00C1,"Aacute"],[0x00C2,"Acircumflex"],[0x00C3,"Atilde"],
-      [0x00C4,"Adieresis"],[0x00C5,"Aring"],[0x00C6,"AE"],[0x00C7,"Ccedilla"],
-      [0x00C8,"Egrave"],[0x00C9,"Eacute"],[0x00CA,"Ecircumflex"],[0x00CB,"Edieresis"],
-      [0x00CC,"Igrave"],[0x00CD,"Iacute"],[0x00CE,"Icircumflex"],[0x00CF,"Idieresis"],
-      [0x00D1,"Ntilde"],[0x00D2,"Ograve"],[0x00D3,"Oacute"],[0x00D4,"Ocircumflex"],
-      [0x00D5,"Otilde"],[0x00D6,"Odieresis"],[0x00D8,"Oslash"],[0x00D9,"Ugrave"],
-      [0x00DA,"Uacute"],[0x00DB,"Ucircumflex"],[0x00DC,"Udieresis"],[0x00DF,"germandbls"],
-      [0x00E0,"agrave"],[0x00E1,"aacute"],[0x00E2,"acircumflex"],[0x00E3,"atilde"],
-      [0x00E4,"adieresis"],[0x00E5,"aring"],[0x00E6,"ae"],[0x00E7,"ccedilla"],
-      [0x00E8,"egrave"],[0x00E9,"eacute"],[0x00EA,"ecircumflex"],[0x00EB,"edieresis"],
-      [0x00EC,"igrave"],[0x00ED,"iacute"],[0x00EE,"icircumflex"],[0x00EF,"idieresis"],
-      [0x00F1,"ntilde"],[0x00F2,"ograve"],[0x00F3,"oacute"],[0x00F4,"ocircumflex"],
-      [0x00F5,"otilde"],[0x00F6,"odieresis"],[0x00F8,"oslash"],[0x00F9,"ugrave"],
-      [0x00FA,"uacute"],[0x00FB,"ucircumflex"],[0x00FC,"udieresis"],[0x0131,"dotlessi"]
+      [0x00AA,"ordfeminine"],[0x00B5,"mu"],[0x00BA,"ordmasculine"],[0x00C0,"Agrave"],[0x00C1,"Aacute"],
+      [0x00C2,"Acircumflex"],[0x00C3,"Atilde"],[0x00C4,"Adieresis"],[0x00C5,"Aring"],[0x00C6,"AE"],
+      [0x00C7,"Ccedilla"],[0x00C8,"Egrave"],[0x00C9,"Eacute"],[0x00CA,"Ecircumflex"],[0x00CB,"Edieresis"],
+      [0x00CC,"Igrave"],[0x00CD,"Iacute"],[0x00CE,"Icircumflex"],[0x00CF,"Idieresis"],[0x00D0,"Eth"],
+      [0x00D1,"Ntilde"],[0x00D2,"Ograve"],[0x00D3,"Oacute"],[0x00D4,"Ocircumflex"],[0x00D5,"Otilde"],
+      [0x00D6,"Odieresis"],[0x00D8,"Oslash"],[0x00D9,"Ugrave"],[0x00DA,"Uacute"],[0x00DB,"Ucircumflex"],
+      [0x00DC,"Udieresis"],[0x00DD,"Yacute"],[0x00DE,"Thorn"],[0x00DF,"germandbls"],[0x00E0,"agrave"],
+      [0x00E1,"aacute"],[0x00E2,"acircumflex"],[0x00E3,"atilde"],[0x00E4,"adieresis"],[0x00E5,"aring"],
+      [0x00E6,"ae"],[0x00E7,"ccedilla"],[0x00E8,"egrave"],[0x00E9,"eacute"],[0x00EA,"ecircumflex"],
+      [0x00EB,"edieresis"],[0x00EC,"igrave"],[0x00ED,"iacute"],[0x00EE,"icircumflex"],[0x00EF,"idieresis"],
+      [0x00F0,"eth"],[0x00F1,"ntilde"],[0x00F2,"ograve"],[0x00F3,"oacute"],[0x00F4,"ocircumflex"],
+      [0x00F5,"otilde"],[0x00F6,"odieresis"],[0x00F8,"oslash"],[0x00F9,"ugrave"],[0x00FA,"uacute"],
+      [0x00FB,"ucircumflex"],[0x00FC,"udieresis"],[0x00FD,"yacute"],[0x00FE,"thorn"],[0x00FF,"ydieresis"],
+      [0x0100,"Amacron"],[0x0101,"amacron"],[0x0102,"Abreve"],[0x0103,"abreve"],[0x0104,"Aogonek"],
+      [0x0105,"aogonek"],[0x0106,"Cacute"],[0x0107,"cacute"],[0x0108,"Ccircumflex"],[0x0109,"ccircumflex"],
+      [0x010A,"Cdotaccent"],[0x010B,"cdotaccent"],[0x010C,"Ccaron"],[0x010D,"ccaron"],[0x010E,"Dcaron"],
+      [0x010F,"dcaron"],[0x0110,"Dcroat"],[0x0111,"dcroat"],[0x0112,"Emacron"],[0x0113,"emacron"],
+      [0x0114,"Ebreve"],[0x0115,"ebreve"],[0x0116,"Edotaccent"],[0x0117,"edotaccent"],[0x0118,"Eogonek"],
+      [0x0119,"eogonek"],[0x011A,"Ecaron"],[0x011B,"ecaron"],[0x011C,"Gcircumflex"],[0x011D,"gcircumflex"],
+      [0x011E,"Gbreve"],[0x011F,"gbreve"],[0x0120,"Gdotaccent"],[0x0121,"gdotaccent"],[0x0122,"Gcommaaccent"],
+      [0x0123,"gcommaaccent"],[0x0124,"Hcircumflex"],[0x0125,"hcircumflex"],[0x0126,"Hbar"],[0x0127,"hbar"],
+      [0x0128,"Itilde"],[0x0129,"itilde"],[0x012A,"Imacron"],[0x012B,"imacron"],[0x012C,"Ibreve"],
+      [0x012D,"ibreve"],[0x012E,"Iogonek"],[0x012F,"iogonek"],[0x0130,"Idotaccent"],[0x0131,"dotlessi"],
+      [0x0132,"IJ"],[0x0133,"ij"],[0x0134,"Jcircumflex"],[0x0135,"jcircumflex"],[0x0136,"Kcommaaccent"],
+      [0x0137,"kcommaaccent"],[0x0138,"kgreenlandic"],[0x0139,"Lacute"],[0x013A,"lacute"],[0x013B,"Lcommaaccent"],
+      [0x013C,"lcommaaccent"],[0x013D,"Lcaron"],[0x013E,"lcaron"],[0x013F,"Ldot"],[0x0140,"ldot"],
+      [0x0141,"Lslash"],[0x0142,"lslash"],[0x0143,"Nacute"],[0x0144,"nacute"],[0x0145,"Ncommaaccent"],
+      [0x0146,"ncommaaccent"],[0x0147,"Ncaron"],[0x0148,"ncaron"],[0x0149,"napostrophe"],[0x014A,"Eng"],
+      [0x014B,"eng"],[0x014C,"Omacron"],[0x014D,"omacron"],[0x014E,"Obreve"],[0x014F,"obreve"],
+      [0x0150,"Ohungarumlaut"],[0x0151,"ohungarumlaut"],[0x0152,"OE"],[0x0153,"oe"],[0x0154,"Racute"],
+      [0x0155,"racute"],[0x0156,"Rcommaaccent"],[0x0157,"rcommaaccent"],[0x0158,"Rcaron"],[0x0159,"rcaron"],
+      [0x015A,"Sacute"],[0x015B,"sacute"],[0x015C,"Scircumflex"],[0x015D,"scircumflex"],[0x015E,"Scedilla"],
+      [0x015F,"scedilla"],[0x0160,"Scaron"],[0x0161,"scaron"],[0x0162,"uni0162"],[0x0163,"uni0163"],
+      [0x0164,"Tcaron"],[0x0165,"tcaron"],[0x0166,"Tbar"],[0x0167,"tbar"],[0x0168,"Utilde"],
+      [0x0169,"utilde"],[0x016A,"Umacron"],[0x016B,"umacron"],[0x016C,"Ubreve"],[0x016D,"ubreve"],
+      [0x016E,"Uring"],[0x016F,"uring"],[0x0170,"Uhungarumlaut"],[0x0171,"uhungarumlaut"],[0x0172,"Uogonek"],
+      [0x0173,"uogonek"],[0x0174,"Wcircumflex"],[0x0175,"wcircumflex"],[0x0176,"Ycircumflex"],[0x0177,"ycircumflex"],
+      [0x0178,"Ydieresis"],[0x0179,"Zacute"],[0x017A,"zacute"],[0x017B,"Zdotaccent"],[0x017C,"zdotaccent"],
+      [0x017D,"Zcaron"],[0x017E,"zcaron"],[0x017F,"longs"],[0x018F,"Schwa"],[0x01A0,"Ohorn"],
+      [0x01A1,"ohorn"],[0x01AF,"Uhorn"],[0x01B0,"uhorn"],[0x01E2,"AEmacron"],[0x01E3,"aemacron"],
+      [0x01E6,"Gcaron"],[0x01E7,"gcaron"],[0x01FA,"Aringacute"],[0x01FB,"aringacute"],[0x01FC,"AEacute"],
+      [0x01FD,"aeacute"],[0x01FE,"Oslashacute"],[0x01FF,"oslashacute"],[0x0218,"Scommaaccent"],[0x0219,"scommaaccent"],
+      [0x021A,"uni021A"],[0x021B,"uni021B"],[0x0237,"dotlessj"],[0x0259,"schwa"],[0x02C6,"circumflex"],
+      [0x02C7,"caron"],[0x0300,"gravecomb"],[0x0301,"acutecomb"],[0x0302,"circumflexcomb"],[0x0303,"tildecomb"],
+      [0x0304,"macroncomb"],[0x0306,"brevecomb"],[0x0307,"dotaccentcomb"],[0x0308,"dieresiscomb"],[0x0309,"hookabovecomb"],
+      [0x030A,"ringcomb"],[0x030B,"hungarumlautcomb"],[0x030C,"caroncomb"],[0x0323,"dotbelowcomb"],[0x0326,"commaaccentcomb"],
+      [0x0327,"cedillacomb"],[0x0328,"ogonekcomb"],[0x1E80,"Wgrave"],[0x1E81,"wgrave"],[0x1E82,"Wacute"],
+      [0x1E83,"wacute"],[0x1E84,"Wdieresis"],[0x1E85,"wdieresis"],[0x1E9E,"uni1E9E"],[0x1EA0,"Adotbelow"],
+      [0x1EA1,"adotbelow"],[0x1EA2,"Ahookabove"],[0x1EA3,"ahookabove"],[0x1EA4,"Acircumflexacute"],[0x1EA5,"acircumflexacute"],
+      [0x1EA6,"Acircumflexgrave"],[0x1EA7,"acircumflexgrave"],[0x1EA8,"Acircumflexhookabove"],[0x1EA9,"acircumflexhookabove"],[0x1EAA,"Acircumflextilde"],
+      [0x1EAB,"acircumflextilde"],[0x1EAC,"Acircumflexdotbelow"],[0x1EAD,"acircumflexdotbelow"],[0x1EAE,"Abreveacute"],[0x1EAF,"abreveacute"],
+      [0x1EB0,"Abrevegrave"],[0x1EB1,"abrevegrave"],[0x1EB2,"Abrevehookabove"],[0x1EB3,"abrevehookabove"],[0x1EB4,"Abrevetilde"],
+      [0x1EB5,"abrevetilde"],[0x1EB6,"Abrevedotbelow"],[0x1EB7,"abrevedotbelow"],[0x1EB8,"Edotbelow"],[0x1EB9,"edotbelow"],
+      [0x1EBA,"Ehookabove"],[0x1EBB,"ehookabove"],[0x1EBC,"Etilde"],[0x1EBD,"etilde"],[0x1EBE,"Ecircumflexacute"],
+      [0x1EBF,"ecircumflexacute"],[0x1EC0,"Ecircumflexgrave"],[0x1EC1,"ecircumflexgrave"],[0x1EC2,"Ecircumflexhookabove"],[0x1EC3,"ecircumflexhookabove"],
+      [0x1EC4,"Ecircumflextilde"],[0x1EC5,"ecircumflextilde"],[0x1EC6,"Ecircumflexdotbelow"],[0x1EC7,"ecircumflexdotbelow"],[0x1EC8,"Ihookabove"],
+      [0x1EC9,"ihookabove"],[0x1ECA,"Idotbelow"],[0x1ECB,"idotbelow"],[0x1ECC,"Odotbelow"],[0x1ECD,"odotbelow"],
+      [0x1ECE,"Ohookabove"],[0x1ECF,"ohookabove"],[0x1ED0,"Ocircumflexacute"],[0x1ED1,"ocircumflexacute"],[0x1ED2,"Ocircumflexgrave"],
+      [0x1ED3,"ocircumflexgrave"],[0x1ED4,"Ocircumflexhookabove"],[0x1ED5,"ocircumflexhookabove"],[0x1ED6,"Ocircumflextilde"],[0x1ED7,"ocircumflextilde"],
+      [0x1ED8,"Ocircumflexdotbelow"],[0x1ED9,"ocircumflexdotbelow"],[0x1EDA,"Ohornacute"],[0x1EDB,"ohornacute"],[0x1EDC,"Ohorngrave"],
+      [0x1EDD,"ohorngrave"],[0x1EDE,"Ohornhookabove"],[0x1EDF,"ohornhookabove"],[0x1EE0,"Ohorntilde"],[0x1EE1,"ohorntilde"],
+      [0x1EE2,"Ohorndotbelow"],[0x1EE3,"ohorndotbelow"],[0x1EE4,"Udotbelow"],[0x1EE5,"udotbelow"],[0x1EE6,"Uhookabove"],
+      [0x1EE7,"uhookabove"],[0x1EE8,"Uhornacute"],[0x1EE9,"uhornacute"],[0x1EEA,"Uhorngrave"],[0x1EEB,"uhorngrave"],
+      [0x1EEC,"Uhornhookabove"],[0x1EED,"uhornhookabove"],[0x1EEE,"Uhorntilde"],[0x1EEF,"uhorntilde"],[0x1EF0,"Uhorndotbelow"],
+      [0x1EF1,"uhorndotbelow"],[0x1EF2,"Ygrave"],[0x1EF3,"ygrave"],[0x1EF4,"Ydotbelow"],[0x1EF5,"ydotbelow"],
+      [0x1EF6,"Yhookabove"],[0x1EF7,"yhookabove"],[0x1EF8,"Ytilde"],[0x1EF9,"ytilde"]
     ];
 
     const ASCII_PUNCT = [
-      [0x0021,"exclam"],[0x0022,"quotedbl"],[0x0023,"numbersign"],[0x0024,"dollar"],
-      [0x0025,"percent"],[0x0026,"ampersand"],[0x0027,"quotesingle"],[0x0028,"parenleft"],
-      [0x0029,"parenright"],[0x002A,"asterisk"],[0x002B,"plus"],[0x002C,"comma"],
-      [0x002D,"hyphen"],[0x002E,"period"],[0x002F,"slash"],[0x003A,"colon"],
-      [0x003B,"semicolon"],[0x003C,"less"],[0x003D,"equal"],[0x003E,"greater"],
-      [0x003F,"question"],[0x0040,"at"],[0x005B,"bracketleft"],[0x005C,"backslash"],
-      [0x005D,"bracketright"],[0x005E,"asciicircum"],[0x005F,"underscore"],[0x0060,"grave"],
-      [0x007B,"braceleft"],[0x007C,"bar"],[0x007D,"braceright"],[0x007E,"asciitilde"],
-      [0x00A3,"sterling"],[0x00A5,"yen"],[0x00A9,"copyright"],[0x00AE,"registered"],
-      [0x00B0,"degree"],[0x00B7,"periodcentered"],[0x00D7,"multiply"],[0x2011,"nbhyphen"],
-      [0x2013,"endash"],[0x2014,"emdash"],[0x2018,"quoteleft"],[0x2019,"quoteright"],
-      [0x201C,"quotedblleft"],[0x201D,"quotedblright"],[0x2022,"bullet"],[0x2026,"ellipsis"],
-      [0x20AC,"Euro"],[0x2122,"trademark"],[0x2192,"arrowright"],[0x2212,"minus"],
-      [0x25CC,"dottedCircle"],[0x2605,"blackstar"],[0x2665,"heart_ui"],[0x2764,"heavyheart"]
+      [0x0021,"exclam"],[0x0022,"quotedbl"],[0x0023,"numbersign"],[0x0024,"dollar"],[0x0025,"percent"],
+      [0x0026,"ampersand"],[0x0027,"quotesingle"],[0x0028,"parenleft"],[0x0029,"parenright"],[0x002A,"asterisk"],
+      [0x002B,"plus"],[0x002C,"comma"],[0x002D,"hyphen"],[0x002E,"period"],[0x002F,"slash"],
+      [0x003A,"colon"],[0x003B,"semicolon"],[0x003C,"less"],[0x003D,"equal"],[0x003E,"greater"],
+      [0x003F,"question"],[0x0040,"at"],[0x005B,"bracketleft"],[0x005C,"backslash"],[0x005D,"bracketright"],
+      [0x005E,"asciicircum"],[0x005F,"underscore"],[0x0060,"grave"],[0x007B,"braceleft"],[0x007C,"bar"],
+      [0x007D,"braceright"],[0x007E,"asciitilde"],[0x00A1,"exclamdown"],[0x00A2,"cent"],[0x00A3,"sterling"],
+      [0x00A4,"currency"],[0x00A5,"yen"],[0x00A6,"brokenbar"],[0x00A7,"section"],[0x00A8,"dieresis"],
+      [0x00A9,"copyright"],[0x00AB,"guillemotleft"],[0x00AC,"logicalnot"],[0x00AE,"registered"],[0x00AF,"macron"],
+      [0x00B0,"degree"],[0x00B1,"plusminus"],[0x00B2,"twosuperior"],[0x00B3,"threesuperior"],[0x00B4,"acute"],
+      [0x00B6,"paragraph"],[0x00B7,"periodcentered"],[0x00B8,"cedilla"],[0x00B9,"onesuperior"],[0x00BB,"guillemotright"],
+      [0x00BC,"onequarter"],[0x00BD,"onehalf"],[0x00BE,"threequarters"],[0x00BF,"questiondown"],[0x00D7,"multiply"],
+      [0x00F7,"divide"],[0x02D8,"breve"],[0x02D9,"dotaccent"],[0x02DA,"ring"],[0x02DB,"ogonek"],
+      [0x02DC,"tilde"],[0x02DD,"hungarumlaut"],[0x2011,"nbhyphen"],[0x2013,"endash"],[0x2014,"emdash"],
+      [0x2018,"quoteleft"],[0x2019,"quoteright"],[0x201A,"quotesinglbase"],[0x201C,"quotedblleft"],[0x201D,"quotedblright"],
+      [0x201E,"quotedblbase"],[0x2020,"dagger"],[0x2021,"daggerdbl"],[0x2022,"bullet"],[0x2026,"ellipsis"],
+      [0x2030,"perthousand"],[0x2039,"guilsinglleft"],[0x203A,"guilsinglright"],[0x2044,"fraction"],[0x20AB,"dong"],
+      [0x20AC,"Euro"],[0x2122,"trademark"],[0x2192,"arrowright"],[0x2212,"minus"],[0x25CC,"dottedCircle"],
+      [0x2605,"blackstar"],[0x2665,"heart_ui"],[0x2764,"heavyheart"]
     ];
 
     function buildGlyphCatalog() {
@@ -1566,7 +1627,7 @@ body {
       for (let cp = 0x61; cp <= 0x7A; cp++) {
         list.push({ cp, char: String.fromCodePoint(cp), name: String.fromCodePoint(cp), cat: "latin-lower" });
       }
-      // Latin-1 Accented & Extended
+      // Accented & extended Latin
       for (const [cp, name] of LATIN_ACCENTED) {
         list.push({ cp, char: String.fromCodePoint(cp), name, cat: "latin-acc" });
       }

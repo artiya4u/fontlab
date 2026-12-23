@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ogonek" format="2">
+  <advance width="233"/>
+  <unicode hex="02DB"/>
+  <outline>
+    <contour>
+      <point x="188.6" y="17.9" type="curve"/>
+      <point x="130.2" y="70.1" type="line"/>
+      <point x="110.9" y="48.6"/>
+      <point x="91.6" y="26.8"/>
+      <point x="75.8" y="2.5" type="curve" smooth="yes"/>
+      <point x="57.5" y="-25.8"/>
+      <point x="44.1" y="-57.9"/>
+      <point x="44.1" y="-92.0" type="curve" smooth="yes"/>
+      <point x="44.1" y="-126.1"/>
+      <point x="60.6" y="-157.5"/>
+      <point x="91.5" y="-173.1" type="curve" smooth="yes"/>
+      <point x="120.2" y="-187.6"/>
+      <point x="154.0" y="-187.0"/>
+      <point x="184.6" y="-179.5" type="curve"/>
+      <point x="166.2" y="-108.5" type="line"/>
+      <point x="157.2" y="-111.1"/>
+      <point x="136.5" y="-116.8"/>
+      <point x="128.8" y="-107.9" type="curve" smooth="yes"/>
+      <point x="126.2" y="-104.8"/>
+      <point x="126.7" y="-95.5"/>
+      <point x="126.7" y="-92.0" type="curve" smooth="yes"/>
+      <point x="126.7" y="-73.4"/>
+      <point x="134.1" y="-55.7"/>
+      <point x="143.5" y="-40.0" type="curve" smooth="yes"/>
+      <point x="156.1" y="-18.9"/>
+      <point x="172.3" y="-0.3"/>
+    </contour>
+  </outline>
+</glyph>

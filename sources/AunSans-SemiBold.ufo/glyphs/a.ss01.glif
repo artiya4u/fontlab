@@ -1,6 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="a.ss01" format="2">
   <advance width="610"/>
+  <anchor x="299" y="530" name="latnTop"/>
+  <anchor x="299" y="0" name="latnBottom"/>
   <outline>
     <contour>
       <point x="424.1" y="375.6" type="curve"/>

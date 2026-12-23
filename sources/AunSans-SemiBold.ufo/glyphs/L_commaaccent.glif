@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Lcommaaccent" format="2">
+  <advance width="533"/>
+  <unicode hex="013B"/>
+  <anchor x="172" y="720" name="latnTop"/>
+  <anchor x="288" y="-179" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="193.5" y="720.0" type="line"/>
+      <point x="69.5" y="720.0" type="line"/>
+      <point x="69.5" y="0.0" type="line"/>
+      <point x="505.9" y="0.0" type="line"/>
+      <point x="505.9" y="109.0" type="line"/>
+      <point x="193.5" y="109.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="351.1" y="-50.0" type="line"/>
+      <point x="256.3" y="-50.0" type="line"/>
+      <point x="228.3" y="-179.0" type="line"/>
+      <point x="323.1" y="-179.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

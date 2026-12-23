@@ -2,6 +2,8 @@
 <glyph name="S" format="2">
   <advance width="567"/>
   <unicode hex="0053"/>
+  <anchor x="284" y="720" name="latnTop"/>
+  <anchor x="284" y="0" name="latnBottom"/>
   <outline>
     <contour>
       <point x="396.6" y="576.5" type="curve"/>

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Idotbelow" format="2">
+  <advance width="231"/>
+  <unicode hex="1ECA"/>
+  <anchor x="116" y="720" name="latnTop"/>
+  <anchor x="116" y="-169" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="72.9" y="0.0" type="line"/>
+      <point x="158.9" y="0.0" type="line"/>
+      <point x="158.9" y="720.0" type="line"/>
+      <point x="72.9" y="720.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="165.2" y="-119.3" type="curve" smooth="yes"/>
+      <point x="165.2" y="-92.1"/>
+      <point x="143.1" y="-70.0"/>
+      <point x="115.9" y="-70.0" type="curve" smooth="yes"/>
+      <point x="88.7" y="-70.0"/>
+      <point x="66.6" y="-92.1"/>
+      <point x="66.6" y="-119.3" type="curve" smooth="yes"/>
+      <point x="66.6" y="-146.5"/>
+      <point x="88.7" y="-168.6"/>
+      <point x="115.9" y="-168.6" type="curve" smooth="yes"/>
+      <point x="143.1" y="-168.6"/>
+      <point x="165.2" y="-146.5"/>
+    </contour>
+  </outline>
+</glyph>

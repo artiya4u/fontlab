@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="wgrave" format="2">
+  <advance width="675"/>
+  <unicode hex="1E81"/>
+  <anchor x="337" y="674" name="latnTop"/>
+  <anchor x="337" y="0" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="98.2" y="530.0" type="line"/>
+      <point x="13.9" y="530.0" type="line"/>
+      <point x="138.7" y="0.0" type="line"/>
+      <point x="223.0" y="0.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="163.5" y="0.0" type="line"/>
+      <point x="244.3" y="0.0" type="line"/>
+      <point x="365.3" y="530.0" type="line"/>
+      <point x="284.4" y="530.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="390.2" y="530.0" type="line"/>
+      <point x="309.4" y="530.0" type="line"/>
+      <point x="430.4" y="0.0" type="line"/>
+      <point x="511.2" y="0.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="451.7" y="0.0" type="line"/>
+      <point x="536.0" y="0.0" type="line"/>
+      <point x="660.8" y="530.0" type="line"/>
+      <point x="576.5" y="530.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="334.4" y="596.0" type="line"/>
+      <point x="408.2" y="596.0" type="line"/>
+      <point x="332.2" y="712.0" type="line"/>
+      <point x="258.4" y="712.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

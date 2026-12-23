@@ -2,6 +2,8 @@
 <glyph name="O" format="2">
   <advance width="700"/>
   <unicode hex="004F"/>
+  <anchor x="350" y="720" name="latnTop"/>
+  <anchor x="350" y="0" name="latnBottom"/>
   <outline>
     <contour>
       <point x="642.6" y="360.0" type="curve" smooth="yes"/>

@@ -11,6 +11,7 @@ from __future__ import annotations
 import pathlib
 import sys
 import tempfile
+import unicodedata
 from typing import List, Tuple
 
 import numpy as np
@@ -102,6 +103,40 @@ def check_composed_vertical_bounds(font_path: pathlib.Path, f: TTFont, errs: Lis
             errs.append(f"Top stack '{s}' exceeds sTypoAscender: {top_u:.0f}u > {typo_asc}")
         if s in ("ฎุ", "ฎู", "ฏุ", "ฏู", "ฤุ", "ฦุ") and bot_u < typo_desc - 5:
             errs.append(f"Bottom stack '{s}' exceeds sTypoDescender: {bot_u:.0f}u < {typo_desc}")
+
+
+def check_extended_latin(font_path: pathlib.Path, f: TTFont, errs: List[str]) -> None:
+    """Full Latin coverage, stacked accents inside the line box, and typed-out accents equal to the single character."""
+    cmap = f.getBestCmap()
+    wanted = (
+        [*range(0x00A0, 0x0180), *range(0x1EA0, 0x1EFA), *range(0x1E80, 0x1E86), *range(0x0218, 0x021C)]
+        + [0x018F, 0x0259, 0x01A0, 0x01A1, 0x01AF, 0x01B0, 0x1E9E, 0x20AB]
+    )
+    missing = [cp for cp in wanted if cp not in cmap]
+    if missing:
+        errs.append(f"Missing Latin characters: {''.join(map(chr, missing))}")
+
+    ppem = 200
+    pf = ImageFont.truetype(str(font_path), ppem, layout_engine=ImageFont.Layout.RAQM)
+    os2 = f["OS/2"]
+
+    def draw(text: str) -> np.ndarray:
+        img = Image.new("L", (460, 400), 0)
+        ImageDraw.Draw(img).text((120, 280), text, font=pf, fill=255, anchor="ls")
+        return np.asarray(img) > 90
+
+    for cp in wanted:
+        ch = chr(cp)
+        parts = unicodedata.normalize("NFD", ch)
+        if cp not in cmap or parts == ch:
+            continue
+        ink = draw(ch)
+        rows = np.where(ink.any(axis=1))[0]
+        top, bottom = (280 - rows[0]) * 1000 / ppem, (280 - rows[-1]) * 1000 / ppem
+        if top > os2.sTypoAscender or bottom < os2.sTypoDescender:
+            errs.append(f"'{ch}' leaves the line box: {top:.0f} / {bottom:.0f}")
+        if np.sum(ink != draw(parts)) > 60:
+            errs.append(f"'{ch}' differs from its typed-out form (letter + combining marks)")
 
 
 def check_ring_width_growth(f_reg: TTFont, f_sb: TTFont, errs: List[str]) -> None:
@@ -258,6 +293,7 @@ def main() -> int:
         check_metadata(f, is_reg, errs)
         check_tnum(f, errs)
         check_composed_vertical_bounds(path, f, errs)
+        check_extended_latin(path, f, errs)
         check_kerning_active(path, errs)
         check_adjacent_collisions(path, errs)
         check_q_winding_and_self_intersections(f, lbl, errs)

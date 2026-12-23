@@ -2,6 +2,8 @@
 <glyph name="ecircumflex" format="2">
   <advance width="588"/>
   <unicode hex="00EA"/>
+  <anchor x="300" y="682" name="latnTop"/>
+  <anchor x="300" y="0" name="latnBottom"/>
   <outline>
     <contour>
       <point x="456.4" y="239.4" type="line"/>
@@ -40,12 +42,12 @@
       <point x="500.4" y="311.8" type="line"/>
     </contour>
     <contour>
-      <point x="173.0" y="600.0" type="line"/>
-      <point x="250.4" y="600.0" type="line"/>
-      <point x="299.7" y="651.5" type="line"/>
-      <point x="349.0" y="600.0" type="line"/>
-      <point x="426.4" y="600.0" type="line"/>
-      <point x="299.7" y="732.5" type="line"/>
+      <point x="163.8" y="596.0" type="line"/>
+      <point x="247.6" y="596.0" type="line"/>
+      <point x="299.7" y="643.7" type="line"/>
+      <point x="351.8" y="596.0" type="line"/>
+      <point x="435.6" y="596.0" type="line"/>
+      <point x="299.7" y="720.3" type="line"/>
     </contour>
   </outline>
 </glyph>

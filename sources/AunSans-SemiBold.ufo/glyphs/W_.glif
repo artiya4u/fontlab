@@ -2,6 +2,8 @@
 <glyph name="W" format="2">
   <advance width="794"/>
   <unicode hex="0057"/>
+  <anchor x="397" y="720" name="latnTop"/>
+  <anchor x="397" y="0" name="latnBottom"/>
   <outline>
     <contour>
       <point x="135.9" y="720.0" type="line"/>

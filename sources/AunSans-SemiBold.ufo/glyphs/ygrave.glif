@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ygrave" format="2">
+  <advance width="546"/>
+  <unicode hex="1EF3"/>
+  <anchor x="273" y="674" name="latnTop"/>
+  <anchor x="473" y="0" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="144.3" y="530.0" type="line"/>
+      <point x="13.3" y="530.0" type="line"/>
+      <point x="220.2" y="-3.7" type="line"/>
+      <point x="332.9" y="43.7" type="line"/>
+    </contour>
+    <contour>
+      <point x="532.9" y="530.0" type="line"/>
+      <point x="402.3" y="530.0" type="line"/>
+      <point x="114.3" y="-240.0" type="line"/>
+      <point x="244.9" y="-240.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="254.2" y="590.0" type="line"/>
+      <point x="360.0" y="590.0" type="line"/>
+      <point x="284.0" y="706.0" type="line"/>
+      <point x="178.2" y="706.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

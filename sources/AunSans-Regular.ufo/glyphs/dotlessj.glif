@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dotlessj" format="2">
+  <advance width="191"/>
+  <unicode hex="0237"/>
+  <anchor x="88" y="530" name="latnTop"/>
+  <anchor x="48" y="0" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="131.0" y="530.0" type="line"/>
+      <point x="45.0" y="530.0" type="line"/>
+      <point x="45.0" y="-50.0" type="line" smooth="yes"/>
+      <point x="45.0" y="-77.8"/>
+      <point x="40.5" y="-107.0"/>
+      <point x="27.8" y="-131.8" type="curve" smooth="yes"/>
+      <point x="19.6" y="-148.1"/>
+      <point x="7.2" y="-163.0"/>
+      <point x="-11.8" y="-163.0" type="curve" smooth="yes"/>
+      <point x="-34.8" y="-163.0" type="line"/>
+      <point x="-34.8" y="-240.0" type="line"/>
+      <point x="-11.8" y="-240.0" type="line" smooth="yes"/>
+      <point x="33.6" y="-240.0"/>
+      <point x="74.1" y="-216.1"/>
+      <point x="98.8" y="-176.7" type="curve" smooth="yes"/>
+      <point x="121.9" y="-139.5"/>
+      <point x="131.0" y="-93.8"/>
+      <point x="131.0" y="-50.0" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

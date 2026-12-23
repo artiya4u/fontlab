@@ -1,7 +1,7 @@
 # Aun Sans (อุ่น แซนส์) — Bilingual Typography Design System & Spec (v0.500)
 
 > **Family Name:** **Aun Sans** (*อุ่น แซนส์* — *อุ่น* = warm, cozy, intimate in Thai)  
-> **Scripts:** Harmonized Latin (English + Western European & Nordic Latin-1) & Modern Loopless Thai (*ไม่มีหัว*)  
+> **Scripts:** Harmonized Latin (English, European languages and Vietnamese) & Modern Loopless Thai (*ไม่มีหัว*)  
 > **Style:** Crisp, neutral humanist sans (inspired by Open Sans & MiSans; all outlines are original)  
 > **License:** [SIL Open Font License 1.1](LICENSE)  
 > **Primary Use:** Dating app UI and general product UI (Headings, Match Screens, Profile Bios, Chat Bubbles, Chips & Timestamps; recommended minimum **13px** for Thai copy)
@@ -71,20 +71,20 @@ Mobile UI frameworks (iOS UIKit/SwiftUI, Android Compose, Flutter, React Native)
 
 ## 4. Weights, Analytical Bezier Engine & Variable Font Readiness
 
-Currently shipped as two production static weights (319 glyphs each) built by our **Analytical Cubic Bezier Engine** ([src/engine.py](src/engine.py)) with `STAT` axis metadata (`wght` 400 elidable / 600) and RIBBI-compliant naming:
+Currently shipped as two production static weights (651 glyphs each) built by our **Analytical Cubic Bezier Engine** ([src/engine.py](src/engine.py)) with `STAT` axis metadata (`wght` 400 elidable / 600) and RIBBI-compliant naming:
 
 | Weight | `wght` | Latin Stem / Bar | Thai Stem / Bar | Outer Corners | Avg TT Pts/Glyph | Primary Role |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Regular** | 400 | `86u / 77u` | `85u / 76u` | sharp | `~39` | **Core UI**, profile bios, chat messages, captions |
-| **SemiBold** | 600 | `124u / 109u` | `121u / 106u` | sharp | `~40` | Profile names, primary CTAs, match headings, badges |
+| **Regular** | 400 | `86u / 77u` | `85u / 76u` | sharp | `~41` | **Core UI**, profile bios, chat messages, captions |
+| **SemiBold** | 600 | `124u / 109u` | `121u / 106u` | sharp | `~41` | Profile names, primary CTAs, match headings, badges |
 
-> **Optical Counter Protection & Interpolation Compatibility:** Round rings (`O, Q, o, 0, 8, %, ♥, ๏, ๐`) expand slightly outward in SemiBold (`+15u` Latin / `+13u` Thai) so interior counters stay open and widths never invert. All **319/319 UFO glyphs** have identical contour and point structures across Regular and SemiBold (passing joint `cu2qu` quadratic conversion for future Variable Font compilation).
+> **Optical Counter Protection & Interpolation Compatibility:** Round rings (`O, Q, o, 0, 8, %, ♥, ๏, ๐`) expand slightly outward in SemiBold (`+15u` Latin / `+13u` Thai) so interior counters stay open and widths never invert. All **651/651 UFO glyphs** have identical contour and point structures across Regular and SemiBold (passing joint `cu2qu` quadratic conversion for future Variable Font compilation).
 
 ---
 
 ## 5. Thai & Bilingual OpenType Shaping (`GSUB` + `GPOS`)
 
-Full glyph inventory (319 glyphs) and feature rules are defined in [spec/glyph_inventory.json](spec/glyph_inventory.json) and verified automatically by [src/verify_qa.py](src/verify_qa.py):
+Full glyph inventory (651 glyphs) and feature rules are defined in [spec/glyph_inventory.json](spec/glyph_inventory.json) and verified automatically by [src/verify_qa.py](src/verify_qa.py):
 
 ### Mandatory Shaping Rules (`P0`)
 1. **`ccmp` — SARA AM (`ำ`) Decomposition:**
@@ -98,8 +98,18 @@ Full glyph inventory (319 glyphs) and feature rules are defined in [spec/glyph_i
 5. **Uniform Above-Vowels:** `ิ ี ึ ื` keep one size over every consonant, including narrow `ร ง ว`. Letter spacing and protective kerning keep `ศรี`, `ฟรี` and `ปริญญา` clear. (`.narrow` glyphs remain in the font but no feature uses them.)
 6. **Thai Line-Breaking Controls:** Includes zero-width glyphs `U+200B` (ZWSP), `U+200C` (ZWNJ), `U+200D` (ZWJ), `U+2060` (WJ), and `U+00AD` (SHY).
 
+### Latin Accents
+All accents are built in [src/glyphs_latin_ext.py](src/glyphs_latin_ext.py) from one shared set of marks:
+- **One gap:** every mark above starts `66u` (Regular) / `60u` (SemiBold) over the flat letter height: `530u` for lowercase, `720u` for capitals, `760u` over `h l`.
+- **One set of cuts:** `´ ` ˆ ˇ ˘ ˝` end in level cuts, `˜` ends upright. Mark strokes are 74% of the letter's stem and bar.
+- **Vietnamese stacks:** over `ˆ`, the acute and hook sit to the right and the grave to the left; the tilde sits on top. Over `˘`, every tone sits on top. The tallest stack is `Ẳ` at `1078u` (`Ǻ` reaches `1082u`), inside the `1135u` line box.
+- **Below:** `̣` hangs `70u` / `62u` under the baseline; cedilla and ogonek grow out of the letter; `ģ` carries its comma on top.
+- **Upright carons:** `ď ľ ť Ľ` use a short slanted stroke instead of `ˇ`.
+- **`ccmp` / `mark` / `mkmk`:** typed-out accents (letter + combining mark) give the same result as the single character, and `i j` lose their dot under an accent.
+- **`locl`:** Romanian and Moldavian text shows `ş ţ` with a comma (`ș ț`).
+
 ### High-Craft UI & Brand Features (`P1–P2`)
-- **`kern`:** Class-based optical kerning across Latin (including Western European & Nordic accents and `a.ss01`), punctuation (`T, V, Y, y. v.`), Thai pairs (`ก/ถ/ภ/ร + า`), and protective positive kerns (`(ศ)`, `(ส)`, `[ฮ]`, `ศาก`, `โป้`, `ไป้`, `โฟ`, `ไฟ`, `ไร้`, `ไรี่`, `ใรี่`, `โรี่`) scaled for SemiBold.
+- **`kern`:** Class-based optical kerning across Latin (accented letters kern like their base letter, including `a.ss01`), punctuation (`T, V, Y, y. v.`), Thai pairs (`ก/ถ/ภ/ร + า`), and protective positive kerns (`(ศ)`, `(ส)`, `[ฮ]`, `ศาก`, `โป้`, `ไป้`, `โฟ`, `ไฟ`, `ไร้`, `ไรี่`, `ใรี่`, `โรี่`) scaled for SemiBold.
 - **`tnum`:** Tabular numerals for both Latin (`0–9`, `576u` width) and Thai (`๐–๙`, `701u` width).
 - **`liga`:** Standard `fi`, `fl`, plus Thai `ฤๅ` / `ฦๅ` ligatures.
 - **`ss01` (Display Alternates):** Single-story `a` plus wider, more open forms of `ล, ส, ร`.
@@ -126,7 +136,8 @@ Full glyph inventory (319 glyphs) and feature rules are defined in [spec/glyph_i
 
 - [src/engine.py](src/engine.py) — Analytical cubic Bezier vector stroke engine.
 - [src/build_font.py](src/build_font.py) — Compiles Regular (400) & SemiBold (600) into `.ufo`, `.ttf`, `.otf`, and `.woff2`.
+- [src/glyphs_latin_ext.py](src/glyphs_latin_ext.py) — Accented letters, Vietnamese, combining marks, extra Latin letters and symbols.
 - [src/render_blueprint.py](src/render_blueprint.py) — Exports the outlines for the [Glyph Blueprint](blueprint/glyph_blueprint.html) page; runs at the end of every build.
-- [src/verify_qa.py](src/verify_qa.py) — Automated QA gate verifying metadata, RIBBI naming, `STAT`, zero-width controls, vertical clipping ceilings (`+1135 / -380`), active GPOS kerning, zero adjacent ink collisions (`ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไร้/ไรี่/ใรี่/โรี่/ไงี่/โป้/ไป้`), `Q` winding, point efficiency, 319/319 VF master compatibility, and FreeType/RAQM rendering of every `.ttf`, `.otf`, and `.woff2` binary in `dist/`.
+- [src/verify_qa.py](src/verify_qa.py) — Automated QA gate verifying metadata, RIBBI naming, `STAT`, zero-width controls, full Latin coverage, vertical clipping ceilings (`+1135 / -380`), active GPOS kerning, zero adjacent ink collisions (`ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไร้/ไรี่/ใรี่/โรี่/ไงี่/โป้/ไป้`), `Q` winding, point efficiency, 319/319 VF master compatibility, and FreeType/RAQM rendering of every `.ttf`, `.otf`, and `.woff2` binary in `dist/`.
 - [src/test_ocr.py](src/test_ocr.py) — Tesseract 5 Thai + English readability benchmark.
 - [spec/metrics.json](spec/metrics.json) & [spec/glyph_inventory.json](spec/glyph_inventory.json) — Machine-readable specs.

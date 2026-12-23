@@ -2,6 +2,8 @@
 <glyph name="Ograve" format="2">
   <advance width="700"/>
   <unicode hex="00D2"/>
+  <anchor x="350" y="864" name="latnTop"/>
+  <anchor x="350" y="0" name="latnBottom"/>
   <outline>
     <contour>
       <point x="642.6" y="360.0" type="curve" smooth="yes"/>
@@ -32,10 +34,10 @@
       <point x="556.6" y="548.4"/>
     </contour>
     <contour>
-      <point x="345.3" y="787.0" type="line"/>
-      <point x="418.3" y="787.0" type="line"/>
-      <point x="340.3" y="899.0" type="line"/>
-      <point x="267.3" y="899.0" type="line"/>
+      <point x="346.9" y="786.0" type="line"/>
+      <point x="420.7" y="786.0" type="line"/>
+      <point x="344.7" y="902.0" type="line"/>
+      <point x="270.9" y="902.0" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -4,6 +4,7 @@ Aun Sans (อุ่น แซนส์) — Latin Glyph Builders
 Covers Basic Latin (A-Z, a-z, 0-9), tabular numerals (.tnum), stylistic
 alternates (.ss01), standard ligatures (f_i, f_l), ASCII punctuation, and
 extended dating-app UI symbols (smart quotes, dashes, ellipsis, heart ♥).
+Accented and other extended letters are added by glyphs_latin_ext.py.
 """
 
 from __future__ import annotations
@@ -435,9 +436,6 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         + stroke(_line((e_cx - e_rx + 2, e_bar_y), (e_cx + e_rx + 1, e_bar_y)), "flat", "flat", w_scale=e_bar_scale)
     )
     reg(fit_glyph("e", ord("e"), c_e_base, SB * 0.9, SB * 0.72))
-    # é (eacute U+00E9 — handy for Café, Fiancé, Résumé in dating bios!)
-    c_eacute = c_e_base + stroke(_line((190, X + 92), (275, X + 215)), "horiz", "horiz", w_scale=0.80)
-    reg(fit_glyph("eacute", 0x00E9, c_eacute, SB * 0.9, SB * 0.72))
 
     # f (level hook + smooth shoulder + strictly vertical stem!)
     f_top = ASC + 4 - 0.5 * wh
@@ -1016,82 +1014,8 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(fit_glyph("blackstar", 0x2605, star_c, SB * 0.8))
 
     # ------------------------------------------------------------------
-    # LATIN-1 ACCENTED CHARACTERS (Western European coverage: À-ÿ, ß)
+    # LETTERS WITH THEIR OWN DRAWING (Ø Æ ß); accented letters are in glyphs_latin_ext.py
     # ------------------------------------------------------------------
-    def _accent_contours(kind: str, cx: float, base_top: float) -> List[Contour]:
-        y0 = base_top + 62.0
-        aw = S.l_stem * 0.72
-        ah = S.l_bar * 0.72
-        if kind == "acute":
-            return expand_stroke(_line((cx - 32, y0), (cx + 46, y0 + 112)), aw, ah, "horiz", "horiz")
-        if kind == "grave":
-            return expand_stroke(_line((cx + 32, y0), (cx - 46, y0 + 112)), aw, ah, "horiz", "horiz")
-        if kind == "circumflex":
-            pts = fillet_polyline([(cx - 88, y0), (cx, y0 + 92), (cx + 88, y0)], 0)
-            return expand_stroke(pts, aw * 0.95, ah * 0.95, "horiz", "horiz", join="miter")
-        if kind == "dieresis":
-            d_dia = S.l_stem * (0.98 if S.wght == 400 else 0.88)
-            return soft_dot(cx - 84, y0 + 48, d_dia, aspect=1.0) + soft_dot(cx + 84, y0 + 48, d_dia, aspect=1.0)
-        if kind == "tilde":
-            pts = cubic_chain([
-                ((cx - 108, y0 + 26), (cx - 62, y0 + 96), (cx - 14, y0 + 82), (cx, y0 + 54)),
-                ((cx, y0 + 54), (cx + 14, y0 + 26), (cx + 62, y0 + 12), (cx + 108, y0 + 82)),
-            ])
-            return expand_stroke(pts, aw * 0.88, ah * 0.88, "flat", "flat")
-        if kind == "cedilla":
-            pts = cubic_chain([
-                ((cx, 6), (cx + 12, -32), (cx + 44, -52), (cx + 44, -92)),
-                ((cx + 44, -92), (cx + 44, -138), (cx - 4, -158), (cx - 54, -142)),
-            ])
-            return expand_stroke(pts, aw * 0.80, ah * 0.80, "flat", "flat")
-        if kind == "ring":
-            r_out = 72.0 + (6.0 if S.wght > 400 else 0.0)
-            rw = aw * 0.56
-            return superellipse_ring(cx, y0 + 62.0, r_out, r_out, rw, rw, 2.05, 2.0)
-        return []
-
-    # Dotless i (for í ì î ï) — already scaled
-    c_dotless_i = scale_contours(stroke(_line((0, X - cv), (0, cv))), SX, SY)
-    glyphs["dotlessi"] = fit_glyph("dotlessi", 0x0131, c_dotless_i, SB * SX * 1.15)
-
-    accent_specs = [
-        ("Agrave", 0x00C0, "A", "grave"), ("Aacute", 0x00C1, "A", "acute"),
-        ("Acircumflex", 0x00C2, "A", "circumflex"), ("Atilde", 0x00C3, "A", "tilde"),
-        ("Adieresis", 0x00C4, "A", "dieresis"), ("Aring", 0x00C5, "A", "ring"),
-        ("Ccedilla", 0x00C7, "C", "cedilla"),
-        ("Egrave", 0x00C8, "E", "grave"), ("Eacute", 0x00C9, "E", "acute"),
-        ("Ecircumflex", 0x00CA, "E", "circumflex"), ("Edieresis", 0x00CB, "E", "dieresis"),
-        ("Igrave", 0x00CC, "I", "grave"), ("Iacute", 0x00CD, "I", "acute"),
-        ("Icircumflex", 0x00CE, "I", "circumflex"), ("Idieresis", 0x00CF, "I", "dieresis"),
-        ("Ntilde", 0x00D1, "N", "tilde"),
-        ("Ograve", 0x00D2, "O", "grave"), ("Oacute", 0x00D3, "O", "acute"),
-        ("Ocircumflex", 0x00D4, "O", "circumflex"), ("Otilde", 0x00D5, "O", "tilde"),
-        ("Odieresis", 0x00D6, "O", "dieresis"),
-        ("Ugrave", 0x00D9, "U", "grave"), ("Uacute", 0x00DA, "U", "acute"),
-        ("Ucircumflex", 0x00DB, "U", "circumflex"), ("Udieresis", 0x00DC, "U", "dieresis"),
-        ("agrave", 0x00E0, "a", "grave"), ("aacute", 0x00E1, "a", "acute"),
-        ("acircumflex", 0x00E2, "a", "circumflex"), ("atilde", 0x00E3, "a", "tilde"),
-        ("adieresis", 0x00E4, "a", "dieresis"), ("aring", 0x00E5, "a", "ring"),
-        ("ccedilla", 0x00E7, "c", "cedilla"),
-        ("egrave", 0x00E8, "e", "grave"),
-        ("ecircumflex", 0x00EA, "e", "circumflex"), ("edieresis", 0x00EB, "e", "dieresis"),
-        ("igrave", 0x00EC, "dotlessi", "grave"), ("iacute", 0x00ED, "dotlessi", "acute"),
-        ("icircumflex", 0x00EE, "dotlessi", "circumflex"), ("idieresis", 0x00EF, "dotlessi", "dieresis"),
-        ("ntilde", 0x00F1, "n", "tilde"),
-        ("ograve", 0x00F2, "o", "grave"), ("oacute", 0x00F3, "o", "acute"),
-        ("ocircumflex", 0x00F4, "o", "circumflex"), ("otilde", 0x00F5, "o", "tilde"),
-        ("odieresis", 0x00F6, "o", "dieresis"),
-        ("ugrave", 0x00F9, "u", "grave"), ("uacute", 0x00FA, "u", "acute"),
-        ("ucircumflex", 0x00FB, "u", "circumflex"), ("udieresis", 0x00FC, "u", "dieresis"),
-    ]
-    for gname, uni, base_name, acc_kind in accent_specs:
-        base_g = glyphs[base_name]
-        bx0, _, bx1, by1 = contours_bbox(base_g.contours)
-        cx = 0.5 * (bx0 + bx1)
-        top_ref = min(by1, 725.0) if base_name[0].isupper() else 538.0
-        acc_c = _accent_contours(acc_kind, cx, top_ref)
-        glyphs[gname] = GlyphData(gname, uni, base_g.width, base_g.contours + acc_c)
-
     # Nordic Ø U+00D8 & ø U+00F8 (clean diagonal slash across O / o)
     for gname, uni, base_name, pad_x, pad_y in [
         ("Oslash", 0x00D8, "O", 22.0, 28.0),

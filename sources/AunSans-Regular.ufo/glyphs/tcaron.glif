@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tcaron" format="2">
+  <advance width="321"/>
+  <unicode hex="0165"/>
+  <outline>
+    <contour>
+      <point x="175.6" y="702.0" type="line"/>
+      <point x="89.6" y="702.0" type="line"/>
+      <point x="89.6" y="103.0" type="line" smooth="yes"/>
+      <point x="89.6" y="75.4"/>
+      <point x="97.7" y="47.7"/>
+      <point x="116.7" y="27.9" type="curve" smooth="yes"/>
+      <point x="135.4" y="8.7"/>
+      <point x="161.4" y="0.0"/>
+      <point x="187.1" y="0.0" type="curve" smooth="yes"/>
+      <point x="238.9" y="0.0" type="line"/>
+      <point x="238.9" y="77.0" type="line"/>
+      <point x="187.1" y="77.0" type="line" smooth="yes"/>
+      <point x="182.5" y="77.0"/>
+      <point x="177.8" y="78.2"/>
+      <point x="177.5" y="83.6" type="curve" smooth="yes"/>
+      <point x="177.2" y="90.1"/>
+      <point x="175.6" y="96.4"/>
+      <point x="175.6" y="103.0" type="curve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="22.2" y="530.0" type="line"/>
+      <point x="22.2" y="453.0" type="line"/>
+      <point x="260.3" y="453.0" type="line"/>
+      <point x="260.3" y="530.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="308.5" y="760.0" type="line"/>
+      <point x="242.7" y="760.0" type="line"/>
+      <point x="214.7" y="595.0" type="line"/>
+      <point x="280.5" y="595.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

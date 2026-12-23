@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ecircumflexacute" format="2">
+  <advance width="550"/>
+  <unicode hex="1EBE"/>
+  <anchor x="289" y="914" name="latnTop"/>
+  <anchor x="289" y="0" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="485.5" y="643.0" type="line"/>
+      <point x="485.5" y="720.0" type="line"/>
+      <point x="72.9" y="720.0" type="line"/>
+      <point x="72.9" y="0.0" type="line"/>
+      <point x="504.7" y="0.0" type="line"/>
+      <point x="504.7" y="77.0" type="line"/>
+      <point x="158.9" y="77.0" type="line"/>
+      <point x="158.9" y="643.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="115.9" y="412.9" type="line"/>
+      <point x="115.9" y="335.9" type="line"/>
+      <point x="447.1" y="335.9" type="line"/>
+      <point x="447.1" y="412.9" type="line"/>
+    </contour>
+    <contour>
+      <point x="130.9" y="786.0" type="line"/>
+      <point x="214.7" y="786.0" type="line"/>
+      <point x="266.8" y="833.7" type="line"/>
+      <point x="318.9" y="786.0" type="line"/>
+      <point x="402.7" y="786.0" type="line"/>
+      <point x="266.8" y="910.3" type="line"/>
+    </contour>
+    <contour>
+      <point x="376.8" y="848.0" type="line"/>
+      <point x="446.1" y="848.0" type="line"/>
+      <point x="517.6" y="952.4" type="line"/>
+      <point x="448.2" y="952.4" type="line"/>
+    </contour>
+  </outline>
+</glyph>

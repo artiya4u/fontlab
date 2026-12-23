@@ -34,8 +34,10 @@ def group_of(name: str, uni) -> str:
         return "consonants"
     if 0x0E2F <= uni <= 0x0E4E and uni != 0x0E3F:
         return "vowels"
-    if unicodedata.category(ch).startswith("L"):
+    if ch.isascii() and ch.isalpha():
         return "latin"
+    if unicodedata.category(ch).startswith("L") or unicodedata.combining(ch):
+        return "accented"
     return "symbols"
 
 

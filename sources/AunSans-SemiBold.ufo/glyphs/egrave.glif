@@ -2,6 +2,8 @@
 <glyph name="egrave" format="2">
   <advance width="621"/>
   <unicode hex="00E8"/>
+  <anchor x="316" y="674" name="latnTop"/>
+  <anchor x="316" y="0" name="latnBottom"/>
   <outline>
     <contour>
       <point x="453.8" y="224.4" type="line"/>
@@ -40,10 +42,10 @@
       <point x="516.8" y="326.8" type="line"/>
     </contour>
     <contour>
-      <point x="295.8" y="600.0" type="line"/>
-      <point x="400.4" y="600.0" type="line"/>
-      <point x="322.4" y="712.0" type="line"/>
-      <point x="217.8" y="712.0" type="line"/>
+      <point x="297.2" y="590.0" type="line"/>
+      <point x="403.0" y="590.0" type="line"/>
+      <point x="327.0" y="706.0" type="line"/>
+      <point x="221.2" y="706.0" type="line"/>
     </contour>
   </outline>
 </glyph>

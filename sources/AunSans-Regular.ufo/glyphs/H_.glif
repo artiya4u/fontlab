@@ -2,6 +2,8 @@
 <glyph name="H" format="2">
   <advance width="678"/>
   <unicode hex="0048"/>
+  <anchor x="339" y="720" name="latnTop"/>
+  <anchor x="339" y="0" name="latnBottom"/>
   <outline>
     <contour>
       <point x="72.9" y="0.0" type="line"/>

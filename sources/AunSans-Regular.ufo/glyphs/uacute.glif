@@ -2,6 +2,8 @@
 <glyph name="uacute" format="2">
   <advance width="598"/>
   <unicode hex="00FA"/>
+  <anchor x="299" y="674" name="latnTop"/>
+  <anchor x="299" y="0" name="latnBottom"/>
   <outline>
     <contour>
       <point x="158.9" y="530.0" type="line"/>
@@ -40,10 +42,10 @@
       <point x="525.6" y="0.0" type="line"/>
     </contour>
     <contour>
-      <point x="230.8" y="600.0" type="line"/>
-      <point x="303.7" y="600.0" type="line"/>
-      <point x="381.7" y="712.0" type="line"/>
-      <point x="308.8" y="712.0" type="line"/>
+      <point x="228.3" y="596.0" type="line"/>
+      <point x="302.1" y="596.0" type="line"/>
+      <point x="378.1" y="712.0" type="line"/>
+      <point x="304.4" y="712.0" type="line"/>
     </contour>
   </outline>
 </glyph>

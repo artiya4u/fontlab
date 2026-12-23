@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Gcommaaccent" format="2">
+  <advance width="715"/>
+  <unicode hex="0122"/>
+  <anchor x="354" y="720" name="latnTop"/>
+  <anchor x="354" y="-187" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="526.7" y="561.3" type="curve"/>
+      <point x="598.5" y="604.9" type="line"/>
+      <point x="546.1" y="694.6"/>
+      <point x="452.4" y="734.0"/>
+      <point x="354.4" y="734.0" type="curve"/>
+      <point x="145.2" y="733.9"/>
+      <point x="57.1" y="557.7"/>
+      <point x="57.0" y="360.0" type="curve" smooth="yes"/>
+      <point x="57.1" y="162.3"/>
+      <point x="145.2" y="-13.9"/>
+      <point x="354.4" y="-14.0" type="curve" smooth="yes"/>
+      <point x="538.5" y="-13.9"/>
+      <point x="637.8" y="125.7"/>
+      <point x="650.1" y="306.7" type="curve"/>
+      <point x="564.4" y="312.9" type="line"/>
+      <point x="555.6" y="178.2"/>
+      <point x="496.7" y="63.1"/>
+      <point x="354.4" y="63.0" type="curve"/>
+      <point x="191.1" y="63.1"/>
+      <point x="143.1" y="212.8"/>
+      <point x="143.0" y="360.0" type="curve" smooth="yes"/>
+      <point x="143.1" y="507.2"/>
+      <point x="191.1" y="656.9"/>
+      <point x="354.4" y="657.0" type="curve" smooth="yes"/>
+      <point x="426.2" y="657.0"/>
+      <point x="491.0" y="628.7"/>
+    </contour>
+    <contour>
+      <point x="383.2" y="362.5" type="line"/>
+      <point x="383.2" y="285.5" type="line"/>
+      <point x="565.8" y="285.5" type="line"/>
+      <point x="565.8" y="0.0" type="line"/>
+      <point x="651.8" y="0.0" type="line"/>
+      <point x="651.8" y="362.5" type="line"/>
+    </contour>
+    <contour>
+      <point x="403.3" y="-58.0" type="line"/>
+      <point x="337.5" y="-58.0" type="line"/>
+      <point x="309.5" y="-187.0" type="line"/>
+      <point x="375.3" y="-187.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

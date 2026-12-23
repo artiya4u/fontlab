@@ -25,6 +25,7 @@ from fontTools.ttLib.tables import ttProgram
 import render_blueprint
 from engine import REGULAR, SEMIBOLD, GlyphData, StyleParams, draw_contours_to_pen
 from glyphs_latin import build_latin_glyphs
+from glyphs_latin_ext import LATIN_MARKS_ABOVE, LATIN_MARKS_BELOW, Family, build_latin_ext
 from glyphs_thai import build_thai_glyphs
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -43,11 +44,13 @@ LICENSE_URL = "https://openfontlicense.org"
 # OpenType Feature File (.fea) Generator
 # ---------------------------------------------------------------------------
 
-def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REGULAR) -> str:
+def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: StyleParams = REGULAR) -> str:
     """Build complete Adobe Feature File (.fea) with GDEF, GSUB, and GPOS."""
     lines: List[str] = [
         "languagesystem DFLT dflt;",
         "languagesystem latn dflt;",
+        "languagesystem latn ROM;",
+        "languagesystem latn MOL;",
         "languagesystem thai dflt;",
         "",
     ]
@@ -70,7 +73,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         "saraU-thai", "saraUu-thai", "phinthu-thai",
         "saraU-thai.low", "saraUu-thai.low",
     ]
-    all_marks = [m for m in (above_marks + tone_marks + below_marks) if m in glyphs]
+    all_marks = [m for m in (above_marks + tone_marks + below_marks + LATIN_MARKS_ABOVE + LATIN_MARKS_BELOW) if m in glyphs]
     ligatures = [g for g in ("f_i", "f_l", "lakkhangyao-thai.lig") if g in glyphs]
     non_base = {".notdef", ".null", "CR", "uni200B", "uni200C", "uni200D", "uni2060", "uni00AD"}
     bases = [
@@ -109,6 +112,11 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         if m in glyphs and "_top" in glyphs[m].anchors:
             ax, ay = glyphs[m].anchors["_top"]
             lines.append(f"markClass {m} <anchor {round(ax)} {round(ay)}> @MC_tone;")
+    latin_marks = [(LATIN_MARKS_ABOVE, "latnTop"), (LATIN_MARKS_BELOW, "latnBottom")]
+    for names, anchor in latin_marks:
+        for m in names:
+            ax, ay = glyphs[m].anchors["_" + anchor]
+            lines.append(f"markClass {m} <anchor {round(ax)} {round(ay)}> @MC_{anchor};")
     lines.append("")
 
     # GSUB: ccmp (Mandatory Thai composition/decomposition & contextual alternates)
@@ -144,12 +152,28 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         "    lookupflag UseMarkFilteringSet @thai_below_triggers;",
         "    sub [doChada-thai toPatak-thai ru-thai lu-thai] [saraU-thai saraUu-thai]' by [saraU-thai.low saraUu-thai.low];",
         "  } thai_low_below;",
+        "",
+        "  # 6. i and j lose their dot under a combining accent (i + ◌́ = í)",
+        "  lookup latin_soft_dotted {",
+        "    lookupflag UseMarkFilteringSet @MC_latnTop;",
+        "    sub [i j]' @MC_latnTop by [dotlessi dotlessj];",
+        "  } latin_soft_dotted;",
         "} ccmp;",
         "",
     ]
 
-    # GSUB: liga, tnum, ss01
+    # GSUB: locl (Romanian and Moldavian write ş ţ with a comma), liga, tnum, ss01
     lines += [
+        "feature locl {",
+        "  script latn;",
+        "  language ROM exclude_dflt;",
+        "  lookup romanian_comma {",
+        "    sub [Scedilla scedilla uni0162 uni0163] by [Scommaaccent scommaaccent uni021A uni021B];",
+        "  } romanian_comma;",
+        "  language MOL exclude_dflt;",
+        "  lookup romanian_comma;",
+        "} locl;",
+        "",
         "feature liga {",
         "  lookupflag 0;",
         "  sub f i by f_i;",
@@ -166,7 +190,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         "  featureNames {",
         '    name "Romantic Display Alternates";',
         "  };",
-        "  sub a by a.ss01;",
+        *[f"  sub {n} by {n}.ss01;" for n in ["a"] + [n for n in family["a"] if not n.endswith(".ss01")]],
         "  sub loLing-thai by loLing-thai.ss01;",
         "  sub soSua-thai by soSua-thai.ss01;",
         "  sub roRua-thai by roRua-thai.ss01;",
@@ -191,6 +215,13 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
             ax, ay = g.anchors["bottom"]
             lines.append(f"    pos base {name} <anchor {round(ax)} {round(ay)}> mark @MC_bottom;")
     lines.append("  } mark_bottom_base;")
+    for _, anchor in latin_marks:
+        lines.append(f"  lookup mark_{anchor} {{")
+        for name in bases:
+            if anchor in glyphs[name].anchors:
+                ax, ay = glyphs[name].anchors[anchor]
+                lines.append(f"    pos base {name} <anchor {round(ax)} {round(ay)}> mark @MC_{anchor};")
+        lines.append(f"  }} mark_{anchor};")
     lines.append("} mark;")
     lines.append("")
 
@@ -202,6 +233,13 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
             ax, ay = glyphs[m].anchors["top"]
             lines.append(f"    pos mark {m} <anchor {round(ax)} {round(ay)}> mark @MC_tone;")
     lines.append("  } mkmk_tone_over_vowel;")
+    for names, anchor in latin_marks:
+        lines.append(f"  lookup mkmk_{anchor} {{")
+        lines.append(f"    lookupflag UseMarkFilteringSet @MC_{anchor};")
+        for m in names:
+            ax, ay = glyphs[m].anchors[anchor]
+            lines.append(f"    pos mark {m} <anchor {round(ax)} {round(ay)}> mark @MC_{anchor};")
+        lines.append(f"  }} mkmk_{anchor};")
     lines.append("} mkmk;")
     lines.append("")
 
@@ -219,13 +257,22 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         present = [m for m in members if m in glyphs]
         return f"{cname} = [{' '.join(present)}];" if present else ""
 
+    # ď ľ ť Ľ end in an upright caron, so they keep their own spacing
+    own_spacing = {"dcaron", "lcaron", "tcaron", "Lcaron", "Ldot", "ldot", "ij", "napostrophe", "fraction"}
+
+    def fam(*roots: str) -> List[str]:
+        return [n for r in roots for n in [r, *family.get(r, [])] if n not in own_spacing]
+
+    KERN_LETTERS = ["T", "V", "W", "Y", "L", "P", "F", "K", "r", "s", "t", "v", "w", "y", "p"]
     kern_classes = [
-        ("@K_A", ["A", "Agrave", "Aacute", "Acircumflex", "Atilde", "Adieresis", "Aring", "AE"]),
-        ("@K_O", ["O", "Ograve", "Oacute", "Ocircumflex", "Otilde", "Odieresis", "Oslash", "Q", "C", "Ccedilla", "G", "D"]),
-        ("@K_U", ["U", "Ugrave", "Uacute", "Ucircumflex", "Udieresis"]),
-        ("@K_a", ["a", "a.ss01", "agrave", "aacute", "acircumflex", "atilde", "adieresis", "aring", "ae"]),
-        ("@K_e", ["e", "eacute", "egrave", "ecircumflex", "edieresis", "o", "ograve", "oacute", "ocircumflex", "otilde", "odieresis", "oslash", "c", "ccedilla", "d", "q"]),
-        ("@K_u", ["u", "ugrave", "uacute", "ucircumflex", "udieresis"]),
+        ("@K_A", fam("A", "AE")),
+        ("@K_O", fam("O", "Oslash", "Q", "C", "G", "D")),
+        ("@K_U", fam("U")),
+        ("@K_a", fam("a", "a.ss01", "ae")),
+        ("@K_e", fam("e", "o", "oslash", "c", "d", "q")),
+        ("@K_u", fam("u", "mu")),
+        # Letters that kern on their own take their accented forms along
+        *[(f"@K_{x}", fam(x)) for x in KERN_LETTERS],
         ("@K_punct", ["period", "comma", "ellipsis"]),
         ("@K_rquote", ["quoteright", "quotedblright"]),
         ("@K_rclose", ["parenright", "bracketright", "braceright"]),
@@ -292,6 +339,9 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         ("saraO-thai", "koKai-thai", -10),
         ("saraAiMaimuan-thai", "koKai-thai", -10),
         ("saraAiMaimalai-thai", "koKai-thai", -10),
+    ]
+    kern_pairs = [
+        (f"@K_{a}" if a in KERN_LETTERS else a, f"@K_{b}" if b in KERN_LETTERS else b, v) for a, b, v in kern_pairs
     ]
     # Emit explicit glyph-to-glyph pairs FIRST in their own lookup so class rules NEVER shadow them!
     glyph_kern = [(a, b, v) for (a, b, v) in kern_pairs if not a.startswith("@") and not b.startswith("@")]
@@ -475,7 +525,8 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
             "bMidline": 2,
             "bXHeight": 4,
         }
-        ul_ur1 = (1 << 0) | (1 << 1) | (1 << 24) | (1 << 31)   # Basic Latin, Latin-1, Thai, General Punctuation
+        # Basic Latin, Latin-1, Extended-A, Extended-B, modifiers, combining marks, Thai, Extended Additional, punctuation
+        ul_ur1 = sum(1 << b for b in (0, 1, 2, 3, 5, 6, 24, 29, 31))
         ul_ur2 = (1 << 1) | (1 << 5) | (1 << 16) | (1 << 23)   # Currency (33), Arrows (37), Geometric (48), Misc Symbols (55)
         fb.setupOS2(
             version=4,
@@ -493,7 +544,8 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
             fsType=0,
             ulUnicodeRange1=ul_ur1,
             ulUnicodeRange2=ul_ur2,
-            ulCodePageRange1=(1 << 0) | (1 << 16),  # Bit 0: Latin 1, Bit 16: Thai (CP874)
+            # Western, Central European, Turkish, Baltic, Vietnamese, Thai
+            ulCodePageRange1=sum(1 << b for b in (0, 1, 4, 7, 8, 16)),
         )
         fb.setupPost(underlinePosition=-100, underlineThickness=50 if is_regular else 65)
 
@@ -550,9 +602,10 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
 def build_all() -> None:
     for style in (REGULAR, SEMIBOLD):
         latin = build_latin_glyphs(style)
+        family = build_latin_ext(style, latin)
         thai = build_thai_glyphs(style)
         glyphs = {**latin, **thai}
-        fea_text = generate_features_fea(glyphs, style)
+        fea_text = generate_features_fea(glyphs, family, style)
         ufo_path = write_ufo(style, glyphs, fea_text)
         bins = compile_font_binaries(style, glyphs, fea_text)
         print(f"Built {style.name} ({len(glyphs)} glyphs):")

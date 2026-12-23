@@ -257,11 +257,11 @@
           ["Bottom to top", `${m.b[1]} to ${m.b[3]}`], ["Outline width", m.b[2] - m.b[0]],
           ["Contours", contours], ["Points on curve", pts.length],
         ];
-        $("#rName").textContent = ch && !/-thai/.test(g.n) || !ch ? g.n : `${thai && !m.w ? "◌" : ""}${ch}  ${g.n}`;
+        $("#rName").textContent = ch && !/-thai/.test(g.n) || !ch ? g.n : `${ch && !m.w ? "◌" : ""}${ch}  ${g.n}`;
         $("#rBody").innerHTML = rows.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join("");
       }
 
-      const GROUPS = { consonants: "Thai letters", vowels: "Vowels and marks", latin: "Latin", digits: "Digits", symbols: "Symbols", alternates: "Alternates" };
+      const GROUPS = { consonants: "Thai letters", vowels: "Vowels and marks", latin: "Latin", accented: "Accented Latin", digits: "Digits", symbols: "Symbols", alternates: "Alternates" };
       $("#groups").innerHTML = Object.entries(GROUPS).map(([k, t]) => `<button data-g="${k}">${t}</button>`).join("");
 
       function drawGrid() {

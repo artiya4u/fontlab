@@ -1,21 +1,23 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="icircumflex" format="2">
-  <advance width="263"/>
+  <advance width="271"/>
   <unicode hex="00EE"/>
+  <anchor x="136" y="706" name="latnTop"/>
+  <anchor x="136" y="0" name="latnBottom"/>
   <outline>
     <contour>
-      <point x="193.6" y="530.0" type="line"/>
-      <point x="69.6" y="530.0" type="line"/>
-      <point x="69.6" y="0.0" type="line"/>
-      <point x="193.6" y="0.0" type="line"/>
+      <point x="197.6" y="530.0" type="line"/>
+      <point x="73.6" y="530.0" type="line"/>
+      <point x="73.6" y="0.0" type="line"/>
+      <point x="197.6" y="0.0" type="line"/>
     </contour>
     <contour>
-      <point x="-11.8" y="600.0" type="line"/>
-      <point x="99.0" y="600.0" type="line"/>
-      <point x="131.6" y="634.1" type="line"/>
-      <point x="164.2" y="600.0" type="line"/>
-      <point x="275.0" y="600.0" type="line"/>
-      <point x="131.6" y="749.9" type="line"/>
+      <point x="6.0" y="590.0" type="line"/>
+      <point x="114.8" y="590.0" type="line"/>
+      <point x="135.6" y="613.8" type="line"/>
+      <point x="156.4" y="590.0" type="line"/>
+      <point x="265.2" y="590.0" type="line"/>
+      <point x="135.6" y="738.2" type="line"/>
     </contour>
   </outline>
 </glyph>
