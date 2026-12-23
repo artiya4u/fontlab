@@ -1,19 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="maiChattawa-thai" format="2">
   <unicode hex="0E4B"/>
-  <anchor x="-124" y="613" name="_top"/>
+  <anchor x="-124" y="597" name="_top"/>
   <outline>
     <contour>
-      <point x="-225.2" y="785.4" type="line"/>
-      <point x="-225.2" y="738.2" type="line"/>
-      <point x="-21.8" y="738.2" type="line"/>
-      <point x="-21.8" y="785.4" type="line"/>
+      <point x="-225.4" y="766.2" type="line"/>
+      <point x="-225.4" y="719.0" type="line"/>
+      <point x="-22.0" y="719.0" type="line"/>
+      <point x="-22.0" y="766.2" type="line"/>
     </contour>
     <contour>
-      <point x="-149.7" y="672.8" type="line"/>
-      <point x="-97.3" y="672.8" type="line"/>
-      <point x="-97.3" y="850.8" type="line"/>
-      <point x="-149.7" y="850.8" type="line"/>
+      <point x="-150.1" y="655.8" type="line"/>
+      <point x="-97.4" y="655.8" type="line"/>
+      <point x="-97.4" y="829.4" type="line"/>
+      <point x="-150.1" y="829.4" type="line"/>
     </contour>
   </outline>
 </glyph>

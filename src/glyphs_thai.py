@@ -47,10 +47,10 @@ def _line(p0: Tuple[float, float], p1: Tuple[float, float], n: int = 8):
 def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     glyphs: Dict[str, GlyphData] = {}
 
-    # Formal MiSansTH horizontal expansion (+13% X, +3.5% Y) with exact optical stem compensation:
-    # Wide open formal counters (~425-450u body on 585u height) while vertical stems stay crisp (80u Reg / 113u SB)!
+    # Formal MiSansTH proportions: compiled Thai body = 570u (exact MiSansTH 570u vs Latin x-height 530u!)
+    # with wide open formal counters (TH_SX = 1.13) and exact Latin-matched vertical stems (~85u Reg / ~122u SB)!
     TH_SX = 1.13
-    TH_SY = 1.035
+    TH_SY = 1.009
     CIRC_X = TH_SX / TH_SY
 
     wv = S.t_stem / CIRC_X  # pre-scale vertical stem so compiled vertical stem == S.t_stem * TH_SY
@@ -302,17 +302,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             right_leg = stroke(_line((rx, 0), (rx, right_top)), "flat", "flat")
             return left_leg + diag_l + diag_r + right_leg
         else:
-            # Harmonized slanted 4-leg W architecture matching Latin 'w' (and MiSansTH พ/ฟ/ฬ!)
-            lx = 46.0
-            rx = 486.0
-            blx = lx + 78.0
-            brx = rx - 78.0
+            # Pure sleek 4-leg slanted W matching Latin 'w' & MiSansTH พ/ฟ/ฬ (harmonized leg slant angles!)
+            lx = 36.0
+            rx = 508.0
+            blx = lx + 104.0
+            brx = rx - 104.0
             mid = 0.5 * (lx + rx)
             peak_h = B
-            left_leg = (
-                stroke(_line((lx - 26, top_y), (lx + 0.25 * wv, top_y)), "flat", "flat", w_scale=0.92)
-                + stroke(_line((lx, B), (blx - 10, 0)), "horiz", "horiz")
-            )
+            left_leg = stroke(_line((lx, B), (blx - 10, 0)), "horiz", "horiz", w_scale=0.97)
             diag_l = stroke(_line((blx + 12, 0), (mid - 10, peak_h)), "horiz", "horiz", w_scale=0.92)
             diag_r = stroke(_line((mid + 10, peak_h), (brx - 12, 0)), "horiz", "horiz", w_scale=0.92)
             right_leg = stroke(
@@ -321,6 +318,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
                 else _line((brx + 10, 0), (rx, right_top)),
                 "horiz",
                 "horiz" if right_top <= B else "flat",
+                w_scale=0.97,
             )
             return left_leg + diag_l + diag_r + right_leg
 
@@ -617,15 +615,15 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("thoThong-thai", 0x0E18, c_thong)
 
-    # 25. น noNu U+0E19 (harmonized directly to Latin 'u': strictly vertical left stem + identical bottom curve & optical join!)
-    yb_no = -8.0 + 0.46 * wh
+    # 25. น noNu U+0E19 (harmonized directly to Latin 'u': identical curve, exact -14u baseline overshoot & flat stems!)
+    yb_no = -14.0 / TH_SY + 0.50 * wh
     c_no = (
         stroke(cubic_chain([
             ((46, B), (46, 415), (46, 300), (46, 208)),
             ((46, 208), (46, 52), (128, yb_no), (224, yb_no)),
             ((224, yb_no), (300, yb_no), (358, 46), (382, 176)),
         ]), "flat", "flat", prof=[1.0, 1.0, 1.0, 0.84])
-        + stroke(_line((382, B), (382, 0)))
+        + stroke(_line((382, B), (382, 0)), "flat", "flat")
     )
     reg_base("noNu-thai", 0x0E19, c_no)
 
@@ -633,8 +631,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base("poPla-thai", 0x0E1B, bo_box(right_top=744.0 - cv), top_right_inset=134.0 + 0.85 * wv)
     reg_base("phoPhung-thai", 0x0E1C, pho_w_body(low_peak=True, right_top=B - cv))
     reg_base("foFa-thai", 0x0E1D, pho_w_body(low_peak=True, right_top=744.0 - cv), top_right_inset=134.0 + 0.85 * wv)
-    reg_base("phoPhan-thai", 0x0E1E, pho_w_body(low_peak=False, right_top=B - cv), lsb=SB * 0.72, rsb=SB * 0.88)
-    reg_base("foFan-thai", 0x0E1F, pho_w_body(low_peak=False, right_top=744.0 - cv), lsb=SB * 0.72, rsb=SB * 0.88, top_right_inset=134.0 + 0.85 * wv)
+    reg_base("phoPhan-thai", 0x0E1E, pho_w_body(low_peak=False, right_top=B - cv), lsb=SB * 0.52, rsb=SB * 0.62)
+    reg_base("foFan-thai", 0x0E1F, pho_w_body(low_peak=False, right_top=744.0 - cv), lsb=SB * 0.52, rsb=SB * 0.78, top_right_inset=134.0 + 0.85 * wv)
 
     # 32. ภ phoSamphao U+0E20
     c_ps = (
@@ -676,23 +674,23 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("yoYak-thai", 0x0E22, c_yo)
 
-    # 35. ร roRua U+0E23 (+ roRua-thai.ss01) — derived directly from Latin 's' exact 5-cubic S-curve (MiSans s ↔ ร twin!)
+    # 35. ร roRua U+0E23 (+ roRua-thai.ss01) — exact isotropic proportion of Latin 's' (identical curve, flat cuts & exact +14/-14u overshoot!)
     def build_ro_rua(ss01: bool = False) -> List[Contour]:
-        # Scale Latin 's' (X=530, width=340) into Thai space (B=565, kx=0.86 to match compiled Latin 's' width!)
-        kx = 0.88 if ss01 else 0.85
+        # Exact isotropic aspect ratio matching compiled Latin 's' (kx=0.915 so compiled ร bw=430u on 584u, identical to MiSans ร!)
+        kx = 0.94 if ss01 else 0.915
         ky = B / 530.0
-        top_y = B + 6.0 - 0.45 * wh
-        bot_y = -6.0 + 0.45 * wh
+        top_y = B + 14.0 / TH_SY - 0.50 * wh
+        bot_cp = (-14.0 / TH_SY + 0.50 * wh - 0.125 * (52.0 + 74.0) * ky) / 0.75
         def sp(x: float, y: float) -> Tuple[float, float]:
             return (x * kx, y * ky)
-        top_end_x = 342.0 * kx if ss01 else 326.0 * kx
+        top_end_x = 344.0 * kx if ss01 else 334.0 * kx
         pts = cubic_chain([
-            # Clean Thai ร horizontal-ish top bar flowing straight into Latin 's' upper-left curve!
-            ((top_end_x, top_y - 10.0), (242.0 * kx, top_y), (176.0 * kx, top_y), (116.0 * kx, top_y - 16.0)),
-            ((116.0 * kx, top_y - 16.0), sp(34.0, 530.0 - 52.0), sp(24.0, 530.0 - 135.0), sp(66.0, 530.0 - 196.0)),
+            # Exact Latin 's' 5-cubic curve with crisp Thai ร high top-right finish (zero kink!)
+            ((top_end_x, top_y - 22.0), (288.0 * kx, top_y + 4.0), (190.0 * kx, top_y + 6.0), (112.0 * kx, top_y - 10.0)),
+            ((112.0 * kx, top_y - 10.0), sp(34.0, 530.0 - 52.0), sp(24.0, 530.0 - 135.0), sp(66.0, 530.0 - 196.0)),
             (sp(66.0, 530.0 - 196.0), sp(112.0, 530.0 - 256.0), sp(235.0, 530.0 * 0.47), sp(305.0, 530.0 * 0.38)),
             (sp(305.0, 530.0 * 0.38), sp(382.0, 530.0 * 0.28), sp(378.0, 118.0), sp(320.0, 52.0)),
-            (sp(320.0, 52.0), (255.0 * kx, bot_y), (115.0 * kx, bot_y), (32.0 * kx, 72.0 * ky)),
+            (sp(320.0, 52.0), (255.0 * kx, bot_cp), (115.0 * kx, bot_cp), (30.0 * kx, 74.0 * ky)),
         ])
         return stroke(pts, "flat", "flat")
 
@@ -735,7 +733,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base("hoHip-thai", 0x0E2B, c_ho)
 
     # 42. ฬ loChula U+0E2C (harmonized slanted พ/ฟ width + crisp waving top flag with SemiBold clearance for ฬี่!)
-    rx_lc = 486.0
+    rx_lc = 508.0
     c_lc = (
         pho_w_body(low_peak=False, right_top=ASC - 15.0)
         + stroke(cubic_chain([

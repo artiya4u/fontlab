@@ -304,12 +304,12 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("V", ord("V"), c, SB * 0.25))
 
-    # W (crisp architectural 4-leg W with dead-flat horizontal feet & Open Sans / MiSans peak!)
+    # W (crisp architectural 4-leg W with full cap-height center peak matching MiSans W!)
     c = (
-        stroke(_line((0, H), (144, 0)), "horiz", "horiz", w_scale=0.96)
-        + stroke(_line((168, 0), (324, 636)), "horiz", "horiz", w_scale=0.94)
-        + stroke(_line((346, 636), (502, 0)), "horiz", "horiz", w_scale=0.94)
-        + stroke(_line((526, 0), (670, H)), "horiz", "horiz", w_scale=0.96)
+        stroke(_line((0, H), (148, 0)), "horiz", "horiz", w_scale=0.96)
+        + stroke(_line((170, 0), (324, H)), "horiz", "horiz", w_scale=0.94)
+        + stroke(_line((346, H), (500, 0)), "horiz", "horiz", w_scale=0.94)
+        + stroke(_line((522, 0), (670, H)), "horiz", "horiz", w_scale=0.96)
     )
     reg(fit_glyph("W", ord("W"), c, SB * 0.25))
 
@@ -550,14 +550,16 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("r", ord("r"), c, SB * 1.10, SB * 0.36))
 
-    # s
+    # s (crisp flat-cut sans terminals, exact +14/-14 optical overshoot in Regular & SemiBold, matching Thai ร!)
+    s_top = X + 14.0 - 0.50 * wh
+    s_bot_cp = -39.5 + 0.667 * wh
     c = stroke(cubic_chain([
-        ((340, X - 68), (295, X + OV - 0.45 * wh), (190, X + OV - 0.45 * wh), (112, X - 20)),
-        ((112, X - 20), (34, X - 52), (24, X - 135), (66, X - 196)),
+        ((340, s_top - 48.0), (295, s_top + 10.0), (190, s_top + 10.0), (112, s_top - 10.0)),
+        ((112, s_top - 10.0), (34, X - 52), (24, X - 135), (66, X - 196)),
         ((66, X - 196), (112, X - 256), (235, X * 0.47), (305, X * 0.38)),
         ((305, X * 0.38), (382, X * 0.28), (378, 118), (320, 52)),
-        ((320, 52), (255, -OV + 0.4 * wh), (115, -OV + 0.45 * wh), (30, 74)),
-    ]))
+        ((320, 52), (255, s_bot_cp), (115, s_bot_cp), (30, 74)),
+    ]), "flat", "flat")
     reg(fit_glyph("s", ord("s"), c, SB * 0.72))
 
     # t (compact crisp Open Sans / MiSans foot!)
@@ -571,14 +573,15 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("t", ord("t"), c, SB * 0.35, SB * 0.42))
 
-    # u (strictly vertical left stem matching right stem & n!)
+    # u (strictly vertical left/right stems, crisp flat cuts & exact -14u baseline overshoot matching น!)
+    yb_u = -14.0 + 0.50 * wh
     c = (
         stroke(cubic_chain([
             ((0, X), (0, 390), (0, 285), (0, 195)),
-            ((0, 195), (0, 48), (92, -OV + 0.45 * wh), (202, -OV + 0.45 * wh)),
-            ((202, -OV + 0.45 * wh), (288, -OV + 0.45 * wh), (355, 42), (382, 165)),
+            ((0, 195), (0, 48), (92, yb_u), (202, yb_u)),
+            ((202, yb_u), (288, yb_u), (355, 42), (382, 165)),
         ]), "flat", "flat", prof=[1.0, 1.0, 1.0, 0.84])
-        + stroke(_line((382, X), (382, 0)))
+        + stroke(_line((382, X), (382, 0)), "flat", "flat")
     )
     reg(fit_glyph("u", ord("u"), c, SB * 1.1, SB * 1.15))
 
@@ -589,12 +592,12 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("v", ord("v"), c, SB * 0.22))
 
-    # w (crisp 4-leg architectural w with dead-flat horizontal feet & Open Sans / MiSans peak!)
+    # w (crisp 4-leg architectural w with full x-height center peak & airy SemiBold joints matching MiSans w & Thai พ!)
     c = (
-        stroke(_line((0, X), (122, 0)), "horiz", "horiz")
-        + stroke(_line((144, 0), (274, 474)), "horiz", "horiz", w_scale=0.94)
-        + stroke(_line((296, 474), (426, 0)), "horiz", "horiz", w_scale=0.94)
-        + stroke(_line((448, 0), (570, X)), "horiz", "horiz")
+        stroke(_line((0, X), (130, 0)), "horiz", "horiz", w_scale=0.96)
+        + stroke(_line((154, 0), (280, X)), "horiz", "horiz", w_scale=0.92)
+        + stroke(_line((306, X), (432, 0)), "horiz", "horiz", w_scale=0.92)
+        + stroke(_line((456, 0), (586, X)), "horiz", "horiz", w_scale=0.96)
     )
     reg(fit_glyph("w", ord("w"), c, SB * 0.22))
 
