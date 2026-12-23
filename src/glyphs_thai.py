@@ -482,7 +482,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ]), hood(374.0, 0.0, HOOD_DEG)), "flat", FALL)
 
     c_ch = cho_body()
-    reg_base("choChan-thai", 0x0E08, c_ch, lsb=SB * 0.78, rsb=SB * 0.88)
+    reg_base("choChan-thai", 0x0E08, c_ch, lsb=SB * 0.78, rsb=SB * 0.88, top_right_inset=0.58 * wv + S.by(15.0, 18.0))   # centred, as on อ
 
     # 9. ฉ choChing U+0E09 (exact exp=2.38 superellipse top arch & smooth lower bowl matching Latin 'c'/'o'!)
     rx_ch = 390.0
@@ -703,7 +703,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         hood(324.0, HOOD_DEG, -HOOD_DEG),
         FALL, RISE,
     )
-    reg_base("woWaen-thai", 0x0E27, c_wo, lsb=SB * 0.65, rsb=SB * 0.88)
+    reg_base("woWaen-thai", 0x0E27, c_wo, lsb=SB * 0.65, rsb=SB * 0.88, top_right_inset=0.58 * wv + S.by(15.0, 18.0))   # centred, as on อ
 
     reg_base("soSala-thai", 0x0E28, kho_khwai_body(notched=False, tail=True), rsb=14.0, top_right_inset=124.0 + 0.48 * wv, top_y=tail_top_y)
 
@@ -754,7 +754,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("loChula-thai", 0x0E2C, airy(c_lc), lsb=SB * 0.52, rsb=14.0, top_right_inset=124.0 + 0.48 * wv, top_y=tail_top_y)
 
-    reg_base("oAng-thai", 0x0E2D, o_ang_body(tail=False), lsb=SB, rsb=SB * 0.92, top_right_inset=0.68 * wv)
+    reg_base("oAng-thai", 0x0E2D, o_ang_body(tail=False), lsb=SB, rsb=SB * 0.92, top_right_inset=0.68 * wv + S.by(27.0, 32.0))   # centres ิ ี ึ ื
     reg_base("hoNokhuk-thai", 0x0E2E, o_ang_body(tail=True), rsb=14.0, top_right_inset=124.0 + 0.48 * wv, bottom_ratio=0.60)
 
     # ------------------------------------------------------------------

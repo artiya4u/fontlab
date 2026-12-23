@@ -180,7 +180,7 @@ feature mark {
     pos base khoKhon-thai <anchor 512 593> mark @MC_top;
     pos base khoRakhang-thai <anchor 525 593> mark @MC_top;
     pos base ngoNgu-thai <anchor 395 593> mark @MC_top;
-    pos base choChan-thai <anchor 453 593> mark @MC_top;
+    pos base choChan-thai <anchor 436 593> mark @MC_top;
     pos base choChing-thai <anchor 487 593> mark @MC_top;
     pos base choChang-thai <anchor 403 593> mark @MC_top;
     pos base soSo-thai <anchor 426 593> mark @MC_top;
@@ -213,14 +213,14 @@ feature mark {
     pos base roRua-thai.ss01 <anchor 418 593> mark @MC_top;
     pos base loLing-thai <anchor 502 593> mark @MC_top;
     pos base loLing-thai.ss01 <anchor 502 593> mark @MC_top;
-    pos base woWaen-thai <anchor 443 593> mark @MC_top;
+    pos base woWaen-thai <anchor 426 593> mark @MC_top;
     pos base soSala-thai <anchor 446 599> mark @MC_top;
     pos base soRusi-thai <anchor 506 593> mark @MC_top;
     pos base soSua-thai <anchor 443 599> mark @MC_top;
     pos base soSua-thai.ss01 <anchor 443 599> mark @MC_top;
     pos base hoHip-thai <anchor 492 593> mark @MC_top;
     pos base loChula-thai <anchor 498 599> mark @MC_top;
-    pos base oAng-thai <anchor 515 593> mark @MC_top;
+    pos base oAng-thai <anchor 485 593> mark @MC_top;
     pos base hoNokhuk-thai <anchor 464 593> mark @MC_top;
     pos base ru-thai <anchor 486 593> mark @MC_top;
     pos base lu-thai <anchor 501 593> mark @MC_top;
