@@ -235,14 +235,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ]), "flat", "flat", w_scale=0.84)
         return c
 
-    # 4) ด / ต family (compact open lower-left hook y<=236u so ด never reads as ถ at 12px SB + crisp deep notch on ต!)
+    # 4) ด / ต family (smooth round inner bowl harmonized with Latin 'd' + crisp deep notch on ต!)
     def do_dek_body(notched: bool = False) -> List[Contour]:
         lx = 40.0
         rx = 402.0
         bowl = stroke(cubic_chain([
-            ((lx + 6, 206), (lx + 48, 244), (lx + 148, 242), (lx + 174, 180)),
-            ((lx + 174, 180), (lx + 188, 132), (lx + 178, 56), (lx + 136, 18)),
-            ((lx + 136, 18), (lx + 96, 0.46 * wh), (lx + 36, 16), (lx + 6, 66)),
+            ((lx + 6, 206), (lx + 52, 250), (lx + 152, 248), (lx + 180, 178)),
+            ((lx + 180, 178), (lx + 194, 128), (lx + 182, 54), (lx + 138, 16)),
+            ((lx + 138, 16), (lx + 96, 0.46 * wh), (lx + 36, 16), (lx + 6, 68)),
         ]), "flat", "flat", w_scale=0.84)
         if not notched:
             dome = cubic_chain([
@@ -264,18 +264,18 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ])
             return bowl + stroke(dome, "pillow", "pillow", prof=[1.0, 0.98, 0.78, 0.98, 1.0])
 
-    # 5) บ / ป family (balanced MiSansTH squircle U-box — crisp, open, not rigid square brackets!)
+    # 5) บ / ป family (harmonized with Latin 'U' generous bottom curve while staying clearly flatter than น!)
     def bo_box(right_top: Optional[float] = None) -> List[Contour]:
         rt = (B - cv) if right_top is None else right_top
         lx = 48.0
         rx = 398.0
         yb = 0.46 * wh
-        cr = 72.0
+        cr = 104.0
         pts = cubic_chain([
-            ((lx, B - cv), (lx, 320), (lx, 195), (lx, yb + cr)),
-            ((lx, yb + cr), (lx, yb + cr * 0.38), (lx + cr * 0.38, yb), (lx + cr, yb)),
-            ((lx + cr, yb), (lx + cr + 45, yb), (rx - cr - 45, yb), (rx - cr, yb)),
-            ((rx - cr, yb), (rx - cr * 0.38, yb), (rx, yb + cr * 0.38), (rx, yb + cr)),
+            ((lx, B - cv), (lx, 320), (lx, 215), (lx, yb + cr)),
+            ((lx, yb + cr), (lx, yb + cr * 0.40), (lx + cr * 0.40, yb), (lx + cr, yb)),
+            ((lx + cr, yb), (lx + cr + 40, yb), (rx - cr - 40, yb), (rx - cr, yb)),
+            ((rx - cr, yb), (rx - cr * 0.40, yb), (rx, yb + cr * 0.40), (rx, yb + cr)),
             ((rx, yb + cr), (rx, 240), (rx, 380), (rx, rt)),
         ])
         return stroke(pts)
@@ -422,8 +422,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((rx_ch, 350), (rx_ch, 220), (rx_ch, 110), (rx_ch, cv)),
         ]), "flat", "flat")
         + stroke(cubic_chain([
-            ((58, 248), (58, 96), (112, 0.46 * wh), (218, 0.46 * wh)),
-            ((218, 0.46 * wh), (rx_ch - 68, 0.46 * wh), (rx_ch - 20, 108), (rx_ch, 228)),
+            ((62, 242), (58, 108), (118, 0.46 * wh), (218, 0.46 * wh)),
+            ((218, 0.46 * wh), (rx_ch - 64, 0.46 * wh), (rx_ch - 18, 108), (rx_ch, 228)),
         ]), "flat", "flat", prof=[0.92, 0.96, 0.84])
     )
     reg_base("choChing-thai", 0x0E09, c_ching, lsb=SB * 1.10, rsb=SB)
