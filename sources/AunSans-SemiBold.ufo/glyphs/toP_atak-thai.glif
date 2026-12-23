@@ -3,8 +3,10 @@
   <advance width="690"/>
   <unicode hex="0E0F"/>
   <anchor x="549" y="593" name="top"/>
+  <anchor x="549" y="593" name="tri"/>
+  <anchor x="549" y="593" name="chattawa"/>
   <anchor x="328" y="593" name="mid"/>
-  <anchor x="507" y="-178" name="bottom"/>
+  <anchor x="507" y="-192" name="bottom"/>
   <outline>
     <contour>
       <point x="120.9" y="151.3" type="line"/>

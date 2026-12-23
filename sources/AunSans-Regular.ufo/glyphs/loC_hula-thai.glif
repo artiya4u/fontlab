@@ -3,6 +3,8 @@
   <advance width="695"/>
   <unicode hex="0E2C"/>
   <anchor x="550" y="599" name="top"/>
+  <anchor x="550" y="599" name="tri"/>
+  <anchor x="550" y="599" name="chattawa"/>
   <anchor x="348" y="599" name="mid"/>
   <anchor x="568" y="-20" name="bottom"/>
   <outline>
@@ -28,20 +30,20 @@
       <point x="331.3" y="578.7" type="line"/>
       <point x="331.3" y="504.7" type="line"/>
       <point x="460.1" y="504.7" type="line" smooth="yes"/>
-      <point x="484.8" y="504.7"/>
-      <point x="516.1" y="501.7"/>
-      <point x="531.7" y="482.2" type="curve" smooth="yes"/>
-      <point x="549.5" y="459.9"/>
-      <point x="545.5" y="426.7"/>
+      <point x="484.9" y="504.7"/>
+      <point x="507.3" y="492.8"/>
+      <point x="521.8" y="475.4" type="curve" smooth="yes"/>
+      <point x="539.3" y="454.5"/>
+      <point x="545.6" y="427.2"/>
       <point x="540.7" y="401.6" type="curve" smooth="yes"/>
       <point x="465.9" y="0.0" type="line"/>
       <point x="549.3" y="0.0" type="line"/>
       <point x="621.8" y="389.5" type="line" smooth="yes"/>
-      <point x="630.3" y="434.9"/>
-      <point x="629.7" y="485.6"/>
-      <point x="599.0" y="524.7" type="curve" smooth="yes"/>
-      <point x="567.4" y="564.7"/>
-      <point x="512.7" y="578.7"/>
+      <point x="630.2" y="434.7"/>
+      <point x="618.7" y="482.4"/>
+      <point x="587.9" y="519.3" type="curve" smooth="yes"/>
+      <point x="557.9" y="555.5"/>
+      <point x="510.9" y="578.6"/>
       <point x="460.1" y="578.7" type="curve" smooth="yes"/>
     </contour>
     <contour>

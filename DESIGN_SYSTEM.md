@@ -121,6 +121,7 @@ All accents are built in [src/glyphs_latin_ext.py](src/glyphs_latin_ext.py) from
 - **`locl`:** Romanian and Moldavian text shows `ş ţ` with a comma (`ș ț`).
 
 ### High-Craft UI & Brand Features (`P1–P2`)
+- **Marks clear of their own letter:** every vowel and tone mark stays at least `20u` from the letter it belongs to, checked for all letters by [src/check_marks.py](src/check_marks.py). `๊ ๋` have their own anchors (`tri`, `chattawa`) so they clear the tall stems of `ป ฝ ฟ`; `ุ ู` hang under `ฎ ฏ` and to the left of the long stem of `ฤ ฦ`.
 - **`kern`:** Class-based optical kerning across Latin (accented letters kern like their base letter, including `a.ss01`), punctuation (`T, V, Y, y. v.`), Thai pairs (`ก/ถ/ภ/ร + า`), and protective positive kerns (`(ศ)`, `(ส)`, `[ฮ]`, `ศาก`, `โป้`, `ไป้`, `โฟ`, `ไฟ`, `ไร้`, `ไรี่`, `ใรี่`, `โรี่`) scaled for SemiBold.
 - **`tnum`:** Tabular numerals for both Latin (`0–9`, `576u` width) and Thai (`๐–๙`, `701u` width).
 - **`liga`:** Standard `fi`, `fl`, plus Thai `ฤๅ` / `ฦๅ` ligatures.

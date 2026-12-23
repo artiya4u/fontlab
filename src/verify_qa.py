@@ -18,6 +18,8 @@ import numpy as np
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
+from check_marks import check_marks_clear_of_letter
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 WEIGHTS = {"Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}
@@ -244,7 +246,7 @@ def check_adjacent_collisions(font_path: pathlib.Path, errs: List[str]) -> None:
     pairs = [
         ("ศ", "รี"), ("ศิ", "ริ"), ("ฟ", "รี"), ("ป", "ริ"),
         ("ช", "รี"), ("ส", "ริ"), ("ศ", "วิ"), ("ฮ", "วิ"), ("รี", "วิว"), ("เ", "ป็"),
-        ("ไ", "ร้"), ("ไ", "รี่"), ("ใ", "รี่"), ("โ", "รี่"), ("ไ", "งี่"), ("โ", "ป้"), ("ไ", "ป้"),
+        ("ไ", "ร้"), ("ไ", "รี่"), ("ใ", "รี่"), ("โ", "รี่"), ("ไ", "งี่"), ("โ", "ป้"), ("ไ", "ป้"), ("โ", "ป๊"), ("ใ", "ป๊"),
     ]
     base_y = 260
     x0 = 80
@@ -338,6 +340,7 @@ def main() -> int:
         check_extended_latin(path, f, errs)
         check_kerning_active(path, errs)
         check_adjacent_collisions(path, errs)
+        check_marks_clear_of_letter(path, errs)
         check_q_winding_and_self_intersections(f, lbl, errs)
         check_point_efficiency(f, lbl, errs)
         print(f"=== QA {lbl}: {'PASS' if not errs else f'{len(errs)} ISSUE(S)'} ===")

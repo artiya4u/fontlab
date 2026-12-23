@@ -108,11 +108,12 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         "",
     ]
 
-    # Mark classes for GPOS
+    # Mark classes for GPOS. ๊ ๋ are wide, so they have their own place next to the tall stem of ป ฝ ฟ.
+    wide_tones = {"maiTri-thai": "tri", "maiChattawa-thai": "chattawa"}
     for m in above_marks + tone_marks:
         if m in glyphs and "_top" in glyphs[m].anchors:
             ax, ay = glyphs[m].anchors["_top"]
-            lines.append(f"markClass {m} <anchor {round(ax)} {round(ay)}> @MC_top;")
+            lines.append(f"markClass {m} <anchor {round(ax)} {round(ay)}> @MC_{wide_tones.get(m, 'top')};")
         elif m in glyphs and "_mid" in glyphs[m].anchors:       # ็, centred on the letter
             ax, ay = glyphs[m].anchors["_mid"]
             lines.append(f"markClass {m} <anchor {round(ax)} {round(ay)}> @MC_mid;")
@@ -218,7 +219,8 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         if "top" in g.anchors:
             ax, ay = g.anchors["top"]
             mx, my = g.anchors["mid"]
-            lines.append(f"    pos base {name} <anchor {round(ax)} {round(ay)}> mark @MC_top <anchor {round(mx)} {round(my)}> mark @MC_mid;")
+            wide = " ".join(f"<anchor {round(g.anchors.get(k, g.anchors['top'])[0])} {round(ay)}> mark @MC_{k}" for k in wide_tones.values())
+            lines.append(f"    pos base {name} <anchor {round(ax)} {round(ay)}> mark @MC_top <anchor {round(mx)} {round(my)}> mark @MC_mid {wide};")
     lines.append("  } mark_top_base;")
     lines.append("")
     lines.append("  lookup mark_bottom_base {")
