@@ -966,7 +966,7 @@ feature mkmk {
     pos mark saraIi-thai <anchor -128 858> mark @MC_tone;
     pos mark saraUe-thai <anchor -128 882> mark @MC_tone;
     pos mark saraUee-thai <anchor -128 858> mark @MC_tone;
-    pos mark maiHanAkat-thai <anchor -138 870> mark @MC_tone;
+    pos mark maiHanAkat-thai <anchor -88 870> mark @MC_tone;
     pos mark nikhahit-thai <anchor -141 850> mark @MC_tone;
     pos mark maiTaikhu-thai <anchor -218 880> mark @MC_tone;
     pos mark yamakkan-thai <anchor -141 815> mark @MC_tone;

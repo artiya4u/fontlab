@@ -908,13 +908,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         left_scale_y: float = 0.96,
         left_shift_x: float = 0.0,
         narrow_scale_x: float = 0.66,
+        out: float = 0.0,                                      # hang this far further right (not over ป ฝ ฟ)
         drawn: Optional[Dict[str, List[Contour]]] = None,      # .left / .narrow drawn to size, so lines keep their thickness
     ):
         drawn = drawn or {}
         x0, _, x1, _ = contours_bbox(c)
         ax = x1 - right_inset
         hx = (x1 - host_right_inset) if host_right_inset is not None else ax
-        anc = {"_top": (ax, 588.0), "top": (hx, top_y + sb_mkmk_lift)}
+        anc = {"_top": (ax - out, 588.0), "top": (hx, top_y + sb_mkmk_lift)}
         reg(fit_mark(name, uni, c, anc, anchor_x_target=("_top", native_top_x)))
         if make_left:
             c_left = drawn.get("left") or scale_contours(c, left_scale_x, left_scale_y, ox=x1, oy=645.0)
@@ -991,7 +992,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ((0.0, mha_yb + 44.0), (0.0, mha_yb + 10.0), (28.0, mha_yb), (68.0, mha_yb)),
         ((68.0, mha_yb), (118.0, mha_yb), (164.0, mha_yb), (mha_end, mha_yb)),
     ]))
-    reg_above("maiHanAkat-thai", 0x0E31, c_mha, top_y=S.by(836.0, 850.0, 864.0), make_left=True, right_inset=0.48 * wv, host_right_inset=0.46 * wv, left_scale_x=0.88, left_scale_y=1.0)
+    reg_above("maiHanAkat-thai", 0x0E31, c_mha, top_y=S.by(836.0, 850.0, 864.0), make_left=True, right_inset=0.48 * wv, host_right_inset=0.46 * wv, left_scale_x=0.88, left_scale_y=1.0,
+              out=S.by(44.0, 44.0, 42.0))        # ั reaches past the right leg, towards the next letter
 
     # ํ nikhahit U+0E4D (crisp confident geometric open circle matching ึ!)
     c_nik = superellipse_ring(0.0, 736.0, nik_ry / CIRC_X, nik_ry, nik_sw / CIRC_X, nik_sw, 2.02, 2.0)
