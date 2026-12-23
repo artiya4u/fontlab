@@ -18,7 +18,7 @@ A dating app is mostly reading: names, bios, chat bubbles and timestamps, usuall
 4. **Low Stroke Contrast (~10–12%):** Horizontal strokes are slightly lighter than vertical stems (`77u` vs `86u` in Latin Regular; `109u` vs `124u` in Latin SemiBold), which keeps an even gray in long text.
 5. **Shared Parts:** Letters of one family start and end the same way because they are built from the same parts in `src/glyphs_thai.py` and `src/glyphs_latin.py`:
    - `บ ป ษ ญ` share one round base, and `น ณ` use the exact mirror of the loop on `ม ฆ ฌ ฒ`. Their tops are all flat cuts at body height.
-   - `ข ฃ ช ซ` share one cup, `ข ช` share a flat head, and `ฃ ซ ฆ ฑ` share a notched head.
+   - `ข ฃ ช ซ` share one cup, `ข ช` share a flat head, and `ฃ ซ ฆ ฑ` share a head with a small open cup. `ฃ` is exactly as wide as `ข`, and `ซ` as `ช`: change them together.
    - `ล ส ฉ จ ฐ อ ฮ ว` share one top arch, with the same curve, start and cut. `า ำ ๅ` start the same way.
    - `ฌ ญ ณ` are built from two equal halves, the first like `ถ` with the same foot, as wide as the second.
    - `ผ ฝ ย` share a flat head flag that stands for the loop. `ท น ม บ` have the same inner width, and so does the base of `ฆ`.

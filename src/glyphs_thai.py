@@ -251,11 +251,11 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((mid, YB), (mid + hw * 0.56, YB), (x_end - 6.0, YB + 66.0), (x_end, Y_JOIN)),
         ], [1.0, 1.0, 1.0, JOIN_W])
 
-    HOOK = S.by(128.0, 144.0, 154.0)               # from the hook to the stem it joins, centre to centre
+    HOOK = S.by(118.0, 126.0, 130.0)               # from the hook to the stem it joins, centre to centre
 
     def hook_head(x: float) -> List[Contour]:
         """Small open cup left of a head stem at x, shared by ฃ ซ ฆ ฑ. It stands for their notched loop."""
-        k = S.by(0.80, 0.66, 0.60)
+        k = S.by(0.78, 0.62, 0.54)
         x0, yb = x - HOOK, B - S.by(104.0, 112.0, 116.0)
         return stroke(cubic_chain([
             ((x0, B), (x0, B - 16.0), (x0, yb + 58.0), (x0, yb + 48.0)),
@@ -313,12 +313,12 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # Outward foot of ภ ฎ ฏ ฦ: it must pass the beak above it, or ภ reads as ก in small text
     FOOT_L = 76.0
 
-    HX = 162.0                                     # head stem of ฃ ซ ฆ
+    HX = S.by(160.0, 154.0, 152.0)                 # head stem of ฃ ซ ฆ
 
     # 2) ข / ฃ / ช / ซ family (unified smooth curved cup base across ข ฃ ช ซ + taut architectural tail!)
     def kho_khai_body(notched: bool = False, tail: bool = False) -> List[Contour]:
         lx = 50.0
-        rx = lx + (300.0 if tail else 272.0) + (20.0 if notched else 0.0)
+        rx = lx + (300.0 if tail else 272.0)       # ฃ is as wide as ข, and ซ as ช
         mid = 0.5 * (lx + rx)
         # Head: the same flat flag on all four letters
         if notched:
