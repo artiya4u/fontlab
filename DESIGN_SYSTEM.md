@@ -12,7 +12,7 @@
 
 A dating app is mostly reading: names, bios, chat bubbles and timestamps, usually in mixed Thai and English at 13–18px. **Aun Sans** puts legibility first and stays out of the way of the content. Warmth comes from open, rounded curves rather than from decoration.
 
-1. **Crisp Terminals:** Strokes end in clean cuts: perpendicular on curves (`c s S ร`), horizontal on diagonals (`v w x y พ ฟ`) and vertical on hooks (`f j l r t`). Corners that turn inside a stroke (`E L Z 5 7 ผ`) get a small fillet.
+1. **Crisp Terminals:** Strokes end in clean cuts: perpendicular on curves (`c s S ร`), horizontal on diagonals (`v w x y พ ฟ`) and vertical on hooks (`f g j l r t J`). A cut keeps the same angle in both weights. Outer corners are always sharp (`E F G L Z 4 5 7 ผ ฝ อ ไ`).
 2. **Smooth, Continuous Curves:** Curved letters place their points at the true top, bottom and sides, and neighbouring segments share the same tangent, so `S s 2 5 6 9 ร` show no corners at large sizes.
 3. **Open Modern Loopless Thai (*ไม่มีหัว*):** Loopless forms avoid small closed knots that fill in on phone screens. Look-alikes keep a clear difference: the raised join on `น` against the round base of `บ`, the notch on `ต` against the plain dome of `ด`, and the short middle peak, top bar and tail flick of `ฬ` against the tall straight stem of `ฟ`.
 4. **Low Stroke Contrast (~10–12%):** Horizontal strokes are slightly lighter than vertical stems (`77u` vs `86u` in Latin Regular; `109u` vs `124u` in Latin SemiBold), which keeps an even gray in long text.
@@ -20,8 +20,9 @@ A dating app is mostly reading: names, bios, chat bubbles and timestamps, usuall
    - `บ ป ษ ญ` share one round base, and `น ณ` use the exact mirror of the loop on `ม ฆ ฌ ฒ`. Their tops are all flat cuts at body height.
    - `ข ฃ ช ซ` share one cup, `ข ช` share a flat head, and `ฃ ซ ฆ ฑ` share a notched head.
    - `ค ฅ ศ ด ต ฒ` share one dome, `จ ฐ` share one body, and `ส ศ ฮ ฬ ฐ` share one tail.
-   - `เ แ โ ใ` share one straight stem and foot. Tall Thai digits (`๒ ๔ ๕ ๖ ๗ ๘ ๙`) all end in a level cut at the top.
-   - `B P R` (and `฿`) use one bowl construction with level runs like `D`, `M N` share flat stems with horizontally cut diagonals, `r` uses the shoulder of `n`, and `l t` share one foot.
+   - `เ แ โ ใ ไ ถ ฤ` share one stem and level foot, mirrored on `ภ ฦ ฎ ฏ`. Tall Thai digits (`๒ ๔ ๕ ๖ ๗ ๘ ๙`) all end in a level cut at the top.
+   - `B P R` (and `฿`) use one bowl construction with level runs like `D`, `M N` share flat stems with horizontally cut diagonals, `r` uses the shoulder of `n`, `u` is `n` turned half a circle, and `l t` share one foot.
+6. **Shared Measures:** Every round Latin lowercase letter reaches `544u` and `-14u`; every round Thai consonant reaches `580u` and about `-9u`. Straight stems keep one left side bearing (`73u` Regular, `70u` SemiBold) in both Latin cases. Thai digits use one stroke weight (90% of the letters) and one shoulder height (`505u`).
 
 ---
 
@@ -34,7 +35,7 @@ When Thai and English appear in the same sentence — e.g., **`Match กัน�
 | **1. Vertical Optical Scale** | `Cap = 720u`, `x-height = 530u`, `Asc = 760u` | `Body = 570u` flat, `580u` round (`107.5%` of x-height, `79.2%` of cap) | Thai has no upper/lowercase. A body `40u` taller than the Latin x-height makes the two scripts look the same size in one line. |
 | **2. Color / Gray Value** | Regular stem `86u`, bar `77u`; SemiBold `124u / 109u` | Regular stem `85u` (`98.8%`), bar `76u`; SemiBold `121u` (`97.6%`) / `106u` | Near-equal stems keep mixed paragraphs even; Thai is trimmed slightly because its letters are denser. |
 | **3. Curve Tension** | Superellipse `n = 2.38` (`k = 0.660`) | Same tension, applied to `อ ว` and the round domes and bowls | `o c e` and `อ ว ด ค` read as one family. |
-| **4. Terminals & Corners** | Flat, horizontal or vertical cuts; small corner fillets | Same cuts and fillets | Stroke ends match across scripts in words like `Say hi to พลอย`. |
+| **4. Terminals & Corners** | Flat, horizontal or vertical cuts; sharp outer corners | Same cuts and corners | Stroke ends match across scripts in words like `Say hi to พลอย`. |
 | **5. Shared Shapes** | `s`, `u`, `n`, `a`, `w` | `ร` ↔ `s`, `น` ↔ `u`, `ท` ↔ `n`, `ล ส` ↔ `a`, `พ` ↔ `w` | Related letters share their construction, while `I / l / 1` stay distinct. |
 
 > Values are measured from the compiled fonts. Latin is drawn at `0.96×` width and `1.00×` height; Thai is drawn on a `565u` body and compiled at `1.13×` width and `1.009×` height.
@@ -55,7 +56,7 @@ Mobile UI frameworks (iOS UIKit/SwiftUI, Android Compose, Flutter, React Native)
  +720  ─────────────────  Latin Cap Height (H E T, ฿)
  +570  ═════════════════  THAI BODY HEIGHT (บ น พ ม; round tops ก อ reach 580)  [107.5% of x-height]
  +530  ═════════════════  LATIN X-HEIGHT (x v z; round tops reach 544)
-    0  ═════════════════  SHARED BASELINE (round overshoot: -14u Latin / about -10u Thai)
+    0  ═════════════════  SHARED BASELINE (round overshoot: -14u Latin / -9u Thai)
  -240  ─────────────────  Latin Descender (g j p q y) & ฤ ฦ (-242); ฎ -211, ฏ -188
  -350  - - - - - - - - -  Deepest stacks (ฤุ ฦุ = -350, ฏู = -349, ฎุ = -338)
  -380  ─────────────────  sTypoDescender / hheaDescender (line-box floor)
@@ -72,10 +73,10 @@ Mobile UI frameworks (iOS UIKit/SwiftUI, Android Compose, Flutter, React Native)
 
 Currently shipped as two production static weights (319 glyphs each) built by our **Analytical Cubic Bezier Engine** ([src/engine.py](src/engine.py)) with `STAT` axis metadata (`wght` 400 elidable / 600) and RIBBI-compliant naming:
 
-| Weight | `wght` | Latin Stem / Bar | Thai Stem / Bar | Corner Fillet | Avg TT Pts/Glyph | Primary Role |
+| Weight | `wght` | Latin Stem / Bar | Thai Stem / Bar | Outer Corners | Avg TT Pts/Glyph | Primary Role |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Regular** | 400 | `86u / 77u` | `85u / 76u` | `8–12u` | `~39` | **Core UI**, profile bios, chat messages, captions |
-| **SemiBold** | 600 | `124u / 109u` | `121u / 106u` | `8–12u` | `~40` | Profile names, primary CTAs, match headings, badges |
+| **Regular** | 400 | `86u / 77u` | `85u / 76u` | sharp | `~39` | **Core UI**, profile bios, chat messages, captions |
+| **SemiBold** | 600 | `124u / 109u` | `121u / 106u` | sharp | `~40` | Profile names, primary CTAs, match headings, badges |
 
 > **Optical Counter Protection & Interpolation Compatibility:** Round rings (`O, Q, o, 0, 8, %, ♥, ๏, ๐`) expand slightly outward in SemiBold (`+15u` Latin / `+13u` Thai) so interior counters stay open and widths never invert. All **319/319 UFO glyphs** have identical contour and point structures across Regular and SemiBold (passing joint `cu2qu` quadratic conversion for future Variable Font compilation).
 

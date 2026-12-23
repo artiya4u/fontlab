@@ -3,24 +3,22 @@
   <advance width="576"/>
   <outline>
     <contour>
-      <point x="438.1" y="700.0" type="line"/>
-      <point x="341.2" y="700.0" type="line"/>
-      <point x="73.9" y="239.0" type="line"/>
-      <point x="50.8" y="206.7"/>
-      <point x="78.8" y="171.5"/>
-      <point x="113.0" y="171.5" type="curve" smooth="yes"/>
-      <point x="510.6" y="171.5" type="line"/>
-      <point x="510.6" y="248.5" type="line"/>
-      <point x="113.0" y="248.5" type="line"/>
-      <point x="123.6" y="230.4"/>
-      <point x="134.2" y="212.4"/>
-      <point x="144.9" y="194.3" type="curve"/>
+      <point x="446.4" y="700.0" type="line"/>
+      <point x="350.9" y="700.0" type="line"/>
+      <point x="66.2" y="171.5" type="line"/>
+      <point x="161.8" y="171.5" type="line"/>
     </contour>
     <contour>
-      <point x="448.0" y="700.0" type="line"/>
-      <point x="362.0" y="700.0" type="line"/>
-      <point x="362.0" y="0.0" type="line"/>
-      <point x="448.0" y="0.0" type="line"/>
+      <point x="129.6" y="248.5" type="line"/>
+      <point x="129.6" y="171.5" type="line"/>
+      <point x="509.8" y="171.5" type="line"/>
+      <point x="509.8" y="248.5" type="line"/>
+    </contour>
+    <contour>
+      <point x="447.2" y="700.0" type="line"/>
+      <point x="361.2" y="700.0" type="line"/>
+      <point x="361.2" y="0.0" type="line"/>
+      <point x="447.2" y="0.0" type="line"/>
     </contour>
   </outline>
 </glyph>

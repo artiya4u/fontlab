@@ -34,16 +34,10 @@
     <contour>
       <point x="399.6" y="378.5" type="line"/>
       <point x="399.6" y="269.5" type="line"/>
-      <point x="621.0" y="269.5" type="line"/>
-      <point x="601.7" y="286.2"/>
-      <point x="582.5" y="302.9"/>
-      <point x="563.2" y="319.6" type="curve"/>
+      <point x="563.2" y="269.5" type="line"/>
       <point x="563.2" y="0.0" type="line"/>
       <point x="687.3" y="0.0" type="line"/>
-      <point x="687.3" y="319.6" type="line" smooth="yes"/>
-      <point x="687.3" y="357.0"/>
-      <point x="653.8" y="378.5"/>
-      <point x="621.0" y="378.5" type="curve" smooth="yes"/>
+      <point x="687.3" y="378.5" type="line"/>
     </contour>
   </outline>
 </glyph>

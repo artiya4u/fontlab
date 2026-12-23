@@ -1,27 +1,21 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Icircumflex" format="2">
-  <advance width="235"/>
+  <advance width="231"/>
   <unicode hex="00CE"/>
   <outline>
     <contour>
-      <point x="74.8" y="0.0" type="line"/>
-      <point x="160.8" y="0.0" type="line"/>
-      <point x="160.8" y="720.0" type="line"/>
-      <point x="74.8" y="720.0" type="line"/>
+      <point x="72.9" y="0.0" type="line"/>
+      <point x="158.9" y="0.0" type="line"/>
+      <point x="158.9" y="720.0" type="line"/>
+      <point x="72.9" y="720.0" type="line"/>
     </contour>
     <contour>
-      <point x="-6.8" y="782.0" type="line"/>
-      <point x="66.4" y="782.0" type="line"/>
-      <point x="136.1" y="865.9" type="line"/>
-      <point x="123.9" y="865.9"/>
-      <point x="111.7" y="865.9"/>
-      <point x="99.5" y="865.9" type="curve"/>
-      <point x="169.2" y="782.0" type="line"/>
-      <point x="242.4" y="782.0" type="line"/>
-      <point x="142.9" y="901.9" type="line"/>
-      <point x="129.6" y="915.4"/>
-      <point x="106.0" y="915.4"/>
-      <point x="92.7" y="901.9" type="curve"/>
+      <point x="-10.8" y="782.0" type="line"/>
+      <point x="66.6" y="782.0" type="line"/>
+      <point x="115.9" y="833.5" type="line"/>
+      <point x="165.2" y="782.0" type="line"/>
+      <point x="242.6" y="782.0" type="line"/>
+      <point x="115.9" y="914.5" type="line"/>
     </contour>
   </outline>
 </glyph>

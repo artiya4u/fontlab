@@ -3,34 +3,34 @@
   <advance width="473"/>
   <outline>
     <contour>
-      <point x="250.5" y="690.9" type="line"/>
-      <point x="250.5" y="767.9" type="line"/>
-      <point x="221.7" y="767.9" type="line"/>
-      <point x="181.1" y="767.8"/>
-      <point x="140.5" y="753.1"/>
-      <point x="114.5" y="719.4" type="curve" smooth="yes"/>
-      <point x="88.1" y="685.3"/>
-      <point x="80.7" y="640.0"/>
-      <point x="80.7" y="597.4" type="curve" smooth="yes"/>
+      <point x="250.5" y="687.0" type="line"/>
+      <point x="250.5" y="764.0" type="line"/>
+      <point x="221.7" y="764.0" type="line" smooth="yes"/>
+      <point x="181.1" y="764.0"/>
+      <point x="140.5" y="749.2"/>
+      <point x="114.5" y="715.6" type="curve" smooth="yes"/>
+      <point x="88.1" y="681.5"/>
+      <point x="80.7" y="636.1"/>
+      <point x="80.7" y="593.5" type="curve" smooth="yes"/>
       <point x="80.7" y="0.0" type="line"/>
       <point x="166.8" y="0.0" type="line"/>
-      <point x="166.8" y="597.4" type="line" smooth="yes"/>
-      <point x="166.8" y="621.3"/>
-      <point x="169.0" y="647.5"/>
-      <point x="180.5" y="668.8" type="curve" smooth="yes"/>
-      <point x="189.3" y="685.0"/>
-      <point x="204.2" y="690.8"/>
-      <point x="221.7" y="690.9" type="curve" smooth="yes"/>
+      <point x="166.8" y="593.5" type="line" smooth="yes"/>
+      <point x="166.8" y="617.4"/>
+      <point x="169.0" y="643.7"/>
+      <point x="180.5" y="664.9" type="curve" smooth="yes"/>
+      <point x="189.3" y="681.2"/>
+      <point x="204.2" y="687.0"/>
+      <point x="221.7" y="687.0" type="curve" smooth="yes"/>
     </contour>
     <contour>
-      <point x="41.2" y="533.9" type="line"/>
-      <point x="41.2" y="456.9" type="line"/>
-      <point x="353.2" y="456.9" type="line"/>
-      <point x="353.2" y="533.9" type="line"/>
+      <point x="41.2" y="530.0" type="line"/>
+      <point x="41.2" y="453.0" type="line"/>
+      <point x="353.2" y="453.0" type="line"/>
+      <point x="353.2" y="530.0" type="line"/>
     </contour>
     <contour>
-      <point x="396.2" y="495.4" type="line"/>
-      <point x="310.2" y="495.4" type="line"/>
+      <point x="396.2" y="530.0" type="line"/>
+      <point x="310.2" y="530.0" type="line"/>
       <point x="310.2" y="0.0" type="line"/>
       <point x="396.2" y="0.0" type="line"/>
     </contour>

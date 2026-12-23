@@ -111,7 +111,7 @@ def render_ui_showcase() -> pathlib.Path:
 
     # Soft header
     draw.text((56, 36), "Aun Sans  อุ่น แซนส์  —  Dating App UI Showcase ♥", font=fnt(True, 40), fill="#2b2124")
-    draw.text((56, 94), "Bilingual Soft-Rounded Latin + Modern Loopless Thai (ไม่มีหัว) across onboarding, discovery, match & chat", font=fnt(False, 22), fill="#7e666e")
+    draw.text((56, 94), "Bilingual Crisp Humanist Latin + Modern Loopless Thai (ไม่มีหัว) across onboarding, discovery, match & chat", font=fnt(False, 22), fill="#7e666e")
 
     pw, ph = 390, 810
     gap = 30

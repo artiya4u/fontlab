@@ -1,21 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="asciicircum" format="2">
-  <advance width="492"/>
+  <advance width="489"/>
   <unicode hex="005E"/>
   <outline>
     <contour>
-      <point x="57.0" y="465.6" type="line"/>
-      <point x="118.1" y="424.4" type="line"/>
-      <point x="270.0" y="669.2" type="line"/>
-      <point x="254.0" y="669.2"/>
-      <point x="237.9" y="669.2"/>
-      <point x="221.9" y="669.2" type="curve"/>
-      <point x="373.8" y="424.4" type="line"/>
-      <point x="434.9" y="465.6" type="line"/>
-      <point x="282.8" y="710.3" type="line"/>
-      <point x="265.0" y="734.2"/>
-      <point x="226.9" y="734.2"/>
-      <point x="209.1" y="710.3" type="curve"/>
+      <point x="57.0" y="467.3" type="line"/>
+      <point x="115.0" y="422.7" type="line"/>
+      <point x="244.4" y="604.9" type="line"/>
+      <point x="373.8" y="422.7" type="line"/>
+      <point x="431.8" y="467.3" type="line"/>
+      <point x="244.4" y="731.1" type="line"/>
     </contour>
   </outline>
 </glyph>

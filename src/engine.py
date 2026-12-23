@@ -1122,12 +1122,14 @@ def _join_rail_pieces(
     center_segs: Sequence[PathSeg],
     sign: float,
     closed: bool,
+    join: str = "round",
 ) -> List[PathSeg]:
     """
     Stitch per-centerline-segment offset rails into one continuous rail using
     centerline-driven junction classification (deterministic across weights!):
       - Smooth centerline junctions (angle < 12 deg): snap shared endpoint
-      - Sharp outer corner (cross * sign < 0): always insert 1 smooth round-join cubic
+      - Sharp outer corner (cross * sign < 0): always insert 1 smooth round-join cubic,
+        or with join="miter" extend two straight legs to their exact corner point
       - Sharp inner corner (cross * sign > 0): trim at exact intersection (or snap)
     """
     paired = [(p, cs) for p, cs in zip(pieces, center_segs) if p]
@@ -1139,7 +1141,7 @@ def _join_rail_pieces(
     join_count = m if closed else m - 1
 
     cos_smooth = math.cos(math.radians(52.0))
-    bridges: Dict[int, PathSeg] = {}
+    bridges: Dict[int, List[PathSeg]] = {}
     for i in range(join_count):
         j = (i + 1) % m
         sa = groups[i][-1]
@@ -1177,8 +1179,13 @@ def _join_rail_pieces(
 
         # Outer corner: ALWAYS emit 1 smooth round-join cubic
         ang = math.acos(dot_c)
-        if gap < 0.25:
-            bridges[i] = _line_as_cubic(ae, bs)
+        denom = float(ta[0] * tb[1] - ta[1] * tb[0])
+        if join == "miter" and csegs[i][0] == "line" and csegs[j][0] == "line" and abs(denom) > 0.2:
+            d = bs - ae
+            corner = ae + ta * (float(d[0] * tb[1] - d[1] * tb[0]) / denom)
+            bridges[i] = [("line", tuple(ae), tuple(corner)), ("line", tuple(corner), tuple(bs))]
+        elif gap < 0.25:
+            bridges[i] = [_line_as_cubic(ae, bs)]
         else:
             sin_h = max(0.05, math.sin(0.5 * ang))
             radius = gap / (2.0 * sin_h)
@@ -1186,13 +1193,13 @@ def _join_rail_pieces(
             handle = min(handle, 0.65 * gap)
             c1 = ae + ta * handle
             c2 = bs - tb * handle
-            bridges[i] = ("cubic", tuple(ae), tuple(c1), tuple(c2), tuple(bs))
+            bridges[i] = [("cubic", tuple(ae), tuple(c1), tuple(c2), tuple(bs))]
 
     flat: List[PathSeg] = []
     for i in range(m):
         flat.extend(groups[i])
         if i in bridges:
-            flat.append(bridges[i])
+            flat.extend(bridges[i])
     return flat
 
 
@@ -1254,6 +1261,7 @@ def expand_stroke(
     closed: bool = False,
     width_profile: Optional[Sequence[float]] = None,
     sample_step: float = 14.0,
+    join: str = "round",
 ) -> List[Contour]:
     """
     Analytically expand a StrokePath (or legacy np.ndarray) into minimal,
@@ -1298,8 +1306,8 @@ def expand_stroke(
         left_groups.append(_offset_segment(seg, s0, s1, w_vert, w_horiz, prof_fn, has_prof, +1.0))
         right_groups.append(_offset_segment(seg, s0, s1, w_vert, w_horiz, prof_fn, has_prof, -1.0))
 
-    left_rail = _join_rail_pieces(left_groups, segs, +1.0, closed=is_closed)
-    right_rail = _join_rail_pieces(right_groups, segs, -1.0, closed=is_closed)
+    left_rail = _join_rail_pieces(left_groups, segs, +1.0, closed=is_closed, join=join)
+    right_rail = _join_rail_pieces(right_groups, segs, -1.0, closed=is_closed, join=join)
     if not left_rail or not right_rail:
         return []
 

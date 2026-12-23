@@ -6,24 +6,12 @@
     <contour>
       <point x="42.3" y="793.0" type="line"/>
       <point x="42.3" y="697.0" type="line"/>
-      <point x="190.6" y="697.0" type="line"/>
-      <point x="175.8" y="709.5"/>
-      <point x="161.0" y="722.0"/>
-      <point x="146.2" y="734.4" type="curve"/>
-      <point x="146.2" y="-134.4" type="line"/>
-      <point x="161.0" y="-122.0"/>
-      <point x="175.8" y="-109.5"/>
-      <point x="190.6" y="-97.0" type="curve"/>
+      <point x="146.2" y="697.0" type="line"/>
+      <point x="146.2" y="-97.0" type="line"/>
       <point x="42.3" y="-97.0" type="line"/>
       <point x="42.3" y="-193.0" type="line"/>
-      <point x="190.6" y="-193.0" type="line" smooth="yes"/>
-      <point x="223.1" y="-192.9"/>
-      <point x="255.3" y="-171.2"/>
-      <point x="255.3" y="-134.4" type="curve" smooth="yes"/>
-      <point x="255.3" y="734.4" type="line" smooth="yes"/>
-      <point x="255.3" y="771.2"/>
-      <point x="223.1" y="792.9"/>
-      <point x="190.6" y="793.0" type="curve" smooth="yes"/>
+      <point x="255.3" y="-193.0" type="line"/>
+      <point x="255.3" y="793.0" type="line"/>
     </contour>
   </outline>
 </glyph>

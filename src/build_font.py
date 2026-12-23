@@ -454,7 +454,7 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
             "psName": f"AunSans-{style.name}",
             "typographicFamily": "Aun Sans",
             "typographicSubfamily": style.name,
-            "description": "Warm Soft-Rounded Latin & Modern Loopless Thai UI font for dating apps",
+            "description": "Crisp Humanist Latin & Modern Loopless Thai UI font for dating apps",
             "licenseDescription": LICENSE_STR,
             "licenseInfoURL": LICENSE_URL,
         }

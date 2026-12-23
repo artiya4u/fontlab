@@ -99,8 +99,8 @@
       "curveTerminals": "perpendicular",
       "diagonalTerminals": "horizontal",
       "hookTerminals": "vertical",
-      "cornerFilletRange": [8, 12],
-      "notes": "Clean cuts shared by both scripts; only corners that turn inside a stroke are filleted."
+      "outerCorners": "sharp",
+      "notes": "Clean cuts shared by both scripts; outer corners are sharp."
     },
     "opticalWeightCompensation": {
       "thaiToLatinVerticalStemRatioRegular": 0.988,

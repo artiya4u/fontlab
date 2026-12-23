@@ -150,14 +150,14 @@ feature mark {
     pos base foFa-thai <anchor 376 593> mark @MC_top;
     pos base phoPhan-thai <anchor 606 593> mark @MC_top;
     pos base foFan-thai <anchor 427 593> mark @MC_top;
-    pos base phoSamphao-thai <anchor 524 593> mark @MC_top;
+    pos base phoSamphao-thai <anchor 523 593> mark @MC_top;
     pos base moMa-thai <anchor 506 593> mark @MC_top;
     pos base yoYak-thai <anchor 504 593> mark @MC_top;
     pos base roRua-thai <anchor 402 593> mark @MC_top;
     pos base roRua-thai.ss01 <anchor 410 593> mark @MC_top;
     pos base loLing-thai <anchor 502 593> mark @MC_top;
     pos base loLing-thai.ss01 <anchor 502 593> mark @MC_top;
-    pos base woWaen-thai <anchor 436 593> mark @MC_top;
+    pos base woWaen-thai <anchor 437 593> mark @MC_top;
     pos base soSala-thai <anchor 440 599> mark @MC_top;
     pos base soRusi-thai <anchor 506 593> mark @MC_top;
     pos base soSua-thai <anchor 430 599> mark @MC_top;
@@ -167,7 +167,7 @@ feature mark {
     pos base oAng-thai <anchor 504 593> mark @MC_top;
     pos base hoNokhuk-thai <anchor 446 593> mark @MC_top;
     pos base ru-thai <anchor 440 593> mark @MC_top;
-    pos base lu-thai <anchor 460 593> mark @MC_top;
+    pos base lu-thai <anchor 459 593> mark @MC_top;
   } mark_top_base;
 
   lookup mark_bottom_base {
