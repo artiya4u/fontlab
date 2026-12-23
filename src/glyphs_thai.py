@@ -499,17 +499,21 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base("choChang-thai", 0x0E0A, kho_khai_body(notched=False, tail=True), rsb=SB * 0.45, top_right_inset=116.0 + 0.35 * wv)
     reg_base("soSo-thai", 0x0E0B, kho_khai_body(notched=True, tail=True), rsb=SB * 0.45, top_right_inset=116.0 + 0.35 * wv)
 
+    # ฌ ญ ณ: the ก half and the second half are equally wide, stem to stem
+    HALF = 300.0
+    x_mid, x_end = 40.0 + HALF, 40.0 + 2.0 * HALF
+
     # 12. ฌ choChoe U+0E0C (compact ก-arch + identical บ/ม bottom-right U-curve!)
     c_zh = (
-        ko_arch(x0=40.0, x1=316.0, right_bottom=0.0, cap_rb="flat")
-        + mo_right_loop(316.0, 656.0)
+        ko_arch(x0=40.0, x1=x_mid, right_bottom=0.0, cap_rb="flat")
+        + mo_right_loop(x_mid, x_end)
     )
     reg_base("choChoe-thai", 0x0E0C, c_zh, lsb=SB * 0.68, rsb=SB)
 
     # 13. ญ yoYing U+0E0D + yoYing-thai.less
-    c_yy_top = ko_arch(x0=40.0, x1=332.0, right_bottom=YU + 30.0, cap_rb="flat") + u_curve(332.0, 612.0, YU + 60.0, B)
+    c_yy_top = ko_arch(x0=40.0, x1=x_mid, right_bottom=YU + 30.0, cap_rb="flat") + u_curve(x_mid, x_end, YU + 60.0, B)
     c_yy_foot = stroke(cubic_chain([
-        ((500, -108), (472, -168), (378, -178), (276, -155)),
+        ((518, -108), (490, -168), (394, -178), (290, -155)),
     ]), LEVEL, UPRIGHT, w_scale=0.78)
     reg_base("yoYing-thai", 0x0E0D, c_yy_top + c_yy_foot, lsb=SB * 0.68, rsb=SB, bottom_y=-245.0)
     reg_base("yoYing-thai.less", None, c_yy_top, lsb=SB * 0.68, rsb=SB, bottom_y=-20.0)
@@ -583,9 +587,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # 19. ณ noNen U+0E13 (ก-arch + harmonized น-style lower right curve!)
     c_nn = (
-        ko_arch(x0=40.0, x1=332.0, right_bottom=YU + 30.0, cap_rb="flat")
-        + no_left_loop(332.0, 630.0, YU + 60.0)
-        + stroke(_line((630.0, B), (630.0, 0.0)))
+        ko_arch(x0=40.0, x1=x_mid, right_bottom=YU + 30.0, cap_rb="flat")
+        + no_left_loop(x_mid, x_end, YU + 60.0)
+        + stroke(_line((x_end, B), (x_end, 0.0)))
     )
     reg_base("noNen-thai", 0x0E13, c_nn, lsb=SB * 0.68, rsb=SB)
 

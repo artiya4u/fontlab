@@ -20,6 +20,7 @@ A dating app is mostly reading: names, bios, chat bubbles and timestamps, usuall
    - `บ ป ษ ญ` share one round base, and `น ณ` use the exact mirror of the loop on `ม ฆ ฌ ฒ`. Their tops are all flat cuts at body height.
    - `ข ฃ ช ซ` share one cup, `ข ช` share a flat head, and `ฃ ซ ฆ ฑ` share a notched head.
    - `ล ส ฉ จ ฐ อ ฮ ว` share one top arch, with the same curve, start and cut. `า ำ ๅ` start the same way.
+   - `ฌ ญ ณ` are built from two equal halves, the `ก` part as wide as the second part.
    - `ค ฅ ศ ด ต ฒ` share one dome, `จ ฐ` share one body, and `ส ศ ฮ ฬ ฐ` share one tail.
    - `เ แ โ ใ ไ ถ ฤ` share one stem and level foot, mirrored on `ภ ฦ ฎ ฏ`. Tall Thai digits (`๒ ๔ ๕ ๖ ๗ ๘ ๙`) all end in a level cut at the top.
    - `B P R` (and `฿`) use one bowl construction with level runs like `D`, `M N` share flat stems with horizontally cut diagonals, `r` uses the shoulder of `n`, `u` is `n` turned half a circle, and `l t` share one foot.
