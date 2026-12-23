@@ -416,6 +416,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         o_cx = 228.0
         o_cy = HOOD_CY
         o_rx = HOOD_RX
+        o_rr = HOOD_RX + 36.0     # the right half is wider; the top left stays the shared arch
         o_ry = YT - HOOD_CY
         yb_o = o_cy - o_ry
         lx = o_cx - o_rx + 34.0   # chest set back, in line with the start of the top curve
@@ -423,14 +424,17 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ty = o_cy + 8.0        # tongue height
         yu = 206.0             # where the chest turns into the base
         front = cubic_chain([
-            ((o_cx - 14.0, ty), (o_cx - 72.0, ty), (lx + 58.0, ty), (lx, ty)),
+            ((o_cx, ty), (o_cx - 64.0, ty), (lx + 58.0, ty), (lx, ty)),
             ((lx, ty), (lx, ty - 28.0), (lx, yu + 28.0), (lx, yu)),
             ((lx, yu), (lx, yb_o + 58.0), (o_cx - hw * 0.60, yb_o), (o_cx, yb_o)),
         ])
-        arc_o = superellipse_arc_path(o_cx, o_cy, o_rx, o_ry, -90.0, HOOD_DEG, exp=2.38)
+        arc_o = concat_paths(
+            superellipse_arc_path(o_cx, o_cy, o_rr, o_ry, -90.0, 90.0, exp=2.38),
+            hood(o_cx + o_rx, 90.0, HOOD_DEG),
+        )
         c = stroke(concat_paths(front, arc_o), "flat", FALL, join="miter")
         if tail:
-            c += right_tail(o_cx + o_rx + 6.0)
+            c += right_tail(o_cx + o_rr + 6.0)
         return c
 
     # ------------------------------------------------------------------
