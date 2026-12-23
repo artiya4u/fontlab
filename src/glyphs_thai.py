@@ -541,15 +541,21 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base("choChan-thai", 0x0E08, c_ch, lsb=SB * 0.78, rsb=SB * 0.88, top_right_inset=0.58 * wv + S.by(15.0, 18.0),   # centred, as on อ
              mid=0.5 * (contours_bbox(c_ch)[0] + contours_bbox(c_ch)[2]))
 
-    # 9. ฉ choChing U+0E09 (exact exp=2.38 superellipse top arch & smooth lower bowl matching Latin 'c'/'o'!)
-    rx_ch = 390.0
-    ch_yb = YB
+    # 9. ฉ choChing U+0E09 (the flag of จ on the left stem, the base of น, and a top arch wide enough to reach past the flag as in จ)
+    rx_ch = 456.0                                  # wide, to stay apart from จ
+    x0_ch, x_ch, f_ch = 20.0, 136.0, 294.0         # flag start, left stem, flag height
+    hr_ch, hw_ch = 0.5 * (rx_ch + 18.0), 0.5 * (rx_ch - x_ch)
     c_ching = (
-        stroke(concat_paths(hood(rx_ch), _line((rx_ch, HOOD_CY), (rx_ch, 0))), FALL, "flat")
-        + stroke(cubic_chain([
-            ((60, 236), (60, 82), (122, ch_yb), (218, ch_yb)),
-            ((218, ch_yb), (rx_ch - 64, ch_yb), (rx_ch - 18, 102), (rx_ch, 226)),
-        ]), "flat", "flat", prof=[0.92, 0.96, 0.84])
+        stroke(concat_paths(
+            superellipse_arc_path(rx_ch - hr_ch, HOOD_CY, hr_ch, YT - HOOD_CY, HOOD_DEG, 0.0, exp=2.38),
+            _line((rx_ch, HOOD_CY), (rx_ch, 0)),
+        ), FALL, "flat")
+        + node_stroke([
+            ((x0_ch, f_ch), (x0_ch + 16.0, f_ch), (x0_ch + 32.0, f_ch), (x_ch - 67.0, f_ch)),
+            ((x_ch - 67.0, f_ch), (x_ch - 25.0, f_ch), (x_ch, f_ch - 24.0), (x_ch, f_ch - 72.0)),
+            ((x_ch, f_ch - 72.0), (x_ch, YB + 58.0), (x_ch + 0.40 * hw_ch, YB), (x_ch + hw_ch, YB)),
+            ((x_ch + hw_ch, YB), (x_ch + 1.56 * hw_ch, YB), (rx_ch - 6.0, YB + 66.0), (rx_ch, Y_JOIN)),
+        ], [1.0, 1.0, 1.0, 1.0, JOIN_W])
     )
     reg_base("choChing-thai", 0x0E09, c_ching, lsb=SB * 1.10, rsb=SB)
 
