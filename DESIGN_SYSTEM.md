@@ -152,5 +152,5 @@ All accents are built in [src/glyphs_latin_ext.py](src/glyphs_latin_ext.py) from
 - [src/glyphs_latin_ext.py](src/glyphs_latin_ext.py) — Accented letters, Vietnamese, combining marks, extra Latin letters and symbols.
 - [src/render_blueprint.py](src/render_blueprint.py) — Exports the outlines for the [Glyph Blueprint](blueprint/glyph_blueprint.html) page; runs at the end of every build.
 - [src/verify_qa.py](src/verify_qa.py) — Automated QA gate verifying metadata, RIBBI naming, `STAT`, zero-width controls, full Latin coverage, vertical clipping ceilings (`+1135 / -380`), active GPOS kerning, zero adjacent ink collisions (`ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไร้/ไรี่/ใรี่/โรี่/ไงี่/โป้/ไป้`), `Q` winding, point efficiency, 319/319 VF master compatibility, and FreeType/RAQM rendering of every `.ttf`, `.otf`, and `.woff2` binary in `dist/`.
-- [src/test_ocr.py](src/test_ocr.py) — Tesseract 5 Thai + English readability benchmark.
+- [src/test_ocr.py](src/test_ocr.py) — Tesseract Thai + English readability check: all four weights at eight sizes, the characters mixed up most, and `--compare` for other fonts or older builds.
 - [spec/metrics.json](spec/metrics.json) & [spec/glyph_inventory.json](spec/glyph_inventory.json) — Machine-readable specs.
