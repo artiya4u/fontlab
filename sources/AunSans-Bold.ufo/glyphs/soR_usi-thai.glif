@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="soRusi-thai" format="2">
-  <advance width="671"/>
+  <advance width="677"/>
   <unicode hex="0E29"/>
   <anchor x="522" y="593" name="top"/>
   <anchor x="474" y="-20" name="bottom"/>
@@ -38,10 +38,10 @@
       <point x="207.5" y="245.4" type="curve" smooth="yes"/>
     </contour>
     <contour>
-      <point x="281.1" y="350.9" type="line"/>
-      <point x="281.1" y="234.3" type="line"/>
-      <point x="533.1" y="234.3" type="line"/>
-      <point x="533.1" y="350.9" type="line"/>
+      <point x="298.1" y="350.9" type="line"/>
+      <point x="298.1" y="234.3" type="line"/>
+      <point x="648.2" y="234.3" type="line"/>
+      <point x="648.2" y="350.9" type="line"/>
     </contour>
   </outline>
 </glyph>

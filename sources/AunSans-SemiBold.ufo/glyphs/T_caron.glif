@@ -1,29 +1,29 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Tcaron" format="2">
-  <advance width="493"/>
+  <advance width="551"/>
   <unicode hex="0164"/>
-  <anchor x="247" y="889" name="latnTop"/>
-  <anchor x="247" y="0" name="latnBottom"/>
+  <anchor x="276" y="889" name="latnTop"/>
+  <anchor x="276" y="0" name="latnBottom"/>
   <outline>
     <contour>
       <point x="21.1" y="720.0" type="line"/>
       <point x="21.1" y="611.0" type="line"/>
-      <point x="472.4" y="611.0" type="line"/>
-      <point x="472.4" y="720.0" type="line"/>
+      <point x="529.9" y="611.0" type="line"/>
+      <point x="529.9" y="720.0" type="line"/>
     </contour>
     <contour>
-      <point x="308.8" y="665.5" type="line"/>
-      <point x="184.7" y="665.5" type="line"/>
-      <point x="184.7" y="0.0" type="line"/>
-      <point x="308.8" y="0.0" type="line"/>
+      <point x="337.6" y="665.5" type="line"/>
+      <point x="213.5" y="665.5" type="line"/>
+      <point x="213.5" y="0.0" type="line"/>
+      <point x="337.6" y="0.0" type="line"/>
     </contour>
     <contour>
-      <point x="212.6" y="920.7" type="line"/>
-      <point x="92.9" y="920.7" type="line"/>
-      <point x="246.8" y="780.0" type="line"/>
-      <point x="400.6" y="920.7" type="line"/>
-      <point x="280.9" y="920.7" type="line"/>
-      <point x="246.8" y="889.4" type="line"/>
+      <point x="241.3" y="920.7" type="line"/>
+      <point x="121.7" y="920.7" type="line"/>
+      <point x="275.5" y="780.0" type="line"/>
+      <point x="429.3" y="920.7" type="line"/>
+      <point x="309.7" y="920.7" type="line"/>
+      <point x="275.5" y="889.4" type="line"/>
     </contour>
   </outline>
 </glyph>

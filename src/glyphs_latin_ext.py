@@ -710,10 +710,10 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
     c = [bowl] + line(0, H, 0, -110, k=0.8) + line(ps, H, ps, -110, k=0.8) + line(-20, H - 0.4 * wh, ps, H - 0.4 * wh, k=0.8)
     add("paragraph", 0x00B6, c, SB * 0.7, SB * 1.0)
 
-    add("logicalnot", 0x00AC, stroke(fillet_polyline([(0, 350), (365, 350), (365, 170)], 0), k=0.92, join="miter"), SB * 0.92)
-    add("plusminus", 0x00B1, line(0, 356, 365, 356, k=0.92) + line(182.5, 530, 182.5, 182, k=0.92) + line(0, 0.46 * wh, 365, 0.46 * wh, k=0.92), SB * 0.92)
+    add("logicalnot", 0x00AC, stroke(fillet_polyline([(0, 350), (432, 350), (432, 160)], 0), k=0.92, join="miter"), SB * 0.92)
+    add("plusminus", 0x00B1, line(0, 348, 432, 348, k=0.92) + line(216, 540, 216, 156, k=0.92) + line(0, 0.46 * wh, 432, 0.46 * wh, k=0.92), SB * 0.92)
     dd = wv * 1.12
-    add("divide", 0x00F7, line(0, 290, 365, 290, k=0.92) + soft_dot(182.5, pick(462, 474), dd) + soft_dot(182.5, pick(118, 106), dd), SB * 0.92)
+    add("divide", 0x00F7, line(0, 290, 432, 290, k=0.92) + soft_dot(216, pick(474, 486), dd) + soft_dot(216, pick(106, 94), dd), SB * 0.92)
 
     u0 = box("u")[0] + 0.5 * wv
     put("mu", 0x00B5, "u", line(u0, 200, u0, DESC))

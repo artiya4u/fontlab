@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="minus" format="2">
-  <advance width="466"/>
+  <advance width="552"/>
   <unicode hex="2212"/>
   <outline>
     <contour>
-      <point x="60.2" y="318.5" type="line"/>
-      <point x="60.2" y="241.5" type="line"/>
-      <point x="405.8" y="241.5" type="line"/>
-      <point x="405.8" y="318.5" type="line"/>
+      <point x="60.2" y="325.4" type="line"/>
+      <point x="60.2" y="254.6" type="line"/>
+      <point x="492.2" y="254.6" type="line"/>
+      <point x="492.2" y="325.4" type="line"/>
     </contour>
   </outline>
 </glyph>

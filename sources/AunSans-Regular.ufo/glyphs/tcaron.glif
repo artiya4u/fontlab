@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="tcaron" format="2">
-  <advance width="321"/>
+  <advance width="348"/>
   <unicode hex="0165"/>
   <outline>
     <contour>
@@ -13,8 +13,8 @@
       <point x="135.4" y="8.7"/>
       <point x="161.4" y="0.0"/>
       <point x="187.1" y="0.0" type="curve" smooth="yes"/>
-      <point x="238.9" y="0.0" type="line"/>
-      <point x="238.9" y="77.0" type="line"/>
+      <point x="260.1" y="0.0" type="line"/>
+      <point x="260.1" y="77.0" type="line"/>
       <point x="187.1" y="77.0" type="line" smooth="yes"/>
       <point x="182.5" y="77.0"/>
       <point x="177.8" y="78.2"/>
@@ -26,8 +26,8 @@
     <contour>
       <point x="22.2" y="530.0" type="line"/>
       <point x="22.2" y="453.0" type="line"/>
-      <point x="260.3" y="453.0" type="line"/>
-      <point x="260.3" y="530.0" type="line"/>
+      <point x="287.1" y="453.0" type="line"/>
+      <point x="287.1" y="530.0" type="line"/>
     </contour>
     <contour>
       <point x="308.5" y="760.0" type="line"/>

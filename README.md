@@ -10,7 +10,7 @@ A crisp, neutral, formal humanist sans-serif typeface (inspired by **Open Sans**
 ## Bilingual Proof & Thai OpenType Shaping
 ![Aun Sans Dating UI Proof](specimen/proof_dating_ui.png)
 
-## Highlights (v2.0.1)
+## Highlights (v2.0.2)
 - **Analytical Cubic Bezier Engine:** Direct analytical superellipses (`n = 2.38`), crisp flat / horizontal-cut / vertical-cut terminals, sharp outer corners, parallel straight-line offsetting, and Hermite-Schneider cubic fitting — averaging **~41 TrueType points/glyph** (`I` = 4 points; ~107 KB TTF, ~87 KB OTF, ~29 KB WOFF2) with **three point-compatible UFO masters** and a **variable font (400–700)**.
 - **True Cross-Script Harmony (Standard UI Scale):** Compiled Latin cap height (`720u`, 72.0%) and x-height (`530u`, 53.0%) optically sized like common UI fonts (such as MiSans, SF Pro and Inter: `12px H` / `10px ก` at 16px), paired with `570u` Thai body height (+7.5% over x-height) and matched Thai/Latin stem weight (`~85u` vs `86u` Regular; `~121u` vs `124u` SemiBold) with even, open spacing.
 - **Crisp Humanist Geometry:** Crisp flat terminals, horizontal-cut diagonal legs (`A V W X Y K k v w x y 4 7 พ ฟ`), small bottom feet on `เ แ โ ใ ไ`, wide open Thai counters (`TH_SX = 1.13`), authentic open-left `ธ`, curved `ข ฃ ช ซ` cup base, sleek low-profile `ิ ี ึ ื`, taut straight-tailed `Q` and `y`, compact crisp `l / t / r`, geometric circular dots, and unmistakable `I / l / 1` differentiation recommended from **13px and up** for Thai UI copy.
