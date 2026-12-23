@@ -1,4 +1,4 @@
-# Aun Sans (อุ่น แซนส์) — Bilingual Typography Design System & Spec (v2.0.0)
+# Aun Sans (อุ่น แซนส์) — Bilingual Typography Design System & Spec (v2.0.1)
 
 > **Family Name:** **Aun Sans** (*อุ่น แซนส์* — *อุ่น* = warm, cozy, intimate in Thai)  
 > **Scripts:** Harmonized Latin (English, European languages and Vietnamese) & Modern Loopless Thai (*ไม่มีหัว*)  

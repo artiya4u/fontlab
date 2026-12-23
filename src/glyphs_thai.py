@@ -1107,15 +1107,15 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     c_pyn = stroke(fillet_polyline([(40, 482), (40, 354), (218, 354), (218, 0)], [0, 58, 0, 0]), "flat", "flat", join="miter")
     reg(fit_glyph("paiyannoi-thai", 0x0E2F, c_pyn, SB))
 
-    # ๆ maiyamok U+0E46 (ๆ: compact crisp upper-left head + straight vertical descending leg!)
-    c_mym = (
-        stroke(cubic_chain([
-            ((146, 352), (78, 352), (44, 390), (44, 450)),
-            ((44, 450), (44, 502), (82, YT), (136, YT)),
-            ((136, YT), (204, YT), (238, 470), (238, 380)),
-            ((238, 380), (238, 220), (238, 60), (238, -95)),
-        ]), "flat", "flat")
-    )
+    # ๆ maiyamok U+0E46 (open hook + the notched top of ต ฅ + a long straight leg, close to ก in width)
+    my_l, my_r = 42.0, 374.0             # hook and leg centres
+    my_y, my_j = 270.0, 398.0            # hook bottom; where the hook meets the notched top
+    dome_segs, dome_prof = thai_dome_segs(my_l, my_r, my_j, True)
+    c_mym = node_stroke([
+        ((my_l + 128.0, my_y), (my_l + 50.0, my_y), (my_l, my_y + 50.0), (my_l, my_j)),
+    ] + dome_segs[:-1] + [
+        ((my_r, 354.0), (my_r, 160.0), (my_r, -40.0), (my_r, DESC + cv)),     # as deep as ฤ
+    ], [0.96] + dome_prof)
     reg(fit_glyph("maiyamok-thai", 0x0E46, c_mym, SB))
 
     # ฿ baht U+0E3F (matched to compiled 720u Latin cap height + lighter SemiBold bars so 12-15px counters stay open!)
