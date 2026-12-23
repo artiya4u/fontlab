@@ -153,8 +153,8 @@ feature mark {
     pos base phoSamphao-thai <anchor 518 593> mark @MC_top;
     pos base moMa-thai <anchor 517 593> mark @MC_top;
     pos base yoYak-thai <anchor 515 593> mark @MC_top;
-    pos base roRua-thai <anchor 434 593> mark @MC_top;
-    pos base roRua-thai.ss01 <anchor 443 593> mark @MC_top;
+    pos base roRua-thai <anchor 412 593> mark @MC_top;
+    pos base roRua-thai.ss01 <anchor 420 593> mark @MC_top;
     pos base loLing-thai <anchor 512 593> mark @MC_top;
     pos base loLing-thai.ss01 <anchor 512 593> mark @MC_top;
     pos base woWaen-thai <anchor 444 593> mark @MC_top;
@@ -208,8 +208,8 @@ feature mark {
     pos base phoSamphao-thai <anchor 458 -20> mark @MC_bottom;
     pos base moMa-thai <anchor 463 -20> mark @MC_bottom;
     pos base yoYak-thai <anchor 462 -20> mark @MC_bottom;
-    pos base roRua-thai <anchor 396 -20> mark @MC_bottom;
-    pos base roRua-thai.ss01 <anchor 402 -20> mark @MC_bottom;
+    pos base roRua-thai <anchor 378 -20> mark @MC_bottom;
+    pos base roRua-thai.ss01 <anchor 385 -20> mark @MC_bottom;
     pos base loLing-thai <anchor 459 -20> mark @MC_bottom;
     pos base loLing-thai.ss01 <anchor 459 -20> mark @MC_bottom;
     pos base woWaen-thai <anchor 402 -20> mark @MC_bottom;
