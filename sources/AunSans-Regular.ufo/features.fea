@@ -77,11 +77,7 @@ feature ccmp {
     sub @thai_tall_tail [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai maiTaikhu-thai yamakkan-thai]' by [saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left maiTaikhu-thai.left yamakkan-thai.left];
   } thai_tall_tail_above;
 
-  # 3b. Narrow above-vowels over narrow consonants (ร ร.ss01 ง ว) so ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ศวิ/ฮวิ/รีวิว/ไงี่ never collide!
-  lookup thai_narrow_above {
-    lookupflag 0;
-    sub [roRua-thai roRua-thai.ss01 ngoNgu-thai woWaen-thai] [saraI-thai saraIi-thai saraUe-thai saraUee-thai]' by [saraI-thai.narrow saraIi-thai.narrow saraUe-thai.narrow saraUee-thai.narrow];
-  } thai_narrow_above;
+  # 3b. Uniform full-size above-vowels across all consonants (ว/ร/ง use the same ิ/ี/ึ/ื size as นิด!)
 
   # 4. Compact .high tone marks when stacked above an above-vowel
   lookup thai_stacked_tones {
@@ -240,10 +236,10 @@ feature mkmk {
     pos mark nikhahit-thai <anchor -124 799> mark @MC_tone;
     pos mark maiTaikhu-thai <anchor -124 856> mark @MC_tone;
     pos mark yamakkan-thai <anchor -124 799> mark @MC_tone;
-    pos mark saraI-thai.left <anchor -260 777> mark @MC_tone;
-    pos mark saraIi-thai.left <anchor -260 842> mark @MC_tone;
+    pos mark saraI-thai.left <anchor -258 777> mark @MC_tone;
+    pos mark saraIi-thai.left <anchor -258 842> mark @MC_tone;
     pos mark saraUe-thai.left <anchor -262 827> mark @MC_tone;
-    pos mark saraUee-thai.left <anchor -260 842> mark @MC_tone;
+    pos mark saraUee-thai.left <anchor -258 842> mark @MC_tone;
     pos mark maiHanAkat-thai.left <anchor -265 827> mark @MC_tone;
     pos mark nikhahit-thai.left <anchor -266 799> mark @MC_tone;
     pos mark maiTaikhu-thai.left <anchor -266 856> mark @MC_tone;
