@@ -409,7 +409,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         o_rx = 182.0
         o_ry = B * 0.5 + 9.3 - 0.5 * wh
         yb_o = o_cy - o_ry
-        lx = o_cx - o_rx + 8.0
+        lx = o_cx - o_rx + 28.0   # chest set back, in line with the start of the top curve
         hw = o_cx - lx
         ty = o_cy + 8.0        # tongue height
         yu = 206.0             # where the chest turns into the base
@@ -712,17 +712,18 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base("soSua-thai", 0x0E2A, lo_ling_body(tail=True, ss01=False), rsb=14.0, top_right_inset=124.0 + 0.48 * wv, top_y=tail_top_y)
     reg_base("soSua-thai.ss01", None, lo_ling_body(tail=True, ss01=True), rsb=14.0, top_right_inset=124.0 + 0.48 * wv, top_y=tail_top_y)
 
-    # 41. ห hoHip U+0E2B (loopless ห: crisp vertical legs + 100% fused arch & top-right bar!)
+    # 41. ห hoHip U+0E2B (low arch, and an arm that leaves it on the same curve and rises to the
+    #     body height; the open wedge between them stands for the loop and keeps ห apart from ท)
     c_ho = (
         stroke(_line((48, B), (48, 0)), "flat", "flat")
         + stroke(cubic_chain([
-            ((48, 180), (112, 338), (206, 440), (302, 440)),
-            ((302, 440), (362, 440), (386, 402), (386, 310)),
-            ((386, 310), (386, 185), (386, 95), (386, 0)),
+            ((48, 168), (92, 262), (160, 340), (256, 340)),
+            ((256, 340), (348, 340), (386, 300), (386, 208)),
+            ((386, 208), (386, 139), (386, 69), (386, 0)),
         ]), "flat", "flat")
         + stroke(cubic_chain([
-            ((216, 412), (240, 506), (296, B - 0.43 * wh), (374, B - 0.43 * wh)),
-        ]), "flat", "vert", w_scale=0.86)
+            ((132.5, 289.25), (192, 343), (352, 372), (374, B)),   # starts halfway along the arch's rise
+        ]), "flat", "horiz", prof=[1.0, 0.92])
     )
     reg_base("hoHip-thai", 0x0E2B, c_ho)
 

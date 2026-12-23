@@ -1,4 +1,4 @@
-# Aun Sans (อุ่น แซนส์) — Bilingual Typography Design System & Spec (v2.0.2)
+# Aun Sans (อุ่น แซนส์) — Bilingual Typography Design System & Spec (v2.0.3)
 
 > **Family Name:** **Aun Sans** (*อุ่น แซนส์* — *อุ่น* = warm, cozy, intimate in Thai)  
 > **Scripts:** Harmonized Latin (English, European languages and Vietnamese) & Modern Loopless Thai (*ไม่มีหัว*)  
@@ -14,7 +14,7 @@ A dating app is mostly reading: names, bios, chat bubbles and timestamps, usuall
 
 1. **Crisp Terminals:** Strokes end in clean cuts: perpendicular on curves (`c s S ร`), horizontal on diagonals (`v w x y พ ฟ`) and vertical on hooks (`f g j l r t J`). A cut keeps the same angle in both weights. Outer corners are always sharp (`E F G L Z 4 5 7 ผ ฝ อ ไ`).
 2. **Smooth, Continuous Curves:** Curved letters place their points at the true top, bottom and sides, and neighbouring segments share the same tangent, so `S s 2 5 6 9 ร` show no corners at large sizes.
-3. **Open Modern Loopless Thai (*ไม่มีหัว*):** Loopless forms avoid small closed knots that fill in on phone screens. Look-alikes keep a clear difference: the raised join on `น` against the round base of `บ`, the notch on `ต` against the plain dome of `ด`, and the short middle peak, top bar and tail flick of `ฬ` against the tall straight stem of `ฟ`.
+3. **Open Modern Loopless Thai (*ไม่มีหัว*):** Loopless forms avoid small closed knots that fill in on phone screens. Look-alikes keep a clear difference: the raised join on `น` against the round base of `บ`, the notch on `ต` against the plain dome of `ด`, the low arch and open top-right wedge of `ห` against the single high arch of `ท`, and the short middle peak, top bar and tail flick of `ฬ` against the tall straight stem of `ฟ`.
 4. **Low Stroke Contrast (~10–12%):** Horizontal strokes are slightly lighter than vertical stems (`77u` vs `86u` in Latin Regular; `109u` vs `124u` in Latin SemiBold), which keeps an even gray in long text.
 5. **Shared Parts:** Letters of one family start and end the same way because they are built from the same parts in `src/glyphs_thai.py` and `src/glyphs_latin.py`:
    - `บ ป ษ ญ` share one round base, and `น ณ` use the exact mirror of the loop on `ม ฆ ฌ ฒ`. Their tops are all flat cuts at body height.

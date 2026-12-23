@@ -220,8 +220,8 @@ feature mark {
     pos base soSua-thai.ss01 <anchor 434 618> mark @MC_top;
     pos base hoHip-thai <anchor 508 593> mark @MC_top;
     pos base loChula-thai <anchor 531 618> mark @MC_top;
-    pos base oAng-thai <anchor 515 593> mark @MC_top;
-    pos base hoNokhuk-thai <anchor 453 593> mark @MC_top;
+    pos base oAng-thai <anchor 492 593> mark @MC_top;
+    pos base hoNokhuk-thai <anchor 430 593> mark @MC_top;
     pos base ru-thai <anchor 504 593> mark @MC_top;
     pos base lu-thai <anchor 520 593> mark @MC_top;
   } mark_top_base;
@@ -275,8 +275,8 @@ feature mark {
     pos base soSua-thai.ss01 <anchor 504 -20> mark @MC_bottom;
     pos base hoHip-thai <anchor 464 -20> mark @MC_bottom;
     pos base loChula-thai <anchor 569 -20> mark @MC_bottom;
-    pos base oAng-thai <anchor 480 -20> mark @MC_bottom;
-    pos base hoNokhuk-thai <anchor 423 -20> mark @MC_bottom;
+    pos base oAng-thai <anchor 462 -20> mark @MC_bottom;
+    pos base hoNokhuk-thai <anchor 410 -20> mark @MC_bottom;
     pos base ru-thai <anchor 456 -190> mark @MC_bottom;
     pos base lu-thai <anchor 466 -190> mark @MC_bottom;
   } mark_bottom_base;
