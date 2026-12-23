@@ -1,25 +1,25 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="four" format="2">
-  <advance width="555"/>
+  <advance width="620"/>
   <unicode hex="0034"/>
   <outline>
     <contour>
-      <point x="435.7" y="700.0" type="line"/>
-      <point x="283.7" y="700.0" type="line"/>
-      <point x="55.6" y="147.5" type="line"/>
-      <point x="207.6" y="147.5" type="line"/>
+      <point x="502.2" y="700.0" type="line"/>
+      <point x="343.9" y="700.0" type="line"/>
+      <point x="43.3" y="147.5" type="line"/>
+      <point x="201.6" y="147.5" type="line"/>
     </contour>
     <contour>
-      <point x="118.9" y="272.5" type="line"/>
-      <point x="118.9" y="147.5" type="line"/>
-      <point x="499.2" y="147.5" type="line"/>
-      <point x="499.2" y="272.5" type="line"/>
+      <point x="106.7" y="272.5" type="line"/>
+      <point x="106.7" y="147.5" type="line"/>
+      <point x="577.1" y="147.5" type="line"/>
+      <point x="577.1" y="272.5" type="line"/>
     </contour>
     <contour>
-      <point x="465.0" y="700.0" type="line"/>
-      <point x="322.0" y="700.0" type="line"/>
-      <point x="322.0" y="0.0" type="line"/>
-      <point x="465.0" y="0.0" type="line"/>
+      <point x="531.5" y="700.0" type="line"/>
+      <point x="388.4" y="700.0" type="line"/>
+      <point x="388.4" y="0.0" type="line"/>
+      <point x="531.5" y="0.0" type="line"/>
     </contour>
   </outline>
 </glyph>

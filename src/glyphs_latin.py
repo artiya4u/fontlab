@@ -691,9 +691,9 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # 0 (taut superellipse tension)
     d0_rx = 245.0 + sb_ring
-    digit_contours.append(superellipse_ring(d0_rx, DH * 0.5, d0_rx, DH * 0.5 + OV, wv * 0.96, wh * 0.96, 2.38, 2.28))
+    digit_contours.append(superellipse_ring(d0_rx, DH * 0.5, d0_rx, DH * 0.5 + OV, wv * 0.99, wh * 0.99, 2.38, 2.28))
     # 1 (clean straight stem + tucked angled flag — zero top apex bump!)
-    f1_dx, f1_dy = 190.0, 104.0
+    f1_dx, f1_dy = S.by(222.0, 232.0, 238.0), S.by(122.0, 127.0, 130.0)
     f1_half = 0.46 * math.hypot(wv * f1_dy, wh * f1_dx) / f1_dx      # vertical half thickness of the flag
     f1_y = DH - f1_half + 0.5 * wv * f1_dy / f1_dx                     # flag centre on the stem axis
     c_one = (
@@ -703,17 +703,19 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     c_one_tnum = c_one + stroke(_line((42, 0.5 * wh), (348, 0.5 * wh)), "flat", "flat", w_scale=0.92)
     digit_contours.append(c_one)
     # 2 (dead-flat 'horiz' diagonal foot on y=0 + tucked horizontal bottom bar — zero step or overhang!)
-    d2_xd = 68.0
+    d2_xd = 70.0
+    d2_k = S.by(1.13, 1.12, 1.11)
+    x2 = lambda x: 40.0 + (x - 40.0) * d2_k
     d_top = DH + OV - 0.5 * wh
     d_bot = -OV + 0.5 * wh
     digit_contours.append(
         stroke(cubic_chain([
-            ((40, d_top - 114), (72, d_top - 37), (134, d_top), (212, d_top)),
-            ((212, d_top), (322, d_top), (392, DH - 84), (392, DH - 192)),
-            ((392, DH - 192), (392, 426), (352, 366), (306, 306)),
-            ((306, 306), (254, 238), (146, 110), (d2_xd, 0.0)),
+            ((x2(40), d_top - 114), (x2(72), d_top - 37), (x2(134), d_top), (x2(212), d_top)),
+            ((x2(212), d_top), (x2(322), d_top), (x2(392), DH - 84), (x2(392), DH - 192)),
+            ((x2(392), DH - 192), (x2(392), 426), (x2(352), 366), (x2(306), 306)),
+            ((x2(306), 306), (x2(254), 238), (x2(146), 110), (d2_xd, 0.0)),
         ]), FALL, "horiz")
-        + stroke(_line((d2_xd + 36.0, 0.5 * wh), (425, 0.5 * wh)), "flat", "flat")
+        + stroke(_line((d2_xd + 36.0, 0.5 * wh), (x2(425), 0.5 * wh)), "flat", "flat")
     )
     # 3 (G1-smooth upper/lower bowls with exact horizontal/vertical extrema — zero corners or spurs!)
     d3_top = DH + OV - 0.5 * wh
@@ -729,20 +731,22 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ((206, d3_bot), (136, d3_bot), (76, d3_bot + 14), (34, d3_bot + 57)),
     ]), "flat", RISE))
     # 4 (tuck diagonal top cleanly flush inside vertical stem right edge!)
+    d4_l = S.by(-78.0, -94.0, -104.0)
     digit_contours.append(
-        slant(374, DH, -22, 210 - 0.5 * wh)
-        + stroke(_line((44, 210), (440, 210)))
+        slant(374, DH, d4_l, 210 - 0.5 * wh)
+        + stroke(_line((d4_l + 66, 210), (452, 210)))
         + stroke(_line((330, DH), (330, 0)))
     )
     # 5 (clean 'horiz'-cut left stem + tucked belly join — zero left-waist notch!)
+    d5_w = S.by(24.0, 24.0, 22.0)
     d5_y = 345.0 + 0.5 * wh
     digit_contours.append(
-        stroke(fillet_polyline([(398, DH - 0.5 * wh), (78, DH - 0.5 * wh), (60, 345)], 0), "flat", "horiz", join="miter")
+        stroke(fillet_polyline([(398 + d5_w, DH - 0.5 * wh), (78, DH - 0.5 * wh), (60, 345)], 0), "flat", "horiz", join="miter")
         + stroke(cubic_chain([
             ((54 + 0.5 * wv, d5_y), (92 + 0.5 * wv, d5_y), (164, d5_y + 18), (206, d5_y + 18)),
-            ((206, d5_y + 18), (326, d5_y + 18), (404, 332), (404, 218)),
-            ((404, 218), (404, 92), (318, d_bot), (194, d_bot)),
-            ((194, d_bot), (128, d_bot), (76, d_bot + 14), (36, d_bot + 57)),
+            ((206, d5_y + 18), (326 + d5_w, d5_y + 18), (404 + d5_w, 332), (404 + d5_w, 218)),
+            ((404 + d5_w, 218), (404 + d5_w, 92), (318 + d5_w, d_bot), (194 + 0.5 * d5_w, d_bot)),
+            ((194 + 0.5 * d5_w, d_bot), (128, d_bot), (76, d_bot + 14), (36, d_bot + 57)),
         ]), "flat", RISE)
     )
     # 6 (tucked inner tail — zero spur!)
@@ -761,21 +765,24 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     digit_contours.append(six_path())
     # 7
+    d7_w = S.by(54.0, 72.0, 82.0)
     digit_contours.append(
-        stroke(_line((12, DH - 0.5 * wh), (372, DH - 0.5 * wh)))
-        + slant(450, DH, 88, 0)
+        stroke(_line((12, DH - 0.5 * wh), (372 + d7_w, DH - 0.5 * wh)))
+        + slant(450 + d7_w, DH, 88 + 0.45 * d7_w, 0)
     )
     # 8 (taut superellipse tension + open SemiBold counters)
-    d8_cx = 222.0 + sb_ring
+    d8_w = S.by(20.0, 20.0, 18.0)
+    d8_cx = 222.0 + sb_ring + d8_w
     digit_contours.append(
-        superellipse_ring(d8_cx, DH * 0.74, 192.0 + sb_ring * 0.85, DH * 0.275, wv * 0.88, wh * 0.86, 2.34, 2.24)
-        + superellipse_ring(d8_cx, DH * 0.255, 222.0 + sb_ring, DH * 0.275, wv * 0.92, wh * 0.88, 2.34, 2.24)
+        superellipse_ring(d8_cx, DH * 0.74, 192.0 + sb_ring * 0.85 + d8_w * 0.9, DH * 0.275, wv * S.by(0.97, 0.93, 0.91), wh * S.by(0.95, 0.90, 0.88), 2.34, 2.24)
+        + superellipse_ring(d8_cx, DH * 0.255, 222.0 + sb_ring + d8_w, DH * 0.275, wv * S.by(1.0, 0.97, 0.95), wh * S.by(0.96, 0.92, 0.90), 2.34, 2.24)
     )
     # 9 (exact half-turn of 6)
     digit_contours.append(six_path(rot=True))
 
     for idx, (dname, dc_list) in enumerate(zip(digit_names, digit_contours)):
-        reg(fit_glyph(dname, ord(str(idx)), dc_list, SB * 0.95))
+        side = {"two": 0.86, "three": 0.82, "four": 0.74, "seven": 0.72}.get(dname, 0.90)      # open shapes sit closer
+        reg(fit_glyph(dname, ord(str(idx)), dc_list, SB * side))
         tnum_c = c_one_tnum if dname == "one" else dc_list
         reg(fit_glyph(f"{dname}.tnum", None, tnum_c, SB, fixed_width=600.0))
 
