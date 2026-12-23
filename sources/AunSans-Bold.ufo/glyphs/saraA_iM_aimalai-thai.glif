@@ -1,41 +1,41 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="saraAiMaimalai-thai" format="2">
-  <advance width="329"/>
+  <advance width="347"/>
   <unicode hex="0E44"/>
   <outline>
     <contour>
-      <point x="206.6" y="637.7" type="line"/>
-      <point x="66.9" y="637.7" type="line"/>
-      <point x="66.9" y="151.9" type="line" smooth="yes"/>
-      <point x="66.9" y="113.7"/>
-      <point x="78.4" y="74.9"/>
-      <point x="106.7" y="45.4" type="curve" smooth="yes"/>
-      <point x="135.7" y="15.4"/>
-      <point x="178.4" y="0.0"/>
-      <point x="222.4" y="0.0" type="curve" smooth="yes"/>
-      <point x="267.6" y="0.0" type="line"/>
-      <point x="267.6" y="121.6" type="line"/>
-      <point x="222.4" y="121.6" type="line" smooth="yes"/>
-      <point x="218.7" y="121.6"/>
-      <point x="214.6" y="121.7"/>
-      <point x="212.6" y="124.9" type="curve" smooth="yes"/>
-      <point x="207.6" y="133.0"/>
-      <point x="206.6" y="142.8"/>
-      <point x="206.6" y="151.9" type="curve" smooth="yes"/>
+      <point x="224.6" y="637.7" type="line"/>
+      <point x="85.0" y="637.7" type="line"/>
+      <point x="85.0" y="151.9" type="line" smooth="yes"/>
+      <point x="85.0" y="113.7"/>
+      <point x="96.5" y="74.9"/>
+      <point x="124.8" y="45.4" type="curve" smooth="yes"/>
+      <point x="153.8" y="15.4"/>
+      <point x="196.5" y="0.0"/>
+      <point x="240.5" y="0.0" type="curve" smooth="yes"/>
+      <point x="285.7" y="0.0" type="line"/>
+      <point x="285.7" y="121.6" type="line"/>
+      <point x="240.5" y="121.6" type="line" smooth="yes"/>
+      <point x="236.7" y="121.6"/>
+      <point x="232.7" y="121.7"/>
+      <point x="230.6" y="124.9" type="curve" smooth="yes"/>
+      <point x="225.7" y="133.0"/>
+      <point x="224.6" y="142.8"/>
+      <point x="224.6" y="151.9" type="curve" smooth="yes"/>
     </contour>
     <contour>
-      <point x="66.9" y="605.4" type="line"/>
-      <point x="206.6" y="605.4" type="line"/>
-      <point x="202.9" y="620.1" type="line"/>
-      <point x="322.5" y="833.6" type="line"/>
-      <point x="167.9" y="833.6" type="line"/>
-      <point x="70.5" y="647.2" type="line"/>
+      <point x="85.0" y="605.4" type="line"/>
+      <point x="224.6" y="605.4" type="line"/>
+      <point x="221.0" y="620.1" type="line"/>
+      <point x="340.6" y="833.6" type="line"/>
+      <point x="186.0" y="833.6" type="line"/>
+      <point x="88.6" y="647.2" type="line"/>
     </contour>
     <contour>
-      <point x="10.2" y="833.6" type="line"/>
-      <point x="10.2" y="712.2" type="line"/>
-      <point x="229.4" y="712.2" type="line"/>
-      <point x="229.4" y="833.6" type="line"/>
+      <point x="28.2" y="833.6" type="line"/>
+      <point x="28.2" y="712.2" type="line"/>
+      <point x="247.5" y="712.2" type="line"/>
+      <point x="247.5" y="833.6" type="line"/>
     </contour>
   </outline>
 </glyph>

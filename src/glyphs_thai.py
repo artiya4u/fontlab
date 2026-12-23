@@ -142,6 +142,15 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     def airy(c: List[Contour]) -> List[Contour]:
         return c if room == 1.0 else scale_contours(c, room, 1.0)
 
+    # Even gaps between letters: open or hollow left sides sit closer to the letter before,
+    # beaked ones keep a little more distance.
+    left_trim = {
+        "thoNangmontho-thai": -30.0, "choChing-thai": -20.0, "oAng-thai": -14.0, "hoNokhuk-thai": -14.0,
+        "loLing-thai": -12.0, "soSua-thai": -12.0, "choChan-thai": -10.0, "thoThan-thai": -10.0, "roRua-thai": -6.0,
+        "koKai-thai": 6.0, "thoThung-thai": 6.0, "khoRakhang-thai": 6.0,
+        "choChoe-thai": 4.0, "yoYing-thai": 4.0, "noNen-thai": 4.0,
+    }
+
     def reg_base(
         name: str,
         uni: Optional[int],
@@ -156,6 +165,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     ):
         l = SB if lsb is None else lsb
         r = l if rsb is None else rsb
+        l += left_trim.get(name.split(".")[0], 0.0)
         anc = base_anchors(c, top_right_inset=top_right_inset, bottom_inset=bottom_inset, bottom_y=bottom_y, top_y=top_y, mid=mid)
         reg(fit_glyph(name, uni, c, l, r, anchors=anc))
 
@@ -826,7 +836,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         + stroke(fillet_polyline([(sx_ml, 600.0), (sx_ml, 628.0), (sx_ml + 96.0, ml_top)], 0), "flat", "horiz")
         + stroke(_line((sx_ml - 112.0, 766.0), (sx_ml + 82.0, 766.0)))
     )
-    reg(fit_glyph("saraAiMaimalai-thai", 0x0E44, c_ml, SB * 0.15, 6.0))
+    reg(fit_glyph("saraAiMaimalai-thai", 0x0E44, c_ml, SB * 0.15 + S.by(6.0, 10.0, 16.0), 6.0))
 
     # ------------------------------------------------------------------
     # FOLLOWING VOWELS (ะ า ำ ๅ ฤ ฦ)
@@ -1185,7 +1195,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     def full_stem(x: float) -> List[Contour]:
         return stroke(_line((x, B), (x, 0.0)))
 
-    reg(fit_glyph("paiyannoi-thai", 0x0E2F, paiyannoi_hook(336.0) + full_stem(336.0), SB))
+    reg(fit_glyph("paiyannoi-thai", 0x0E2F, paiyannoi_hook(336.0) + full_stem(336.0), SB - 16.0, SB))
 
     # ๆ maiyamok U+0E46 (open hook + the notched top of ต ฅ + a long straight leg, close to ก in width)
     my_l, my_r = 42.0, 374.0             # hook and leg centres
@@ -1196,7 +1206,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     ] + dome_segs[:-1] + [
         ((my_r, 354.0), (my_r, 160.0), (my_r, -40.0), (my_r, DESC + cv)),     # as deep as ฤ
     ], [0.96] + dome_prof)
-    reg(fit_glyph("maiyamok-thai", 0x0E46, c_mym, SB))
+    reg(fit_glyph("maiyamok-thai", 0x0E46, c_mym, SB - 12.0, SB))
 
     # ฿ baht U+0E3F (matched to compiled 720u Latin cap height + lighter SemiBold bars so 12-15px counters stay open!)
     BH = S.cap_h / TH_SY

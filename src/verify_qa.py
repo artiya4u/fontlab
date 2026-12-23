@@ -172,18 +172,19 @@ def check_variable_font(errs: List[str]) -> None:
     if instances != WEIGHTS:
         errs.append(f"Variable font instances: {instances}")
     text = ["Hamburgefonstiv 0123456789", "Nguyễn Łukasz ď ģ ş", "ที่นี่ ชื่อ ซึ่ง น้ำ ปิ๊ง ฐี๊ ฎุ ญู", "ไร้ โป้ ใจ กา ถา To AV", "กขคฆงจฉชซฌญณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮ"]
-    var = ImageFont.truetype(str(path), 100, layout_engine=ImageFont.Layout.RAQM)
+    # 200 px: at 100 px a letter that lands on a half pixel rounds differently and hides real differences
+    var = ImageFont.truetype(str(path), 200, layout_engine=ImageFont.Layout.RAQM)
     for weight, value in WEIGHTS.items():
         var.set_variation_by_axes([value])
-        static = ImageFont.truetype(str(DIST / f"AunSans-{weight}.ttf"), 100, layout_engine=ImageFont.Layout.RAQM)
+        static = ImageFont.truetype(str(DIST / f"AunSans-{weight}.ttf"), 200, layout_engine=ImageFont.Layout.RAQM)
         for t in text:
             masks = []
             for font in (var, static):
-                img = Image.new("L", (2600, 200), 0)
-                ImageDraw.Draw(img).text((40, 130), t, font=font, fill=255, anchor="ls")
+                img = Image.new("L", (5200, 400), 0)
+                ImageDraw.Draw(img).text((80, 260), t, font=font, fill=255, anchor="ls")
                 masks.append(np.asarray(img, dtype=float))
             diff = np.abs(masks[0] - masks[1]).sum() / masks[1].sum()
-            if diff > 0.03:
+            if diff > 0.01:
                 errs.append(f"Variable font at {value} differs from {weight} by {diff:.1%} on '{t}'")
 
 
