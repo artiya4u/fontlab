@@ -41,6 +41,24 @@ from engine import (
 )
 
 
+def right_edge_below(contours: List[Contour], y: float) -> float:
+    """Rightmost point of the outline between the baseline and height y."""
+    xs, last = [], (0.0, 0.0)
+    for contour in contours:
+        for cmd, pts in contour:
+            if cmd == "curve":
+                p = [last, *pts]
+                q = [tuple((1 - t) ** 3 * p[0][k] + 3 * t * (1 - t) ** 2 * p[1][k] + 3 * t * t * (1 - t) * p[2][k] + t ** 3 * p[3][k] for k in (0, 1))
+                     for t in np.linspace(0.0, 1.0, 25)]
+            elif cmd == "line":
+                q = [tuple(last[k] + t * (pts[0][k] - last[k]) for k in (0, 1)) for t in np.linspace(0.0, 1.0, 25)]
+            else:
+                q = [pts[0]]
+            xs += [x for x, yy in q if 0.0 <= yy <= y]
+            last = pts[-1]
+    return max(xs)
+
+
 def _line(p0: Tuple[float, float], p1: Tuple[float, float], n: int = 8):
     return line_path(p0, p1)
 
@@ -85,7 +103,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     def base_anchors(
         contours: List[Contour],
         top_right_inset: Optional[float] = None,
-        bottom_ratio: float = 0.76,
+        bottom_inset: float = 0.0,
         bottom_y: float = -20.0,
         top_y: float = 588.0,
     ) -> Dict[str, Tuple[float, float]]:
@@ -95,13 +113,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         against the consonant's right vertical stem (`x1 - 0.58 * wv`).
         Pass a larger `top_right_inset` for tall-ascender (ป ฝ ฟ) or right-tail
         (ช ซ ศ ส ฬ ฮ) consonants so marks right-justify cleanly left of the tail.
+        ุ ู end where the letter's right leg stands: its right edge near the baseline,
+        which is flush under a straight leg and slightly inside a round base.
         """
-        x0, _, x1, _ = contours_bbox(contours)
-        w = x1 - x0
+        _, _, x1, _ = contours_bbox(contours)
         inset = (0.58 * wv) if top_right_inset is None else top_right_inset
         return {
             "top": (x1 - inset, top_y),
-            "bottom": (x0 + bottom_ratio * w, bottom_y),
+            "bottom": (right_edge_below(contours, 110.0) - bottom_inset, bottom_y),
         }
 
     def reg(g: GlyphData) -> None:
@@ -127,13 +146,13 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         lsb=None,
         rsb=None,
         top_right_inset=None,
-        bottom_ratio=0.76,
+        bottom_inset=0.0,
         bottom_y=-20.0,
         top_y=588.0,
     ):
         l = SB if lsb is None else lsb
         r = l if rsb is None else rsb
-        anc = base_anchors(c, top_right_inset=top_right_inset, bottom_ratio=bottom_ratio, bottom_y=bottom_y, top_y=top_y)
+        anc = base_anchors(c, top_right_inset=top_right_inset, bottom_inset=bottom_inset, bottom_y=bottom_y, top_y=top_y)
         reg(fit_glyph(name, uni, c, l, r, anchors=anc))
 
     # ------------------------------------------------------------------
@@ -220,10 +239,12 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((x0 + 84.0, val), (x0 + 108.0, HEAD_Y), (x0 + 142.0 + tilt, HEAD_Y), (x0 + 142.0, 474.0)),
         ]
 
+    TAIL_IN = 78.0 + 0.48 * wv                     # marks end here, over the low part of the tail
+
     def right_tail(rx: float) -> List[Contour]:
         """Upper-right flick shared by ส ศ ฮ ฬ ฐ."""
         return stroke(cubic_chain([
-            ((rx - 52, B - 72), (rx - 6, B - 18), (rx + 36, B + 26), (rx + 68, B + 56.0)),
+            ((rx - 52, B - 84), (rx - 6, B - 40), (rx + 34, B - 6), (rx + 68, B + 22.0)),
         ]), "flat", FALL, w_scale=S.by(0.84, 0.80))
 
     # Top arch shared by ล ส ฉ จ ฐ อ ฮ ว: same curve, same start and same cut angle.
@@ -284,7 +305,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             return node_stroke(head + cup, head_w + [1.0, 1.0, 1.0])
         cup += [
             ((rx, 268.0), (rx, 358.0), (rx - 48.0, 396.0), (rx - 48.0, 446.0)),
-            ((rx - 48.0, 446.0), (rx - 48.0, 474.0), (rx + 12.0, B - 10.0), (rx + 64.0, B + 32.0)),
+            ((rx - 48.0, 446.0), (rx - 48.0, 470.0), (rx + 10.0, B - 28.0), (rx + 64.0, B + 10.0)),
         ]
         return node_stroke(head + cup, head_w + [1.0, 1.0, 0.92, 0.94], "flat", FALL)
 
@@ -361,7 +382,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         top_y = B - 0.50 * wh
         if low_peak:
             lx = 48.0
-            rx = 438.0
+            rx = S.by(438.0, 444.0, 462.0)
             mid = 0.5 * (lx + rx)
             peak_h = 252.0
             left_leg = stroke(
@@ -371,8 +392,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
                 join="miter",
             )
             # Diagonals are cut flush on the baseline, inside the leg's outer edge (no spurs below y=0)
-            diag_l = stroke(_line((lx + 12, 0), (mid - 4, peak_h)), "horiz", "horiz", w_scale=0.90)
-            diag_r = stroke(_line((mid + 4, peak_h), (rx - 12, 0)), "horiz", "horiz", w_scale=0.90)
+            diag_l = stroke(_line((lx + 12, 0), (mid - 4, peak_h)), "horiz", "horiz", w_scale=S.by(0.90, 0.86, 0.78))
+            diag_r = stroke(_line((mid + 4, peak_h), (rx - 12, 0)), "horiz", "horiz", w_scale=S.by(0.90, 0.86, 0.78))
             right_leg = stroke(_line((rx, 0), (rx, right_top)), "flat", "flat")
             return left_leg + diag_l + diag_r + right_leg
         else:
@@ -453,7 +474,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((170.0, 474.0), (160.0, 408.0), (52.0, 368.0), (52.0, 268.0)),
         ], [0.95, 0.78, 0.96, 1.0])
         + stroke(_line((52.0, 272.0), (52.0, 0.0)))
-        + mo_right_loop(52.0, 438.0)
+        + mo_right_loop(52.0, 408.0)
     )
     reg_base("khoRakhang-thai", 0x0E06, c_kr, lsb=SB * 0.72, rsb=SB)
 
@@ -468,7 +489,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((166.0, ng_y), (153.0, ng_y), (141.0, ng_y), (ng_foot, ng_y)),
         ]), "vert", "vert")
     )
-    reg_base("ngoNgu-thai", 0x0E07, c_ng, lsb=SB * 0.40, rsb=SB * 0.86, bottom_ratio=0.74)
+    reg_base("ngoNgu-thai", 0x0E07, c_ng, lsb=SB * 0.40, rsb=SB * 0.86)
 
     # 8. จ choChan U+0E08 (short tongue, round base, then the shared top arch)
     def cho_body(y_lift: float = 0.0) -> List[Contour]:
@@ -496,22 +517,25 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("choChing-thai", 0x0E09, c_ching, lsb=SB * 1.10, rsb=SB)
 
-    reg_base("choChang-thai", 0x0E0A, kho_khai_body(notched=False, tail=True), rsb=SB * 0.45, top_right_inset=116.0 + 0.35 * wv)
-    reg_base("soSo-thai", 0x0E0B, kho_khai_body(notched=True, tail=True), rsb=SB * 0.45, top_right_inset=116.0 + 0.35 * wv)
+    reg_base("choChang-thai", 0x0E0A, kho_khai_body(notched=False, tail=True), rsb=SB * 0.45, top_right_inset=62.0 + 0.35 * wv)
+    reg_base("soSo-thai", 0x0E0B, kho_khai_body(notched=True, tail=True), rsb=SB * 0.45, top_right_inset=62.0 + 0.35 * wv)
 
-    # ฌ ญ ณ: the ก half and the second half are equally wide, stem to stem
+    # ฌ ญ ณ: a first half like ถ (its foot stands for the loop) and a second half, equally wide stem to stem
     HALF = 300.0
     x_mid, x_end = 40.0 + HALF, 40.0 + 2.0 * HALF
 
-    # 12. ฌ choChoe U+0E0C (compact ก-arch + identical บ/ม bottom-right U-curve!)
+    def tho_half(right_bottom: float) -> List[Contour]:
+        return ko_arch(x0=40.0, x1=x_mid, left_bottom=150.0, right_bottom=right_bottom) + foot(40.0, 190.0, 68.0)
+
+    # 12. ฌ choChoe U+0E0C (ถ half + identical บ/ม bottom-right U-curve!)
     c_zh = (
-        ko_arch(x0=40.0, x1=x_mid, right_bottom=0.0, cap_rb="flat")
+        tho_half(0.0)
         + mo_right_loop(x_mid, x_end)
     )
     reg_base("choChoe-thai", 0x0E0C, c_zh, lsb=SB * 0.68, rsb=SB)
 
     # 13. ญ yoYing U+0E0D + yoYing-thai.less
-    c_yy_top = ko_arch(x0=40.0, x1=x_mid, right_bottom=YU + 30.0, cap_rb="flat") + u_curve(x_mid, x_end, YU + 60.0, B)
+    c_yy_top = tho_half(YU + 30.0) + u_curve(x_mid, x_end, YU + 60.0, B)
     c_yy_foot = stroke(cubic_chain([
         ((518, -108), (490, -168), (394, -178), (290, -155)),
     ]), LEVEL, UPRIGHT, w_scale=0.78)
@@ -529,7 +553,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((270, dc_yb), (212, dc_yb), (188, dc_yb + 22), (194, -86)),
         ]), "flat", LEVEL, w_scale=0.82, prof=[1.22, 1.20, 1.08, 1.0, 1.0, 0.98, 0.84])
     )
-    reg_base("doChada-thai", 0x0E0E, c_dc, lsb=SB * 0.60, rsb=SB, bottom_y=-176.0)
+    reg_base("doChada-thai", 0x0E0E, c_dc, lsb=SB * 0.60, rsb=SB, bottom_y=-176.0, bottom_inset=100.0)
 
     # 15. ฏ toPatak U+0E0F (authentic Thai outward ภ-foot + wide open double-wave ω descender, crisp in SemiBold & small UI!)
     yb_tp = -192.0 + 0.44 * wh
@@ -543,7 +567,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((186, yb_tp), (132, yb_tp), (112, yb_tp + 26), (122, -78)),
         ]), "flat", LEVEL, w_scale=0.72, prof=[1.39, 1.34, 1.04, 1.0, 0.86, 0.80, 0.94, 1.0, 0.98, 0.84])
     )
-    reg_base("toPatak-thai", 0x0E0F, c_tp, lsb=SB * 0.60, rsb=SB, bottom_y=-176.0)
+    reg_base("toPatak-thai", 0x0E0F, c_tp, lsb=SB * 0.60, rsb=SB, bottom_y=-176.0, bottom_inset=100.0)
 
     # 16. ฐ thoThan U+0E10 + thoThan-thai.less (loopless ฐ: crisp จ-body + compact top-right flick + open downward-cupped ω ฐาน!)
     def tho_than_top(y_lift: float = 0.0) -> List[Contour]:
@@ -559,12 +583,12 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base(
         "thoThan-thai", 0x0E10, tho_than_top(26.0) + c_tt_base,
         lsb=SB * 0.78, rsb=14.0, bottom_y=-196.0,
-        top_right_inset=124.0 + 0.48 * wv, bottom_ratio=0.43, top_y=tail_top_y,
+        top_right_inset=TAIL_IN, top_y=tail_top_y,
     )
     reg_base(
         "thoThan-thai.less", None, tho_than_top(0.0),
         lsb=SB * 0.78, rsb=14.0, bottom_y=-20.0,
-        top_right_inset=124.0 + 0.48 * wv, bottom_ratio=0.43, top_y=tail_top_y,
+        top_right_inset=TAIL_IN, top_y=tail_top_y,
     )
 
     # 17. ฑ thoNangmontho U+0E11 (crisp wide deep top-left M-notch that stays unmistakable even in SemiBold!)
@@ -573,9 +597,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ], [0.95, 0.78, 1.0])
         + stroke(_line((198.0, 480.0), (198.0, 0.0)))
         + stroke(cubic_chain([
-            ((198, 336), (242, YT), (308, YT), (366, YT)),
-            ((366, YT), (426, YT), (444, 466), (444, 336)),
-            ((444, 336), (444, 195), (444, 95), (444, 0)),
+            ((198, 336), (244, YT), (326, YT), (394, YT)),
+            ((394, YT), (482, YT), (512, 466), (512, 336)),
+            ((512, 336), (512, 195), (512, 95), (512, 0)),
         ]), "flat", "flat", prof=[0.84, 1.0, 1.0, 1.0])
     )
     reg_base("thoNangmontho-thai", 0x0E11, c_tn)
@@ -585,9 +609,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     c_tph = do_dek_body(notched=True, rx=mx_t) + mo_right_loop(mx_t, mx_t + 306.0)
     reg_base("thoPhuthao-thai", 0x0E12, c_tph)
 
-    # 19. ณ noNen U+0E13 (ก-arch + harmonized น-style lower right curve!)
+    # 19. ณ noNen U+0E13 (ถ half + harmonized น-style lower right curve!)
     c_nn = (
-        ko_arch(x0=40.0, x1=x_mid, right_bottom=YU + 30.0, cap_rb="flat")
+        tho_half(YU + 30.0)
         + no_left_loop(x_mid, x_end, YU + 60.0)
         + stroke(_line((x_end, B), (x_end, 0.0)))
     )
@@ -608,8 +632,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         stroke(_line((48, B), (48, 0)))
         + stroke(cubic_chain([
             ((48, 344), (94, YT), (176, YT), (244, YT)),
-            ((244, YT), (344, YT), (382, 466), (382, 336)),
-            ((382, 336), (382, 195), (382, 95), (382, 0)),
+            ((250, YT), (356, YT), (398, 466), (398, 336)),
+            ((398, 336), (398, 195), (398, 95), (398, 0)),
         ]), "flat", "flat", prof=[0.84, 1.0, 1.0, 1.0])
     )
     reg_base("thoThahan-thai", 0x0E17, c_t1)
@@ -654,21 +678,25 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     c_mo = stroke(_line((48.0, B), (48.0, 0.0)), "flat", "flat") + mo_right_loop(48.0, 398.0)
     reg_base("moMa-thai", 0x0E21, c_mo)
 
-    # 34. ย yoYak U+0E22 (exact identical บ/ป/ษ superellipse U-bottom & width + crisp elevated two-tier waist!)
-    lx_y = 48.0
-    rx_y = 398.0
+    # 34. ย yoYak U+0E22 (the flat head flag of ผ stands for the loop, then a waist and the round base of บ)
+    lx_y, rx_y = 48.0, 398.0
     mid_y = 0.5 * (lx_y + rx_y)
     hw_y = 0.5 * (rx_y - lx_y)
     yb_y = YB
     y_u = yb_y + 192.0
-    y_indent, y_mid = 176.0, S.by(362.0, 368.0)
+    hd_y = lx_y + 6.0                               # head stem, just inside the bowl
+    y_tip = S.by(178.0, 186.0, 192.0)               # the flag and the waist end on one line
+    y_mid = S.by(318.0, 304.0, 296.0)               # waist height: equal white above and below in Bold
+    y_top = S.by(420.0, 420.0, 416.0)               # where the head stem starts to bend
+    y_ul = yb_y + 0.62 * (y_mid - yb_y)
     c_yo = (
-        stroke(cubic_chain([
-            ((66, B), (66, 440), (96, y_mid), (y_indent, y_mid)),
+        stroke(fillet_polyline([(y_tip, HEAD_Y), (hd_y, HEAD_Y), (hd_y, y_top)], 0), "flat", "flat", join="miter")
+        + stroke(cubic_chain([
+            ((hd_y, y_top), (hd_y, y_mid + 34.0), (hd_y + 40.0, y_mid), (y_tip, y_mid)),
         ]), "flat", "vert", prof=[1.0, 0.88])
         + stroke(cubic_chain([
-            ((y_indent, y_mid), (lx_y + 34.0, y_mid), (lx_y, y_u + 84.0), (lx_y, y_u)),
-            ((lx_y, y_u), (lx_y, yb_y + 58.0), (mid_y - hw_y * 0.60, yb_y), (mid_y, yb_y)),
+            ((y_tip, y_mid), (lx_y + 34.0, y_mid), (lx_y, y_ul + 70.0), (lx_y, y_ul)),
+            ((lx_y, y_ul), (lx_y, yb_y + 50.0), (mid_y - hw_y * 0.60, yb_y), (mid_y, yb_y)),
             ((mid_y, yb_y), (mid_y + hw_y * 0.60, yb_y), (rx_y, yb_y + 58.0), (rx_y, y_u)),
             ((rx_y, y_u), (rx_y, 280.0), (rx_y, 380.0), (rx_y, B)),
         ]), "flat", "flat", prof=[0.88, 1.0, 1.0, 1.0, 1.0])
@@ -709,16 +737,16 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("woWaen-thai", 0x0E27, c_wo, lsb=SB * 0.65, rsb=SB * 0.88, top_right_inset=0.58 * wv + S.by(15.0, 18.0))   # centred, as on อ
 
-    reg_base("soSala-thai", 0x0E28, kho_khwai_body(notched=False, tail=True), rsb=14.0, top_right_inset=124.0 + 0.48 * wv, top_y=tail_top_y)
+    reg_base("soSala-thai", 0x0E28, kho_khwai_body(notched=False, tail=True), rsb=14.0, top_right_inset=TAIL_IN, top_y=tail_top_y)
 
     # 39. ษ soRusi U+0E29 (บ box with a level bar that crosses the right stem)
     sr_out = 40.0                        # how far the bar passes the stem's outer edge
     sr_w = 350.0 + wv                    # width of the บ box, where the marks are placed
     c_sr = bo_box() + stroke(_line((190, 290), (398.0 + 0.5 * wv + sr_out, 290)), "flat", "flat", w_scale=0.96)
-    reg_base("soRusi-thai", 0x0E29, c_sr, rsb=SB * 0.42, top_right_inset=0.58 * wv + sr_out, bottom_ratio=0.76 * sr_w / (sr_w + sr_out))
+    reg_base("soRusi-thai", 0x0E29, c_sr, rsb=SB * 0.42, top_right_inset=0.58 * wv + sr_out)
 
-    reg_base("soSua-thai", 0x0E2A, lo_ling_body(tail=True, ss01=False), rsb=14.0, top_right_inset=124.0 + 0.48 * wv, top_y=tail_top_y)
-    reg_base("soSua-thai.ss01", None, lo_ling_body(tail=True, ss01=True), rsb=14.0, top_right_inset=124.0 + 0.48 * wv, top_y=tail_top_y)
+    reg_base("soSua-thai", 0x0E2A, lo_ling_body(tail=True, ss01=False), rsb=14.0, top_right_inset=TAIL_IN, top_y=tail_top_y)
+    reg_base("soSua-thai.ss01", None, lo_ling_body(tail=True, ss01=True), rsb=14.0, top_right_inset=TAIL_IN, top_y=tail_top_y)
 
     # 41. ห hoHip U+0E2B (low arch, and an arm that leaves it on the same curve and rises to the
     #     body height; the open wedge between them stands for the loop and keeps ห apart from ท)
@@ -756,10 +784,10 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ]), "vert", "horiz", w_scale=0.97 * thin)
         + right_tail(470.0)
     )
-    reg_base("loChula-thai", 0x0E2C, airy(c_lc), lsb=SB * 0.52, rsb=14.0, top_right_inset=124.0 + 0.48 * wv, top_y=tail_top_y)
+    reg_base("loChula-thai", 0x0E2C, airy(c_lc), lsb=SB * 0.52, rsb=14.0, top_right_inset=TAIL_IN, top_y=tail_top_y)
 
     reg_base("oAng-thai", 0x0E2D, o_ang_body(tail=False), lsb=SB, rsb=SB * 0.92, top_right_inset=0.68 * wv + S.by(27.0, 32.0))   # centres ิ ี ึ ื
-    reg_base("hoNokhuk-thai", 0x0E2E, o_ang_body(tail=True), rsb=14.0, top_right_inset=124.0 + 0.48 * wv, bottom_ratio=0.60)
+    reg_base("hoNokhuk-thai", 0x0E2E, o_ang_body(tail=True), rsb=14.0, top_right_inset=TAIL_IN)
 
     # ------------------------------------------------------------------
     # LEADING VOWELS (เ แ โ ใ ไ) — Crisp vertical stems + sleek virtual-head bottom foot!
@@ -1064,14 +1092,15 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # ------------------------------------------------------------------
     # BELOW-BASE VOWELS (ุ ู ฺ) — CRISP White Gap & Zero-Clip .low Variants!
     # ------------------------------------------------------------------
-    def reg_below(name: str, uni: int, c: List[Contour], make_low: bool = False):
+    def reg_below(name: str, uni: int, c: List[Contour], make_low: bool = False, align: str = "right"):
         x0, _, x1, _ = contours_bbox(c)
+        ax = x1 if align == "right" else 0.5 * (x0 + x1) + 78.0
         cx = 0.5 * (x0 + x1)
-        reg(fit_mark(name, uni, c, {"_bottom": (cx, -20.0)}))
+        reg(fit_mark(name, uni, c, {"_bottom": (ax, -20.0)}))
         if make_low:
             # Compact .low shifted upward by +38u so ฎุ/ฎู/ฏุ/ฏู/ฤุ stay cleanly inside -360 sTypoDescender!
             c_lo = translate_contours(scale_contours(c, 0.86, 0.78, ox=cx, oy=-90.0), 0.0, S.by(38.0, 38.0, 24.0))
-            reg(fit_mark(f"{name}.low", None, c_lo, {"_bottom": (cx, -20.0)}))
+            reg(fit_mark(f"{name}.low", None, c_lo, {"_bottom": (contours_bbox(c_lo)[2], -20.0)}))
 
     # ุ saraU U+0E38 (crisp flat-cut architectural ┐ hook — 100% flush top-right corner!)
     su_ws = S.by(0.84, 0.80)
@@ -1108,7 +1137,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ]), "flat", "flat", w_scale=suu_ws)
     )
     reg_below("saraUu-thai", 0x0E39, c_uu, make_low=True)
-    reg_below("phinthu-thai", 0x0E3A, soft_dot(0.0, -134.0, wv * S.by(1.10, 0.98), aspect=1.0 / CIRC_X), make_low=False)
+    reg_below("phinthu-thai", 0x0E3A, soft_dot(0.0, -134.0, wv * S.by(1.10, 0.98), aspect=1.0 / CIRC_X), align="dot")
 
     # ------------------------------------------------------------------
     # THAI PUNCTUATION & CURRENCY (ฯ ๆ ฿ ๏ ๚ ๛) — Sleek Modern Forms
