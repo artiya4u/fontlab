@@ -1,40 +1,40 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="phoPhung-thai" format="2">
-  <advance width="670"/>
+  <advance width="675"/>
   <unicode hex="0E1C"/>
-  <anchor x="549" y="609" name="top"/>
-  <anchor x="470" y="-21" name="bottom"/>
+  <anchor x="551" y="609" name="top"/>
+  <anchor x="474" y="-21" name="bottom"/>
   <outline>
     <contour>
-      <point x="195.8" y="515.2" type="line"/>
-      <point x="195.8" y="587.7" type="line"/>
-      <point x="119.4" y="587.7" type="line" smooth="yes"/>
-      <point x="95.0" y="587.7"/>
-      <point x="74.7" y="569.4"/>
-      <point x="74.6" y="546.9" type="curve" smooth="yes"/>
+      <point x="198.2" y="511.7" type="line"/>
+      <point x="198.2" y="587.8" type="line"/>
+      <point x="121.8" y="587.8" type="line" smooth="yes"/>
+      <point x="96.3" y="587.8"/>
+      <point x="74.6" y="568.8"/>
+      <point x="74.6" y="545.2" type="curve" smooth="yes"/>
       <point x="74.6" y="0.0" type="line"/>
-      <point x="154.4" y="0.0" type="line"/>
-      <point x="154.4" y="546.9" type="line"/>
-      <point x="142.7" y="536.3"/>
-      <point x="131.1" y="525.8"/>
-      <point x="119.4" y="515.2" type="curve"/>
+      <point x="159.1" y="0.0" type="line"/>
+      <point x="159.1" y="545.2" type="line"/>
+      <point x="146.7" y="534.1"/>
+      <point x="134.2" y="522.9"/>
+      <point x="121.8" y="511.7" type="curve"/>
     </contour>
     <contour>
-      <point x="99.9" y="34.7" type="line"/>
-      <point x="151.6" y="-1.6" type="line"/>
-      <point x="371.3" y="260.8" type="line"/>
+      <point x="100.8" y="35.7" type="line"/>
+      <point x="155.5" y="-2.6" type="line"/>
+      <point x="376.1" y="260.8" type="line"/>
       <point x="289.3" y="260.8" type="line"/>
     </contour>
     <contour>
-      <point x="380.4" y="260.8" type="line"/>
+      <point x="385.1" y="260.8" type="line"/>
       <point x="298.3" y="260.8" type="line"/>
-      <point x="518.0" y="-1.6" type="line"/>
-      <point x="569.7" y="34.7" type="line"/>
+      <point x="518.9" y="-2.6" type="line"/>
+      <point x="573.6" y="35.7" type="line"/>
     </contour>
     <contour>
       <point x="515.3" y="0.0" type="line"/>
-      <point x="595.1" y="0.0" type="line"/>
-      <point x="595.1" y="584.8" type="line"/>
+      <point x="599.8" y="0.0" type="line"/>
+      <point x="599.8" y="584.8" type="line"/>
       <point x="515.3" y="584.8" type="line"/>
     </contour>
   </outline>

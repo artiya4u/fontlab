@@ -1,22 +1,22 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="maiHanAkat-thai" format="2">
   <unicode hex="0E31"/>
-  <anchor x="-136" y="609" name="_top"/>
-  <anchor x="-133" y="861" name="top"/>
+  <anchor x="-140" y="609" name="_top"/>
+  <anchor x="-138" y="861" name="top"/>
   <outline>
     <contour>
-      <point x="-278.4" y="824.8" type="line"/>
-      <point x="-358.9" y="814.6" type="line"/>
-      <point x="-342.8" y="707.9" type="line" smooth="yes"/>
-      <point x="-338.7" y="682.2"/>
-      <point x="-313.9" y="664.0"/>
-      <point x="-285.9" y="663.8" type="curve" smooth="yes"/>
-      <point x="-81.4" y="663.8" type="line"/>
-      <point x="-81.4" y="735.5" type="line"/>
-      <point x="-285.9" y="735.5" type="line"/>
-      <point x="-278.0" y="729.7"/>
-      <point x="-270.2" y="723.9"/>
-      <point x="-262.4" y="718.1" type="curve"/>
+      <point x="-276.3" y="825.2" type="line"/>
+      <point x="-362.6" y="814.2" type="line"/>
+      <point x="-346.6" y="707.5" type="line" smooth="yes"/>
+      <point x="-342.2" y="680.5"/>
+      <point x="-316.1" y="661.5"/>
+      <point x="-286.7" y="661.5" type="curve" smooth="yes"/>
+      <point x="-82.2" y="661.5" type="line"/>
+      <point x="-82.2" y="737.9" type="line"/>
+      <point x="-286.7" y="737.9" type="line"/>
+      <point x="-277.9" y="731.4"/>
+      <point x="-269.1" y="724.9"/>
+      <point x="-260.2" y="718.5" type="curve"/>
     </contour>
   </outline>
 </glyph>
