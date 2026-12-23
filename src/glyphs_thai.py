@@ -524,28 +524,19 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("ngoNgu-thai", 0x0E07, c_ng, lsb=SB * 0.40, rsb=SB * 0.86)
 
-    # Flat flag and straight stem shared by จ ฐ, with sharp corners: the flag stands for the loop.
-    # The stem leans a little to the right, or จ reads as อ in small heavy text.
-    FLAG_Y = S.by(296.0, 288.0, 282.0)
+    FLAG_Y = S.by(296.0, 288.0, 282.0)             # flag of จ ฐ and top of the left stem of ฉ
 
-    def flag_stem(xt: float, xb: float, left: float, y0: float, lift: float = 0.0) -> List[Contour]:
-        """Flag from `left` to a stem that leans from xt at the flag to xb at y0; both cuts are level."""
-        y = FLAG_Y + lift
-        return (
-            stroke(_line((left, y), (xt, y)), "flat", "flat")
-            + stroke(_line((xt, y + 0.5 * wh), (xb, y0)), "horiz", "horiz")
-        )
-
-    # 8. จ choChan U+0E08 (flag, straight stem down to a sharp corner, then a round bowl into the shared top arch)
+    # 8. จ choChan U+0E08 (soft bend at the flag, a stem that runs straight with a slight lean, a tight turn into the bowl)
     def cho_body(y_lift: float = 0.0) -> List[Contour]:
         """Body shared by จ and ฐ (ฐ lifts it to make room for its base)."""
-        xt, xb, rx = S.by(174.0, 170.0, 168.0), S.by(200.0, 196.0, 194.0), 374.0
-        x, fy = xb, y_lift + 0.5 * wh
-        bowl = cubic_chain([
-            ((x, fy), (x + 26.0, fy), (x + 48.0, fy), (x + 70.0, fy)),
-            ((x + 70.0, fy), (rx - 40.0, fy), (rx, 112 + 0.70 * y_lift), (rx, HOOD_CY)),
-        ])
-        return flag_stem(xt, xb, 46.0, y_lift, 0.35 * y_lift) + stroke(concat_paths(bowl, hood(rx, 0.0, HOOD_DEG)), "flat", FALL)
+        yb, f, u = y_lift + YB, 294.0 + 0.35 * y_lift, 0.6 * y_lift
+        return stroke(concat_paths(cubic_chain([
+            ((48, f), (68, f), (86, f), (104, f)),
+            ((104, f), (146, f), (166, f - 24), (171, f - 72)),
+            ((171, f - 72), (174, f - 100), (179, 130 + u), (183, 96 + u)),
+            ((183, 96 + u), (188, 48 + 0.95 * y_lift), (196, yb), (244, yb)),
+            ((244, yb), (338, yb), (374, 108 + 0.70 * y_lift), (374, HOOD_CY)),
+        ]), hood(374.0, 0.0, HOOD_DEG)), "flat", FALL)
 
     c_ch = cho_body()
     reg_base("choChan-thai", 0x0E08, c_ch, lsb=SB * 0.78, rsb=SB * 0.88, top_right_inset=0.58 * wv + S.by(15.0, 18.0),   # centred, as on อ
