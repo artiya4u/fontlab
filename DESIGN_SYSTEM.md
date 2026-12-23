@@ -22,6 +22,7 @@ A dating app is mostly reading: names, bios, chat bubbles and timestamps, usuall
    - `ล ส ฉ จ ฐ อ ฮ ว` share one top arch, with the same curve, start and cut. `า ำ ๅ` start the same way.
    - `ฌ ญ ณ` are built from two equal halves, the first like `ถ` with the same foot, as wide as the second.
    - `ผ ฝ ย` share a flat head flag that stands for the loop. `ท น ม บ` have the same inner width, and so does the base of `ฆ`.
+   - Marks use the line of the letters: uprights of `่ ้ ๋ ์ ั ี` are as thick as a leg, and so are their level lines in Regular. In Bold level lines are slightly lighter so stacks fit the line, and `๊ ็ ึ ํ` are drawn lighter in every weight to stay open.
    - `็` has its own centre anchor on every consonant (`ก็`, `เด็ก`); the other marks above line up with the right side.
    - `ุ ู` end on the letter's right leg (slightly inside a round base), and marks over `ช ซ ศ ส ฐ ฮ ฬ` sit over the low part of the tail.
    - `ค ฅ ศ ด ต ฒ` share one dome and one short loop hint: a curved ear on `ค ฅ ศ`, the same shape turned upside down as a bottom hook on `ด ต ฒ`. `จ ฐ` share one body, and `ส ศ ฮ ฬ ฐ` share one tail.

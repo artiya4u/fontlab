@@ -2,19 +2,19 @@
 <glyph name="saraIi-thai" format="2">
   <unicode hex="0E35"/>
   <anchor x="-141" y="593" name="_top"/>
-  <anchor x="-128" y="854" name="top"/>
+  <anchor x="-128" y="858" name="top"/>
   <outline>
     <contour>
-      <point x="-502.1" y="741.4" type="line"/>
+      <point x="-502.1" y="762.1" type="line"/>
       <point x="-502.1" y="647.8" type="line"/>
       <point x="-74.9" y="647.8" type="line"/>
-      <point x="-74.9" y="741.4" type="line"/>
+      <point x="-74.9" y="762.1" type="line"/>
     </contour>
     <contour>
-      <point x="-169.7" y="647.8" type="line"/>
+      <point x="-196.5" y="647.8" type="line"/>
       <point x="-74.9" y="647.8" type="line"/>
-      <point x="-74.9" y="815.3" type="line"/>
-      <point x="-169.7" y="815.3" type="line"/>
+      <point x="-74.9" y="845.5" type="line"/>
+      <point x="-196.5" y="845.5" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -857,9 +857,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(fit_glyph("lakkhangyao-thai", 0x0E45, sara_aa_shape(bottom_y=-165.0), SB * 0.70, SB * 1.0))
     reg(fit_glyph("lakkhangyao-thai.lig", None, sara_aa_shape(bottom_y=-165.0), SB * 0.42, SB * 1.0))
 
-    nik_ry = S.by(86.0, 92.0)
-    nik_sw = S.by(52.0, 60.0)
-    c_am = superellipse_ring(-55.0, 728.0, nik_ry / CIRC_X, nik_ry, nik_sw / CIRC_X, nik_sw, 2.02, 2.0) + sara_aa_shape()
+    nik_ry = S.by(94.0, 101.0, 106.0)
+    nik_sw = S.by(60.0, 66.0, 70.0)
+    c_am = superellipse_ring(-55.0, 736.0, nik_ry / CIRC_X, nik_ry, nik_sw / CIRC_X, nik_sw, 2.02, 2.0) + sara_aa_shape()
     c_am_tr = translate_contours(c_am, 22.0, 0.0)
     _, _, am_x1, _ = contours_bbox(c_am_tr)
     reg(GlyphData("saraAm-thai", 0x0E33, round(am_x1 + SB), c_am_tr))
@@ -887,6 +887,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     native_top_x = -(SB + 0.58 * wv)
     sb_mkmk_lift = S.by(0.0, 12.0)
 
+    # One line for the marks: uprights as thick as the letters' legs. Level lines match the leg too in
+    # Regular, and come down to the letters' own level strokes in Bold, where stacks need the height.
+    LEG = wv * CIRC_X                              # leg thickness, measured on the y axis
+    MARK_H = LEG * S.by(1.0, 0.94, 0.88)
+
+    def mark_stroke(pts, t: float = 1.0, prof=None) -> List[Contour]:
+        return expand_stroke(pts, wv * t, MARK_H * t, "flat", "flat", width_profile=prof)
+
     def reg_above(
         name: str,
         uni: Optional[int],
@@ -900,14 +908,16 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         left_scale_y: float = 0.96,
         left_shift_x: float = 0.0,
         narrow_scale_x: float = 0.66,
+        drawn: Optional[Dict[str, List[Contour]]] = None,      # .left / .narrow drawn to size, so lines keep their thickness
     ):
+        drawn = drawn or {}
         x0, _, x1, _ = contours_bbox(c)
         ax = x1 - right_inset
         hx = (x1 - host_right_inset) if host_right_inset is not None else ax
         anc = {"_top": (ax, 588.0), "top": (hx, top_y + sb_mkmk_lift)}
         reg(fit_mark(name, uni, c, anc, anchor_x_target=("_top", native_top_x)))
         if make_left:
-            c_left = scale_contours(c, left_scale_x, left_scale_y, ox=x1, oy=645.0)
+            c_left = drawn.get("left") or scale_contours(c, left_scale_x, left_scale_y, ox=x1, oy=645.0)
             lx0, _, lx1, _ = contours_bbox(c_left)
             lax = lx1 - right_inset * left_scale_x + left_shift_x
             lhx = (lx1 - host_right_inset * left_scale_x + left_shift_x) if host_right_inset is not None else lax
@@ -915,90 +925,93 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             reg(fit_mark(f"{name}.left", None, c_left, anc_l, anchor_x_target=("_top", native_top_x - 126.0)))
         if make_narrow:
             # Compact above-vowel for narrow ร/ง so ริ/รี/รึ/รือ stay inside ร's span (clears ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไงี่!)
-            c_nar = scale_contours(c, narrow_scale_x, 0.96, ox=x1, oy=645.0)
+            c_nar = drawn.get("narrow") or scale_contours(c, narrow_scale_x, 0.96, ox=x1, oy=645.0)
             nx0, _, nx1, _ = contours_bbox(c_nar)
             nax = nx1 - right_inset * narrow_scale_x - 36.0
             nhx = (nx1 - host_right_inset * narrow_scale_x) if host_right_inset is not None else (nx1 - right_inset * narrow_scale_x)
             anc_n = {"_top": (nax, 588.0), "top": (nhx, top_y + sb_mkmk_lift)}
             reg(fit_mark(f"{name}.narrow", None, c_nar, anc_n, anchor_x_target=("_top", native_top_x)))
 
-    # ิ / ี / ึ / ื — Razor-clean architectural geometry (100% flush bar-to-tick joins, zero steps or clogged slits!)
+    # ิ / ี / ึ / ื (one bar; the ticks and the ring stand on its right end)
     si_w = S.by(358.0, 378.0)
-    si_h = 0.88 * wh
     si_yb = S.by(648.0, 642.0)
-    si_ym = si_yb + 0.5 * si_h
-    si_yt = si_yb + si_h
+    si_ym = si_yb + 0.5 * MARK_H
+    si_yt = si_yb + MARK_H
+    si_tick = S.by(828.0, 838.0, 848.0)            # top of the ticks
+    LEFT_W, NARROW_W = 0.92 * si_w, 0.66 * si_w    # over ป ฝ ฟ and over ร ง
 
-    def sara_i_bar(end_x: float = si_w) -> List[Contour]:
-        return stroke(_line((0.0, si_ym), (end_x, si_ym)), "flat", "flat", w_scale=0.88)
+    def i_bar(w: float = si_w, end_x: float = si_w) -> List[Contour]:
+        return mark_stroke(_line((si_w - w, si_ym), (end_x, si_ym)))
 
-    c_i = sara_i_bar()
-    reg_above("saraI-thai", 0x0E34, c_i, top_y=772.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv, left_scale_x=0.92, left_scale_y=1.0)
+    def i_tick(x: float, t: float) -> List[Contour]:
+        return mark_stroke(_line((x, si_yb), (x, si_tick)), t)
 
-    # ี saraIi U+0E35 (bar + 100% right-flush vertical tick — merges cleanly into 1 razor-sharp contour!)
-    ii_w_scale = 0.78
-    ii_tick_w = wv * ii_w_scale
-    ii_tick_x = si_w - 0.5 * ii_tick_w
-    c_ii = c_i + stroke(_line((ii_tick_x, si_yb), (ii_tick_x, 808.0)), "flat", "flat", w_scale=ii_w_scale)
-    reg_above("saraIi-thai", 0x0E35, c_ii, top_y=834.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv, left_scale_x=0.92, left_scale_y=1.0)
+    si_args = dict(make_left=True, make_narrow=True, left_scale_x=0.92, left_scale_y=1.0)
 
-    # ึ saraUe U+0E36 (bar tucked seamlessly into open circular ring — zero stub & open counter in SemiBold!)
-    ue_ry = S.by(64.0, 73.0)
+    reg_above("saraI-thai", 0x0E34, i_bar(), top_y=S.by(772.0, 774.0, 778.0), right_inset=0.54 * wv, host_right_inset=0.44 * wv,
+              drawn={"left": i_bar(LEFT_W), "narrow": i_bar(NARROW_W)}, **si_args)
+
+    # ี saraIi U+0E35 (bar + tick flush with its right end)
+    def ii(w: float, t: float = 1.0) -> List[Contour]:
+        return i_bar(w) + i_tick(si_w - 0.5 * wv * t, t)
+
+    reg_above("saraIi-thai", 0x0E35, ii(si_w), top_y=S.by(836.0, 838.0, 842.0), right_inset=0.54 * wv, host_right_inset=0.44 * wv,
+              drawn={"left": ii(LEFT_W), "narrow": ii(NARROW_W)}, **si_args)
+
+    # ึ saraUe U+0E36 (bar running into an open ring)
+    ue_ry = S.by(79.0, 87.0, 93.0)
     ue_rx = ue_ry / CIRC_X
-    ue_sw = S.by(40.0, 48.0)
+    ue_sw = S.by(52.0, 57.0, 60.0)
     ue_cx = si_w - ue_rx + 14.0
-    ue_cy = si_yt + ue_ry - S.by(18.0, 28.0)
-    c_ue = (
-        sara_i_bar(ue_cx)
-        + superellipse_ring(ue_cx, ue_cy, ue_rx, ue_ry, ue_sw / CIRC_X, ue_sw, 2.02, 2.0)
-    )
-    reg_above("saraUe-thai", 0x0E36, c_ue, top_y=832.0, make_left=True, make_narrow=True, right_inset=0.64 * wv, host_right_inset=0.54 * wv, left_scale_x=0.92, left_scale_y=1.0)
+    ue_cy = si_yt + ue_ry - S.by(40.0, 52.0, 60.0)
 
-    # ื saraUee U+0E37 (bar + twin parallel vertical ticks, right tick 100% flush with bar right edge!)
-    uee_w_scale = 0.66
-    uee_tick_w = wv * uee_w_scale
-    uee_rx = si_w - 0.5 * uee_tick_w
-    uee_lx = uee_rx - S.by(1.42 * wv, 1.24 * wv)
-    c_uee = (
-        c_i
-        + stroke(_line((uee_lx, si_yb), (uee_lx, 808.0)), "flat", "flat", w_scale=uee_w_scale)
-        + stroke(_line((uee_rx, si_yb), (uee_rx, 808.0)), "flat", "flat", w_scale=uee_w_scale)
-    )
-    reg_above("saraUee-thai", 0x0E37, c_uee, top_y=834.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv, left_scale_x=0.92, left_scale_y=1.0)
+    def ue(w: float) -> List[Contour]:
+        return i_bar(w, ue_cx) + superellipse_ring(ue_cx, ue_cy, ue_rx, ue_ry, ue_sw / CIRC_X, ue_sw, 2.02, 2.0)
+
+    reg_above("saraUe-thai", 0x0E36, ue(si_w), top_y=S.by(856.0, 862.0, 868.0), right_inset=0.64 * wv, host_right_inset=0.54 * wv,
+              drawn={"left": ue(LEFT_W), "narrow": ue(NARROW_W)}, **si_args)
+
+    # ื saraUee U+0E37 (bar + two ticks with an open gap between them)
+    def uee(w: float, t: float, gap: float) -> List[Contour]:
+        rx = si_w - 0.5 * wv * t
+        return i_bar(w) + i_tick(rx - wv * t - gap, t) + i_tick(rx, t)
+
+    uee_t, uee_gap = S.by(0.94, 0.90, 0.86), S.by(62.0, 64.0, 66.0)
+    reg_above("saraUee-thai", 0x0E37, uee(si_w, uee_t, uee_gap), top_y=S.by(836.0, 838.0, 842.0), right_inset=0.54 * wv, host_right_inset=0.44 * wv,
+              drawn={"left": uee(LEFT_W, uee_t, uee_gap), "narrow": uee(NARROW_W, S.by(0.84, 0.74, 0.68), S.by(56.0, 54.0, 52.0))}, **si_args)
 
     # ั maiHanAkat U+0E31 (crisp architectural L-bar — compact ~280u width & clear upturned left hook!)
-    mha_ws = S.by(0.80, 0.76)
-    mha_h = wh * mha_ws
+    mha_h = MARK_H
     mha_yb = S.by(650.0, 644.0) + 0.5 * mha_h
-    mha_yt = S.by(812.0, 820.0)
-    mha_end = S.by(204.0, 218.0)
-    c_mha = stroke(cubic_chain([
+    mha_yt = S.by(830.0, 844.0, 858.0)
+    mha_end = S.by(214.0, 236.0, 256.0)
+    c_mha = mark_stroke(cubic_chain([
         ((0.0, mha_yt), (0.0, mha_yt - 24.0), (0.0, mha_yb + 54.0), (0.0, mha_yb + 44.0)),
         ((0.0, mha_yb + 44.0), (0.0, mha_yb + 10.0), (28.0, mha_yb), (68.0, mha_yb)),
         ((68.0, mha_yb), (118.0, mha_yb), (164.0, mha_yb), (mha_end, mha_yb)),
-    ]), "flat", "flat", w_scale=mha_ws)
-    reg_above("maiHanAkat-thai", 0x0E31, c_mha, top_y=828.0, make_left=True, right_inset=0.48 * wv, host_right_inset=0.46 * wv, left_scale_x=0.88, left_scale_y=1.0)
+    ]))
+    reg_above("maiHanAkat-thai", 0x0E31, c_mha, top_y=S.by(836.0, 840.0, 844.0), make_left=True, right_inset=0.48 * wv, host_right_inset=0.46 * wv, left_scale_x=0.88, left_scale_y=1.0)
 
     # ํ nikhahit U+0E4D (crisp confident geometric open circle matching ึ!)
-    c_nik = superellipse_ring(0.0, 728.0, nik_ry / CIRC_X, nik_ry, nik_sw / CIRC_X, nik_sw, 2.02, 2.0)
+    c_nik = superellipse_ring(0.0, 736.0, nik_ry / CIRC_X, nik_ry, nik_sw / CIRC_X, nik_sw, 2.02, 2.0)
     reg_above("nikhahit-thai", 0x0E4D, c_nik, top_y=830.0, make_left=True, right_inset=0.68 * wv, host_right_inset=0.68 * wv, left_scale_x=0.96, left_scale_y=1.0)
 
     # ็ maiTaikhu U+0E47 (crisp structured open-counter ไม้ไต่คู้ — stays 100% open & razor-clean in SemiBold!)
-    mtk_ws = S.by(0.72, 0.62)
-    mtk_h = wh * mtk_ws
+    mtk_ws = S.by(0.80, 0.72, 0.65)
+    mtk_h = MARK_H * mtk_ws
     mtk_yb = S.by(650.0, 644.0) + 0.5 * mtk_h
-    mtk_yt = S.by(848.0, 860.0) - 0.5 * mtk_h
+    mtk_yt = S.by(864.0, 876.0, 886.0) - 0.5 * mtk_h
     mtk_ym = 0.5 * (mtk_yb + mtk_yt)
     mtk_hump = mtk_yb + S.by(52.0, 56.0)
     mtk_rx = S.by(266.0, 284.0)
-    c_mtk = stroke(cubic_chain([
+    c_mtk = mark_stroke(cubic_chain([
         ((mtk_rx, mtk_yt), (200.0, mtk_yt), (144.0, mtk_yt), (96.0, mtk_yt)),
         ((96.0, mtk_yt), (44.0, mtk_yt), (18.0, mtk_ym + 34.0), (18.0, mtk_ym)),
         ((18.0, mtk_ym), (18.0, mtk_ym - 34.0), (44.0, mtk_yb), (92.0, mtk_yb)),
         ((92.0, mtk_yb), (122.0, mtk_yb), (138.0, mtk_hump), (156.0, mtk_hump)),
         ((156.0, mtk_hump), (174.0, mtk_hump), (188.0, mtk_yb), (218.0, mtk_yb)),
         ((218.0, mtk_yb), (238.0, mtk_yb), (254.0, mtk_yb), (mtk_rx, mtk_yb)),
-    ]), "flat", "flat", w_scale=mtk_ws, prof=[1.0, 1.0, 0.96, 0.96, 0.92, 1.0, 1.0])
+    ]), mtk_ws, prof=[1.0, 1.0, 0.96, 0.96, 0.92, 1.0, 1.0])
     reg_above("maiTaikhu-thai", 0x0E47, c_mtk, top_y=860.0, make_left=True, right_inset=54.0, left_scale_x=0.96, left_scale_y=1.0, left_shift_x=S.by(6.0, -4.0, -14.0))
     # Over ordinary letters ็ hangs from the middle of the body, not from the right edge
     mtk = glyphs["maiTaikhu-thai"]
@@ -1012,18 +1025,19 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # ์ thanthakhat U+0E4C (crisp architectural r-hook — flat-cut vertical foot & horizontal top bar!)
     tm_yb = S.by(650.0, 644.0)
-    thk_ws = S.by(0.82, 0.78)
-    thk_h = wh * thk_ws
-    thk_top = S.by(788.0, 800.0) - 0.5 * thk_h
-    thk_end_x = S.by(158.0, 174.0)
-    c_thk = stroke(cubic_chain([
-        ((0.0, tm_yb), (0.0, tm_yb + 26.0), (0.0, thk_top - 48.0), (0.0, thk_top - 40.0)),
-        ((0.0, thk_top - 40.0), (0.0, thk_top - 10.0), (26.0, thk_top), (64.0, thk_top)),
-        ((64.0, thk_top), (104.0, thk_top), (132.0, thk_top), (thk_end_x, thk_top)),
-    ]), "flat", "flat", w_scale=thk_ws)
+    def thk(k: float = 1.0) -> List[Contour]:
+        thk_h = MARK_H * k
+        thk_top = S.by(806.0, 824.0, 842.0) - 0.5 * thk_h
+        thk_end_x = S.by(172.0, 198.0, 222.0)
+        return mark_stroke(cubic_chain([
+            ((0.0, tm_yb), (0.0, tm_yb + 26.0), (0.0, thk_top - 48.0), (0.0, thk_top - 40.0)),
+            ((0.0, thk_top - 40.0), (0.0, thk_top - 10.0), (26.0, thk_top), (64.0, thk_top)),
+            ((64.0, thk_top), (104.0, thk_top), (132.0, thk_top), (thk_end_x, thk_top)),
+        ]), k)
+    c_thk = thk()
     x0, _, x1, _ = contours_bbox(c_thk)
     reg(fit_mark("thanthakhat-thai", 0x0E4C, c_thk, {"_top": (x1 - 54.0, 592.0)}, anchor_x_target=("_top", native_top_x)))
-    c_thk_hi = scale_contours(c_thk, 0.92, 0.90, ox=x1, oy=tm_yb)
+    c_thk_hi = scale_contours(thk(1.0 / 0.91), 0.92, 0.90, ox=x1, oy=tm_yb)
     _, _, x1h, _ = contours_bbox(c_thk_hi)
     reg(fit_mark("thanthakhat-thai.high", None, c_thk_hi, {"_top": (x1h - 50.0, 616.0)}, anchor_x_target=("_top", native_top_x)))
 
@@ -1037,68 +1051,72 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # ------------------------------------------------------------------
     # 4 THAI TONE MARKS (่ ้ ๊ ๋) — Razor-Clean Architectural Forms!
     # ------------------------------------------------------------------
-    def reg_tone(name: str, uni: int, c: List[Contour], right_inset: float):
+    def reg_tone(name: str, uni: int, draw, right_inset: float):
+        c = draw()
         x0, _, x1, _ = contours_bbox(c)
         reg(fit_mark(name, uni, c, {"_top": (x1 - right_inset, 592.0)}, anchor_x_target=("_top", native_top_x)))
-        c_hi = scale_contours(c, 0.92, 0.88, ox=x1, oy=tm_yb)
+        c_hi = scale_contours(draw(1.0 / 0.90), 0.92, 0.88, ox=x1, oy=tm_yb)      # compact, same line
         _, _, x1h, _ = contours_bbox(c_hi)
         reg(fit_mark(f"{name}.high", None, c_hi, {"_top": (x1h - right_inset * 0.92, 622.0)}, anchor_x_target=("_top", native_top_x)))
 
     # ่ maiEk U+0E48 (crisp flat-cut column flush with consonant right stem!)
-    c_ek = stroke(_line((0.0, tm_yb), (0.0, S.by(822.0, 832.0))), "flat", "flat", w_scale=0.86)
-    reg(fit_mark("maiEk-thai", 0x0E48, c_ek, {"_top": (-0.13 * wv, 592.0)}, anchor_x_target=("_top", native_top_x)))
-    reg(fit_mark("maiEk-thai.high", None, scale_contours(c_ek, 0.92, 0.86, ox=0.0, oy=tm_yb), {"_top": (0.0, 620.0)}, anchor_x_target=("_top", native_top_x)))
+    c_ek = mark_stroke(_line((0.0, tm_yb), (0.0, S.by(826.0, 838.0))))
+    reg(fit_mark("maiEk-thai", 0x0E48, c_ek, {"_top": (-0.06 * wv, 592.0)}, anchor_x_target=("_top", native_top_x)))
+    reg(fit_mark("maiEk-thai.high", None, mark_stroke(_line((0.0, tm_yb), (0.0, tm_yb + 0.86 * (S.by(826.0, 838.0) - tm_yb)))), {"_top": (0.0, 620.0)}, anchor_x_target=("_top", native_top_x)))
 
     # ้ maiTho U+0E49 (crisp architectural step-hook: smooth top-left shoulder + 100% flush flat bottom bar!)
-    tho_ws = S.by(0.82, 0.78)
-    tho_w = wv * tho_ws
-    tho_h = wh * tho_ws
-    tho_ybar = tm_yb + 0.5 * tho_h
-    tho_ytop = S.by(816.0, 834.0) - 0.5 * tho_h
-    tho_kx = S.by(76.0, 86.0)
-    tho_end = S.by(278.0, 300.0)
-    c_tho = (
-        stroke(cubic_chain([
-            ((0.0, tho_ytop), (44.0, tho_ytop), (tho_kx, tho_ytop - 8.0), (tho_kx, tho_ybar)),
-            ((tho_kx, tho_ybar), (tho_kx, tho_ybar - 8.0), (tho_kx, tm_yb + 8.0), (tho_kx, tm_yb)),
-        ]), "flat", "flat", w_scale=tho_ws)
-        + stroke(_line((tho_kx - 0.5 * tho_w, tho_ybar), (tho_end, tho_ybar)), "flat", "flat", w_scale=tho_ws)
-    )
-    reg_tone("maiTho-thai", 0x0E49, c_tho, right_inset=S.by(78.0, 84.0))
+    def tho(k: float = 1.0) -> List[Contour]:
+        tho_ws = S.by(1.0, 0.94, 0.88) * k
+        tho_w = wv * tho_ws
+        tho_h = MARK_H * tho_ws
+        tho_ybar = tm_yb + 0.5 * tho_h
+        tho_ytop = S.by(832.0, 846.0, 858.0) - 0.5 * tho_h
+        tho_kx = S.by(88.0, 104.0, 116.0)
+        tho_end = S.by(288.0, 308.0, 322.0)
+        return (
+            mark_stroke(cubic_chain([
+                ((0.0, tho_ytop), (44.0, tho_ytop), (tho_kx, tho_ytop - 8.0), (tho_kx, tho_ybar)),
+                ((tho_kx, tho_ybar), (tho_kx, tho_ybar - 8.0), (tho_kx, tm_yb + 8.0), (tho_kx, tm_yb)),
+            ]), tho_ws)
+            + mark_stroke(_line((tho_kx - 0.5 * tho_w, tho_ybar), (tho_end, tho_ybar)), tho_ws)
+        )
+    reg_tone("maiTho-thai", 0x0E49, tho, right_inset=S.by(80.0, 82.0, 82.0))
 
     # ๊ maiTri U+0E4A (crisp structured double-arch + 100% flush right horizontal foot!)
-    tri_ws = S.by(0.72, 0.64)
-    tri_w = wv * tri_ws
-    tri_h = wh * tri_ws
-    tri_ybar = tm_yb + 0.5 * tri_h
-    tri_top = S.by(824.0, 838.0) - 0.5 * tri_h
-    tri_val = tri_top - S.by(64.0, 56.0)
-    tri_mid = S.by(112.0, 122.0)
-    tri_rx = 2.0 * tri_mid
-    tri_end = tri_rx + S.by(78.0, 84.0)
-    c_tri = (
-        stroke(cubic_chain([
-            ((0.0, tm_yb), (0.0, tm_yb + 46.0), (0.0, tri_top - 48.0), (0.0, tri_top - 36.0)),
-            ((0.0, tri_top - 36.0), (0.0, tri_top), (30.0, tri_top), (tri_mid * 0.50, tri_top)),
-            ((tri_mid * 0.50, tri_top), (tri_mid * 0.84, tri_top), (tri_mid, tri_top - 12.0), (tri_mid, tri_val)),
-            ((tri_mid, tri_val), (tri_mid, tri_top - 12.0), (tri_mid * 1.16, tri_top), (tri_mid * 1.50, tri_top)),
-            ((tri_mid * 1.50, tri_top), (tri_rx - 30.0, tri_top), (tri_rx, tri_top), (tri_rx, tri_top - 36.0)),
-            ((tri_rx, tri_top - 36.0), (tri_rx, tri_top - 48.0), (tri_rx, tm_yb + 46.0), (tri_rx, tm_yb)),
-        ]), "flat", "flat", w_scale=tri_ws, prof=[1.0, 1.0, 0.96, 0.86, 0.96, 1.0, 1.0])
-        + stroke(_line((tri_rx - 0.5 * tri_w, tri_ybar), (tri_end, tri_ybar)), "flat", "flat", w_scale=tri_ws)
-    )
-    reg_tone("maiTri-thai", 0x0E4A, c_tri, right_inset=S.by(108.0, 114.0))
+    def tri(k: float = 1.0) -> List[Contour]:
+        tri_ws = S.by(0.84, 0.76, 0.70) * k
+        tri_w = wv * tri_ws
+        tri_h = MARK_H * tri_ws
+        tri_ybar = tm_yb + 0.5 * tri_h
+        tri_top = S.by(838.0, 852.0, 864.0) - 0.5 * tri_h
+        tri_val = tri_top - S.by(64.0, 56.0)
+        tri_mid = S.by(120.0, 132.0, 141.0)
+        tri_rx = 2.0 * tri_mid
+        tri_end = tri_rx + S.by(78.0, 78.0, 76.0)
+        return (
+            mark_stroke(cubic_chain([
+                ((0.0, tm_yb), (0.0, tm_yb + 46.0), (0.0, tri_top - 48.0), (0.0, tri_top - 36.0)),
+                ((0.0, tri_top - 36.0), (0.0, tri_top), (30.0, tri_top), (tri_mid * 0.50, tri_top)),
+                ((tri_mid * 0.50, tri_top), (tri_mid * 0.84, tri_top), (tri_mid, tri_top - 12.0), (tri_mid, tri_val)),
+                ((tri_mid, tri_val), (tri_mid, tri_top - 12.0), (tri_mid * 1.16, tri_top), (tri_mid * 1.50, tri_top)),
+                ((tri_mid * 1.50, tri_top), (tri_rx - 30.0, tri_top), (tri_rx, tri_top), (tri_rx, tri_top - 36.0)),
+                ((tri_rx, tri_top - 36.0), (tri_rx, tri_top - 48.0), (tri_rx, tm_yb + 46.0), (tri_rx, tm_yb)),
+            ]), tri_ws, prof=[1.0, 1.0, 0.96, 0.86, 0.96, 1.0, 1.0])
+            + mark_stroke(_line((tri_rx - 0.5 * tri_w, tri_ybar), (tri_end, tri_ybar)), tri_ws)
+        )
+    reg_tone("maiTri-thai", 0x0E4A, tri, right_inset=S.by(106.0, 104.0, 100.0))
 
     # ๋ maiChattawa U+0E4B (crisp flat-cut architectural + cross with even arms)
-    ch_ws = S.by(0.78, 0.74)
-    ch_span = S.by(204.0, 224.0)
-    ch_h = S.by(188.0, 202.0)
-    ch_yc = tm_yb + 0.5 * ch_h
-    c_chatt = (
-        stroke(_line((0.0, ch_yc), (ch_span, ch_yc)), "flat", "flat", w_scale=ch_ws)
-        + stroke(_line((0.5 * ch_span, tm_yb), (0.5 * ch_span, tm_yb + ch_h)), "flat", "flat", w_scale=ch_ws)
-    )
-    reg_tone("maiChattawa-thai", 0x0E4B, c_chatt, right_inset=0.5 * ch_span)
+    def chattawa(k: float = 1.0) -> List[Contour]:
+        ch_ws = S.by(1.0, 0.94, 0.88) * k
+        ch_span = S.by(220.0, 244.0, 262.0)
+        ch_h = S.by(200.0, 210.0, 216.0)
+        ch_yc = tm_yb + 0.5 * ch_h
+        return (
+            mark_stroke(_line((0.0, ch_yc), (ch_span, ch_yc)), ch_ws)
+            + mark_stroke(_line((0.5 * ch_span, tm_yb), (0.5 * ch_span, tm_yb + ch_h)), ch_ws)
+        )
+    reg_tone("maiChattawa-thai", 0x0E4B, chattawa, right_inset=0.5 * S.by(220.0, 244.0, 262.0))
 
     # ------------------------------------------------------------------
     # BELOW-BASE VOWELS (ุ ู ฺ) — CRISP White Gap & Zero-Clip .low Variants!
@@ -1114,12 +1132,12 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             reg(fit_mark(f"{name}.low", None, c_lo, {"_bottom": (contours_bbox(c_lo)[2], -20.0)}))
 
     # ุ saraU U+0E38 (crisp flat-cut architectural ┐ hook — 100% flush top-right corner!)
-    su_ws = S.by(0.84, 0.80)
+    su_ws = S.by(1.0, 0.94, 0.90)
     su_w = wv * su_ws
     su_h = wh * su_ws
     su_yt = -84.0
     su_ybar = su_yt - 0.5 * su_h
-    su_rx = S.by(128.0, 148.0)
+    su_rx = S.by(140.0, 170.0, 190.0)
     su_vx = su_rx - 0.5 * su_w
     c_u = (
         stroke(_line((0.0, su_ybar), (su_rx, su_ybar)), "flat", "flat", w_scale=su_ws)
@@ -1128,13 +1146,13 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_below("saraU-thai", 0x0E38, c_u, make_low=True)
 
     # ู saraUu U+0E39 (sleek smooth U-cup matching บ/ย/น + flush top-left horizontal lip!)
-    suu_ws = S.by(0.78, 0.72)
+    suu_ws = S.by(0.92, 0.84, 0.78)
     suu_w = wv * suu_ws
     suu_h = wh * suu_ws
     suu_yt = -84.0
     suu_ybar = suu_yt - 0.5 * suu_h
-    suu_lx = S.by(72.0, 78.0)
-    suu_rx = S.by(220.0, 236.0)
+    suu_lx = S.by(78.0, 88.0, 94.0)
+    suu_rx = S.by(232.0, 256.0, 270.0)
     suu_mid = 0.5 * (suu_lx + suu_rx)
     suu_hw = 0.5 * (suu_rx - suu_lx)
     suu_yb = -266.0 + 0.5 * suu_h

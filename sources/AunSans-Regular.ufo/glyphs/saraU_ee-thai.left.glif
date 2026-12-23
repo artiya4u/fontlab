@@ -1,25 +1,25 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="saraUee-thai.left" format="2">
   <anchor x="-266" y="593" name="_top"/>
-  <anchor x="-258" y="842" name="top"/>
+  <anchor x="-258" y="844" name="top"/>
   <outline>
     <contour>
-      <point x="-596.2" y="720.8" type="line"/>
+      <point x="-596.2" y="738.6" type="line"/>
       <point x="-596.2" y="653.8" type="line"/>
       <point x="-224.0" y="653.8" type="line"/>
-      <point x="-224.0" y="720.8" type="line"/>
+      <point x="-224.0" y="738.6" type="line"/>
     </contour>
     <contour>
-      <point x="-386.1" y="653.8" type="line"/>
-      <point x="-334.7" y="653.8" type="line"/>
-      <point x="-334.7" y="815.3" type="line"/>
-      <point x="-386.1" y="815.3" type="line"/>
+      <point x="-453.4" y="653.8" type="line"/>
+      <point x="-373.7" y="653.8" type="line"/>
+      <point x="-373.7" y="835.5" type="line"/>
+      <point x="-453.4" y="835.5" type="line"/>
     </contour>
     <contour>
-      <point x="-275.4" y="653.8" type="line"/>
+      <point x="-303.6" y="653.8" type="line"/>
       <point x="-224.0" y="653.8" type="line"/>
-      <point x="-224.0" y="815.3" type="line"/>
-      <point x="-275.4" y="815.3" type="line"/>
+      <point x="-224.0" y="835.5" type="line"/>
+      <point x="-303.6" y="835.5" type="line"/>
     </contour>
   </outline>
 </glyph>

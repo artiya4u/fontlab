@@ -45,11 +45,11 @@ markClass maiTho-thai.high <anchor -141 628> @MC_top;
 markClass maiTri-thai.high <anchor -141 628> @MC_top;
 markClass maiChattawa-thai.high <anchor -141 628> @MC_top;
 markClass thanthakhat-thai.high <anchor -141 622> @MC_top;
-markClass saraU-thai <anchor -165 -20> @MC_bottom;
-markClass saraUu-thai <anchor -94 -20> @MC_bottom;
+markClass saraU-thai <anchor -152 -20> @MC_bottom;
+markClass saraUu-thai <anchor -78 -20> @MC_bottom;
 markClass phinthu-thai <anchor -160 -20> @MC_bottom;
-markClass saraU-thai.low <anchor -177 -20> @MC_bottom;
-markClass saraUu-thai.low <anchor -115 -20> @MC_bottom;
+markClass saraU-thai.low <anchor -166 -20> @MC_bottom;
+markClass saraUu-thai.low <anchor -102 -20> @MC_bottom;
 markClass maiEk-thai <anchor -141 597> @MC_tone;
 markClass maiTho-thai <anchor -141 597> @MC_tone;
 markClass maiTri-thai <anchor -141 597> @MC_tone;
@@ -962,26 +962,26 @@ feature mark {
 
 feature mkmk {
   lookup mkmk_tone_over_vowel {
-    pos mark saraI-thai <anchor -128 791> mark @MC_tone;
-    pos mark saraIi-thai <anchor -128 854> mark @MC_tone;
-    pos mark saraUe-thai <anchor -128 852> mark @MC_tone;
-    pos mark saraUee-thai <anchor -128 854> mark @MC_tone;
-    pos mark maiHanAkat-thai <anchor -138 848> mark @MC_tone;
+    pos mark saraI-thai <anchor -128 793> mark @MC_tone;
+    pos mark saraIi-thai <anchor -128 858> mark @MC_tone;
+    pos mark saraUe-thai <anchor -128 882> mark @MC_tone;
+    pos mark saraUee-thai <anchor -128 858> mark @MC_tone;
+    pos mark maiHanAkat-thai <anchor -138 860> mark @MC_tone;
     pos mark nikhahit-thai <anchor -141 850> mark @MC_tone;
-    pos mark maiTaikhu-thai <anchor -221 880> mark @MC_tone;
+    pos mark maiTaikhu-thai <anchor -218 880> mark @MC_tone;
     pos mark yamakkan-thai <anchor -141 815> mark @MC_tone;
-    pos mark saraI-thai.left <anchor -272 791> mark @MC_tone;
-    pos mark saraIi-thai.left <anchor -272 854> mark @MC_tone;
-    pos mark saraUe-thai.left <anchor -272 852> mark @MC_tone;
-    pos mark saraUee-thai.left <anchor -272 854> mark @MC_tone;
-    pos mark maiHanAkat-thai.left <anchor -281 848> mark @MC_tone;
+    pos mark saraI-thai.left <anchor -272 793> mark @MC_tone;
+    pos mark saraIi-thai.left <anchor -272 858> mark @MC_tone;
+    pos mark saraUe-thai.left <anchor -272 882> mark @MC_tone;
+    pos mark saraUee-thai.left <anchor -272 858> mark @MC_tone;
+    pos mark maiHanAkat-thai.left <anchor -281 860> mark @MC_tone;
     pos mark nikhahit-thai.left <anchor -283 850> mark @MC_tone;
     pos mark maiTaikhu-thai.left <anchor -283 880> mark @MC_tone;
     pos mark yamakkan-thai.left <anchor -283 815> mark @MC_tone;
-    pos mark saraI-thai.narrow <anchor -92 791> mark @MC_tone;
-    pos mark saraIi-thai.narrow <anchor -92 854> mark @MC_tone;
-    pos mark saraUe-thai.narrow <anchor -92 852> mark @MC_tone;
-    pos mark saraUee-thai.narrow <anchor -92 854> mark @MC_tone;
+    pos mark saraI-thai.narrow <anchor -92 793> mark @MC_tone;
+    pos mark saraIi-thai.narrow <anchor -92 858> mark @MC_tone;
+    pos mark saraUe-thai.narrow <anchor -92 882> mark @MC_tone;
+    pos mark saraUee-thai.narrow <anchor -92 858> mark @MC_tone;
   } mkmk_tone_over_vowel;
   lookup mkmk_latnTop {
     lookupflag UseMarkFilteringSet @MC_latnTop;
