@@ -373,22 +373,23 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             c += right_tail(rx)
         return c
 
-    # 8) อ / ฮ family (poised balance — tucked front chest aligned under upper brow + 100% fused ฮ tail!)
+    # 8) อ / ฮ family (flat tongue, straight chest, then the round base of บ ย into one superellipse bowl)
     def o_ang_body(tail: bool = False) -> List[Contour]:
         o_cx = 228.0
         o_cy = B * 0.5
         o_rx = 182.0
         o_ry = B * 0.5 + 10.0 - 0.5 * wh
-        lx_chest = o_cx - o_rx + 12.0
-        # Tucked horizontal tongue + crisp vertical chest descending smoothly into exp=2.38 superellipse at -90 deg!
         yb_o = o_cy - o_ry
+        lx = o_cx - o_rx + 8.0
+        hw = o_cx - lx
+        ty = o_cy + 8.0        # tongue height
+        yu = 206.0             # where the chest turns into the base
         front = cubic_chain([
-            ((o_cx - 16.0, o_cy + 14.0), (o_cx - 88.0, o_cy + 14.0), (lx_chest + 24.0, o_cy + 14.0), (lx_chest, o_cy + 14.0)),
-            ((lx_chest, o_cy + 14.0), (lx_chest, o_cy - 54.0), (lx_chest, 178.0), (lx_chest, 152.0)),
-            ((lx_chest, 152.0), (lx_chest, yb_o + 46.0), (o_cx - o_rx * 0.54, yb_o), (o_cx, yb_o)),
+            ((o_cx - 14.0, ty), (o_cx - 72.0, ty), (lx + 58.0, ty), (lx, ty)),
+            ((lx, ty), (lx, ty - 28.0), (lx, yu + 28.0), (lx, yu)),
+            ((lx, yu), (lx, yb_o + 58.0), (o_cx - hw * 0.60, yb_o), (o_cx, yb_o)),
         ])
-        # Sweeps cleanly around bottom (-90) -> right (0) -> top (90) -> full poised upper-left brow (150 deg)!
-        arc_o = superellipse_arc_path(o_cx, o_cy, o_rx, o_ry, -90.0, 150.0, exp=2.38)
+        arc_o = superellipse_arc_path(o_cx, o_cy, o_rx, o_ry, -90.0, 143.0, exp=2.38)
         c = stroke(concat_paths(front, arc_o), "flat", "flat")
         if tail:
             c += right_tail(o_cx + o_rx + 6.0)
