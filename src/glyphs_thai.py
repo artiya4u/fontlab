@@ -206,67 +206,61 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ])
             return stroke(pts, "flat", "flat") + stroke(cup, "flat", "flat") + stroke(tail_pts, "flat", "flat")
 
-    # 3) ค / ฅ / ศ family (exact Latin 'n'/superellipse dome + straight vertical lower stems!)
+    # 3) Shared ค / ฅ / ศ / ด / ต / ฒ upper dome & notched twin-peak arch (100% identical upper part on ฅ/ต/ฒ and ค/ด!)
+    def thai_dome_segs(lx: float, rx: float, y_left: float, notched: bool) -> Tuple[List[Tuple[Tuple[float, float], Tuple[float, float], Tuple[float, float], Tuple[float, float]]], List[float]]:
+        mid = 0.5 * (lx + rx)
+        if not notched:
+            top_y = B + 10.0 - 0.50 * wh
+            segs = [
+                ((lx, y_left), (lx, 496.0), (lx + 64.0, top_y), (mid, top_y)),
+                ((mid, top_y), (rx - 64.0, top_y), (rx, 496.0), (rx, 350.0)),
+                ((rx, 350.0), (rx, 240.0), (rx, 120.0), (rx, 0.0)),
+            ]
+            return segs, [1.0, 1.0, 1.0, 1.0]
+        else:
+            top_y = B + 8.0 - 0.50 * wh
+            val_y = top_y - 78.0
+            segs = [
+                ((lx, y_left), (lx, 492.0), (lx + 34.0, top_y), (mid - 64.0, top_y)),
+                ((mid - 64.0, top_y), (mid - 28.0, top_y), (mid - 12.0, top_y - 24.0), (mid, val_y)),
+                ((mid, val_y), (mid + 12.0, top_y - 24.0), (mid + 28.0, top_y), (mid + 64.0, top_y)),
+                ((mid + 64.0, top_y), (rx - 34.0, top_y), (rx, 492.0), (rx, 354.0)),
+                ((rx, 354.0), (rx, 240.0), (rx, 120.0), (rx, 0.0)),
+            ]
+            return segs, [1.0, 0.98, 0.80, 0.98, 1.0, 1.0]
+
     def kho_khwai_body(notched: bool = False, tail: bool = False) -> List[Contour]:
         lx = 42.0
-        rx = 392.0
-        top_y = B + 6.0 - 0.45 * wh
-        if not notched:
-            dome = cubic_chain([
-                ((lx, 0), (lx, 120), (lx, 240), (lx, 344)),
-                ((lx, 344), (lx, 492), (lx + 66, top_y), (0.5 * (lx + rx), top_y)),
-                ((0.5 * (lx + rx), top_y), (rx - 66, top_y), (rx, 492), (rx, 344)),
-                ((rx, 344), (rx, 240), (rx, 120), (rx, 0)),
-            ])
-        else:
-            mid = 0.5 * (lx + rx)
-            dome = cubic_chain([
-                ((lx, 0), (lx, 120), (lx, 240), (lx, 344)),
-                ((lx, 344), (lx, 492), (lx + 52, top_y), (mid - 42, top_y)),
-                ((mid - 42, top_y), (mid - 16, top_y), (mid - 6, B - 60), (mid, B - 96)),
-                ((mid, B - 96), (mid + 6, B - 60), (mid + 16, top_y), (mid + 42, top_y)),
-                ((mid + 42, top_y), (rx - 52, top_y), (rx, 492), (rx, 344)),
-                ((rx, 344), (rx, 240), (rx, 120), (rx, 0)),
-            ])
+        rx = 398.0
+        dome_segs, dome_prof = thai_dome_segs(lx, rx, 350.0, notched)
+        segs = [((lx, 0.0), (lx, 120.0), (lx, 240.0), (lx, 350.0))] + dome_segs
+        prof = [1.0] + dome_prof
         # Crisp high taut MiSansTH inner notch on ค/ฅ/ศ (zero dangling calligraphic comma!)
         inner_ear = stroke(cubic_chain([
             ((lx, 268), (lx + 36, 332), (lx + 104, 344), (lx + 148, 304)),
         ]), "flat", "flat", w_scale=0.86)
-        c = stroke(dome) + inner_ear
+        c = stroke(cubic_chain(segs), "flat", "flat", prof=prof) + inner_ear
         if tail:
             c += stroke(cubic_chain([
                 ((rx - 34, B - 54), (rx + 10, B + 6), (rx + 56, B + 56), (rx + 102, B + 94)),
             ]), "flat", "flat", w_scale=0.84)
         return c
 
-    # 4) ด / ต family (smooth round inner bowl harmonized with Latin 'd' + crisp deep notch on ต!)
-    def do_dek_body(notched: bool = False) -> List[Contour]:
-        lx = 40.0
-        rx = 402.0
-        bowl = stroke(cubic_chain([
-            ((lx + 6, 206), (lx + 52, 250), (lx + 152, 248), (lx + 180, 178)),
-            ((lx + 180, 178), (lx + 194, 128), (lx + 182, 54), (lx + 138, 16)),
-            ((lx + 138, 16), (lx + 96, 0.46 * wh), (lx + 36, 16), (lx + 6, 68)),
-        ]), "flat", "flat", w_scale=0.84)
-        if not notched:
-            dome = cubic_chain([
-                ((lx + 6, cv + 16), (lx + 6, 130), (lx + 6, 240), (lx + 6, 355)),
-                ((lx + 6, 355), (lx + 6, 476), (lx + 72, B - 0.34 * wh), (0.5 * (lx + 6 + rx), B - 0.34 * wh)),
-                ((0.5 * (lx + 6 + rx), B - 0.34 * wh), (rx - 68, B - 0.34 * wh), (rx, 476), (rx, 355)),
-                ((rx, 355), (rx, 240), (rx, 130), (rx, cv)),
-            ])
-            return bowl + stroke(dome, "pillow", "pillow")
-        else:
-            mid = 0.5 * (lx + rx)
-            dome = cubic_chain([
-                ((lx + 6, cv + 16), (lx + 6, 130), (lx + 6, 240), (lx + 6, 355)),
-                ((lx + 6, 355), (lx + 6, 482), (lx + 62, B - 0.34 * wh), (mid - 42, B - 0.34 * wh)),
-                ((mid - 42, B - 0.34 * wh), (mid - 16, B - 0.34 * wh), (mid - 6, B - 80), (mid, B - 134)),
-                ((mid, B - 134), (mid + 6, B - 80), (mid + 16, B - 0.34 * wh), (mid + 42, B - 0.34 * wh)),
-                ((mid + 42, B - 0.34 * wh), (rx - 56, B - 0.34 * wh), (rx, 482), (rx, 355)),
-                ((rx, 355), (rx, 240), (rx, 130), (rx, cv)),
-            ])
-            return bowl + stroke(dome, "pillow", "pillow", prof=[1.0, 0.98, 0.78, 0.98, 1.0])
+    # 4) ด / ต / ฒ family (single continuous razor-clean MiSansTH lower loop + identical ค/ฅ upper dome & notch!)
+    def do_dek_body(notched: bool = False, rx: float = 412.0) -> List[Contour]:
+        lx = 42.0
+        yb_d = 0.50 * wh
+        y_bar = 294.0
+        loop_rx = lx + (214.0 if rx >= 400.0 else 198.0)
+        loop_mid = lx + (116.0 if rx >= 400.0 else 108.0)
+        dome_segs, dome_prof = thai_dome_segs(lx, rx, y_bar, notched)
+        loop_segs = [
+            ((lx + 108.0, y_bar), (lx + 166.0, y_bar), (loop_rx, y_bar), (loop_rx, 232.0)),
+            ((loop_rx, 232.0), (loop_rx, 130.0), (loop_mid + 66.0, yb_d), (loop_mid, yb_d)),
+            ((loop_mid, yb_d), (lx + 38.0, yb_d), (lx, 114.0), (lx, y_bar)),
+        ]
+        loop_prof = [0.88, 0.90, 0.94]
+        return stroke(cubic_chain(loop_segs + dome_segs), "flat", "flat", prof=loop_prof + dome_prof)
 
     # 5) บ / ป / ษ family (continuous smooth superellipse U-curve harmonized directly to Latin 'U' & MiSans บ/ป!)
     def bo_box(right_top: Optional[float] = None) -> List[Contour]:
@@ -540,27 +534,15 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("thoNangmontho-thai", 0x0E11, c_tn)
 
-    # 18. ฒ thoPhuthao U+0E12 (ต-left + exact ม/ฌ-style lower-middle loop: center stem to y=0, smooth curve from y=210!)
-    lx_t = 40.0
-    mx_t = 385.0
-    mid_t = 0.5 * (lx_t + mx_t)
+    # 18. ฒ thoPhuthao U+0E12 (exact ต body via do_dek_body + clean ม-style right loop!)
+    mx_t = 392.0
     c_tph = (
-        stroke(cubic_chain([
-            ((lx_t + 6, 206), (lx_t + 52, 250), (lx_t + 152, 248), (lx_t + 180, 178)),
-            ((lx_t + 180, 178), (lx_t + 194, 128), (lx_t + 182, 54), (lx_t + 138, 0.46 * wh)),
-            ((lx_t + 138, 0.46 * wh), (lx_t + 96, 0.46 * wh), (lx_t + 36, 18), (lx_t + 6, 68)),
-        ]), "flat", "flat", w_scale=0.84)
-        + stroke(cubic_chain([
-            ((lx_t + 6, cv + 18), (lx_t + 6, 220), (lx_t + 10, 448), (lx_t + 58, 515)),
-            ((lx_t + 58, 515), (lx_t + 96, B - 0.36 * wh), (mid_t - 26, B - 0.36 * wh), (mid_t, B - 102)),
-            ((mid_t, B - 102), (mid_t + 26, B - 0.36 * wh), (mx_t - 68, B - 0.36 * wh), (mx_t - 26, 480)),
-            ((mx_t - 26, 480), (mx_t, 405), (mx_t, 215), (mx_t, cv)),
-        ]), "pillow", "pillow")
+        do_dek_body(notched=True, rx=mx_t)
         + stroke(cubic_chain([
             ((mx_t, 210), (mx_t + 38, 95), (mx_t + 98, 0.46 * wh), (mx_t + 180, 0.46 * wh)),
             ((mx_t + 180, 0.46 * wh), (mx_t + 245, 0.46 * wh), (mx_t + 275, 62), (mx_t + 275, 175)),
-            ((mx_t + 275, 175), (mx_t + 275, 315), (mx_t + 275, 445), (mx_t + 275, B - cv)),
-        ]), "flat", "pillow")
+            ((mx_t + 275, 175), (mx_t + 275, 315), (mx_t + 275, 445), (mx_t + 275, B)),
+        ]), "flat", "flat")
     )
     reg_base("thoPhuthao-thai", 0x0E12, c_tph)
 
