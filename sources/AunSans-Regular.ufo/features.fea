@@ -145,9 +145,9 @@ feature mark {
     pos base doDek-thai <anchor 505 609> mark @MC_top;
     pos base toTao-thai <anchor 505 609> mark @MC_top;
     pos base thoThung-thai <anchor 508 609> mark @MC_top;
-    pos base thoThahan-thai <anchor 465 609> mark @MC_top;
+    pos base thoThahan-thai <anchor 488 609> mark @MC_top;
     pos base thoThong-thai <anchor 470 609> mark @MC_top;
-    pos base noNu-thai <anchor 474 609> mark @MC_top;
+    pos base noNu-thai <anchor 490 609> mark @MC_top;
     pos base boBaimai-thai <anchor 506 609> mark @MC_top;
     pos base poPla-thai <anchor 331 609> mark @MC_top;
     pos base phoPhung-thai <anchor 551 609> mark @MC_top;
@@ -200,9 +200,9 @@ feature mark {
     pos base doDek-thai <anchor 437 -21> mark @MC_bottom;
     pos base toTao-thai <anchor 437 -21> mark @MC_bottom;
     pos base thoThung-thai <anchor 435 -21> mark @MC_bottom;
-    pos base thoThahan-thai <anchor 408 -21> mark @MC_bottom;
+    pos base thoThahan-thai <anchor 426 -21> mark @MC_bottom;
     pos base thoThong-thai <anchor 412 -21> mark @MC_bottom;
-    pos base noNu-thai <anchor 415 -21> mark @MC_bottom;
+    pos base noNu-thai <anchor 427 -21> mark @MC_bottom;
     pos base boBaimai-thai <anchor 439 -21> mark @MC_bottom;
     pos base poPla-thai <anchor 439 -21> mark @MC_bottom;
     pos base phoPhung-thai <anchor 474 -21> mark @MC_bottom;

@@ -556,13 +556,13 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("thoPhuthao-thai", 0x0E12, c_tph)
 
-    # 19. ณ noNen U+0E13 (ก-arch + exact น-style lower right curve rising cleanly into right stem at y=228!)
+    # 19. ณ noNen U+0E13 (ก-arch + harmonized น-style lower right curve!)
     c_nn = (
         ko_arch(x0=40.0, x1=305.0, right_bottom=92.0, cap_rb="flat")
         + stroke(cubic_chain([
             ((305, 118), (305, 42), (350, 0.46 * wh), (412, 0.46 * wh)),
-            ((412, 0.46 * wh), (478, 0.46 * wh), (528, 108), (548, 228)),
-        ]), "flat", "flat", prof=[1.0, 1.0, 0.86])
+            ((412, 0.46 * wh), (478, 0.46 * wh), (528, 72), (548, 178)),
+        ]), "flat", "flat", prof=[1.0, 1.0, 0.84])
         + stroke(_line((548, B - cv), (548, cv)))
     )
     reg_base("noNen-thai", 0x0E13, c_nn, lsb=SB * 0.68, rsb=SB)
@@ -577,14 +577,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("thoThung-thai", 0x0E16, c_th, lsb=SB * 0.68, rsb=SB)
 
-    # 23. ท thoThahan U+0E17 (poised, clean, zero awkward flag — pure modern humanist elegance!)
+    # 23. ท thoThahan U+0E17 (harmonized directly to Latin 'n' arch geometry & join taper!)
     c_t1 = (
-        stroke(_line((48, B - cv), (48, cv)))
+        stroke(_line((48, B), (48, 0)))
         + stroke(cubic_chain([
-            ((48, 240), (96, 430), (162, B - 0.36 * wh), (245, B - 0.36 * wh)),
-            ((245, B - 0.36 * wh), (338, B - 0.36 * wh), (362, 472), (362, 345)),
-            ((362, 345), (362, 195), (362, 95), (362, cv)),
-        ]), "flat", "pillow")
+            ((48, 344), (94, B - 0.36 * wh), (176, B - 0.36 * wh), (244, B - 0.36 * wh)),
+            ((244, B - 0.36 * wh), (344, B - 0.36 * wh), (382, 466), (382, 336)),
+            ((382, 336), (382, 195), (382, 95), (382, 0)),
+        ]), "flat", "flat", prof=[0.84, 1.0, 1.0, 1.0])
     )
     reg_base("thoThahan-thai", 0x0E17, c_t1)
 
@@ -606,14 +606,15 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("thoThong-thai", 0x0E18, c_thong)
 
-    # 25. น noNu U+0E19 (unmistakable modern loopless น: open lower-right notch like Latin 'u' — 100% distinct from บ!)
+    # 25. น noNu U+0E19 (harmonized directly to Latin 'u': strictly vertical left stem + identical bottom curve & optical join!)
+    yb_no = -8.0 + 0.46 * wh
     c_no = (
         stroke(cubic_chain([
-            ((46, B - cv), (46, 290), (46, 155), (56, 92)),
-            ((56, 92), (72, 16), (138, 0.46 * wh), (204, 0.46 * wh)),
-            ((204, 0.46 * wh), (288, 0.46 * wh), (344, 108), (368, 228)),
-        ]), "pillow", "flat", prof=[1.0, 1.0, 1.0, 0.86])
-        + stroke(_line((368, B - cv), (368, cv)))
+            ((46, B), (46, 415), (46, 300), (46, 208)),
+            ((46, 208), (46, 52), (128, yb_no), (224, yb_no)),
+            ((224, yb_no), (300, yb_no), (358, 46), (382, 176)),
+        ]), "flat", "flat", prof=[1.0, 1.0, 1.0, 0.84])
+        + stroke(_line((382, B), (382, 0)))
     )
     reg_base("noNu-thai", 0x0E19, c_no)
 
