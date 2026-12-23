@@ -748,41 +748,55 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base("hoNokhuk-thai", 0x0E2E, o_ang_body(tail=True), rsb=16.0, top_right_inset=156.0 + 0.35 * wv, bottom_ratio=0.60)
 
     # ------------------------------------------------------------------
-    # LEADING VOWELS (เ แ โ ใ ไ) — Pure crisp architectural vertical stems (MiSansTH style!)
+    # LEADING VOWELS (เ แ โ ใ ไ) — Crisp vertical stems + sleek MiSansTH virtual-head bottom foot!
     # ------------------------------------------------------------------
+    lv_yb = 0.50 * wh
+    lv_y_turn = lv_yb + 76.0
+    lv_foot_dx = 0.50 * wv + 54.0
+
     def sara_e_shape(dx: float = 0.0) -> List[Contour]:
-        # Pure straight vertical architectural pillar — zero curved bottom foot!
-        return stroke(_line((40 + dx, B), (40 + dx, 0)))
+        sx = 40.0 + dx
+        return stroke(cubic_chain([
+            ((sx, B), (sx, 410.0), (sx, 260.0), (sx, lv_y_turn)),
+            ((sx, lv_y_turn), (sx, lv_yb + 18.0), (sx + 24.0, lv_yb), (sx + lv_foot_dx, lv_yb)),
+        ]), "flat", "vert")
 
-    reg(fit_glyph("saraE-thai", 0x0E40, sara_e_shape(0.0), SB * 1.15, SB * 1.10))
-    reg(fit_glyph("saraAe-thai", 0x0E41, sara_e_shape(0.0) + sara_e_shape(186.0), SB * 1.05, SB * 1.10))
+    reg(fit_glyph("saraE-thai", 0x0E40, sara_e_shape(0.0), SB * 1.05, SB * 0.52))
+    reg(fit_glyph("saraAe-thai", 0x0E41, sara_e_shape(0.0) + sara_e_shape(216.0), SB * 1.00, SB * 0.52))
 
-    # โ U+0E42 (poised formal MiSansTH โ: straight vertical stem + restrained crisp horizontal-ish top arch!)
+    # โ U+0E42 (poised formal MiSansTH โ: sleek bottom virtual-head foot + straight stem + restrained top arch!)
     c_so = stroke(cubic_chain([
-        ((116, 0), (116, 260), (116, 480), (114, 608)),
+        ((116 + lv_foot_dx, lv_yb), (116 + 24.0, lv_yb), (116, lv_yb + 18.0), (116, lv_y_turn)),
+        ((116, lv_y_turn), (116, 280), (116, 480), (114, 608)),
         ((114, 608), (110, 678), (38, 704), (40, 744)),
         ((40, 744), (42, 782), (124, 784), (208, 766)),
-    ]), "flat", "vert")
-    reg(fit_glyph("saraO-thai", 0x0E42, c_so, SB * 0.15, -6.0))
+    ]), "vert", "vert")
+    reg(fit_glyph("saraO-thai", 0x0E42, c_so, SB * 0.15, 6.0))
 
-    # ใ U+0E43 (poised formal MiSansTH ใ: straight vertical stem + compact crisp circular top hook!)
+    # ใ U+0E43 (poised formal MiSansTH ใ: sleek bottom virtual-head foot + straight stem + crisp circular top hook!)
     sx_mm = 228.0
     c_mm = stroke(cubic_chain([
-        ((sx_mm, 0), (sx_mm, 240), (sx_mm, 460), (sx_mm, 646)),
+        ((sx_mm + lv_foot_dx, lv_yb), (sx_mm + 24.0, lv_yb), (sx_mm, lv_yb + 18.0), (sx_mm, lv_y_turn)),
+        ((sx_mm, lv_y_turn), (sx_mm, 280), (sx_mm, 460), (sx_mm, 646)),
         ((sx_mm, 646), (sx_mm, 774), (sx_mm - 88, 782), (sx_mm - 156, 738)),
         ((sx_mm - 156, 738), (sx_mm - 196, 690), (sx_mm - 178, 596), (sx_mm - 94, 590)),
         ((sx_mm - 94, 590), (sx_mm - 44, 588), (sx_mm - 18, 622), (sx_mm - 38, 662)),
-    ]), "flat", "flat", prof=[1.0, 0.96, 0.80, 0.72, 0.66])
-    reg(fit_glyph("saraAiMaimuan-thai", 0x0E43, c_mm, -8.0, SB * 0.72))
+    ]), "vert", "flat", prof=[1.0, 1.0, 0.96, 0.80, 0.72, 0.66])
+    reg(fit_glyph("saraAiMaimuan-thai", 0x0E43, c_mm, -8.0, SB * 0.32))
 
-    # ไ U+0E44 (formal MiSansTH ไ: straight vertical stem + crisp architectural horizontal top!)
+    # ไ U+0E44 (formal MiSansTH ไ: sleek bottom virtual-head foot + straight stem + crisp architectural top!)
     sx_ml = 115.0
-    c_ml = stroke(fillet_polyline([
-        (sx_ml, 0),
-        (sx_ml, 628),
-        (sx_ml + 78, 766),
-        (sx_ml - 92, 766),
-    ], [0, 8, 8, 0]))
+    c_ml = stroke(concat_paths(
+        cubic_chain([
+            ((sx_ml + lv_foot_dx, lv_yb), (sx_ml + 24.0, lv_yb), (sx_ml, lv_yb + 18.0), (sx_ml, lv_y_turn)),
+        ]),
+        fillet_polyline([
+            (sx_ml, lv_y_turn),
+            (sx_ml, 628),
+            (sx_ml + 78, 766),
+            (sx_ml - 92, 766),
+        ], [0, 8, 8, 0]),
+    ), "vert", "flat")
     reg(fit_glyph("saraAiMaimalai-thai", 0x0E44, c_ml, SB * 0.15, 6.0))
 
     # ------------------------------------------------------------------
