@@ -175,35 +175,36 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
                 ] + base_segs
                 return stroke(cubic_chain(segs), "flat", "flat", prof=[0.95, 0.78, 0.96, 1.0, 1.0, 1.0, 1.0])
         else:
-            # Crisp high upper-left shoulder + single continuous taut squircle cup & formal rising tail!
+            # Crisp high upper-left shoulder + single continuous taut cup with authentic MiSansTH inward neck curve before tail!
             lx = 56.0
-            rx = 344.0
+            rx = 356.0
+            yb_c = -6.0 + 0.46 * wh
             if not notched:
                 pts = cubic_chain([
                     ((44, B - 32), (82, B - 0.34 * wh), (138, B - 28), (130, 492)),
-                    ((130, 492), (120, 428), (lx, 378), (lx, 272)),
+                    ((130, 492), (120, 428), (lx, 378), (lx, 268)),
                 ])
                 cup_tail = cubic_chain([
-                    ((lx, 276), (lx, 94), (lx + 36, 0.46 * wh), (0.5 * (lx + rx), 0.46 * wh)),
-                    ((0.5 * (lx + rx), 0.46 * wh), (rx - 34, 0.46 * wh), (rx, 88), (rx, 272)),
-                    ((rx, 272), (rx, 385), (rx, 462), (rx + 16, 512)),
-                    ((rx + 16, 512), (rx + 36, B - 8), (rx + 64, B + 32), (rx + 94, B + 64)),
+                    ((lx, 272), (lx, 92), (lx + 38, yb_c), (0.5 * (lx + rx), yb_c)),
+                    ((0.5 * (lx + rx), yb_c), (rx - 38, yb_c), (rx, 92), (rx, 268)),
+                    ((rx, 268), (rx, 358), (rx - 48, 396), (rx - 48, 446)),
+                    ((rx - 48, 446), (rx - 48, 474), (rx + 12, B - 10), (rx + 64, B + 32)),
                 ])
-                return stroke(pts, "flat", "flat") + stroke(cup_tail, "flat", "flat")
+                return stroke(pts, "flat", "flat") + stroke(cup_tail, "flat", "flat", prof=[1.0, 1.0, 0.96, 0.92, 0.94])
             else:
-                rx_so = 366.0
+                rx_so = 374.0
                 pts = cubic_chain([
                     ((16, B - 28), (44, B - 0.34 * wh), (84, B - 0.34 * wh), (114, B - 142)),
                     ((114, B - 142), (146, B - 0.34 * wh), (196, B - 0.34 * wh), (194, 476)),
                     ((194, 476), (180, 412), (lx + 10, 376), (lx, 260)),
                 ])
                 cup_tail = cubic_chain([
-                    ((lx, 276), (lx, 94), (lx + 36, 0.46 * wh), (0.5 * (lx + rx_so), 0.46 * wh)),
-                    ((0.5 * (lx + rx_so), 0.46 * wh), (rx_so - 34, 0.46 * wh), (rx_so, 88), (rx_so, 272)),
-                    ((rx_so, 272), (rx_so, 385), (rx_so, 462), (rx_so + 16, 512)),
-                    ((rx_so + 16, 512), (rx_so + 36, B - 8), (rx_so + 64, B + 32), (rx_so + 94, B + 64)),
+                    ((lx, 272), (lx, 92), (lx + 38, yb_c), (0.5 * (lx + rx_so), yb_c)),
+                    ((0.5 * (lx + rx_so), yb_c), (rx_so - 38, yb_c), (rx_so, 92), (rx_so, 268)),
+                    ((rx_so, 268), (rx_so, 358), (rx_so - 48, 396), (rx_so - 48, 446)),
+                    ((rx_so - 48, 446), (rx_so - 48, 474), (rx_so + 12, B - 10), (rx_so + 64, B + 32)),
                 ])
-                return stroke(pts, "flat", "flat", prof=[0.94, 0.66, 0.94, 0.98]) + stroke(cup_tail, "flat", "flat")
+                return stroke(pts, "flat", "flat", prof=[0.94, 0.66, 0.94, 0.98]) + stroke(cup_tail, "flat", "flat", prof=[1.0, 1.0, 0.96, 0.92, 0.94])
 
     # 3) Shared ค / ฅ / ศ / ด / ต / ฒ upper dome & notched twin-peak arch (100% identical upper part on ฅ/ต/ฒ and ค/ด!)
     def thai_dome_segs(lx: float, rx: float, y_left: float, notched: bool) -> Tuple[List[Tuple[Tuple[float, float], Tuple[float, float], Tuple[float, float], Tuple[float, float]]], List[float]]:
