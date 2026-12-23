@@ -280,21 +280,21 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ])
         return stroke(pts)
 
-    # 6) ผ / ฝ / พ / ฟ family (crisp tucked leg joins & razor-sharp MiSansTH W-peaks!)
+    # 6) ผ / ฝ / พ / ฟ family (crisp tucked leg joins & inner diagonals matched to Latin w!)
     def pho_w_body(low_peak: bool, right_top: float) -> List[Contour]:
-        top_y = B - 0.46 * wh
+        top_y = B - 0.50 * wh
         if low_peak:
             lx = 48.0
             rx = 438.0
             mid = 0.5 * (lx + rx)
             peak_h = 252.0
             left_leg = stroke(
-                fillet_polyline([(lx + 72, top_y), (lx, top_y), (lx, 0)], [0, 10, 0]),
+                fillet_polyline([(lx + 72, top_y), (lx, top_y), (lx, 0)], [0, 8, 0]),
                 "flat",
                 "flat",
             )
-            diag_l = stroke(_line((lx + 10, 16), (mid - 4, peak_h)), "flat", "horiz", w_scale=0.82)
-            diag_r = stroke(_line((mid + 4, peak_h), (rx - 10, 16)), "horiz", "flat", w_scale=0.82)
+            diag_l = stroke(_line((lx + 10, 16), (mid - 4, peak_h)), "flat", "horiz", w_scale=0.90)
+            diag_r = stroke(_line((mid + 4, peak_h), (rx - 10, 16)), "horiz", "flat", w_scale=0.90)
             right_leg = stroke(_line((rx, 0), (rx, right_top)), "flat", "flat")
             return left_leg + diag_l + diag_r + right_leg
         else:
@@ -304,13 +304,12 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             brx = rx - 12.0
             mid = 0.5 * (lx + rx)
             peak_h = B
-            left_leg = stroke(
-                fillet_polyline([(lx - 34, top_y), (lx, top_y), (blx, 0)], [0, 10, 0]),
-                "flat",
-                "horiz",
+            left_leg = (
+                stroke(_line((lx - 42, top_y), (lx + 0.35 * wv, top_y)), "flat", "flat")
+                + stroke(_line((lx, B), (blx, 0)), "horiz", "horiz")
             )
-            diag_l = stroke(_line((blx + 6, 16), (mid - 4, peak_h)), "flat", "horiz", w_scale=0.80)
-            diag_r = stroke(_line((mid + 4, peak_h), (brx - 6, 16)), "horiz", "flat", w_scale=0.80)
+            diag_l = stroke(_line((blx + 6, 16), (mid - 4, peak_h)), "flat", "horiz", w_scale=0.92)
+            diag_r = stroke(_line((mid + 4, peak_h), (brx - 6, 16)), "horiz", "flat", w_scale=0.92)
             right_leg = stroke(
                 fillet_polyline([(brx, 0), (rx, B), (rx, right_top)], [0, 14, 0])
                 if right_top > B
