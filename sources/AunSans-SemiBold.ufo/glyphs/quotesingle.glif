@@ -1,23 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="quotesingle" format="2">
-  <advance width="216"/>
+  <advance width="245"/>
   <unicode hex="0027"/>
   <outline>
     <contour>
-      <point x="160.6" y="698.3" type="line" smooth="yes"/>
-      <point x="160.6" y="721.6"/>
-      <point x="147.8" y="729.0"/>
-      <point x="107.9" y="729.0" type="curve" smooth="yes"/>
-      <point x="68.0" y="729.0"/>
-      <point x="55.2" y="721.6"/>
-      <point x="55.2" y="698.3" type="curve" smooth="yes"/>
-      <point x="55.2" y="525.0" type="line" smooth="yes"/>
-      <point x="55.2" y="501.7"/>
-      <point x="68.0" y="494.3"/>
-      <point x="107.9" y="494.3" type="curve" smooth="yes"/>
-      <point x="147.8" y="494.3"/>
-      <point x="160.6" y="501.7"/>
-      <point x="160.6" y="525.0" type="curve" smooth="yes"/>
+      <point x="174.9" y="720.0" type="line"/>
+      <point x="69.5" y="720.0" type="line"/>
+      <point x="69.5" y="525.0" type="line"/>
+      <point x="174.9" y="525.0" type="line"/>
     </contour>
   </outline>
 </glyph>

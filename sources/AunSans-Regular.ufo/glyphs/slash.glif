@@ -1,23 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="slash" format="2">
-  <advance width="426"/>
+  <advance width="449"/>
   <unicode hex="002F"/>
   <outline>
     <contour>
-      <point x="386.0" y="727.1" type="line" smooth="yes"/>
-      <point x="391.2" y="743.0"/>
-      <point x="384.2" y="751.2"/>
-      <point x="356.9" y="761.0" type="curve" smooth="yes"/>
-      <point x="329.7" y="770.7"/>
-      <point x="319.3" y="768.8"/>
-      <point x="314.0" y="752.9" type="curve" smooth="yes"/>
-      <point x="40.4" y="-77.1" type="line" smooth="yes"/>
-      <point x="35.2" y="-93.0"/>
-      <point x="42.2" y="-101.2"/>
-      <point x="69.5" y="-111.0" type="curve" smooth="yes"/>
-      <point x="96.8" y="-120.7"/>
-      <point x="107.1" y="-118.8"/>
-      <point x="112.4" y="-102.9" type="curve" smooth="yes"/>
+      <point x="401.8" y="740.0" type="line"/>
+      <point x="321.1" y="740.0" type="line"/>
+      <point x="47.5" y="-90.0" type="line"/>
+      <point x="128.2" y="-90.0" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -45,21 +45,29 @@ def _line(p0: Tuple[float, float], p1: Tuple[float, float], n: int = 8):
 def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     glyphs: Dict[str, GlyphData] = {}
 
-    wv = S.t_stem          # 78u Regular, 114u SemiBold
-    wh = S.t_bar           # 66u Regular, 94u SemiBold (~15% humanist elegance)
-    cv = cap_ext(wv, "pillow")
-    B = S.t_body_h         # 565u Thai body height
+    # Formal MiSansTH horizontal expansion (+13% X, +3.5% Y) with exact optical stem compensation:
+    # Wide open formal counters (~425-450u body on 585u height) while vertical stems stay crisp (80u Reg / 113u SB)!
+    TH_SX = 1.13
+    TH_SY = 1.035
+    CIRC_X = TH_SX / TH_SY
+
+    wv = S.t_stem / CIRC_X  # pre-scale vertical stem so compiled vertical stem == S.t_stem * TH_SY
+    wh = S.t_bar            # compiled horizontal bar == S.t_bar * TH_SY
+    cv = cap_ext(wv, "flat")
+    B = S.t_body_h         # 565u Thai body height (compiled ~585u)
     ASC = S.asc_h          # 760u tall tails (ป ฝ ฟ ฬ โ ใ ไ)
     DESC = S.desc_h        # -240u descending tails (ฎ ฏ ฤ ฦ)
-    SB = S.sb_thai         # 42u Regular, 38u SemiBold
+    SB = S.sb_thai         # 66u Reg / 62u SB -> compiled 74.6u / 70.1u (exact MiSansTH rhythm!)
 
-    def stroke(pts, cap0="pillow", cap1="pillow", w_scale=1.0, prof=None, closed=False):
+    def stroke(pts, cap0="flat", cap1="flat", w_scale=1.0, prof=None, closed=False):
+        c0 = "flat" if cap0 == "pillow" else cap0
+        c1 = "flat" if cap1 == "pillow" else cap1
         return expand_stroke(
             pts,
             wv * w_scale,
             wh * w_scale,
-            cap_start=cap0,
-            cap_end=cap1,
+            cap_start=c0,
+            cap_end=c1,
             width_profile=prof,
             closed=closed,
         )
@@ -86,17 +94,13 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             "bottom": (x0 + bottom_ratio * w, bottom_y),
         }
 
-    # Uniform +3.5% optical UI scale brings Thai body to ~585u (58.5% UPM, matching MiSansTH 58.4%)
-    # while preserving all internal contour ratios, GPOS anchor geometry, and collision clearances!
-    TH_S = 1.035
-
     def reg(g: GlyphData) -> None:
         glyphs[g.name] = GlyphData(
             g.name,
             g.unicode,
-            round(g.width * TH_S) if g.width else 0.0,
-            scale_contours(g.contours, TH_S, TH_S, ox=0.0, oy=0.0) if g.contours else [],
-            anchors={k: (round(vx * TH_S, 1), round(vy * TH_S, 1)) for k, (vx, vy) in g.anchors.items()},
+            round(g.width * TH_SX) if g.width else 0.0,
+            scale_contours(g.contours, TH_SX, TH_SY, ox=0.0, oy=0.0) if g.contours else [],
+            anchors={k: (round(vx * TH_SX, 1), round(vy * TH_SY, 1)) for k, (vx, vy) in g.anchors.items()},
         )
 
     def reg_base(
@@ -119,57 +123,55 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # Reusable Poised Loopless Thai Families (Standard width ~355-375u)
     # ------------------------------------------------------------------
 
-    # 1) ก-family arch (crisp articulated softened beak ปากไก่ clearly distinct from smooth rounded ค!)
+    # 1) ก-family arch (calm, restrained formal MiSansTH architectural beak ปากไก่ + broad balanced dome!)
     def ko_arch(
         x0: float = 40.0,
-        x1: float = 390.0,
+        x1: float = 392.0,
         left_bottom: Optional[float] = None,
         right_bottom: Optional[float] = None,
-        cap_lb: str = "pillow",
-        cap_rb: str = "pillow",
+        cap_lb: str = "flat",
+        cap_rb: str = "flat",
     ) -> List[Contour]:
         lb = cv if left_bottom is None else left_bottom
         rb = cv if right_bottom is None else right_bottom
         w = x1 - x0
         pts = cubic_chain([
-            ((x0, lb), (x0, lb + 90), (x0, 245), (x0, 295)),
-            ((x0, 295), (x0, 332), (x0 + 44, 355), (x0 + 78, 376)),
-            ((x0 + 78, 376), (x0 + 28, 396), (x0 - 22, 418), (x0 - 36, 434)),
-            ((x0 - 36, 434), (x0 + 8, 502), (x0 + 74, B - 0.36 * wh), (x0 + 0.48 * w, B - 0.36 * wh)),
-            ((x0 + 0.48 * w, B - 0.36 * wh), (x1 - 68, B - 0.36 * wh), (x1, 515), (x1, 415)),
-            ((x1, 415), (x1, 280), (x1, 130), (x1, rb)),
+            ((x0, lb), (x0, lb + 90), (x0, 250), (x0, 322)),
+            ((x0, 322), (x0, 348), (x0 + 28, 366), (x0 + 52, 378)),
+            ((x0 + 52, 378), (x0 + 22, 394), (x0 - 8, 412), (x0 - 18, 426)),
+            ((x0 - 18, 426), (x0 + 18, 504), (x0 + 76, B - 0.36 * wh), (x0 + 0.50 * w, B - 0.36 * wh)),
+            ((x0 + 0.50 * w, B - 0.36 * wh), (x1 - 56, B - 0.36 * wh), (x1, 518), (x1, 418)),
+            ((x1, 418), (x1, 280), (x1, 130), (x1, rb)),
         ])
         return stroke(pts, cap_lb, cap_rb)
 
-    # 2) ข / ฃ / ช / ซ family (clean round U-cup; ช/ซ have PROVEN 7/7 100% OCR-pass smooth S-flare!)
+    # 2) ข / ฃ / ช / ซ family (unified smooth curved cup base across ข ฃ ช ซ + taut architectural tail!)
     def kho_khai_body(notched: bool = False, tail: bool = False) -> List[Contour]:
         if not tail:
             lx = 50.0
             rx = 342.0 if notched else 322.0
+            mid = 0.5 * (lx + rx)
             yb = 0.46 * wh
-            cr = 78.0
             base_segs = [
-                ((lx, 285), (lx, 230), (lx, 175), (lx, yb + cr)),
-                ((lx, yb + cr), (lx, yb + cr * 0.35), (lx + cr * 0.35, yb), (lx + cr, yb)),
-                ((lx + cr, yb), (lx + cr + 30, yb), (rx - cr - 30, yb), (rx - cr, yb)),
-                ((rx - cr, yb), (rx - cr * 0.35, yb), (rx, yb + cr * 0.35), (rx, yb + cr)),
-                ((rx, yb + cr), (rx, 240), (rx, 380), (rx, B - cv)),
+                ((lx, 272), (lx, 94), (lx + 36, yb), (mid, yb)),
+                ((mid, yb), (rx - 34, yb), (rx, 88), (rx, 272)),
+                ((rx, 272), (rx, 380), (rx, 475), (rx, B - cv)),
             ]
             if not notched:
                 segs = [
                     ((42, B - 22), (92, B - 0.34 * wh), (142, B - 28), (136, 472)),
-                    ((136, 472), (128, 412), (lx, 365), (lx, 285)),
+                    ((136, 472), (128, 412), (lx, 365), (lx, 272)),
                 ] + base_segs
-                return stroke(cubic_chain(segs), "pillow", "pillow")
+                return stroke(cubic_chain(segs), "flat", "flat")
             else:
                 segs = [
                     ((24, B - 30), (52, B - 0.34 * wh), (86, B - 0.34 * wh), (108, B - 84)),
                     ((108, B - 84), (132, B - 0.34 * wh), (168, B - 0.34 * wh), (166, 484)),
-                    ((166, 484), (156, 418), (lx, 368), (lx, 285)),
+                    ((166, 484), (156, 418), (lx, 368), (lx, 272)),
                 ] + base_segs
-                return stroke(cubic_chain(segs), "pillow", "pillow", prof=[0.95, 0.78, 0.96, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+                return stroke(cubic_chain(segs), "flat", "flat", prof=[0.95, 0.78, 0.96, 1.0, 1.0, 1.0, 1.0])
         else:
-            # PROVEN RC5 7/7 100% PASS: high compact upper-left shoulder + smooth round cup + crisp S-flare!
+            # Crisp high upper-left shoulder + taut squircle cup + clean formal rising tail!
             lx = 56.0
             rx = 344.0
             if not notched:
@@ -178,29 +180,28 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
                     ((130, 492), (120, 428), (lx, 378), (lx, 272)),
                 ])
             else:
-                # Crisp open top V-notch on ซ (wider cup rx=366 + thinned valley pinch so ซ vs ช stays unmistakable in SemiBold!)
                 rx_so = 366.0
                 pts = cubic_chain([
                     ((16, B - 28), (44, B - 0.34 * wh), (84, B - 0.34 * wh), (114, B - 142)),
                     ((114, B - 142), (146, B - 0.34 * wh), (196, B - 0.34 * wh), (194, 476)),
                     ((194, 476), (180, 412), (lx + 10, 376), (lx, 260)),
                 ])
-                return stroke(pts, "pillow", "flat", prof=[0.94, 0.66, 0.94, 0.98]) + stroke(cubic_chain([
-                    ((lx, 272), (lx, 118), (lx + 52, 0.46 * wh), (0.5 * (lx + rx_so), 0.46 * wh)),
-                    ((0.5 * (lx + rx_so), 0.46 * wh), (rx_so - 48, 0.46 * wh), (rx_so, 108), (rx_so, 272)),
+                return stroke(pts, "flat", "flat", prof=[0.94, 0.66, 0.94, 0.98]) + stroke(cubic_chain([
+                    ((lx, 272), (lx, 94), (lx + 36, 0.46 * wh), (0.5 * (lx + rx_so), 0.46 * wh)),
+                    ((0.5 * (lx + rx_so), 0.46 * wh), (rx_so - 34, 0.46 * wh), (rx_so, 88), (rx_so, 272)),
                 ]), "flat", "flat") + stroke(cubic_chain([
-                    ((rx_so, 260), (rx_so, 410), (rx_so - 28, 468), (rx_so - 28, 490)),
-                    ((rx_so - 28, 490), (rx_so - 4, B - 16), (rx_so + 46, B + 22), (rx_so + 70, B + 30)),
-                ]), "flat", "pillow")
+                    ((rx_so, 260), (rx_so, 410), (rx_so - 24, 468), (rx_so - 24, 490)),
+                    ((rx_so - 24, 490), (rx_so - 2, B - 12), (rx_so + 50, B + 26), (rx_so + 84, B + 44)),
+                ]), "flat", "flat")
             cup = cubic_chain([
-                ((lx, 272), (lx, 118), (lx + 52, 0.46 * wh), (0.5 * (lx + rx), 0.46 * wh)),
-                ((0.5 * (lx + rx), 0.46 * wh), (rx - 48, 0.46 * wh), (rx, 108), (rx, 272)),
+                ((lx, 272), (lx, 94), (lx + 36, 0.46 * wh), (0.5 * (lx + rx), 0.46 * wh)),
+                ((0.5 * (lx + rx), 0.46 * wh), (rx - 34, 0.46 * wh), (rx, 88), (rx, 272)),
             ])
             tail_pts = cubic_chain([
-                ((rx, 260), (rx, 410), (rx - 28, 468), (rx - 28, 490)),
-                ((rx - 28, 490), (rx - 4, B - 16), (rx + 46, B + 22), (rx + 70, B + 30)),
+                ((rx, 260), (rx, 410), (rx - 24, 468), (rx - 24, 490)),
+                ((rx - 24, 490), (rx - 2, B - 12), (rx + 50, B + 26), (rx + 84, B + 44)),
             ])
-            return stroke(pts, "pillow", "flat") + stroke(cup, "flat", "flat") + stroke(tail_pts, "flat", "pillow")
+            return stroke(pts, "flat", "flat") + stroke(cup, "flat", "flat") + stroke(tail_pts, "flat", "flat")
 
     # 3) ค / ฅ / ศ family (strictly vertical lower stems rising cleanly into smooth round arch!)
     def kho_khwai_body(notched: bool = False, tail: bool = False) -> List[Contour]:
@@ -223,16 +224,15 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
                 ((mid + 42, B - 0.34 * wh), (rx - 52, B - 0.34 * wh), (rx, 478), (rx, 345)),
                 ((rx, 345), (rx, 240), (rx, 120), (rx, cv)),
             ])
-        # Clean MiSans inner-left curved ear descending gently inside the arch (like ค's loopless inner head!)
+        # Crisp high taut MiSansTH inner notch on ค/ฅ/ศ (zero dangling calligraphic comma!)
         inner_ear = stroke(cubic_chain([
-            ((lx, 215), (lx + 42, 285), (lx + 112, 312), (lx + 168, 280)),
-            ((lx + 168, 280), (lx + 195, 262), (lx + 202, 232), (lx + 190, 205)),
-        ]), "flat", "pillow", w_scale=0.84)
+            ((lx, 268), (lx + 36, 332), (lx + 104, 344), (lx + 148, 304)),
+        ]), "flat", "flat", w_scale=0.86)
         c = stroke(dome) + inner_ear
         if tail:
             c += stroke(cubic_chain([
-                ((rx - 26, B - 48), (rx + 20, B + 16), (rx + 58, B + 62), (rx + 96, B + 92)),
-            ]), "flat", "pillow", w_scale=0.86)
+                ((rx - 34, B - 54), (rx + 10, B + 6), (rx + 56, B + 56), (rx + 102, B + 94)),
+            ]), "flat", "flat", w_scale=0.84)
         return c
 
     # 4) ด / ต family (compact open lower-left hook y<=236u so ด never reads as ถ at 12px SB + crisp deep notch on ต!)
@@ -264,40 +264,38 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ])
             return bowl + stroke(dome, "pillow", "pillow", prof=[1.0, 0.98, 0.78, 0.98, 1.0])
 
-    # 5) บ / ป family (symmetrical warm rounded U-bowl with flat horizontal bottom edge — zero inside wave!)
+    # 5) บ / ป family (balanced MiSansTH squircle U-box — crisp, open, not rigid square brackets!)
     def bo_box(right_top: Optional[float] = None) -> List[Contour]:
         rt = (B - cv) if right_top is None else right_top
         lx = 48.0
         rx = 398.0
         yb = 0.46 * wh
-        cr = 86.0
+        cr = 72.0
         pts = cubic_chain([
             ((lx, B - cv), (lx, 320), (lx, 195), (lx, yb + cr)),
-            ((lx, yb + cr), (lx, yb + cr * 0.35), (lx + cr * 0.35, yb), (lx + cr, yb)),
+            ((lx, yb + cr), (lx, yb + cr * 0.38), (lx + cr * 0.38, yb), (lx + cr, yb)),
             ((lx + cr, yb), (lx + cr + 45, yb), (rx - cr - 45, yb), (rx - cr, yb)),
-            ((rx - cr, yb), (rx - cr * 0.35, yb), (rx, yb + cr * 0.35), (rx, yb + cr)),
+            ((rx - cr, yb), (rx - cr * 0.38, yb), (rx, yb + cr * 0.38), (rx, yb + cr)),
             ((rx, yb + cr), (rx, 240), (rx, 380), (rx, rt)),
         ])
         return stroke(pts)
 
-    # 6) ผ / ฝ / พ / ฟ family
-    #    - ผ / ฝ (low_peak): compact 1.02x ก width (W~474u), low 43% peak + inward top-left hook
-    #    - พ / ฟ / ฬ (full_peak): poised 1.11x ก advance width (matching MiSansTH 1.10-1.12x ก) so all 4 full-height strokes breathe without looking wide!
+    # 6) ผ / ฝ / พ / ฟ family (crisp tucked leg joins & razor-sharp MiSansTH W-peaks!)
     def pho_w_body(low_peak: bool, right_top: float) -> List[Contour]:
         top_y = B - 0.46 * wh
         if low_peak:
             lx = 48.0
             rx = 438.0
             mid = 0.5 * (lx + rx)
-            peak_h = 242.0
+            peak_h = 252.0
             left_leg = stroke(
-                fillet_polyline([(lx + 72, top_y), (lx, top_y), (lx, cv)], [0, 14, 0]),
-                "pillow",
-                "pillow",
+                fillet_polyline([(lx + 72, top_y), (lx, top_y), (lx, 0)], [0, 10, 0]),
+                "flat",
+                "flat",
             )
-            diag_l = stroke(_line((lx + 6, cv + 6), (mid, peak_h)), "flat", "pillow", w_scale=0.86)
-            diag_r = stroke(_line((mid, peak_h), (rx - 6, cv + 6)), "pillow", "flat", w_scale=0.86)
-            right_leg = stroke(_line((rx, cv), (rx, right_top)), "pillow", "pillow")
+            diag_l = stroke(_line((lx + 10, 16), (mid - 4, peak_h)), "flat", "horiz", w_scale=0.82)
+            diag_r = stroke(_line((mid + 4, peak_h), (rx - 10, 16)), "horiz", "flat", w_scale=0.82)
+            right_leg = stroke(_line((rx, 0), (rx, right_top)), "flat", "flat")
             return left_leg + diag_l + diag_r + right_leg
         else:
             lx = 58.0
@@ -305,64 +303,66 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             blx = lx + 12.0
             brx = rx - 12.0
             mid = 0.5 * (lx + rx)
-            peak_h = B - cv
+            peak_h = B
             left_leg = stroke(
-                fillet_polyline([(lx - 34, top_y), (lx, top_y), (blx, cv)], [0, 14, 0]),
-                "pillow",
-                "pillow",
+                fillet_polyline([(lx - 34, top_y), (lx, top_y), (blx, 0)], [0, 10, 0]),
+                "flat",
+                "horiz",
             )
-            diag_l = stroke(_line((blx + 4, cv + 4), (mid, peak_h)), "flat", "pillow", w_scale=0.84)
-            diag_r = stroke(_line((mid, peak_h), (brx - 4, cv + 4)), "pillow", "flat", w_scale=0.84)
+            diag_l = stroke(_line((blx + 6, 16), (mid - 4, peak_h)), "flat", "horiz", w_scale=0.80)
+            diag_r = stroke(_line((mid + 4, peak_h), (brx - 6, 16)), "horiz", "flat", w_scale=0.80)
             right_leg = stroke(
-                fillet_polyline([(brx, cv), (rx, B - cv), (rx, right_top)], [0, 28, 0])
+                fillet_polyline([(brx, 0), (rx, B), (rx, right_top)], [0, 14, 0])
                 if right_top > B
-                else _line((brx, cv), (rx, right_top)),
-                "pillow",
-                "pillow",
+                else _line((brx, 0), (rx, right_top)),
+                "horiz",
+                "flat",
             )
             return left_leg + diag_l + diag_r + right_leg
 
-    # 7) ล / ส family (clean open upper-left & expressive romantic ss01 sweep on ล!)
+    # 7) ล / ส family (formal MiSansTH architecture: upright lower-left arch-bowl + crisp open hood, ZERO calligraphic swirl!)
     def lo_ling_body(tail: bool = False, ss01: bool = False) -> List[Contour]:
-        rx = 392.0
-        left_end_y = 358.0 if ss01 else 430.0
-        left_end_x = 34.0 if ss01 else 48.0
+        rx = 394.0
+        yb = 0.46 * wh
+        left_end_y = 382.0 if ss01 else 448.0
+        left_end_x = 46.0 if ss01 else 58.0
         outer = cubic_chain([
-            ((rx, cv), (rx, 185), (rx, 330), (rx, 420)),
-            ((rx, 420), (rx, 515), (328, B - 0.36 * wh), (215, B - 0.36 * wh)),
-            ((215, B - 0.36 * wh), (112, B - 0.36 * wh), (56, 518), (left_end_x, left_end_y)),
+            ((rx, 0), (rx, 185), (rx, 330), (rx, 420)),
+            ((rx, 420), (rx, 515), (332, B - 0.36 * wh), (218, B - 0.36 * wh)),
+            ((218, B - 0.36 * wh), (122, B - 0.36 * wh), (72, 518), (left_end_x, left_end_y)),
         ])
         inner = cubic_chain([
-            ((128, 0.46 * wh), (68, 28), (58, 128), (108, 206)),
-            ((108, 206), (164, 282), (275, 290), (345, 245)),
-            ((345, 245), (374, 224), (rx, 195), (rx, 158)),
+            ((148, yb), (76, yb), (52, 56), (52, 148)),
+            ((52, 148), (52, 236), (118, 278), (218, 278)),
+            ((218, 278), (308, 278), (366, 238), (rx, 168)),
         ])
-        c = stroke(outer) + stroke(inner, "pillow", "flat", w_scale=0.86)
+        c = stroke(outer, "flat", "flat") + stroke(inner, "flat", "flat", w_scale=0.90)
         if tail:
-            end_x = 486.0 if ss01 else 452.0
-            end_y = (B + 74.0) if ss01 else (B + 52.0 if S.wght == 400 else B + 40.0)
+            end_x = 486.0 if ss01 else 458.0
+            end_y = (B + 78.0) if ss01 else (B + 58.0 if S.wght == 400 else B + 46.0)
             tw = 0.82 if S.wght == 400 else 0.78
             c += stroke(cubic_chain([
-                ((rx - 26, B - 44), (rx + 12, B + 2 if S.wght == 400 else B - 2), (rx + 38, B + 32 if S.wght == 400 else B + 24), (end_x, end_y)),
-            ]), "flat", "pillow", w_scale=tw)
+                ((rx - 32, B - 50), (rx + 8, B - 4), (rx + 42, B + 30), (end_x, end_y)),
+            ]), "flat", "flat", w_scale=tw)
         return c
 
-    # 8) อ / ฮ family (crisp horizontal mid-left tongue on อ; bold sweeping top-right curl on ฮ!)
+    # 8) อ / ฮ family (crisp architectural MiSansTH อ: broad flat-cut hood + clean horizontal tongue + wide squircle bowl!)
     def o_ang_body(tail: bool = False) -> List[Contour]:
-        lx = 46.0
+        lx = 48.0
         rx = 398.0
+        yb = 0.46 * wh
         pts = cubic_chain([
-            ((212, 294), (138, 294), (lx, 282), (lx, 185)),
-            ((lx, 185), (lx, 68), (lx + 54, 0.46 * wh), (222, 0.46 * wh)),
-            ((222, 0.46 * wh), (342, 0.46 * wh), (rx, 72), (rx, 245)),
-            ((rx, 245), (rx, 435), (rx - 44, B - 0.36 * wh), (238, B - 0.36 * wh)),
-            ((238, B - 0.36 * wh), (138, B - 0.36 * wh), (76, B - 32), (48, B - 88)),
+            ((224, 296), (144, 296), (lx, 286), (lx, 188)),
+            ((lx, 188), (lx, 62), (lx + 52, yb), (222, yb)),
+            ((222, yb), (344, yb), (rx, 64), (rx, 245)),
+            ((rx, 245), (rx, 444), (rx - 44, B - 0.36 * wh), (236, B - 0.36 * wh)),
+            ((236, B - 0.36 * wh), (138, B - 0.36 * wh), (80, B - 28), (52, B - 76)),
         ])
-        c = stroke(pts)
+        c = stroke(pts, "flat", "flat")
         if tail:
             c += stroke(cubic_chain([
-                ((rx - 36, B - 56), (rx + 24, B + 12), (rx + 68, B + 82), (rx + 112, B + 74)),
-            ]), "flat", "pillow", w_scale=0.88)
+                ((rx - 30, B - 50), (rx + 18, B + 14), (rx + 64, B + 72), (rx + 108, B + 74)),
+            ]), "flat", "flat", w_scale=0.86)
         return c
 
     # ------------------------------------------------------------------
@@ -391,13 +391,15 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("khoRakhang-thai", 0x0E06, c_kr, lsb=SB * 0.72, rsb=SB)
 
-    # 7. ง ngoNgu U+0E07 (bottom anchor cleanly aligned with vertical stem at 0.64; tighter lsb balances open upper-left!)
+    # 7. ง ngoNgu U+0E07 (formal MiSansTH architectural U-curve: straight right stem + open round bottom + poised left rise!)
+    ng_yb = 0.46 * wh
     c_ng = stroke(cubic_chain([
-        ((242, B - cv), (242, 325), (242, 165), (242, 92)),
-        ((242, 92), (242, 18), (202, 0.46 * wh), (152, 48)),
-        ((152, 48), (105, 95), (62, 165), (24, 232)),
-    ]))
-    reg_base("ngoNgu-thai", 0x0E07, c_ng, lsb=SB * 0.62, rsb=SB * 0.92, bottom_ratio=0.74)
+        ((272, B), (272, 360), (272, 240), (272, 168)),
+        ((272, 168), (272, 56), (226, ng_yb), (154, ng_yb)),
+        ((154, ng_yb), (82, ng_yb), (42, 72), (34, 188)),
+        ((34, 188), (30, 232), (28, 268), (28, 304)),
+    ]), "flat", "flat")
+    reg_base("ngoNgu-thai", 0x0E07, c_ng, lsb=SB * 0.56, rsb=SB * 0.90, bottom_ratio=0.74)
 
     # 8. จ choChan U+0E08 (authentic outward-facing left head turning DOWN into base — 100% distinct from inward-headed อ!)
     c_ch = stroke(cubic_chain([
@@ -415,19 +417,19 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     ch_top = B - 0.34 * wh
     c_ching = (
         stroke(cubic_chain([
-            ((82, 500), (118, ch_top), (178, ch_top), (230, ch_top)),
+            ((72, 488), (114, ch_top), (178, ch_top), (230, ch_top)),
             ((230, ch_top), (332, ch_top), (rx_ch, 488), (rx_ch, 350)),
             ((rx_ch, 350), (rx_ch, 220), (rx_ch, 110), (rx_ch, cv)),
-        ]), "pillow", "pillow")
+        ]), "flat", "flat")
         + stroke(cubic_chain([
-            ((58, 228), (58, 96), (112, 0.46 * wh), (218, 0.46 * wh)),
+            ((58, 248), (58, 96), (112, 0.46 * wh), (218, 0.46 * wh)),
             ((218, 0.46 * wh), (rx_ch - 68, 0.46 * wh), (rx_ch - 20, 108), (rx_ch, 228)),
-        ]), "pillow", "flat", prof=[0.92, 0.96, 0.84])
+        ]), "flat", "flat", prof=[0.92, 0.96, 0.84])
     )
     reg_base("choChing-thai", 0x0E09, c_ching, lsb=SB * 1.10, rsb=SB)
 
-    reg_base("choChang-thai", 0x0E0A, kho_khai_body(notched=False, tail=True), rsb=SB * 0.20, top_right_inset=116.0 + 0.35 * wv)
-    reg_base("soSo-thai", 0x0E0B, kho_khai_body(notched=True, tail=True), rsb=SB * 0.20, top_right_inset=116.0 + 0.35 * wv)
+    reg_base("choChang-thai", 0x0E0A, kho_khai_body(notched=False, tail=True), rsb=SB * 0.45, top_right_inset=116.0 + 0.35 * wv)
+    reg_base("soSo-thai", 0x0E0B, kho_khai_body(notched=True, tail=True), rsb=SB * 0.45, top_right_inset=116.0 + 0.35 * wv)
 
     # 12. ฌ choChoe U+0E0C (compact ก-arch + generous airy ม-style right loop that stays wide open in SemiBold!)
     c_zh = (
@@ -537,8 +539,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     c_tph = (
         stroke(cubic_chain([
             ((lx_t + 6, 235), (lx_t + 54, 295), (lx_t + 168, 290), (lx_t + 198, 218)),
-            ((lx_t + 198, 218), (lx_t + 216, 158), (lx_t + 204, 58), (lx_t + 148, 18)),
-            ((lx_t + 148, 18), (lx_t + 104, -12 + 0.46 * wh), (lx_t + 36, 12), (lx_t + 6, 72)),
+            ((lx_t + 198, 218), (lx_t + 216, 158), (lx_t + 204, 58), (lx_t + 148, 0.46 * wh)),
+            ((lx_t + 148, 0.46 * wh), (lx_t + 104, 0.46 * wh), (lx_t + 36, 18), (lx_t + 6, 72)),
         ]), "flat", "flat", w_scale=0.84)
         + stroke(cubic_chain([
             ((lx_t + 6, cv + 18), (lx_t + 6, 220), (lx_t + 10, 448), (lx_t + 58, 515)),
@@ -565,8 +567,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("noNen-thai", 0x0E13, c_nn, lsb=SB * 0.68, rsb=SB)
 
-    reg_base("doDek-thai", 0x0E14, do_dek_body(notched=False), lsb=SB * 0.90, rsb=SB * 0.72)
-    reg_base("toTao-thai", 0x0E15, do_dek_body(notched=True), lsb=SB * 0.90, rsb=SB * 0.72)
+    reg_base("doDek-thai", 0x0E14, do_dek_body(notched=False), lsb=SB * 0.90, rsb=SB * 0.98)
+    reg_base("toTao-thai", 0x0E15, do_dek_body(notched=True), lsb=SB * 0.90, rsb=SB * 0.98)
 
     # 22. ถ thoThung U+0E16
     c_th = (
@@ -586,17 +588,21 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("thoThahan-thai", 0x0E17, c_t1)
 
-    # 24. ธ thoThong U+0E18 (authentic upright loopless ธ: clean straight front stem + horizontal shelf — NEVER reads as digit 5!)
+    # 24. ธ thoThong U+0E18 (authentic MiSansTH loopless ธ: open left gap separating top hood/waist from upright lower-left leg!)
+    th_wy = 392.0
     c_thong = (
         stroke(cubic_chain([
-            ((352, B - 0.44 * wh), (220, B - 0.44 * wh), (125, B - 0.44 * wh), (80, B - 0.44 * wh)),
-            ((80, B - 0.44 * wh), (52, B - 0.44 * wh), (46, 510), (46, 445)),
-            ((46, 445), (46, 330), (46, 225), (46, 148)),
-            ((46, 148), (46, 46), (102, 0.46 * wh), (206, 0.46 * wh)),
-            ((206, 0.46 * wh), (314, 0.46 * wh), (362, 58), (362, 188)),
-            ((362, 188), (362, 310), (318, 376), (226, 376)),
-        ]), "pillow", "flat")
-        + stroke(_line((234, 376), (48, 376)), "flat", "flat", w_scale=0.92)
+            ((346, B - 50), (294, B - 0.34 * wh), (210, B - 0.34 * wh), (144, B - 0.34 * wh)),
+            ((144, B - 0.34 * wh), (72, B - 0.34 * wh), (48, 496), (48, 424)),
+            ((48, 424), (48, 400), (48, 382), (48, th_wy - 0.48 * wh)),
+        ]), "flat", "flat")
+        + stroke(cubic_chain([
+            ((48 - 0.48 * wv, th_wy), (124, th_wy - 4), (218, 376), (274, 362)),
+            ((274, 362), (358, 338), (366, 266), (366, 182)),
+            ((366, 182), (366, 62), (310, 0.46 * wh), (206, 0.46 * wh)),
+            ((206, 0.46 * wh), (104, 0.46 * wh), (56, 56), (56, 152)),
+            ((56, 152), (56, 196), (56, 230), (56, 262)),
+        ]), "flat", "flat")
     )
     reg_base("thoThong-thai", 0x0E18, c_thong)
 
@@ -650,20 +656,22 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("yoYak-thai", 0x0E22, c_yo)
 
-    # 35. ร roRua U+0E23 (+ roRua-thai.ss01) — romantic graceful S-flow aligned to B!
+    # 35. ร roRua U+0E23 (+ roRua-thai.ss01) — formal wide MiSansTH architectural S-bar (zero skinny handwritten squiggle!)
     def build_ro_rua(ss01: bool = False) -> List[Contour]:
-        top_end_x = 285.0 if ss01 else 258.0
+        top_end_x = 304.0 if ss01 else 284.0
         top_y = B - 0.46 * wh
+        yb = 0.46 * wh
         pts = cubic_chain([
-            ((46, 36), (102, 0.44 * wh), (202, 14), (218, 118)),
-            ((218, 118), (232, 222), (162, 315), (92, 378)),
-            ((92, 378), (28, 432), (48, top_y), (150, top_y)),
-            ((150, top_y), (212, top_y), (top_end_x - 24, top_y + 4), (top_end_x, top_y + 8)),
+            ((46, yb), (110, yb), (186, yb), (232, yb + 16)),
+            ((232, yb + 16), (274, yb + 56), (268, 206), (204, 276)),
+            ((204, 276), (148, 336), (48, 368), (48, 450)),
+            ((48, 450), (48, top_y), (104, top_y), (168, top_y)),
+            ((168, top_y), (212, top_y), (250, top_y), (top_end_x, top_y)),
         ])
-        return stroke(pts)
+        return stroke(pts, "flat", "flat")
 
-    reg_base("roRua-thai", 0x0E23, build_ro_rua(False), lsb=SB * 0.82, rsb=SB * 0.70)
-    reg_base("roRua-thai.ss01", None, build_ro_rua(True), lsb=SB * 0.82, rsb=SB * 0.60)
+    reg_base("roRua-thai", 0x0E23, build_ro_rua(False), lsb=SB * 0.72, rsb=SB * 0.78)
+    reg_base("roRua-thai.ss01", None, build_ro_rua(True), lsb=SB * 0.72, rsb=SB * 0.70)
 
     reg_base("loLing-thai", 0x0E25, lo_ling_body(tail=False, ss01=False))
     reg_base("loLing-thai.ss01", None, lo_ling_body(tail=False, ss01=True))
@@ -677,26 +685,26 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base("woWaen-thai", 0x0E27, c_wo, lsb=SB * 0.65, rsb=SB * 0.88)
 
     tail_top_y = 594.0 if S.wght == 400 else 606.0
-    reg_base("soSala-thai", 0x0E28, kho_khwai_body(notched=False, tail=True), rsb=-12.0, top_right_inset=156.0 + 0.52 * wv, top_y=tail_top_y)
+    reg_base("soSala-thai", 0x0E28, kho_khwai_body(notched=False, tail=True), rsb=12.0, top_right_inset=156.0 + 0.52 * wv, top_y=tail_top_y)
 
     # 39. ษ soRusi U+0E29 (บ-box + unmistakable crisp mid-right inward bar ไส้ ษ!)
     c_sr = bo_box() + stroke(_line((175, 290), (398, 290)), "pillow", "flat", w_scale=0.88)
     reg_base("soRusi-thai", 0x0E29, c_sr)
 
-    reg_base("soSua-thai", 0x0E2A, lo_ling_body(tail=True, ss01=False), rsb=-4.0, top_right_inset=124.0 + 0.48 * wv, top_y=tail_top_y)
-    reg_base("soSua-thai.ss01", None, lo_ling_body(tail=True, ss01=True), rsb=-10.0, top_right_inset=142.0 + 0.48 * wv, top_y=tail_top_y)
+    reg_base("soSua-thai", 0x0E2A, lo_ling_body(tail=True, ss01=False), rsb=14.0, top_right_inset=124.0 + 0.48 * wv, top_y=tail_top_y)
+    reg_base("soSua-thai.ss01", None, lo_ling_body(tail=True, ss01=True), rsb=8.0, top_right_inset=142.0 + 0.48 * wv, top_y=tail_top_y)
 
-    # 41. ห hoHip U+0E2B (elegant MiSans-style loopless ห: sleek left leg + diagonal bridge rising to graceful top-right open cup + straight right leg!)
+    # 41. ห hoHip U+0E2B (formal MiSansTH loopless ห: crisp vertical legs + clean taut arch + compact flat top-right bar!)
     c_ho = (
-        stroke(_line((46, B - cv), (46, cv)))
+        stroke(_line((48, B), (48, 0)))
         + stroke(cubic_chain([
-            ((46, 165), (118, 325), (212, 445), (305, 445)),
-            ((305, 445), (362, 445), (382, 405), (382, 315)),
-            ((382, 315), (382, 185), (382, 95), (382, cv)),
-        ]), "flat", "pillow")
+            ((48, 180), (112, 338), (206, 440), (302, 440)),
+            ((302, 440), (362, 440), (386, 402), (386, 310)),
+            ((386, 310), (386, 185), (386, 95), (386, 0)),
+        ]), "flat", "flat")
         + stroke(cubic_chain([
-            ((245, 422), (245, 512), (305, B - 0.36 * wh), (382, B - 52)),
-        ]), "flat", "pillow", w_scale=0.84)
+            ((232, 424), (242, 512), (294, B - 0.38 * wh), (388, B - 0.44 * wh)),
+        ]), "flat", "flat", w_scale=0.86)
     )
     reg_base("hoHip-thai", 0x0E2B, c_ho)
 
@@ -712,76 +720,72 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("loChula-thai", 0x0E2C, c_lc, lsb=SB * 0.72, rsb=-4.0, top_right_inset=242.0 + 0.88 * wv)
 
-    reg_base("oAng-thai", 0x0E2D, o_ang_body(tail=False), lsb=SB, rsb=SB * 0.88, top_right_inset=0.68 * wv)
-    reg_base("hoNokhuk-thai", 0x0E2E, o_ang_body(tail=True), rsb=-14.0, top_right_inset=156.0 + 0.35 * wv, bottom_ratio=0.60)
+    reg_base("oAng-thai", 0x0E2D, o_ang_body(tail=False), lsb=SB, rsb=SB * 0.92, top_right_inset=0.68 * wv)
+    reg_base("hoNokhuk-thai", 0x0E2E, o_ang_body(tail=True), rsb=16.0, top_right_inset=156.0 + 0.35 * wv, bottom_ratio=0.60)
 
     # ------------------------------------------------------------------
-    # LEADING VOWELS (เ แ โ ใ ไ) — Ultra-clean, poised, ZERO clunky bottom feet!
+    # LEADING VOWELS (เ แ โ ใ ไ) — Pure crisp architectural vertical stems (MiSansTH style!)
     # ------------------------------------------------------------------
     def sara_e_shape(dx: float = 0.0) -> List[Contour]:
-        # Sleek straight stem with whisper-soft subtle bottom-right bevel (clamped cleanly at baseline!)
-        return stroke(cubic_chain([
-            ((40 + dx, B - cv), (40 + dx, 290), (40 + dx, 115), (42 + dx, 54)),
-            ((42 + dx, 54), (44 + dx, 22), (62 + dx, 0.48 * wh), (86 + dx, 0.48 * wh)),
-        ]))
+        # Pure straight vertical architectural pillar — zero curved bottom foot!
+        return stroke(_line((40 + dx, B), (40 + dx, 0)))
 
-    reg(fit_glyph("saraE-thai", 0x0E40, sara_e_shape(0.0), SB * 1.15, SB * 1.05))
-    reg(fit_glyph("saraAe-thai", 0x0E41, sara_e_shape(0.0) + sara_e_shape(168.0), SB * 1.05, SB * 1.05))
+    reg(fit_glyph("saraE-thai", 0x0E40, sara_e_shape(0.0), SB * 1.15, SB * 1.10))
+    reg(fit_glyph("saraAe-thai", 0x0E41, sara_e_shape(0.0) + sara_e_shape(186.0), SB * 1.05, SB * 1.10))
 
-    # โ U+0E42 (PROVEN 100% OCR PASS: true Thai swan-neck; clean rsb so โป้/โพ stay crisp!)
+    # โ U+0E42 (poised formal MiSansTH โ: straight vertical stem + restrained crisp horizontal-ish top arch!)
     c_so = stroke(cubic_chain([
-        ((120, cv), (120, 300), (120, 520), (105, 605)),
-        ((105, 605), (88, 675), (22, 715), (32, 768)),
-        ((32, 768), (45, 825), (155, 825), (206, 788)),
-    ]))
-    reg(fit_glyph("saraO-thai", 0x0E42, c_so, SB * 0.15, -20.0))
+        ((116, 0), (116, 260), (116, 480), (114, 608)),
+        ((114, 608), (110, 678), (38, 704), (40, 744)),
+        ((40, 744), (42, 782), (124, 784), (208, 766)),
+    ]), "flat", "vert")
+    reg(fit_glyph("saraO-thai", 0x0E42, c_so, SB * 0.15, -6.0))
 
-    # ใ U+0E43 (generous wide-open top spiral that NEVER clogs + clean straight vertical foot with ZERO nick!)
-    sx_mm = 248.0
+    # ใ U+0E43 (poised formal MiSansTH ใ: straight vertical stem + compact crisp circular top hook!)
+    sx_mm = 228.0
     c_mm = stroke(cubic_chain([
-        ((sx_mm, cv), (sx_mm, 240), (sx_mm, 460), (sx_mm, 646)),
-        ((sx_mm, 646), (sx_mm, ASC + 30), (sx_mm - 102, ASC + 36), (sx_mm - 178, ASC - 16)),
-        ((sx_mm - 178, ASC - 16), (sx_mm - 224, ASC - 74), (sx_mm - 202, ASC - 188), (sx_mm - 106, ASC - 194)),
-        ((sx_mm - 106, ASC - 194), (sx_mm - 48, ASC - 198), (sx_mm - 18, ASC - 156), (sx_mm - 42, ASC - 106)),
-    ]), "pillow", "pillow", prof=[1.0, 0.96, 0.80, 0.70, 0.64])
-    reg(fit_glyph("saraAiMaimuan-thai", 0x0E43, c_mm, -14.0, SB * 0.68))
+        ((sx_mm, 0), (sx_mm, 240), (sx_mm, 460), (sx_mm, 646)),
+        ((sx_mm, 646), (sx_mm, 774), (sx_mm - 88, 782), (sx_mm - 156, 738)),
+        ((sx_mm - 156, 738), (sx_mm - 196, 690), (sx_mm - 178, 596), (sx_mm - 94, 590)),
+        ((sx_mm - 94, 590), (sx_mm - 44, 588), (sx_mm - 18, 622), (sx_mm - 38, 662)),
+    ]), "flat", "flat", prof=[1.0, 0.96, 0.80, 0.72, 0.66])
+    reg(fit_glyph("saraAiMaimuan-thai", 0x0E43, c_mm, -8.0, SB * 0.72))
 
-    # ไ U+0E44 (AUTHENTIC MiSans ไม้มลาย; balanced rsb so ไป้/ไฟ never collide!)
+    # ไ U+0E44 (formal MiSansTH ไ: straight vertical stem + crisp architectural horizontal top!)
     sx_ml = 115.0
     c_ml = stroke(fillet_polyline([
-        (sx_ml + 22, 0.48 * wh),
-        (sx_ml, 0.48 * wh),
-        (sx_ml, 620),
-        (sx_ml + 82, ASC + 10),
-        (sx_ml - 95, ASC + 10),
-    ], [0, 20, 10, 8, 0]))
-    reg(fit_glyph("saraAiMaimalai-thai", 0x0E44, c_ml, SB * 0.15, -18.0))
+        (sx_ml, 0),
+        (sx_ml, 628),
+        (sx_ml + 78, 766),
+        (sx_ml - 92, 766),
+    ], [0, 8, 8, 0]))
+    reg(fit_glyph("saraAiMaimalai-thai", 0x0E44, c_ml, SB * 0.15, 6.0))
 
     # ------------------------------------------------------------------
     # FOLLOWING VOWELS (ะ า ำ ๅ ฤ ฦ)
     # ------------------------------------------------------------------
-    # ะ U+0E30 (delicate, compact, graceful double flicks!)
+    # ะ U+0E30 (compact, crisp formal MiSansTH twin horizontal hooks!)
     def half_sara_a(dy: float) -> List[Contour]:
         return stroke(cubic_chain([
-            ((35, 138 + dy), (68, 72 + dy), (155, 62 + dy), (205, 102 + dy)),
-            ((205, 102 + dy), (235, 128 + dy), (242, 162 + dy), (228, 192 + dy)),
-        ]), w_scale=0.84)
+            ((36, 134 + dy), (48, 78 + dy), (112, 74 + dy), (168, 84 + dy)),
+            ((168, 84 + dy), (192, 90 + dy), (202, 114 + dy), (196, 146 + dy)),
+        ]), "flat", "flat", w_scale=0.82)
 
-    reg(fit_glyph("saraA-thai", 0x0E30, half_sara_a(0.0) + half_sara_a(265.0), SB * 0.95))
+    reg(fit_glyph("saraA-thai", 0x0E30, half_sara_a(0.0) + half_sara_a(228.0), SB * 0.90))
 
     def sara_aa_shape(bottom_y: Optional[float] = None) -> List[Contour]:
         by = cv if bottom_y is None else bottom_y
         return stroke(cubic_chain([
-            ((22, B - 84), (78, B - 0.36 * wh), (190, B - 0.36 * wh), (242, B - 44)),
-            ((242, B - 44), (288, B - 88), (302, 435), (302, 345)),
-            ((302, 345), (302, 230), (302, 120), (302, by)),
+            ((24, B - 54), (72, B - 0.36 * wh), (178, B - 0.36 * wh), (234, B - 44)),
+            ((234, B - 44), (278, B - 84), (288, 435), (288, 345)),
+            ((288, 345), (288, 230), (288, 120), (288, by)),
         ]))
 
     reg(fit_glyph("saraAa-thai", 0x0E32, sara_aa_shape(), SB * 0.70, SB * 1.0))
     reg(fit_glyph("lakkhangyao-thai", 0x0E45, sara_aa_shape(bottom_y=-165.0), SB * 0.70, SB * 1.0))
     reg(fit_glyph("lakkhangyao-thai.lig", None, sara_aa_shape(bottom_y=-165.0), SB * 0.42, SB * 1.0))
 
-    c_am = superellipse_ring(-55.0, 688.0, 52.0, 52.0, wv * 0.52, wh * 0.52, 2.1, 2.0) + sara_aa_shape()
+    c_am = superellipse_ring(-55.0, 688.0, 52.0 / CIRC_X, 52.0, wv * 0.52, wh * 0.52, 2.1, 2.0) + sara_aa_shape()
     c_am_tr = translate_contours(c_am, 22.0, 0.0)
     _, _, am_x1, _ = contours_bbox(c_am_tr)
     reg(GlyphData("saraAm-thai", 0x0E33, round(am_x1 + SB), c_am_tr))
@@ -844,58 +848,59 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             anc_n = {"_top": (nax, 588.0), "top": (nhx, top_y + sb_mkmk_lift)}
             reg(fit_mark(f"{name}.narrow", None, c_nar, anc_n, anchor_x_target=("_top", native_top_x)))
 
-    # ิ saraI U+0E34 (WIDE sleek dome 348u right-justified flush with consonant right stem!)
+    # ิ saraI U+0E34 (sleek low-profile formal MiSansTH wing — crisp flat bottom & taut low top!)
     def sara_i_base() -> List[Contour]:
         return (
             stroke(cubic_chain([
-                ((0, 646), (18, 700), (90, 722), (174, 722)),
-                ((174, 722), (258, 722), (330, 700), (348, 646)),
-            ]), "flat", "flat", w_scale=0.66)
-            + stroke(_line((0, 646), (348, 646)), "pillow", "pillow", w_scale=0.62)
+                ((0, 646), (22, 690), (96, 704), (174, 704)),
+                ((174, 704), (252, 704), (326, 690), (348, 646)),
+            ]), "flat", "flat", w_scale=0.64)
+            + stroke(_line((-6, 646), (354, 646)), "flat", "flat", w_scale=0.62)
         )
 
     c_i = sara_i_base()
-    reg_above("saraI-thai", 0x0E34, c_i, top_y=784.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv)
+    reg_above("saraI-thai", 0x0E34, c_i, top_y=770.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv)
 
-    # ี saraIi U+0E35 (wide sleek dome + crisp vertical right stem; wv-proportional inset keeps ท→ี→่ in one straight column on both weights!)
-    c_ii = c_i + stroke(_line((338, 648), (338, 784)), "flat", "pillow", w_scale=0.72)
-    reg_above("saraIi-thai", 0x0E35, c_ii, top_y=842.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv)
+    # ี saraIi U+0E35 (sleek formal wing + crisp vertical right tick!)
+    c_ii = c_i + stroke(_line((336, 648), (336, 788)), "flat", "flat", w_scale=0.72)
+    reg_above("saraIi-thai", 0x0E35, c_ii, top_y=834.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv)
 
-    # ึ saraUe U+0E36 (wide sleek dome + crisp open top-right circle with protected eye on SemiBold)
-    c_ue = c_i + superellipse_ring(306.0, 754.0, 46.0, 46.0, min(32.0, wv * 0.40), min(30.0, wh * 0.40), 2.1, 2.0)
-    reg_above("saraUe-thai", 0x0E36, c_ue, top_y=828.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.48 * wv)
+    # ึ saraUe U+0E36 (sleek formal wing + crisp geometric circular ring!)
+    c_ue = c_i + superellipse_ring(304.0, 744.0, 46.0 / CIRC_X, 46.0, min(32.0, wv * 0.42), min(30.0, wh * 0.42), 2.05, 2.0)
+    reg_above("saraUe-thai", 0x0E36, c_ue, top_y=820.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.48 * wv)
 
-    # ื saraUee U+0E37 (wide sleek dome + two crisp parallel right ticks to y=784!)
+    # ื saraUee U+0E37 (sleek formal wing + two crisp parallel right ticks!)
     c_uee = (
         c_i
-        + stroke(_line((242, 654), (242, 784)), "flat", "pillow", w_scale=0.64)
-        + stroke(_line((338, 648), (338, 784)), "flat", "pillow", w_scale=0.64)
+        + stroke(_line((240, 654), (240, 788)), "flat", "flat", w_scale=0.64)
+        + stroke(_line((336, 648), (336, 788)), "flat", "flat", w_scale=0.64)
     )
-    reg_above("saraUee-thai", 0x0E37, c_uee, top_y=842.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv)
+    reg_above("saraUee-thai", 0x0E37, c_uee, top_y=834.0, make_left=True, make_narrow=True, right_inset=0.54 * wv, host_right_inset=0.44 * wv)
 
-    # ั maiHanAkat U+0E31 (PROVEN W210 100% PASS on จังหวะ/สวัสดี/ครับ/กัน across Regular & SemiBold!)
-    c_mha = stroke(cubic_chain([
-        ((-6, 796), (0, 722), (24, 678), (72, 678)),
-        ((72, 678), (134, 678), (172, 678), (204, 678)),
-    ]), w_scale=0.72)
-    reg_above("maiHanAkat-thai", 0x0E31, c_mha, top_y=824.0, make_left=True, right_inset=0.48 * wv, host_right_inset=0.46 * wv, left_scale_x=0.84)
+    # ั maiHanAkat U+0E31 (crisp geometric MiSansTH ไม้หันอากาศ!)
+    c_mha = stroke(fillet_polyline([
+        (0, 792),
+        (16, 676),
+        (210, 676),
+    ], [0, 34, 0]), "flat", "flat", w_scale=0.72)
+    reg_above("maiHanAkat-thai", 0x0E31, c_mha, top_y=820.0, make_left=True, right_inset=0.48 * wv, host_right_inset=0.46 * wv, left_scale_x=0.84)
 
-    # ํ nikhahit U+0E4D (crisp open ring with protected bright inner eye in both Regular & SemiBold!)
-    c_nik = superellipse_ring(0.0, 692.0, 56.0, 56.0, min(38.0, wv * 0.44), min(34.0, wh * 0.44), 2.1, 2.0)
+    # ํ nikhahit U+0E4D (crisp geometric open circle!)
+    c_nik = superellipse_ring(0.0, 692.0, 54.0 / CIRC_X, 54.0, min(36.0, wv * 0.44), min(34.0, wh * 0.44), 2.05, 2.0)
     reg_above("nikhahit-thai", 0x0E4D, c_nik, top_y=792.0, make_left=True, right_inset=0.58 * wv, host_right_inset=0.58 * wv, left_scale_x=0.92)
 
-    # ็ maiTaikhu U+0E47 (generous, clearly legible ๘-style arch + tall rising tail; .left alternate for ป็/เป็ด/ฝ็/ฟ็/ฬ็!)
+    # ็ maiTaikhu U+0E47 (crisp structured MiSansTH ไม้ไต่คู้!)
     c_mtk = (
         stroke(cubic_chain([
-            ((12, 682), (10, 764), (88, 792), (166, 756)),
-            ((166, 756), (218, 730), (242, 684), (242, 642)),
-        ]), "pillow", "pillow", w_scale=0.68)
+            ((12, 684), (16, 762), (88, 784), (162, 756)),
+            ((162, 756), (212, 734), (234, 688), (234, 646)),
+        ]), "flat", "flat", w_scale=0.68)
         + stroke(cubic_chain([
-            ((12, 682), (48, 638), (124, 640), (176, 680)),
-            ((176, 680), (228, 720), (264, 774), (284, 834)),
-        ]), "flat", "pillow", w_scale=0.64)
+            ((12, 684), (48, 646), (122, 648), (172, 684)),
+            ((172, 684), (218, 718), (254, 768), (274, 826)),
+        ]), "flat", "flat", w_scale=0.64)
     )
-    reg_above("maiTaikhu-thai", 0x0E47, c_mtk, top_y=852.0, make_left=True, right_inset=66.0, left_scale_x=1.0, left_scale_y=1.0, left_shift_x=28.0)
+    reg_above("maiTaikhu-thai", 0x0E47, c_mtk, top_y=848.0, make_left=True, right_inset=66.0, left_scale_x=1.0, left_scale_y=1.0, left_shift_x=28.0)
 
     # ์ thanthakhat U+0E4C (elevated y=676..824 with right_inset=58 so ย+์ passes 100% on both Regular & SemiBold!)
     c_thk = stroke(cubic_chain([
@@ -925,17 +930,17 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         _, _, x1h, _ = contours_bbox(c_hi)
         reg(fit_mark(f"{name}.high", None, c_hi, {"_top": (x1h - right_inset * 0.92, 626.0)}, anchor_x_target=("_top", native_top_x)))
 
-    # ่ maiEk U+0E48 (0.88*wv bold column flush with consonant right stem edge; .high compact so พี่/ที่ stays well below winAscent!)
-    c_ek = stroke(_line((0, 648), (0, 814)), "pillow", "pillow", w_scale=0.88)
+    # ่ maiEk U+0E48 (crisp flat-cut column flush with consonant right stem; .high stays well below winAscent!)
+    c_ek = stroke(_line((0, 640), (0, 826)), "flat", "flat", w_scale=0.88)
     reg(fit_mark("maiEk-thai", 0x0E48, c_ek, {"_top": (-0.13 * wv, 592.0)}, anchor_x_target=("_top", native_top_x)))
-    reg(fit_mark("maiEk-thai.high", None, scale_contours(c_ek, 0.92, 0.86, ox=0.0, oy=648.0), {"_top": (0.0, 622.0)}, anchor_x_target=("_top", native_top_x)))
+    reg(fit_mark("maiEk-thai.high", None, scale_contours(c_ek, 0.92, 0.86, ox=0.0, oy=640.0), {"_top": (0.0, 622.0)}, anchor_x_target=("_top", native_top_x)))
 
-    # ้ maiTho U+0E49 (single continuous smooth arch-to-tail stroke — ZERO rough join; compact .high!)
+    # ้ maiTho U+0E49 (crisp structured geometric MiSansTH ไม้โท — taut arch + flat floor + clean angled right tick!)
     c_tho = stroke(cubic_chain([
-        ((12, 744), (26, 790), (80, 794), (108, 750)),
-        ((108, 750), (128, 718), (94, 654), (128, 656)),
-        ((128, 656), (176, 658), (226, 686), (262, 768)),
-    ]), "pillow", "pillow", w_scale=0.70)
+        ((14, 750), (34, 792), (90, 792), (104, 744)),
+        ((104, 744), (114, 710), (96, 660), (126, 660)),
+        ((126, 660), (172, 660), (220, 672), (248, 766)),
+    ]), "flat", "flat", w_scale=0.70)
     x0_t, _, x1_t, _ = contours_bbox(c_tho)
     reg(fit_mark("maiTho-thai", 0x0E49, c_tho, {"_top": (x1_t - 68.0, 592.0)}, anchor_x_target=("_top", native_top_x)))
     c_tho_hi = scale_contours(c_tho, 0.94, 0.90, ox=x1_t, oy=648.0)
@@ -972,14 +977,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             c_lo = translate_contours(scale_contours(c, 0.86, 0.78, ox=cx, oy=-90.0), 0.0, 38.0)
             reg(fit_mark(f"{name}.low", None, c_lo, {"_bottom": (cx, -20.0)}))
 
-    # ุ saraU U+0E38 (crisp 90u white gap below baseline: y=-92..-248)
-    c_u = stroke(fillet_polyline([(14, -92), (72, -92), (72, -248)], [0, 12, 0]), w_scale=0.72)
+    # ุ saraU U+0E38 (crisp flat-cap compensated white gap & stem length!)
+    c_u = stroke(fillet_polyline([(4, -90), (72, -90), (72, -262)], [0, 10, 0]), w_scale=0.72)
     reg_below("saraU-thai", 0x0E38, c_u, make_low=True)
 
-    # ู saraUu U+0E39 (authentic asymmetric loopless ู: open left cup + taller right descending leg — distinct from ุ at 12px SB!)
+    # ู saraUu U+0E39 (authentic asymmetric loopless ู: open left cup + crisp flat-cap compensated right leg!)
     c_uu = (
-        stroke(fillet_polyline([(0, -76), (48, -76), (48, -214), (218, -214)], [0, 12, 26, 0]), "pillow", "flat", w_scale=0.70)
-        + stroke(_line((218, -68), (218, -252)), "pillow", "pillow", w_scale=0.70)
+        stroke(fillet_polyline([(-10, -76), (48, -76), (48, -218), (218, -218)], [0, 10, 16, 0]), "flat", "flat", w_scale=0.70)
+        + stroke(_line((218, -64), (218, -264)), "flat", "flat", w_scale=0.70)
     )
     reg_below("saraUu-thai", 0x0E39, c_uu, make_low=True)
     reg_below("phinthu-thai", 0x0E3A, soft_dot(0.0, -145.0, wv * 0.86), make_low=False)
@@ -987,23 +992,23 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # ------------------------------------------------------------------
     # THAI PUNCTUATION & CURRENCY (ฯ ๆ ฿ ๏ ๚ ๛) — Sleek Modern Forms
     # ------------------------------------------------------------------
-    # ฯ paiyannoi U+0E2F (authentic MiSans ฯ: stops cleanly AT baseline y=0, NOT below baseline like ๆ!)
-    c_pyn = stroke(fillet_polyline([(38, B - 28), (38, 325), (222, 325), (222, cv)], [0, 38, 22, 0]), "pillow", "pillow")
+    # ฯ paiyannoi U+0E2F (poised formal MiSansTH ฯ: compact clean upper-left hook + crisp vertical stem!)
+    c_pyn = stroke(fillet_polyline([(40, 476), (40, 354), (218, 354), (218, 0)], [0, 30, 18, 0]), "flat", "flat")
     reg(fit_glyph("paiyannoi-thai", 0x0E2F, c_pyn, SB))
 
-    # ๆ maiyamok U+0E46 (AUTHENTIC MiSans ๆ: crisp rounded top hood curving into left waist hook + straight descending leg — NEVER reads as า!)
+    # ๆ maiyamok U+0E46 (formal MiSansTH ๆ: compact crisp upper-left head + straight vertical descending leg!)
     c_mym = (
         stroke(cubic_chain([
-            ((145, 340), (65, 340), (35, 385), (42, 465)),
-            ((42, 465), (48, B - 0.36 * wh), (145, B - 0.36 * wh), (208, 495)),
-            ((208, 495), (242, 452), (242, 378), (242, 265)),
-            ((242, 265), (242, 120), (242, 20), (242, -95)),
+            ((146, 352), (70, 352), (42, 392), (46, 466)),
+            ((46, 466), (50, B - 0.36 * wh), (144, B - 0.36 * wh), (204, 498)),
+            ((204, 498), (238, 456), (238, 378), (238, 265)),
+            ((238, 265), (238, 120), (238, 20), (238, -95)),
         ]))
     )
     reg(fit_glyph("maiyamok-thai", 0x0E46, c_mym, SB))
 
     # ฿ baht U+0E3F (matched to compiled 720u Latin cap height + lighter SemiBold bars so 12-15px counters stay open!)
-    BH = S.cap_h / TH_S
+    BH = S.cap_h / TH_SY
     b_y0 = 16.0
     b_y1 = BH - 16.0
     b_h = b_y1 - b_y0
@@ -1027,7 +1032,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     sb_ring_t = 0.0 if S.wght == 400 else 13.0
     fm_r = 160.0 + sb_ring_t
-    c_fm = superellipse_ring(185 + sb_ring_t, 285, fm_r, fm_r, wv * 0.66, wh * 0.66, 2.1, 2.0) + soft_dot(185 + sb_ring_t, 285, wv * 0.96)
+    c_fm = superellipse_ring(185 + sb_ring_t, 285, fm_r / CIRC_X, fm_r, wv * 0.66, wh * 0.66, 2.1, 2.0) + soft_dot(185 + sb_ring_t, 285, wv * 0.96, aspect=1.0 / CIRC_X)
     reg(fit_glyph("fongman-thai", 0x0E4F, c_fm, SB))
 
     # ๚ angkhankhu U+0E5A (authentic doubled ฯฯ matching paiyannoi-thai!)
@@ -1052,9 +1057,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     yb_d = 0.46 * wh
     thai_digit_list: List[Tuple[str, int, List[Contour], float, float]] = []
 
-    # ๐ (0) — warm plump superellipse ring matched to Thai digit body height & expanding slightly in SemiBold
+    # ๐ (0) — crisp taut superellipse ring
     z_rx = 230.0 + sb_ring_t
-    c_d0 = superellipse_ring(z_rx, 232, z_rx, 234, wv * 0.90, wh * 0.90, 2.25, 2.15)
+    c_d0 = superellipse_ring(z_rx, 232, z_rx, 234, wv * 0.90, wh * 0.90, 2.38, 2.28)
     thai_digit_list.append(("zero-thai", 0x0E50, c_d0, SB, SB))
 
     # ๑ (1)

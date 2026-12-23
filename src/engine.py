@@ -66,28 +66,28 @@ REGULAR = StyleParams(
     name="Regular",
     wght=400,
     l_stem=86.0,
-    l_bar=74.0,
-    t_stem=79.5,
-    t_bar=68.5,
+    l_bar=77.0,
+    t_stem=77.0,
+    t_bar=70.0,
     t_loop_wall=48.0,
     t_loop_outer_d=122.0,
-    terminal_radius=26.0,
-    sb_latin=54.0,
-    sb_thai=55.0,
+    terminal_radius=8.0,
+    sb_latin=66.0,
+    sb_thai=66.0,
 )
 
 SEMIBOLD = StyleParams(
     name="SemiBold",
     wght=600,
     l_stem=124.0,
-    l_bar=102.0,
-    t_stem=110.5,
-    t_bar=91.0,
+    l_bar=109.0,
+    t_stem=109.0,
+    t_bar=96.0,
     t_loop_wall=64.0,
     t_loop_outer_d=134.0,
-    terminal_radius=34.0,
-    sb_latin=50.0,
-    sb_thai=50.0,
+    terminal_radius=10.0,
+    sb_latin=63.0,
+    sb_thai=62.0,
 )
 
 
@@ -419,10 +419,11 @@ def fillet_polyline(
     radii: Sequence[float] | float,
     closed: bool = False,
     arc_steps: int = 10,
+    radius_scale: float = 0.44,
 ) -> StrokePath:
     """
-    Build an analytical StrokePath of exact straight line legs joined by exact
-    single-cubic superelliptical corner fillets (zero polygon sampling!).
+    Build an analytical StrokePath of exact straight line legs joined by crisp
+    single-cubic architectural corner fillets (zero polygon sampling!).
     """
     arr = [np.asarray(p, dtype=float) for p in pts]
     n = len(arr)
@@ -432,9 +433,9 @@ def fillet_polyline(
         return line_path(tuple(arr[0]), tuple(arr[1]))
 
     if isinstance(radii, (int, float)):
-        r_list = [float(radii)] * n
+        r_list = [float(radii) * radius_scale] * n
     else:
-        r_list = list(radii)
+        r_list = [float(v) * radius_scale for v in radii]
         while len(r_list) < n:
             r_list.append(r_list[-1] if r_list else 0.0)
 
@@ -463,7 +464,7 @@ def fillet_polyline(
         setback = min(setback, 0.48 * min(d1, d2))
         p_start = curr_p + u1 * setback
         p_end = curr_p + u2 * setback
-        k = 0.57
+        k = 0.60
         c1 = p_start + (curr_p - p_start) * k
         c2 = p_end + (curr_p - p_end) * k
         fillets[i] = (p_start, c1, c2, p_end)
@@ -582,7 +583,7 @@ def superellipse_arc_path(
     ry: float,
     deg0: float,
     deg1: float,
-    exp: float = 2.25,
+    exp: float = 2.38,
 ) -> StrokePath:
     """
     Build an exact analytical StrokePath of quadrant/sub-quadrant cubic Bezier
@@ -630,7 +631,7 @@ def superellipse_contour(
     cy: float,
     rx: float,
     ry: float,
-    exp: float = 2.25,
+    exp: float = 2.38,
     ccw: bool = True,
 ) -> Contour:
     """Exact 4-cubic Bezier closed superellipse with on-curve horizontal/vertical extrema."""
@@ -669,19 +670,31 @@ def make_cap_segments(
     out_dir: np.ndarray,
     left_n: np.ndarray,
     half_w: float,
-    style: str = "pillow",
+    style: str = "flat",
 ) -> List[PathSeg]:
     """
     Generate exact Bezier segments sweeping from `end_pt + left_n * half_w`
     around `end_pt` (toward `out_dir`) to `end_pt - left_n * half_w`:
-      - 'flat':      1 line segment
+      - 'flat':      1 perpendicular straight cut
+      - 'horiz':     1 horizontal cut flush at y = end_pt[1] (for diagonal legs A/V/W/X/Y/K/7/พ/ฟ)
+      - 'vert':      1 vertical cut flush at x = end_pt[0] (for Open Sans/MiSans arch terminals)
       - 'round':     2 symmetric circular cubics
       - 'pillow':    2 symmetric superelliptical (p=2.85) cubics
       - 'soft_flat': 2 symmetric superelliptical (p=4.2) cubics
     """
     p_left = end_pt + left_n * half_w
     p_right = end_pt - left_n * half_w
-    if style == "flat" or half_w < 0.25:
+    if style == "horiz" and abs(float(out_dir[1])) >= 0.35 and half_w >= 0.25:
+        s_l = -(float(out_dir[0]) * half_w) / float(out_dir[1])
+        p_lh = p_left + s_l * out_dir
+        p_rh = p_right - s_l * out_dir
+        return [("line", (float(p_lh[0]), float(p_lh[1])), (float(p_rh[0]), float(p_rh[1])))]
+    if style == "vert" and abs(float(out_dir[0])) >= 0.35 and half_w >= 0.25:
+        s_l = (float(out_dir[1]) * half_w) / float(out_dir[0])
+        p_lv = p_left + s_l * out_dir
+        p_rv = p_right - s_l * out_dir
+        return [("line", (float(p_lv[0]), float(p_lv[1])), (float(p_rv[0]), float(p_rv[1])))]
+    if style in ("flat", "horiz", "vert") or half_w < 0.25:
         return [("line", (float(p_left[0]), float(p_left[1])), (float(p_right[0]), float(p_right[1])))]
 
     if style == "round":
@@ -1236,8 +1249,8 @@ def expand_stroke(
     centerline: Union[StrokePath, np.ndarray],
     w_vert: float,
     w_horiz: float,
-    cap_start: str = "pillow",
-    cap_end: str = "pillow",
+    cap_start: str = "flat",
+    cap_end: str = "flat",
     closed: bool = False,
     width_profile: Optional[Sequence[float]] = None,
     sample_step: float = 14.0,
@@ -1342,8 +1355,8 @@ def superellipse_ring(
     ry_outer: float,
     w_vert: float,
     w_horiz: float,
-    exp_outer: float = 2.25,
-    exp_inner: float = 2.15,
+    exp_outer: float = 2.38,
+    exp_inner: float = 2.28,
 ) -> List[Contour]:
     """
     Exact analytical 8-cubic superellipse ring (4 outer CCW + 4 inner CW)
@@ -1361,10 +1374,10 @@ def soft_dot(
     cx: float,
     cy: float,
     diameter: float,
-    aspect: float = 1.06,
-    exp: float = 2.15,
+    aspect: float = 1.0,
+    exp: float = 2.0,
 ) -> List[Contour]:
-    """Exact 4-cubic soft oval dot (for i, j, ., !, ?, :, ;, bullet, ellipsis)."""
+    """Exact 4-cubic crisp geometric circular dot (for i, j, ., !, ?, :, ;, bullet, ellipsis)."""
     rx = 0.5 * diameter * aspect
     ry = 0.5 * diameter
     return [superellipse_contour(cx, cy, rx, ry, exp=exp, ccw=True)]
@@ -1505,10 +1518,10 @@ class GlyphData:
     anchors: Dict[str, Tuple[float, float]] = field(default_factory=dict)
 
 
-def cap_ext(stroke_w: float, style: str = "pillow") -> float:
+def cap_ext(stroke_w: float, style: str = "flat") -> float:
     """Outward extension of a stroke end-cap beyond the centerline endpoint."""
     hw = 0.5 * stroke_w
-    if style == "flat":
+    if style in ("flat", "horiz", "vert"):
         return 0.0
     if style == "round":
         return hw
