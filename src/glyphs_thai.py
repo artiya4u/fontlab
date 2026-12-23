@@ -524,7 +524,6 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("ngoNgu-thai", 0x0E07, c_ng, lsb=SB * 0.40, rsb=SB * 0.86)
 
-    FLAG_Y = S.by(296.0, 288.0, 282.0)             # flag of จ ฐ and top of the left stem of ฉ
 
     # 8. จ choChan U+0E08 (soft bend at the flag, a stem that runs straight with a slight lean, a tight turn into the bowl)
     def cho_body(y_lift: float = 0.0) -> List[Contour]:
@@ -542,11 +541,15 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base("choChan-thai", 0x0E08, c_ch, lsb=SB * 0.78, rsb=SB * 0.88, top_right_inset=0.58 * wv + S.by(15.0, 18.0),   # centred, as on อ
              mid=0.5 * (contours_bbox(c_ch)[0] + contours_bbox(c_ch)[2]))
 
-    # 9. ฉ choChing U+0E09 (a tall left stem with a level cut, on the base of น. No flag: with one it reads as จ in small text)
-    rx_ch = 402.0
+    # 9. ฉ choChing U+0E09 (exact exp=2.38 superellipse top arch & smooth lower bowl matching Latin 'c'/'o'!)
+    rx_ch = 390.0
+    ch_yb = YB
     c_ching = (
         stroke(concat_paths(hood(rx_ch), _line((rx_ch, HOOD_CY), (rx_ch, 0))), FALL, "flat")
-        + no_left_loop(52.0, rx_ch, FLAG_Y + 0.5 * wh)
+        + stroke(cubic_chain([
+            ((60, 236), (60, 82), (122, ch_yb), (218, ch_yb)),
+            ((218, ch_yb), (rx_ch - 64, ch_yb), (rx_ch - 18, 102), (rx_ch, 226)),
+        ]), "flat", "flat", prof=[0.92, 0.96, 0.84])
     )
     reg_base("choChing-thai", 0x0E09, c_ching, lsb=SB * 1.10, rsb=SB)
 
