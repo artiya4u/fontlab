@@ -764,14 +764,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # ------------------------------------------------------------------
     # FOLLOWING VOWELS (ะ า ำ ๅ ฤ ฦ)
     # ------------------------------------------------------------------
-    # ะ U+0E30 (compact, crisp formal MiSansTH twin horizontal hooks!)
+    # ะ U+0E30 (formal MiSansTH twin horizontal hooks centered vertically across Thai body y≈52..528u!)
     def half_sara_a(dy: float) -> List[Contour]:
         return stroke(cubic_chain([
-            ((36, 134 + dy), (48, 78 + dy), (112, 74 + dy), (168, 84 + dy)),
-            ((168, 84 + dy), (192, 90 + dy), (202, 114 + dy), (196, 146 + dy)),
-        ]), "flat", "flat", w_scale=0.82)
+            ((36, 152 + dy), (48, 86 + dy), (112, 82 + dy), (168, 94 + dy)),
+            ((168, 94 + dy), (194, 102 + dy), (206, 134 + dy), (200, 178 + dy)),
+        ]), "flat", "flat", w_scale=0.84)
 
-    reg(fit_glyph("saraA-thai", 0x0E30, half_sara_a(0.0) + half_sara_a(228.0), SB * 0.90))
+    reg(fit_glyph("saraA-thai", 0x0E30, half_sara_a(0.0) + half_sara_a(310.0), SB * 0.90))
 
     def sara_aa_shape(bottom_y: Optional[float] = None) -> List[Contour]:
         by = cv if bottom_y is None else bottom_y
