@@ -1,27 +1,27 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="heart_ui" format="2">
-  <advance width="689"/>
+  <advance width="825"/>
   <unicode hex="2665"/>
   <outline>
     <contour>
-      <point x="344.3" y="38.0" type="curve"/>
-      <point x="544.3" y="175.0"/>
-      <point x="633.7" y="315.0"/>
-      <point x="633.7" y="455.0" type="curve" smooth="yes"/>
-      <point x="633.7" y="610.0"/>
-      <point x="504.3" y="675.0"/>
-      <point x="405.3" y="622.0" type="curve" smooth="yes"/>
-      <point x="370.6" y="602.0"/>
-      <point x="352.7" y="568.0"/>
-      <point x="344.3" y="540.0" type="curve"/>
-      <point x="335.9" y="568.0"/>
-      <point x="318.0" y="602.0"/>
-      <point x="283.3" y="622.0" type="curve" smooth="yes"/>
-      <point x="184.3" y="675.0"/>
-      <point x="54.9" y="610.0"/>
-      <point x="54.9" y="455.0" type="curve" smooth="yes"/>
-      <point x="54.9" y="315.0"/>
-      <point x="144.3" y="175.0"/>
+      <point x="412.4" y="-13.9" type="curve"/>
+      <point x="659.4" y="155.3"/>
+      <point x="769.9" y="328.2"/>
+      <point x="769.9" y="501.1" type="curve" smooth="yes"/>
+      <point x="769.9" y="692.5"/>
+      <point x="610.0" y="772.8"/>
+      <point x="487.8" y="707.3" type="curve" smooth="yes"/>
+      <point x="444.9" y="682.6"/>
+      <point x="422.8" y="640.6"/>
+      <point x="412.4" y="606.0" type="curve"/>
+      <point x="402.0" y="640.6"/>
+      <point x="379.9" y="682.6"/>
+      <point x="337.0" y="707.3" type="curve" smooth="yes"/>
+      <point x="214.8" y="772.8"/>
+      <point x="54.9" y="692.5"/>
+      <point x="54.9" y="501.1" type="curve" smooth="yes"/>
+      <point x="54.9" y="328.2"/>
+      <point x="165.4" y="155.3"/>
     </contour>
   </outline>
 </glyph>

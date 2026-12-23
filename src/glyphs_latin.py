@@ -1016,7 +1016,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ((300, 540), (308, 568), (325, 602), (358, 622)),
         ((358, 622), (452, 675), (575, 610), (575, 455)),
         ((575, 455), (575, 315), (490, 175), (300, 38)),
-    ], ccw=True)], hsx, 1.0, ox=300.0, oy=350.0)
+    ], ccw=True)], hsx * 1.235, 1.235, ox=300.0, oy=259.0)      # as tall as O, so it holds its own next to capitals
     reg(fit_glyph("heart_ui", 0x2665, heart_c, SB * 0.9))
     reg(fit_glyph("heavyheart", 0x2764, heart_c, SB * 0.9))
 
@@ -1024,8 +1024,8 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     star_verts = []
     for k in range(10):
         ang = math.radians(90.0 + k * 36.0)
-        r_s = 285.0 if k % 2 == 0 else 118.0
-        star_verts.append((300.0 + r_s * math.cos(ang), 340.0 + r_s * math.sin(ang)))
+        r_s = 384.0 if k % 2 == 0 else 159.0                      # as tall as the capitals
+        star_verts.append((300.0 + r_s * math.cos(ang), 325.0 + r_s * math.sin(ang)))
     star_c = [polygon_contour(star_verts, ccw=True)]
     reg(fit_glyph("blackstar", 0x2605, star_c, SB * 0.8))
 

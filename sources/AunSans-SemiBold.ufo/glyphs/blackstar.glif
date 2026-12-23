@@ -1,19 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="blackstar" format="2">
-  <advance width="643"/>
+  <advance width="831"/>
   <unicode hex="2605"/>
   <outline>
     <contour>
-      <point x="321.5" y="625.0" type="line"/>
-      <point x="252.1" y="435.5" type="line"/>
-      <point x="50.4" y="428.1" type="line"/>
-      <point x="209.3" y="303.5" type="line"/>
-      <point x="154.0" y="109.4" type="line"/>
-      <point x="321.5" y="222.0" type="line"/>
-      <point x="489.0" y="109.4" type="line"/>
-      <point x="433.7" y="303.5" type="line"/>
-      <point x="592.6" y="428.1" type="line"/>
-      <point x="390.9" y="435.5" type="line"/>
+      <point x="415.6" y="709.0" type="line"/>
+      <point x="322.1" y="453.6" type="line"/>
+      <point x="50.4" y="443.7" type="line"/>
+      <point x="264.4" y="275.9" type="line"/>
+      <point x="189.9" y="14.3" type="line"/>
+      <point x="415.6" y="166.0" type="line"/>
+      <point x="641.3" y="14.3" type="line"/>
+      <point x="566.8" y="275.9" type="line"/>
+      <point x="780.8" y="443.7" type="line"/>
+      <point x="509.1" y="453.6" type="line"/>
     </contour>
   </outline>
 </glyph>
