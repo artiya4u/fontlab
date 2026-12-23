@@ -298,24 +298,25 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             right_leg = stroke(_line((rx, 0), (rx, right_top)), "flat", "flat")
             return left_leg + diag_l + diag_r + right_leg
         else:
-            lx = 58.0
-            rx = 496.0
-            blx = lx + 12.0
-            brx = rx - 12.0
+            # Harmonized slanted 4-leg W architecture matching Latin 'w' (and MiSansTH พ/ฟ/ฬ!)
+            lx = 46.0
+            rx = 486.0
+            blx = lx + 78.0
+            brx = rx - 78.0
             mid = 0.5 * (lx + rx)
             peak_h = B
             left_leg = (
-                stroke(_line((lx - 42, top_y), (lx + 0.35 * wv, top_y)), "flat", "flat")
-                + stroke(_line((lx, B), (blx, 0)), "horiz", "horiz")
+                stroke(_line((lx - 26, top_y), (lx + 0.25 * wv, top_y)), "flat", "flat", w_scale=0.92)
+                + stroke(_line((lx, B), (blx - 10, 0)), "horiz", "horiz")
             )
-            diag_l = stroke(_line((blx + 6, 16), (mid - 4, peak_h)), "flat", "horiz", w_scale=0.92)
-            diag_r = stroke(_line((mid + 4, peak_h), (brx - 6, 16)), "horiz", "flat", w_scale=0.92)
+            diag_l = stroke(_line((blx + 12, 0), (mid - 10, peak_h)), "horiz", "horiz", w_scale=0.92)
+            diag_r = stroke(_line((mid + 10, peak_h), (brx - 12, 0)), "horiz", "horiz", w_scale=0.92)
             right_leg = stroke(
-                fillet_polyline([(brx, 0), (rx, B), (rx, right_top)], [0, 14, 0])
+                fillet_polyline([(brx + 10, 0), (rx, B), (rx, right_top)], [0, 18, 0])
                 if right_top > B
-                else _line((brx, 0), (rx, right_top)),
+                else _line((brx + 10, 0), (rx, right_top)),
                 "horiz",
-                "flat",
+                "horiz" if right_top <= B else "flat",
             )
             return left_leg + diag_l + diag_r + right_leg
 
@@ -707,8 +708,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("hoHip-thai", 0x0E2B, c_ho)
 
-    # 42. ฬ loChula U+0E2C (poised 1.11x ก width matching พ/ฟ + crisp waving top flag with extra SemiBold clearance for ฬี่!)
-    rx_lc = 496.0
+    # 42. ฬ loChula U+0E2C (harmonized slanted พ/ฟ width + crisp waving top flag with SemiBold clearance for ฬี่!)
+    rx_lc = 486.0
     c_lc = (
         pho_w_body(low_peak=False, right_top=ASC - 15.0)
         + stroke(cubic_chain([

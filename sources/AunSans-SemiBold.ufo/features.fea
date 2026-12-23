@@ -152,8 +152,8 @@ feature mark {
     pos base poPla-thai <anchor 332 609> mark @MC_top;
     pos base phoPhung-thai <anchor 562 609> mark @MC_top;
     pos base foFa-thai <anchor 378 609> mark @MC_top;
-    pos base phoPhan-thai <anchor 596 609> mark @MC_top;
-    pos base foFan-thai <anchor 412 609> mark @MC_top;
+    pos base phoPhan-thai <anchor 599 609> mark @MC_top;
+    pos base foFan-thai <anchor 415 609> mark @MC_top;
     pos base phoSamphao-thai <anchor 518 609> mark @MC_top;
     pos base moMa-thai <anchor 498 609> mark @MC_top;
     pos base yoYak-thai <anchor 537 609> mark @MC_top;
@@ -167,7 +167,7 @@ feature mark {
     pos base soSua-thai <anchor 412 627> mark @MC_top;
     pos base soSua-thai.ss01 <anchor 440 627> mark @MC_top;
     pos base hoHip-thai <anchor 503 609> mark @MC_top;
-    pos base loChula-thai <anchor 343 609> mark @MC_top;
+    pos base loChula-thai <anchor 346 609> mark @MC_top;
     pos base oAng-thai <anchor 504 609> mark @MC_top;
     pos base hoNokhuk-thai <anchor 432 609> mark @MC_top;
     pos base ru-thai <anchor 452 609> mark @MC_top;
@@ -207,8 +207,8 @@ feature mark {
     pos base poPla-thai <anchor 463 -21> mark @MC_bottom;
     pos base phoPhung-thai <anchor 497 -21> mark @MC_bottom;
     pos base foFa-thai <anchor 497 -21> mark @MC_bottom;
-    pos base phoPhan-thai <anchor 519 -21> mark @MC_bottom;
-    pos base foFan-thai <anchor 519 -21> mark @MC_bottom;
+    pos base phoPhan-thai <anchor 521 -21> mark @MC_bottom;
+    pos base foFan-thai <anchor 521 -21> mark @MC_bottom;
     pos base phoSamphao-thai <anchor 457 -21> mark @MC_bottom;
     pos base moMa-thai <anchor 449 -21> mark @MC_bottom;
     pos base yoYak-thai <anchor 478 -21> mark @MC_bottom;
@@ -222,7 +222,7 @@ feature mark {
     pos base soSua-thai <anchor 481 -21> mark @MC_bottom;
     pos base soSua-thai.ss01 <anchor 517 -21> mark @MC_bottom;
     pos base hoHip-thai <anchor 452 -21> mark @MC_bottom;
-    pos base loChula-thai <anchor 562 -21> mark @MC_bottom;
+    pos base loChula-thai <anchor 564 -21> mark @MC_bottom;
     pos base oAng-thai <anchor 463 -21> mark @MC_bottom;
     pos base hoNokhuk-thai <anchor 418 -21> mark @MC_bottom;
     pos base ru-thai <anchor 408 -195> mark @MC_bottom;
