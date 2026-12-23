@@ -570,7 +570,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # 13. ญ yoYing U+0E0D + yoYing-thai.less
     c_yy_top = tho_half(YU + 30.0) + u_curve(x_mid, x_end, YU + 60.0, B)
-    yy_yb = -198.0 + 0.45 * wh                     # as deep as ฎ
+    yy_yb = -198.0 + 0.45 * wh                     # as deep as the leg of ฎ
     c_yy_foot = stroke(cubic_chain([               # the right leg runs on below the baseline and turns left
         ((x_end, YU), (x_end, 100.0), (x_end, 20.0), (x_end, -30.0)),
         ((x_end, -30.0), (x_end, yy_yb + 26.0), (x_end - 44.0, yy_yb), (x_end - 122.0, yy_yb)),
@@ -579,18 +579,19 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base("yoYing-thai", 0x0E0D, c_yy_top + c_yy_foot, lsb=SB * 0.68, rsb=SB, bottom_y=-245.0, mid=0.5 * (x_mid + x_end))
     reg_base("yoYing-thai.less", None, c_yy_top, lsb=SB * 0.68, rsb=SB, bottom_y=-20.0, mid=0.5 * (x_mid + x_end))
 
-    # 14. ฎ doChada U+0E0E (authentic Thai outward ภ-foot + clean curved descender)
-    dc_yb = -202 + 0.44 * wh
+    # 14. ฎ doChada U+0E0E (ภ foot; the right leg runs straight down and the tail arches left, its end pointing down)
+    dc_b = -200.0                                  # level bottom of the leg
+    dc_k = S.by(0.90, 0.82, 0.77)
+    dc_t = -48.0 - 0.5 * wh * dc_k                 # top of the arch, clear of the foot above it
     c_dc = (
-        ko_arch(x0=88.0, x1=422.0, left_bottom=150.0, right_bottom=-75.0, cap_lb="flat", cap_rb="flat")
+        ko_arch(x0=88.0, x1=422.0, left_bottom=150.0, right_bottom=dc_b + cv, cap_lb="flat", cap_rb="flat")
         + foot(88.0, 190.0, FOOT_L, -1.0)
         + stroke(cubic_chain([
-            ((422, -70), (422, dc_yb + 34), (386, dc_yb), (322, dc_yb)),
-            ((322, dc_yb), (300, dc_yb), (285, dc_yb), (270, dc_yb)),
-            ((270, dc_yb), (216, dc_yb), (194, dc_yb + 26), (194, S.by(-80.0, -66.0, -58.0))),
-        ]), "flat", LEVEL, w_scale=0.82, prof=[1.22, 1.20, 1.08, 1.0, 1.0, 0.98, 0.84])
+            ((424.0, dc_b + 26.0), (384.0, dc_b + 74.0), (340.0, dc_t), (278.0, dc_t)),
+            ((278.0, dc_t), (218.0, dc_t), (176.0, dc_t - 32.0), (148.0, dc_b + 26.0)),
+        ]), "flat", FALL, w_scale=dc_k)
     )
-    reg_base("doChada-thai", 0x0E0E, c_dc, lsb=SB * 0.50, rsb=SB, bottom_y=-176.0 - S.by(30.0, 30.0, 16.0), bottom_inset=100.0)
+    reg_base("doChada-thai", 0x0E0E, c_dc, lsb=SB * 0.50, rsb=SB, bottom_y=-176.0 - S.by(30.0, 30.0, 16.0))
 
     # 15. ฏ toPatak U+0E0F (authentic Thai outward ภ-foot + wide open double-wave ω descender, crisp in SemiBold & small UI!)
     yb_tp = -192.0 + 0.44 * wh
