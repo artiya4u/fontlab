@@ -123,7 +123,7 @@ feature mark {
     pos base khoKhwai-thai <anchor 523 593> mark @MC_top;
     pos base khoKhon-thai <anchor 523 593> mark @MC_top;
     pos base khoRakhang-thai <anchor 538 593> mark @MC_top;
-    pos base ngoNgu-thai <anchor 366 593> mark @MC_top;
+    pos base ngoNgu-thai <anchor 409 593> mark @MC_top;
     pos base choChan-thai <anchor 470 593> mark @MC_top;
     pos base choChing-thai <anchor 496 593> mark @MC_top;
     pos base choChang-thai <anchor 404 593> mark @MC_top;
@@ -178,7 +178,7 @@ feature mark {
     pos base khoKhwai-thai <anchor 468 -20> mark @MC_bottom;
     pos base khoKhon-thai <anchor 468 -20> mark @MC_bottom;
     pos base khoRakhang-thai <anchor 474 -20> mark @MC_bottom;
-    pos base ngoNgu-thai <anchor 333 -20> mark @MC_bottom;
+    pos base ngoNgu-thai <anchor 362 -20> mark @MC_bottom;
     pos base choChan-thai <anchor 424 -20> mark @MC_bottom;
     pos base choChing-thai <anchor 449 -20> mark @MC_bottom;
     pos base choChang-thai <anchor 456 -20> mark @MC_bottom;
@@ -261,7 +261,7 @@ feature mkmk {
 @K_rquote = [quoteright quotedblright];
 @K_rclose = [parenright bracketright braceright];
 @K_thai_tail = [soSala-thai soSua-thai soSua-thai.ss01 hoNokhuk-thai loChula-thai];
-@K_thai_lead_high = [saraO-thai saraAiMaimalai-thai];
+@K_thai_lead_high = [saraO-thai saraAiMaimuan-thai saraAiMaimalai-thai];
 @K_thai_tall_or_beak = [poPla-thai foFa-thai foFan-thai phoPhan-thai loChula-thai];
 
 feature kern {
@@ -298,12 +298,14 @@ feature kern {
     pos choChang-thai saraAa-thai 17;
     pos saraAiMaimalai-thai roRua-thai 79;
     pos saraAiMaimalai-thai roRua-thai.ss01 79;
-    pos saraAiMaimuan-thai roRua-thai 69;
-    pos saraAiMaimuan-thai roRua-thai.ss01 69;
+    pos saraAiMaimuan-thai roRua-thai 79;
+    pos saraAiMaimuan-thai roRua-thai.ss01 79;
     pos saraO-thai roRua-thai 57;
     pos saraO-thai roRua-thai.ss01 57;
+    pos saraAiMaimuan-thai ngoNgu-thai 69;
     pos saraAiMaimalai-thai ngoNgu-thai 69;
     pos saraO-thai koKai-thai -9;
+    pos saraAiMaimuan-thai koKai-thai -9;
     pos saraAiMaimalai-thai koKai-thai -9;
   } kern_glyph_pairs;
   lookup kern_class_pairs {

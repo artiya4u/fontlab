@@ -229,7 +229,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         ("@K_rquote", ["quoteright", "quotedblright"]),
         ("@K_rclose", ["parenright", "bracketright", "braceright"]),
         ("@K_thai_tail", ["soSala-thai", "soSua-thai", "soSua-thai.ss01", "hoNokhuk-thai", "loChula-thai"]),
-        ("@K_thai_lead_high", ["saraO-thai", "saraAiMaimalai-thai"]),
+        ("@K_thai_lead_high", ["saraO-thai", "saraAiMaimuan-thai", "saraAiMaimalai-thai"]),
         ("@K_thai_tall_or_beak", ["poPla-thai", "foFa-thai", "foFan-thai", "phoPhan-thai", "loChula-thai"]),
     ]
 
@@ -282,12 +282,14 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], style: StyleParams = REG
         ("@K_thai_lead_high", "@K_thai_tall_or_beak", 28),
         ("saraAiMaimalai-thai", "roRua-thai", 64),
         ("saraAiMaimalai-thai", "roRua-thai.ss01", 64),
-        ("saraAiMaimuan-thai", "roRua-thai", 56),
-        ("saraAiMaimuan-thai", "roRua-thai.ss01", 56),
+        ("saraAiMaimuan-thai", "roRua-thai", 64),
+        ("saraAiMaimuan-thai", "roRua-thai.ss01", 64),
         ("saraO-thai", "roRua-thai", 46),
         ("saraO-thai", "roRua-thai.ss01", 46),
+        ("saraAiMaimuan-thai", "ngoNgu-thai", 56),
         ("saraAiMaimalai-thai", "ngoNgu-thai", 56),
         ("saraO-thai", "koKai-thai", -10),
+        ("saraAiMaimuan-thai", "koKai-thai", -10),
         ("saraAiMaimalai-thai", "koKai-thai", -10),
     ]
     # Emit explicit glyph-to-glyph pairs FIRST in their own lookup so class rules NEVER shadow them!

@@ -414,15 +414,18 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("khoRakhang-thai", 0x0E06, c_kr, lsb=SB * 0.72, rsb=SB)
 
-    # 7. ง ngoNgu U+0E07 (derived directly from Latin 'U'/'J' smooth superellipse U-bottom!)
-    ng_yb = -6.0 + 0.46 * wh
-    c_ng = stroke(cubic_chain([
-        ((268, B), (268, 360), (268, 250), (268, ng_yb + 186)),
-        ((268, ng_yb + 186), (268, ng_yb + 56), (220, ng_yb), (154, ng_yb)),
-        ((154, ng_yb), (88, ng_yb), (42, ng_yb + 62), (34, 206)),
-        ((34, 206), (30, 244), (26, 276), (24, 306)),
-    ]), "flat", "horiz")
-    reg_base("ngoNgu-thai", 0x0E07, c_ng, lsb=SB * 0.56, rsb=SB * 0.90, bottom_ratio=0.74)
+    # 7. ง ngoNgu U+0E07 (flat head of ข, bowed right side, slanted left leg with the level cuts of พ)
+    ng_foot, ng_rx, ng_y = 128.0, 318.0, 0.5 * wh
+    c_ng = (
+        stroke(_line((26.0, 404.0), (ng_foot, 0.0)), "horiz", "horiz", w_scale=0.97)
+        + stroke(cubic_chain([
+            ((148.0, HEAD_Y), (166.0, HEAD_Y), (184.0, HEAD_Y), (202.0, HEAD_Y)),
+            ((202.0, HEAD_Y), (284.0, HEAD_Y), (ng_rx, 468.0), (ng_rx, 326.0)),
+            ((ng_rx, 326.0), (ng_rx, 120.0), (262.0, ng_y), (166.0, ng_y)),
+            ((166.0, ng_y), (153.0, ng_y), (141.0, ng_y), (ng_foot, ng_y)),
+        ]), "vert", "vert")
+    )
+    reg_base("ngoNgu-thai", 0x0E07, c_ng, lsb=SB * 0.40, rsb=SB * 0.86, bottom_ratio=0.74)
 
     # 8. จ choChan U+0E08 (exact exp=2.38 Latin 'o'/'c' outer arch with exact 0.0-deg G1 join at -90 deg!)
     def cho_body(y_lift: float = 0.0) -> List[Contour]:
@@ -745,15 +748,15 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     ]), "flat", "vert")
     reg(fit_glyph("saraO-thai", 0x0E42, c_so, SB * 0.15, 6.0))
 
-    # ใ U+0E43 (poised ใ: sleek bottom virtual-head foot + straight stem + crisp circular top hook!)
-    sx_mm = 228.0
-    c_mm = sara_e_shape(sx_mm - 40.0, top=650.0) + node_stroke([
-        ((sx_mm, 646), (sx_mm, 724), (sx_mm - 36, 766), (sx_mm - 94, 766)),
-        ((sx_mm - 94, 766), (sx_mm - 152, 766), (sx_mm - 184, 728), (sx_mm - 184, 678)),
-        ((sx_mm - 184, 678), (sx_mm - 184, 624), (sx_mm - 148, 590), (sx_mm - 98, 590)),
-        ((sx_mm - 98, 590), (sx_mm - 54, 590), (sx_mm - 22, 612), (sx_mm - 8, 652)),
-    ], [1.0, 0.92, 0.80, 0.72, 0.64])
-    reg(fit_glyph("saraAiMaimuan-thai", 0x0E43, c_mm, -8.0, SB * 0.32))
+    # ใ U+0E43 (open hook: starts upper left, turns over to the right, then sweeps down-left into the stem)
+    sx_mm = 115.0
+    mm_top = 772.0
+    c_mm = sara_e_shape(sx_mm - 40.0, top=534.0) + node_stroke([
+        ((30.0, 692.0), (50.0, 744.0), (80.0, mm_top), (120.0, mm_top)),
+        ((120.0, mm_top), (178.0, mm_top), (212.0, 742.0), (212.0, 690.0)),
+        ((212.0, 690.0), (212.0, 618.0), (sx_mm, 620.0), (sx_mm, 530.0)),
+    ], [1.0, 1.0, 1.0, 1.0])
+    reg(fit_glyph("saraAiMaimuan-thai", 0x0E43, c_mm, SB * 0.15, 6.0))
 
     # ไ U+0E44 (ไ: sleek bottom virtual-head foot + straight stem + crisp architectural top!)
     sx_ml = 115.0
