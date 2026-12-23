@@ -264,19 +264,19 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ])
             return bowl + stroke(dome, "pillow", "pillow", prof=[1.0, 0.98, 0.78, 0.98, 1.0])
 
-    # 5) บ / ป family (harmonized with Latin 'U' generous bottom curve while staying clearly flatter than น!)
+    # 5) บ / ป / ษ family (continuous smooth superellipse U-curve harmonized directly to Latin 'U' & MiSans บ/ป!)
     def bo_box(right_top: Optional[float] = None) -> List[Contour]:
         rt = (B - cv) if right_top is None else right_top
         lx = 48.0
         rx = 398.0
-        yb = 0.46 * wh
-        cr = 104.0
+        mid = 0.5 * (lx + rx)
+        hw_u = 0.5 * (rx - lx)
+        yb = -6.0 + 0.46 * wh
         pts = cubic_chain([
-            ((lx, B - cv), (lx, 320), (lx, 215), (lx, yb + cr)),
-            ((lx, yb + cr), (lx, yb + cr * 0.40), (lx + cr * 0.40, yb), (lx + cr, yb)),
-            ((lx + cr, yb), (lx + cr + 40, yb), (rx - cr - 40, yb), (rx - cr, yb)),
-            ((rx - cr, yb), (rx - cr * 0.40, yb), (rx, yb + cr * 0.40), (rx, yb + cr)),
-            ((rx, yb + cr), (rx, 240), (rx, 380), (rx, rt)),
+            ((lx, B), (lx, 360), (lx, 270), (lx, yb + 192)),
+            ((lx, yb + 192), (lx, yb + 58), (mid - hw_u * 0.60, yb), (mid, yb)),
+            ((mid, yb), (mid + hw_u * 0.60, yb), (rx, yb + 58), (rx, yb + 192)),
+            ((rx, yb + 192), (rx, 280), (rx, 380), (rx, rt)),
         ])
         return stroke(pts)
 
@@ -525,10 +525,10 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((198, 452), (198, 275), (198, 125), (198, cv)),
         ]), "pillow", "pillow", prof=[0.95, 0.78, 0.96, 1.0])
         + stroke(cubic_chain([
-            ((198, 230), (248, 420), (304, B - 0.36 * wh), (366, B - 0.36 * wh)),
-            ((366, B - 0.36 * wh), (424, B - 0.36 * wh), (440, 472), (440, 345)),
-            ((440, 345), (440, 195), (440, 95), (440, cv)),
-        ]), "flat", "pillow")
+            ((198, 336), (242, B - 0.36 * wh), (308, B - 0.36 * wh), (366, B - 0.36 * wh)),
+            ((366, B - 0.36 * wh), (426, B - 0.36 * wh), (444, 466), (444, 336)),
+            ((444, 336), (444, 195), (444, 95), (444, 0)),
+        ]), "flat", "flat", prof=[0.84, 1.0, 1.0, 1.0])
     )
     reg_base("thoNangmontho-thai", 0x0E11, c_tn)
 
@@ -538,9 +538,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     mid_t = 0.5 * (lx_t + mx_t)
     c_tph = (
         stroke(cubic_chain([
-            ((lx_t + 6, 235), (lx_t + 54, 295), (lx_t + 168, 290), (lx_t + 198, 218)),
-            ((lx_t + 198, 218), (lx_t + 216, 158), (lx_t + 204, 58), (lx_t + 148, 0.46 * wh)),
-            ((lx_t + 148, 0.46 * wh), (lx_t + 104, 0.46 * wh), (lx_t + 36, 18), (lx_t + 6, 72)),
+            ((lx_t + 6, 206), (lx_t + 52, 250), (lx_t + 152, 248), (lx_t + 180, 178)),
+            ((lx_t + 180, 178), (lx_t + 194, 128), (lx_t + 182, 54), (lx_t + 138, 0.46 * wh)),
+            ((lx_t + 138, 0.46 * wh), (lx_t + 96, 0.46 * wh), (lx_t + 36, 18), (lx_t + 6, 68)),
         ]), "flat", "flat", w_scale=0.84)
         + stroke(cubic_chain([
             ((lx_t + 6, cv + 18), (lx_t + 6, 220), (lx_t + 10, 448), (lx_t + 58, 515)),
@@ -643,17 +643,25 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("moMa-thai", 0x0E21, c_mo)
 
-    # 34. ย yoYak U+0E22 (generous open counter + crisp two-tier waist + square-soft └ base — 100% distinct from ข in Reg & SB!)
+    # 34. ย yoYak U+0E22 (generous open counter + crisp two-tier waist + identical continuous U-curve as บ/ป/U!)
     if S.wght == 400:
-        rx_y, y_indent, y_mid, cp_lo, y_prof = 394.0, 160.0, 338.0, 66.0, None
+        rx_y, y_indent, y_mid, cp_lo, y_prof = 394.0, 160.0, 344.0, 66.0, None
     else:
-        rx_y, y_indent, y_mid, cp_lo, y_prof = 412.0, 174.0, 342.0, 68.0, [1.0, 0.86, 1.0]
+        rx_y, y_indent, y_mid, cp_lo, y_prof = 412.0, 174.0, 348.0, 68.0, [1.0, 0.86, 1.0]
+    lx_y = 44.0
+    mid_y = 0.5 * (lx_y + rx_y)
+    hw_y = 0.5 * (rx_y - lx_y)
+    yb_y = -6.0 + 0.46 * wh
     c_yo = (
         stroke(cubic_chain([
-            ((68, B - cv), (68, 435), (82, 372), (y_indent, y_mid)),
-            ((y_indent, y_mid), (cp_lo, y_mid - 36), (44, 228), (44, 130)),
-        ]), "pillow", "flat", prof=y_prof)
-        + stroke(fillet_polyline([(44, 145), (44, 0.46 * wh), (rx_y, 0.46 * wh), (rx_y, B - cv)], [0, 32, 32, 0]), "flat", "pillow")
+            ((68, B), (68, 438), (82, 376), (y_indent, y_mid)),
+            ((y_indent, y_mid), (cp_lo, y_mid - 34), (lx_y, 248), (lx_y, yb_y + 178)),
+        ]), "flat", "flat", prof=y_prof)
+        + stroke(cubic_chain([
+            ((lx_y, yb_y + 182), (lx_y, yb_y + 56), (mid_y - hw_y * 0.60, yb_y), (mid_y, yb_y)),
+            ((mid_y, yb_y), (mid_y + hw_y * 0.60, yb_y), (rx_y, yb_y + 58), (rx_y, yb_y + 192)),
+            ((rx_y, yb_y + 192), (rx_y, 285), (rx_y, 395), (rx_y, B)),
+        ]), "flat", "flat")
     )
     reg_base("yoYak-thai", 0x0E22, c_yo)
 
@@ -993,8 +1001,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # ------------------------------------------------------------------
     # THAI PUNCTUATION & CURRENCY (ฯ ๆ ฿ ๏ ๚ ๛) — Sleek Modern Forms
     # ------------------------------------------------------------------
-    # ฯ paiyannoi U+0E2F (poised formal MiSansTH ฯ: compact clean upper-left hook + crisp vertical stem!)
-    c_pyn = stroke(fillet_polyline([(40, 476), (40, 354), (218, 354), (218, 0)], [0, 30, 18, 0]), "flat", "flat")
+    # ฯ paiyannoi U+0E2F (poised formal MiSansTH ฯ with smooth curve matching ๆ!)
+    c_pyn = stroke(fillet_polyline([(40, 482), (40, 354), (218, 354), (218, 0)], [0, 58, 34, 0]), "flat", "flat")
     reg(fit_glyph("paiyannoi-thai", 0x0E2F, c_pyn, SB))
 
     # ๆ maiyamok U+0E46 (formal MiSansTH ๆ: compact crisp upper-left head + straight vertical descending leg!)

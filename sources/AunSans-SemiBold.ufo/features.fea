@@ -139,7 +139,7 @@ feature mark {
     pos base toPatak-thai <anchor 496 609> mark @MC_top;
     pos base thoThan-thai <anchor 382 638> mark @MC_top;
     pos base thoThan-thai.less <anchor 382 638> mark @MC_top;
-    pos base thoNangmontho-thai <anchor 588 609> mark @MC_top;
+    pos base thoNangmontho-thai <anchor 592 609> mark @MC_top;
     pos base thoPhuthao-thai <anchor 815 609> mark @MC_top;
     pos base noNen-thai <anchor 692 609> mark @MC_top;
     pos base doDek-thai <anchor 516 609> mark @MC_top;
@@ -194,7 +194,7 @@ feature mark {
     pos base toPatak-thai <anchor 440 -182> mark @MC_bottom;
     pos base thoThan-thai <anchor 282 -203> mark @MC_bottom;
     pos base thoThan-thai.less <anchor 282 -21> mark @MC_bottom;
-    pos base thoNangmontho-thai <anchor 517 -21> mark @MC_bottom;
+    pos base thoNangmontho-thai <anchor 520 -21> mark @MC_bottom;
     pos base thoPhuthao-thai <anchor 689 -21> mark @MC_bottom;
     pos base noNen-thai <anchor 591 -21> mark @MC_bottom;
     pos base doDek-thai <anchor 461 -21> mark @MC_bottom;
