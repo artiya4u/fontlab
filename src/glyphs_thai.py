@@ -858,7 +858,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(fit_glyph("lakkhangyao-thai.lig", None, sara_aa_shape(bottom_y=-165.0), SB * 0.42, SB * 1.0))
 
     nik_ry = S.by(94.0, 101.0, 106.0)
-    nik_sw = S.by(60.0, 66.0, 70.0)
+    nik_sw = S.by(60.0, 62.0, 62.0)
     c_am = superellipse_ring(-55.0, 736.0, nik_ry / CIRC_X, nik_ry, nik_sw / CIRC_X, nik_sw, 2.02, 2.0) + sara_aa_shape()
     c_am_tr = translate_contours(c_am, 22.0, 0.0)
     _, _, am_x1, _ = contours_bbox(c_am_tr)
@@ -959,11 +959,12 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
               drawn={"left": ii(LEFT_W), "narrow": ii(NARROW_W)}, **si_args)
 
     # ึ saraUe U+0E36 (bar running into an open ring)
-    ue_ry = S.by(79.0, 87.0, 93.0)
-    ue_rx = ue_ry / CIRC_X
-    ue_sw = S.by(52.0, 57.0, 60.0)
+    # The hole has to stay open at 16 px, or จึง reads as จัง: the ring line is lighter than the leg
+    ue_ry = S.by(79.0, 85.0, 89.0)
+    ue_rx = S.by(79.0, 89.0, 98.0) / CIRC_X
+    ue_sw = S.by(52.0, 52.0, 52.0)
     ue_cx = si_w - ue_rx + 14.0
-    ue_cy = si_yt + ue_ry - S.by(40.0, 52.0, 60.0)
+    ue_cy = si_yt + ue_ry - S.by(40.0, 48.0, 52.0)
 
     def ue(w: float) -> List[Contour]:
         return i_bar(w, ue_cx) + superellipse_ring(ue_cx, ue_cy, ue_rx, ue_ry, ue_sw / CIRC_X, ue_sw, 2.02, 2.0)
@@ -976,21 +977,21 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         rx = si_w - 0.5 * wv * t
         return i_bar(w) + i_tick(rx - wv * t - gap, t) + i_tick(rx, t)
 
-    uee_t, uee_gap = S.by(0.94, 0.90, 0.86), S.by(62.0, 64.0, 66.0)
+    uee_t, uee_gap = S.by(0.94, 0.90, 0.86), S.by(62.0, 74.0, 84.0)
     reg_above("saraUee-thai", 0x0E37, uee(si_w, uee_t, uee_gap), top_y=S.by(836.0, 838.0, 842.0), right_inset=0.54 * wv, host_right_inset=0.44 * wv,
-              drawn={"left": uee(LEFT_W, uee_t, uee_gap), "narrow": uee(NARROW_W, S.by(0.84, 0.74, 0.68), S.by(56.0, 54.0, 52.0))}, **si_args)
+              drawn={"left": uee(LEFT_W, uee_t, uee_gap), "narrow": uee(NARROW_W, S.by(0.84, 0.74, 0.68), S.by(56.0, 58.0, 60.0))}, **si_args)
 
     # ั maiHanAkat U+0E31 (crisp architectural L-bar — compact ~280u width & clear upturned left hook!)
     mha_h = MARK_H
     mha_yb = S.by(650.0, 644.0) + 0.5 * mha_h
-    mha_yt = S.by(830.0, 844.0, 858.0)
-    mha_end = S.by(214.0, 236.0, 256.0)
+    mha_yt = S.by(830.0, 854.0, 878.0)            # the upright must stand clear of the bar in Bold
+    mha_end = S.by(214.0, 242.0, 270.0)
     c_mha = mark_stroke(cubic_chain([
         ((0.0, mha_yt), (0.0, mha_yt - 24.0), (0.0, mha_yb + 54.0), (0.0, mha_yb + 44.0)),
         ((0.0, mha_yb + 44.0), (0.0, mha_yb + 10.0), (28.0, mha_yb), (68.0, mha_yb)),
         ((68.0, mha_yb), (118.0, mha_yb), (164.0, mha_yb), (mha_end, mha_yb)),
     ]))
-    reg_above("maiHanAkat-thai", 0x0E31, c_mha, top_y=S.by(836.0, 840.0, 844.0), make_left=True, right_inset=0.48 * wv, host_right_inset=0.46 * wv, left_scale_x=0.88, left_scale_y=1.0)
+    reg_above("maiHanAkat-thai", 0x0E31, c_mha, top_y=S.by(836.0, 850.0, 864.0), make_left=True, right_inset=0.48 * wv, host_right_inset=0.46 * wv, left_scale_x=0.88, left_scale_y=1.0)
 
     # ํ nikhahit U+0E4D (crisp confident geometric open circle matching ึ!)
     c_nik = superellipse_ring(0.0, 736.0, nik_ry / CIRC_X, nik_ry, nik_sw / CIRC_X, nik_sw, 2.02, 2.0)
