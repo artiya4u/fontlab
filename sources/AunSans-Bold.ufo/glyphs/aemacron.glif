@@ -6,10 +6,10 @@
   <anchor x="461" y="0" name="latnBottom"/>
   <outline>
     <contour>
-      <point x="106.8" y="486.1" type="curve"/>
-      <point x="202.8" y="390.9" type="line"/>
-      <point x="210.3" y="404.3"/>
-      <point x="222.9" y="410.9"/>
+      <point x="94.8" y="473.2" type="curve"/>
+      <point x="214.4" y="404.2" type="line"/>
+      <point x="220.9" y="409.2"/>
+      <point x="228.7" y="412.3"/>
       <point x="237.0" y="414.3" type="curve" smooth="yes"/>
       <point x="258.7" y="419.6"/>
       <point x="281.7" y="419.0"/>
@@ -32,8 +32,8 @@
       <point x="273.5" y="544.0"/>
       <point x="243.3" y="543.5"/>
       <point x="213.5" y="537.9" type="curve" smooth="yes"/>
-      <point x="174.3" y="530.6"/>
-      <point x="136.4" y="514.5"/>
+      <point x="168.8" y="529.6"/>
+      <point x="125.6" y="509.8"/>
     </contour>
     <contour>
       <point x="439.9" y="232.4" type="curve"/>
@@ -100,12 +100,12 @@
       <point x="380.2" y="106.7"/>
       <point x="467.1" y="-13.9"/>
       <point x="626.3" y="-14.0" type="curve" smooth="yes"/>
-      <point x="710.5" y="-14.0"/>
-      <point x="793.5" y="20.0"/>
-      <point x="836.7" y="99.0" type="curve"/>
-      <point x="714.0" y="165.6" type="line"/>
-      <point x="698.1" y="125.7"/>
-      <point x="666.7" y="111.0"/>
+      <point x="709.9" y="-14.0"/>
+      <point x="792.5" y="19.5"/>
+      <point x="835.8" y="97.4" type="curve"/>
+      <point x="714.7" y="167.3" type="line"/>
+      <point x="699.1" y="126.2"/>
+      <point x="667.3" y="111.0"/>
       <point x="626.3" y="111.0" type="curve" smooth="yes"/>
       <point x="540.7" y="111.1"/>
       <point x="523.1" y="189.0"/>

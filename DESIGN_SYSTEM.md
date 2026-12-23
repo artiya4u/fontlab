@@ -12,13 +12,14 @@
 
 A dating app is mostly reading: names, bios, chat bubbles and timestamps, usually in mixed Thai and English at 13–18px. **Aun Sans** puts legibility first and stays out of the way of the content. Warmth comes from open, rounded curves rather than from decoration.
 
-1. **Crisp Terminals:** Strokes end in clean cuts: perpendicular on curves (`c s S ร`), horizontal on diagonals (`v w x y พ ฟ`) and vertical on hooks (`f g j l r t J`). A cut keeps the same angle in both weights. Outer corners are always sharp (`E F G L Z 4 5 7 ผ ฝ อ ไ`).
+1. **Crisp Terminals:** Strokes end in one of three clean cuts: 30° on curves and tails (`c s S 2 3 6 ล จ อ ว ร า ช ส`), level on diagonals and stems (`v w x y พ ฟ`) and upright on hooks (`f g j l r t J`). The angle is the same in Latin and Thai and in every weight (`CUT_DEG` in `src/engine.py`). Outer corners are always sharp (`E F G L Z 4 5 7 ผ ฝ อ ไ`).
 2. **Smooth, Continuous Curves:** Curved letters place their points at the true top, bottom and sides, and neighbouring segments share the same tangent, so `S s 2 5 6 9 ร` show no corners at large sizes.
 3. **Open Modern Loopless Thai (*ไม่มีหัว*):** Loopless forms avoid small closed knots that fill in on phone screens. Look-alikes keep a clear difference: the raised join on `น` against the round base of `บ`, the notch on `ต` against the plain dome of `ด`, the low arch and open top-right wedge of `ห` against the single high arch of `ท`, and the short middle peak, top bar and tail flick of `ฬ` against the tall straight stem of `ฟ`.
 4. **Low Stroke Contrast (~10–12%):** Horizontal strokes are slightly lighter than vertical stems (`77u` vs `86u` in Latin Regular; `109u` vs `124u` in Latin SemiBold), which keeps an even gray in long text.
 5. **Shared Parts:** Letters of one family start and end the same way because they are built from the same parts in `src/glyphs_thai.py` and `src/glyphs_latin.py`:
    - `บ ป ษ ญ` share one round base, and `น ณ` use the exact mirror of the loop on `ม ฆ ฌ ฒ`. Their tops are all flat cuts at body height.
    - `ข ฃ ช ซ` share one cup, `ข ช` share a flat head, and `ฃ ซ ฆ ฑ` share a notched head.
+   - `ล ส ฉ จ ฐ อ ฮ ว` share one top arch, with the same curve, start and cut. `า ำ ๅ` start the same way.
    - `ค ฅ ศ ด ต ฒ` share one dome, `จ ฐ` share one body, and `ส ศ ฮ ฬ ฐ` share one tail.
    - `เ แ โ ใ ไ ถ ฤ` share one stem and level foot, mirrored on `ภ ฦ ฎ ฏ`. Tall Thai digits (`๒ ๔ ๕ ๖ ๗ ๘ ๙`) all end in a level cut at the top.
    - `B P R` (and `฿`) use one bowl construction with level runs like `D`, `M N` share flat stems with horizontally cut diagonals, `r` uses the shoulder of `n`, `u` is `n` turned half a circle, and `l t` share one foot.

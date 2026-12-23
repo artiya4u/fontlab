@@ -16,6 +16,7 @@ from dataclasses import replace
 from typing import Dict, List, Optional, Tuple
 
 from engine import (
+    CUT_DEG,
     Contour,
     GlyphData,
     StyleParams,
@@ -149,6 +150,8 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
     pick = S.by
     wv, wh = S.l_stem, S.l_bar
     H, X, ASC, DESC, OV, SB = S.cap_h, S.x_h, S.asc_h, S.desc_h, S.overshoot, S.sb_latin
+
+    RISE, FALL = f"cut:{CUT_DEG}", f"cut:{-CUT_DEG}"      # slanted stroke ends, as in glyphs_latin.py
 
     def stroke(pts, cap0="flat", cap1="flat", k=1.0, prof=None, join="round") -> List[Contour]:
         return expand_stroke(pts, wv * k, wh * k, cap0, cap1, width_profile=prof, join=join)
@@ -401,7 +404,7 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
         + stroke(concat_paths(
             line_path((e_cx + e_rx, bar_y0), (e_cx + e_rx, X * 0.5)),
             superellipse_arc_path(e_cx, X * 0.5, e_rx, e_ry, 0, 326, exp=2.38),
-        ))
+        ), "flat", FALL)
         + line(e_cx - e_rx, bar_y, e_cx + e_rx + 1, bar_y, k=0.92)
     )
     add("oe", 0x0153, c, SB * 0.86, SB * 0.70)
@@ -440,7 +443,7 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
             line_path((-r, s_y + 0.5 * wh), (-r, H * 0.5)),
             line_path((-r, H * 0.5), (-r, H * 0.5 - 1)),
             superellipse_arc_path(0, H * 0.5, r, ry, 180, 506, exp=2.38),
-        ))
+        ), "flat", FALL)
         + line(-r, s_y, r, s_y)
     )
     add("Schwa", 0x018F, c, SB * 0.86)
@@ -692,8 +695,8 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
         ((8, t_s - 112), (8, t_s - 238), (w_s, t_s - 214), (w_s, y_c + 34)),
         ((w_s, y_c + 34), (w_s, y_c - 30), (w_s - 62, y_c - 86), (w_s - 156, y_c - 134)),
     ]
-    c = stroke(cubic_chain(half), k=0.9) + stroke(cubic_chain(
-        [tuple((w_s - x, 2 * y_c - y) for x, y in seg) for seg in half]), k=0.9)
+    c = stroke(cubic_chain(half), RISE, k=0.9) + stroke(cubic_chain(
+        [tuple((w_s - x, 2 * y_c - y) for x, y in seg) for seg in half]), RISE, k=0.9)
     add("section", 0x00A7, c, SB * 0.85)
 
     # Pilcrow: solid bowl on the left of two stems

@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="choChang-thai" format="2">
-  <advance width="586"/>
+  <advance width="598"/>
   <unicode hex="0E0A"/>
-  <anchor x="393" y="593" name="top"/>
-  <anchor x="438" y="-20" name="bottom"/>
+  <anchor x="403" y="593" name="top"/>
+  <anchor x="447" y="-20" name="bottom"/>
   <outline>
     <contour>
       <point x="105.7" y="570.1" type="curve"/>
@@ -41,12 +41,12 @@
       <point x="440.6" y="447.7"/>
       <point x="465.0" y="488.2"/>
       <point x="474.7" y="499.9" type="curve" smooth="yes"/>
-      <point x="497.5" y="527.1"/>
-      <point x="523.5" y="553.3"/>
-      <point x="553.4" y="574.6" type="curve"/>
-      <point x="503.2" y="630.1" type="line"/>
-      <point x="468.3" y="604.8"/>
-      <point x="437.8" y="574.1"/>
+      <point x="500.1" y="530.3"/>
+      <point x="529.6" y="559.3"/>
+      <point x="564.0" y="581.8" type="curve"/>
+      <point x="493.1" y="622.7" type="line"/>
+      <point x="462.4" y="598.8"/>
+      <point x="435.3" y="571.1"/>
       <point x="411.2" y="541.9" type="curve" smooth="yes"/>
       <point x="390.0" y="516.0"/>
       <point x="363.2" y="483.6"/>

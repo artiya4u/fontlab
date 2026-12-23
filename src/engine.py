@@ -693,6 +693,9 @@ def superellipse_points(
 # Analytical Pillowed / Round / Soft-Flat Cap Generator (2 Cubics!)
 # ---------------------------------------------------------------------------
 
+CUT_DEG = 30.0      # angle of every slanted stroke end, in both scripts and all weights
+
+
 def make_cap_segments(
     end_pt: np.ndarray,
     out_dir: np.ndarray,
@@ -706,6 +709,7 @@ def make_cap_segments(
       - 'flat':      1 perpendicular straight cut
       - 'horiz':     1 horizontal cut flush at y = end_pt[1] (for diagonal legs A/V/W/X/Y/K/7/พ/ฟ)
       - 'vert':      1 vertical cut flush at x = end_pt[0] (for arch terminals)
+      - 'cut:<deg>': 1 cut at an exact angle, made by `expand_stroke` on the real curves
       - 'round':     2 symmetric circular cubics
       - 'pillow':    2 symmetric superelliptical (p=2.85) cubics
       - 'soft_flat': 2 symmetric superelliptical (p=4.2) cubics
@@ -1145,6 +1149,28 @@ def _snap_seg_start(seg: PathSeg, new_start: np.ndarray) -> PathSeg:
     return ("cubic", tuple(new_start), tuple(_pt(seg[2]) + 0.5 * delta), seg[3], seg[4])
 
 
+def _cut_seg(seg: PathSeg, at_end: bool, q: np.ndarray, d: np.ndarray) -> PathSeg:
+    """Trim or continue the first / last piece of a rail to the line through q along d."""
+    def cross(v: np.ndarray) -> float:
+        return float(v[0] * d[1] - v[1] * d[0])
+
+    if seg[0] == "line":
+        a, b = _pt(seg[1]), _pt(seg[2])
+        u = b - a
+        t = float(cross(q - a) / cross(u))
+        p = tuple(a + t * u)
+        return ("line", seg[1], p) if at_end else ("line", p, seg[2])
+    p0, p1, p2, p3 = (_pt(p) for p in seg[1:5])
+    f = [cross(c) for c in (p3 - 3 * p2 + 3 * p1 - p0, 3 * (p2 - 2 * p1 + p0), 3 * (p1 - p0), p0 - q)]
+    goal = 1.0 if at_end else 0.0
+    roots = [float(r.real) for r in np.roots(f) if abs(r.imag) < 1e-7]
+    t = min(roots, key=lambda r: abs(r - goal), default=None)
+    if t is None or abs(t - goal) > 0.75:
+        raise ValueError("stroke end is too short for this cut")
+    first, second = _split_cubic(p0, p1, p2, p3, t)
+    return ("cubic", *(tuple(p) for p in (first if at_end else second)))
+
+
 def _join_rail_pieces(
     pieces: List[List[PathSeg]],
     center_segs: Sequence[PathSeg],
@@ -1358,12 +1384,24 @@ def expand_stroke(
     hw_start = _aniso_hw(float(t_start_fwd[0]), float(t_start_fwd[1]), w_vert, w_horiz, prof_fn(0.0))
     hw_end = _aniso_hw(float(t_end_fwd[0]), float(t_end_fwd[1]), w_vert, w_horiz, prof_fn(1.0))
 
+    # "cut:<degrees>" ends the stroke on a straight cut at that exact angle, in every weight
+    def rail_cut(style: str, at_end: bool, p: np.ndarray) -> Optional[List[PathSeg]]:
+        if not style.startswith("cut:"):
+            return None
+        a = math.radians(float(style[4:]))
+        d = np.array([math.cos(a), math.sin(a)])
+        i = -1 if at_end else 0
+        left_rail[i] = _cut_seg(left_rail[i], at_end, p, d)
+        right_rail[i] = _cut_seg(right_rail[i], at_end, p, d)
+        l, r = (left_rail[-1][-1], right_rail[-1][-1]) if at_end else (left_rail[0][1], right_rail[0][1])
+        return [("line", l, r) if at_end else ("line", r, l)]
+
     n_end_left = np.array([-t_end_fwd[1], t_end_fwd[0]])
-    end_cap = make_cap_segments(p_end, t_end_fwd, n_end_left, hw_end, style=cap_end)
+    end_cap = rail_cut(cap_end, True, p_end) or make_cap_segments(p_end, t_end_fwd, n_end_left, hw_end, style=cap_end)
 
     t_start_out = -t_start_fwd
     n_start_right = np.array([-t_start_out[1], t_start_out[0]])  # equals -left_normal(0)
-    start_cap = make_cap_segments(p_start, t_start_out, n_start_right, hw_start, style=cap_start)
+    start_cap = rail_cut(cap_start, False, p_start) or make_cap_segments(p_start, t_start_out, n_start_right, hw_start, style=cap_start)
 
     right_rev = [_reverse_seg(s) for s in reversed(right_rail)]
 

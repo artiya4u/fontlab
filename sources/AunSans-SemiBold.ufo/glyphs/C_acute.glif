@@ -1,15 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Cacute" format="2">
-  <advance width="659"/>
+  <advance width="660"/>
   <unicode hex="0106"/>
-  <anchor x="331" y="864" name="latnTop"/>
-  <anchor x="331" y="0" name="latnBottom"/>
+  <anchor x="332" y="864" name="latnTop"/>
+  <anchor x="332" y="0" name="latnBottom"/>
   <outline>
     <contour>
-      <point x="507.0" y="546.9" type="curve"/>
-      <point x="606.8" y="613.8" type="line"/>
-      <point x="551.0" y="698.2"/>
-      <point x="456.8" y="734.0"/>
+      <point x="505.1" y="550.4" type="curve"/>
+      <point x="608.9" y="610.4" type="line"/>
+      <point x="553.5" y="697.3"/>
+      <point x="458.1" y="734.0"/>
       <point x="361.2" y="734.0" type="curve"/>
       <point x="150.7" y="733.9"/>
       <point x="54.5" y="561.9"/>
@@ -17,12 +17,12 @@
       <point x="54.5" y="158.1"/>
       <point x="150.7" y="-13.9"/>
       <point x="361.2" y="-14.0" type="curve" smooth="yes"/>
-      <point x="456.8" y="-14.0"/>
-      <point x="551.0" y="21.8"/>
-      <point x="606.8" y="106.2" type="curve"/>
-      <point x="507.0" y="173.1" type="line"/>
-      <point x="476.1" y="116.9"/>
-      <point x="421.5" y="95.0"/>
+      <point x="458.1" y="-14.0"/>
+      <point x="553.5" y="22.7"/>
+      <point x="608.9" y="109.6" type="curve"/>
+      <point x="505.1" y="169.6" type="line"/>
+      <point x="473.8" y="116.0"/>
+      <point x="420.3" y="95.0"/>
       <point x="361.2" y="95.0" type="curve" smooth="yes"/>
       <point x="216.3" y="95.1"/>
       <point x="178.5" y="230.8"/>
@@ -30,14 +30,14 @@
       <point x="178.5" y="489.2"/>
       <point x="216.3" y="624.9"/>
       <point x="361.2" y="625.0" type="curve" smooth="yes"/>
-      <point x="421.5" y="625.0"/>
-      <point x="476.1" y="603.1"/>
+      <point x="420.3" y="625.0"/>
+      <point x="473.8" y="604.0"/>
     </contour>
     <contour>
-      <point x="243.7" y="780.0" type="line"/>
-      <point x="349.5" y="780.0" type="line"/>
-      <point x="425.5" y="896.0" type="line"/>
-      <point x="319.7" y="896.0" type="line"/>
+      <point x="244.7" y="780.0" type="line"/>
+      <point x="350.5" y="780.0" type="line"/>
+      <point x="426.5" y="896.0" type="line"/>
+      <point x="320.8" y="896.0" type="line"/>
     </contour>
   </outline>
 </glyph>
