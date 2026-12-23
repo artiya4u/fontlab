@@ -277,6 +277,17 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ])
         return stroke(pts, "flat", "flat")
 
+    # 5b) Shared ม / ฆ / ฌ / ฒ right U-loop (100% identical bottom-right superellipse U-curve as บ/ป/ษ/ย!)
+    def mo_right_loop(x_start: float, rx: float, y_join: float = 212.0) -> List[Contour]:
+        mid = 0.5 * (x_start + rx)
+        hw = 0.5 * (rx - x_start)
+        yb = -6.0 + 0.46 * wh
+        y_u = yb + 192.0
+        return stroke(cubic_chain([
+            ((x_start, y_join), (x_start + hw * 0.28, 96.0), (mid - hw * 0.42, yb), (mid, yb)),
+            ((mid, yb), (mid + hw * 0.60, yb), (rx, yb + 58.0), (rx, y_u)),
+            ((rx, y_u), (rx, 280.0), (rx, 380.0), (rx, B)),
+        ]), "flat", "flat", prof=[0.84, 1.0, 1.0, 1.0])
     # 6) ผ / ฝ / พ / ฟ family (crisp tucked leg joins & inner diagonals matched to Latin w!)
     def pho_w_body(low_peak: bool, right_top: float) -> List[Contour]:
         top_y = B - 0.50 * wh
@@ -381,7 +392,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base("khoKhwai-thai", 0x0E04, kho_khwai_body(notched=False, tail=False))
     reg_base("khoKhon-thai", 0x0E05, kho_khwai_body(notched=True, tail=False))
 
-    # 6. ฆ khoRakhang U+0E06 (sleek poised top-left V-notch + vertical left drop + 100% fused airy ม-style right counter!)
+    # 6. ฆ khoRakhang U+0E06 (sleek poised top-left V-notch + vertical left drop + identical บ/ม bottom-right U-curve!)
     c_kr = (
         stroke(cubic_chain([
             ((24, 494), (48, B - 0.34 * wh), (82, B - 0.34 * wh), (108, B - 134)),
@@ -389,11 +400,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((186, 474), (184, 408), (124, 348), (82, 290)),
             ((82, 290), (54, 246), (52, 150), (52, 0)),
         ]), "flat", "flat", prof=[0.94, 0.68, 0.94, 0.96, 1.0])
-        + stroke(cubic_chain([
-            ((52, 234), (118, 108), (218, 0.46 * wh), (324, 0.46 * wh)),
-            ((324, 0.46 * wh), (406, 0.46 * wh), (438, 58), (438, 175)),
-            ((438, 175), (438, 320), (438, 445), (438, B)),
-        ]), "flat", "flat", prof=[0.84, 0.98, 1.0, 1.0])
+        + mo_right_loop(52.0, 438.0, y_join=234.0)
     )
     reg_base("khoRakhang-thai", 0x0E06, c_kr, lsb=SB * 0.72, rsb=SB)
 
@@ -441,14 +448,10 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base("choChang-thai", 0x0E0A, kho_khai_body(notched=False, tail=True), rsb=SB * 0.45, top_right_inset=116.0 + 0.35 * wv)
     reg_base("soSo-thai", 0x0E0B, kho_khai_body(notched=True, tail=True), rsb=SB * 0.45, top_right_inset=116.0 + 0.35 * wv)
 
-    # 12. ฌ choChoe U+0E0C (compact ก-arch + generous airy ม-style right loop that stays wide open in SemiBold!)
+    # 12. ฌ choChoe U+0E0C (compact ก-arch + identical บ/ม bottom-right U-curve!)
     c_zh = (
-        ko_arch(x0=40.0, x1=292.0, right_bottom=cv, cap_rb="pillow")
-        + stroke(cubic_chain([
-            ((292, 224), (340, 102), (414, 0.46 * wh), (508, 0.46 * wh)),
-            ((508, 0.46 * wh), (582, 0.46 * wh), (612, 64), (612, 178)),
-            ((612, 178), (612, 315), (612, 445), (612, B - cv)),
-        ]), "flat", "pillow", prof=[0.84, 0.98, 1.0, 1.0])
+        ko_arch(x0=40.0, x1=292.0, right_bottom=0.0, cap_rb="flat")
+        + mo_right_loop(292.0, 612.0, y_join=224.0)
     )
     reg_base("choChoe-thai", 0x0E0C, c_zh, lsb=SB * 0.68, rsb=SB)
 
@@ -542,16 +545,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("thoNangmontho-thai", 0x0E11, c_tn)
 
-    # 18. ฒ thoPhuthao U+0E12 (exact ต body via do_dek_body + clean ม-style right loop!)
+    # 18. ฒ thoPhuthao U+0E12 (exact ต body via do_dek_body + identical บ/ม bottom-right U-curve!)
     mx_t = 392.0
-    c_tph = (
-        do_dek_body(notched=True, rx=mx_t)
-        + stroke(cubic_chain([
-            ((mx_t, 210), (mx_t + 38, 95), (mx_t + 98, 0.46 * wh), (mx_t + 180, 0.46 * wh)),
-            ((mx_t + 180, 0.46 * wh), (mx_t + 245, 0.46 * wh), (mx_t + 275, 62), (mx_t + 275, 175)),
-            ((mx_t + 275, 175), (mx_t + 275, 315), (mx_t + 275, 445), (mx_t + 275, B)),
-        ]), "flat", "flat")
-    )
+    c_tph = do_dek_body(notched=True, rx=mx_t) + mo_right_loop(mx_t, mx_t + 280.0, y_join=212.0)
     reg_base("thoPhuthao-thai", 0x0E12, c_tph)
 
     # 19. ณ noNen U+0E13 (ก-arch + harmonized น-style lower right curve!)
@@ -630,15 +626,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg_base("phoSamphao-thai", 0x0E20, c_ps, lsb=SB * 0.60, rsb=SB)
 
-    # 33. ม moMa U+0E21 (poised 365u width: straight left stem + smooth diagonal curve across bottom to right stem!)
-    c_mo = (
-        stroke(_line((48, B - cv), (48, cv)))
-        + stroke(cubic_chain([
-            ((48, 210), (88, 95), (160, 0.46 * wh), (258, 0.46 * wh)),
-            ((258, 0.46 * wh), (345, 0.46 * wh), (382, 62), (382, 175)),
-            ((382, 175), (382, 315), (382, 445), (382, B - cv)),
-        ]), "flat", "pillow")
-    )
+    # 33. ม moMa U+0E21 (exact บ/ป/ษ/ย width & identical bottom-right superellipse U-curve!)
+    c_mo = stroke(_line((48.0, B), (48.0, 0.0)), "flat", "flat") + mo_right_loop(48.0, 398.0, y_join=212.0)
     reg_base("moMa-thai", 0x0E21, c_mo)
 
     # 34. ย yoYak U+0E22 (exact identical บ/ป/ษ superellipse U-bottom & width + crisp elevated two-tier waist!)
