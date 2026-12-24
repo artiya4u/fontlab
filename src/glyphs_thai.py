@@ -1285,7 +1285,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # ------------------------------------------------------------------
     # THAI DIGITS (๐-๙, U+0E50-U+0E59) + Tabular Thai Digits (.tnum)
     # ------------------------------------------------------------------
-    dg_ws = 0.90                       # every digit has the same stroke weight
+    # Every digit has the same stroke weight: the letters' own, a touch lighter in heavy weights to stay open
+    dg_ws = S.by(1.0, 0.96, 0.94)
+    dg_in = S.by(0.92, 0.84, 0.80)     # the small inner tongues
     yb_d = -9.0 + 0.5 * wh * dg_ws     # round bases
     yf_d = 0.5 * wh * dg_ws            # flat feet and bars
     yt_d = 500.0 - 0.5 * wh * dg_ws    # round shoulders
@@ -1293,7 +1295,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # ๐ (0) — crisp taut superellipse ring
     z_rx = 230.0 + sb_ring_t
-    c_d0 = superellipse_ring(z_rx, 245.5, z_rx, 254.5, wv * 0.90, wh * 0.90, 2.38, 2.28)
+    c_d0 = superellipse_ring(z_rx, 245.5, z_rx, 254.5, wv * dg_ws, wh * dg_ws, 2.38, 2.28)
     thai_digit_list.append(("zero-thai", 0x0E50, c_d0, SB, SB))
 
     # ๑ (1)
@@ -1316,7 +1318,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ((304 + d2, 342), (288 + d2, 392), (268, 442), (224, 442)),
         ((224, 442), (176, 442), (176, 340), (196, 246)),
         ((196, 246), (208, 198), (234, 184), (274, 184)),
-    ]), "pillow", "pillow", w_scale=dg_ws, prof=[0.98, 1.0, 1.0, 0.96, S.by(0.78, 0.68, 0.64), S.by(0.94, 0.86, 0.82), S.by(0.90, 0.80, 0.76), S.by(0.86, 0.76, 0.72), S.by(0.86, 0.80, 0.76)])
+    ]), "pillow", "pillow", w_scale=dg_ws, prof=[0.98, 1.0, 1.0, 0.96, S.by(0.74, 0.64, 0.61), S.by(0.90, 0.81, 0.78), S.by(0.86, 0.75, 0.72), S.by(0.82, 0.72, 0.69), S.by(0.82, 0.76, 0.73)])
     thai_digit_list.append(("two-thai", 0x0E52, c_d2, SB * 0.85, SB * 0.85))
 
     # ๓ (3)
@@ -1342,11 +1344,11 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((270, 446), (112, 434), (48, 376), (48, 224)),
             ((48, 224), (48, 72), (110, yf_d), (235, yf_d)),
             ((235, yf_d), (320, yf_d), (382, yf_d), (434, yf_d)),
-        ]), "horiz", "pillow", w_scale=0.90)
+        ]), "horiz", "pillow", w_scale=dg_ws)
         + stroke(cubic_chain([
             ((384, yf_d), (318, yf_d + 14), (278, 66), (284, 134)),
             ((284, 134), (290, 202), (344, 228), (402, 222)),
-        ]), "flat", UPRIGHT, w_scale=0.80)
+        ]), "flat", UPRIGHT, w_scale=dg_in)
     )
     thai_digit_list.append(("four-thai", 0x0E54, c_d4_main, SB * 0.85, SB * 0.78))
 
@@ -1357,15 +1359,15 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((274, 446), (112, 434), (48, 376), (48, 224)),
             ((48, 224), (48, 72), (110, yf_d), (235, yf_d)),
             ((235, yf_d), (320, yf_d), (382, yf_d), (438, yf_d)),
-        ]), "horiz", "pillow", w_scale=0.90)
+        ]), "horiz", "pillow", w_scale=dg_ws)
         + stroke(cubic_chain([
             ((388, yf_d), (320, yf_d + 14), (280, 66), (286, 134)),
             ((286, 134), (292, 202), (346, 228), (404, 222)),
-        ]), "flat", UPRIGHT, w_scale=0.80)
+        ]), "flat", UPRIGHT, w_scale=dg_in)
         + stroke(cubic_chain([
             ((212, 446), (154, 476), (152, 594), (236, 612)),
             ((236, 612), (324, 626), (342, 514), (264, 448)),
-        ]), "flat", "flat", w_scale=S.by(0.66, 0.58, 0.55))
+        ]), "flat", "flat", w_scale=S.by(0.72, 0.60, 0.56))
     )
     thai_digit_list.append(("five-thai", 0x0E55, c_d5, SB * 0.85, SB * 0.78))
 
@@ -1377,10 +1379,11 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ((436, 204), (436, 74), (358, yb_d), (244, yb_d)),
         ((244, yb_d), (144, yb_d), (94, 44), (96, 148)),
         ((96, 148), (98, 178), (104, 198), (112, 212)),
-    ]), "horiz", FALL, w_scale=0.90)
+    ]), "horiz", FALL, w_scale=dg_ws)
     thai_digit_list.append(("six-thai", 0x0E56, c_d6, SB * 0.85, SB * 0.85))
 
     # ๗ (7) — slightly tightened horizontal span (532u) for smooth rhythm alongside other Thai digits
+    d7 = S.by(8.0, 16.0, 22.0)           # room between the last two legs
     c_d7 = (
         stroke(cubic_chain([
             ((170, yf_d), (84, yf_d), (48, 56), (48, 185)),
@@ -1391,9 +1394,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         + stroke(cubic_chain([
             ((232, 290), (242, 405), (280, yt_d), (334, yt_d)),
             ((334, yt_d), (382, yt_d), (396, 395), (396, 255)),
-            ((396, 255), (396, 128), (396, yb_d), (454, yb_d)),
-            ((454, yb_d), (508, yb_d), (532, 64), (532, 188)),
-            ((532, 188), (532, 345), (532, 495), (532, 610)),
+            ((396, 255), (396, 128), (396, yb_d), (454 + 0.5 * d7, yb_d)),
+            ((454 + 0.5 * d7, yb_d), (508 + d7, yb_d), (532 + d7, 64), (532 + d7, 188)),
+            ((532 + d7, 188), (532 + d7, 345), (532 + d7, 495), (532 + d7, 610)),
         ]), "flat", "pillow", w_scale=dg_ws)
     )
     thai_digit_list.append(("seven-thai", 0x0E57, c_d7, SB * 0.80, SB * 0.80))
@@ -1407,7 +1410,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ((252, 152), (270, 68), (296, yb_d), (362, yb_d)),
         ((362, yb_d), (438, yb_d), (468, 66), (464, 154)),
         ((464, 154), (460, 226), (406, 256), (336, 246)),
-    ]), "horiz", UPRIGHT, w_scale=dg_ws, prof=[0.96, 1.0, 1.0, 0.96, 0.76, 0.96, 0.92, 0.88])
+    ]), "horiz", UPRIGHT, w_scale=dg_ws, prof=[0.96, 1.0, 1.0, 0.96, S.by(0.76, 0.73, 0.72), S.by(0.96, 0.92, 0.90), S.by(0.92, 0.86, 0.84), S.by(0.88, 0.84, 0.82)])
     thai_digit_list.append(("eight-thai", 0x0E58, c_d8, SB * 0.85, SB * 0.82))
 
     # ๙ (9)
@@ -1417,10 +1420,10 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((48, 195), (48, 365), (96, yt_d), (186, yt_d)),
             ((186, yt_d), (246, yt_d), (278, 396), (304, 265)),
             ((304, 265), (326, 152), (350, 74), (378, 0)),
-        ]), "pillow", "horiz", w_scale=0.90)
+        ]), "pillow", "horiz", w_scale=dg_ws)
         + stroke(cubic_chain([
             ((282, 344), (352, 386), (418, 446), (424, 610)),
-        ]), "flat", "horiz", w_scale=0.86)
+        ]), "flat", "horiz", w_scale=0.96 * dg_ws)
     )
     thai_digit_list.append(("nine-thai", 0x0E59, c_d9, SB * 0.85, SB * 0.80))
 

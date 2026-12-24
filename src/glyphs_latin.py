@@ -890,10 +890,11 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(fit_glyph("dollar", ord("$"), c_dollar, SB * 0.85))
 
     pct_r = 125.0 + sb_ring * 0.55
+    pct_ws = S.by(0.80, 0.73, 0.70)                        # small rings: stronger in Regular, open in Bold
     c_pct = (
-        superellipse_ring(145, 555, pct_r + 8.0, 144, wv * 0.70, wh * 0.70, 2.2, 2.1)
-        + superellipse_ring(600 + sb_ring, 155, pct_r + 8.0, 144, wv * 0.70, wh * 0.70, 2.2, 2.1)
-        + stroke(_line((560 + sb_ring, H), (185, 0)), w_scale=0.80)
+        superellipse_ring(145, 555, pct_r + 8.0, 144, wv * pct_ws, wh * pct_ws, 2.2, 2.1)
+        + superellipse_ring(600 + sb_ring, 155, pct_r + 8.0, 144, wv * pct_ws, wh * pct_ws, 2.2, 2.1)
+        + stroke(_line((560 + sb_ring, H), (185, 0)), w_scale=S.by(0.84, 0.81, 0.80))
     )
     reg(fit_glyph("percent", ord("%"), c_pct, SB * 0.8))
 
@@ -912,11 +913,12 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(fit_glyph("ampersand", ord("&"), c_amp, SB * 0.85))
 
     # @ (tucked round top-right stem start + generous bottom-right turn — ZERO square corners in Reg & SB!)
+    at_ws = S.by(0.81, 0.75, 0.73)
     at_r = 152.0 + sb_ring * 0.4
-    at_sx = 365.0 + at_r - 0.36 * wv
+    at_sx = 365.0 + at_r - 0.5 * at_ws * wv                 # flush with the right side of the ring
     at_rx = 708.0 + sb_ring * 1.15
     c_at = (
-        superellipse_ring(365, 350, at_r, 174, wv * 0.72, wh * 0.72, 2.2, 2.1)
+        superellipse_ring(365, 350, at_r, 174, wv * at_ws, wh * at_ws, 2.2, 2.1)
         + stroke(cubic_chain([
             ((at_sx, 352), (at_sx, 326), (at_sx, 300), (at_sx, 275)),
             ((at_sx, 275), (at_sx, 206), (at_sx + 46, 174), (600, 174)),
@@ -925,14 +927,17 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((370, H - 12), (155, H - 12), (35, 555), (35, 355)),
             ((35, 355), (35, 115), (175, -42), (385, -42)),
             ((385, -42), (485, -42), (565, -14), (620, 24)),
-        ]), "flat", FALL, w_scale=0.72)
+        ]), "flat", FALL, w_scale=at_ws)
     )
     reg(fit_glyph("at", ord("@"), c_at, SB * 0.85))
 
+    # € £ ¥ use the line of the capitals, like $; their bars are lighter, and the pairs sit further apart in heavy weights
+    cur_ws, cur_bar = S.by(1.0, 0.97, 0.95), S.by(0.86, 0.75, 0.69)
+    eu_d = S.by(65.0, 70.0, 74.0)
     c_euro = (
-        stroke(_arc_superellipse(315, H * 0.5, 245, H * 0.5 + OV - 0.5 * wh, 40, 320, exp=2.38, n=40), RISE, FALL, w_scale=0.95)
-        + stroke(_line((0, H * 0.58), (385, H * 0.58)), w_scale=0.8)
-        + stroke(_line((0, H * 0.40), (355, H * 0.40)), w_scale=0.8)
+        stroke(_arc_superellipse(315, H * 0.5, 245, H * 0.5 + OV - 0.5 * wh, 40, 320, exp=2.38, n=40), RISE, FALL, w_scale=cur_ws)
+        + stroke(_line((0, H * 0.49 + eu_d), (385, H * 0.49 + eu_d)), w_scale=cur_bar)
+        + stroke(_line((0, H * 0.49 - eu_d), (355, H * 0.49 - eu_d)), w_scale=cur_bar)
     )
     reg(fit_glyph("Euro", 0x20AC, c_euro, SB * 0.85))
 
@@ -963,17 +968,18 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((271, H + OV - 0.5 * wh), (166, H + OV - 0.5 * wh), (116, H - 96), (116, H - 210)),
             ((116, H - 210), (116, 390), (116, 270), (116, 160)),
             ((116, 160), (116, 78), (73, 0.5 * wh), (14, 0.5 * wh)),
-        ]), RISE, "flat", w_scale=0.94)
-        + stroke(_line((14, 0.5 * wh), (462, 0.5 * wh)), "flat", "pillow", w_scale=0.94)
-        + stroke(_line((29, H * 0.48), (372, H * 0.48)), w_scale=0.80)
+        ]), RISE, "flat", w_scale=cur_ws)
+        + stroke(_line((14, 0.5 * wh), (462, 0.5 * wh)), "flat", "pillow", w_scale=cur_ws)
+        + stroke(_line((29, H * 0.48), (372, H * 0.48)), w_scale=cur_bar)
     )
     reg(fit_glyph("sterling", 0x00A3, c_sterling, SB * 0.85))
+    ye_y, ye_d = 243.0, S.by(62.0, 68.0, 72.0)
     c_yen = (
-        stroke(_line((0, H), (220, 345)), "horiz", "flat", w_scale=0.94)
-        + stroke(_line((440, H), (220, 345)), "horiz", "flat", w_scale=0.94)
-        + stroke(_line((220, 365), (220, cv)), "flat", "pillow", w_scale=0.94)
-        + stroke(_line((48, 305), (392, 305)), w_scale=0.78)
-        + stroke(_line((48, 185), (392, 185)), w_scale=0.78)
+        stroke(_line((0, H), (220, 345)), "horiz", "flat", w_scale=cur_ws)
+        + stroke(_line((440, H), (220, 345)), "horiz", "flat", w_scale=cur_ws)
+        + stroke(_line((220, 365), (220, cv)), "flat", "pillow", w_scale=cur_ws)
+        + stroke(_line((48, ye_y + ye_d), (392, ye_y + ye_d)), w_scale=cur_bar)
+        + stroke(_line((48, ye_y - ye_d), (392, ye_y - ye_d)), w_scale=cur_bar)
     )
     reg(fit_glyph("yen", 0x00A5, c_yen, SB * 0.55))
 
