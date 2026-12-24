@@ -960,7 +960,7 @@ feature mkmk {
   lookup mkmk_tone_over_vowel {
     pos mark saraI-thai <anchor -135 803> mark @MC_tone;
     pos mark saraIi-thai <anchor -135 868> mark @MC_tone;
-    pos mark saraUe-thai <anchor -135 902> mark @MC_tone;
+    pos mark saraUe-thai <anchor -135 894> mark @MC_tone;
     pos mark saraUee-thai <anchor -135 868> mark @MC_tone;
     pos mark maiHanAkat-thai <anchor -103 890> mark @MC_tone;
     pos mark nikhahit-thai <anchor -149 874> mark @MC_tone;
@@ -968,7 +968,7 @@ feature mkmk {
     pos mark yamakkan-thai <anchor -149 821> mark @MC_tone;
     pos mark saraI-thai.left <anchor -278 803> mark @MC_tone;
     pos mark saraIi-thai.left <anchor -278 868> mark @MC_tone;
-    pos mark saraUe-thai.left <anchor -278 902> mark @MC_tone;
+    pos mark saraUe-thai.left <anchor -278 894> mark @MC_tone;
     pos mark saraUee-thai.left <anchor -278 868> mark @MC_tone;
     pos mark maiHanAkat-thai.left <anchor -289 890> mark @MC_tone;
     pos mark nikhahit-thai.left <anchor -291 874> mark @MC_tone;

@@ -986,18 +986,21 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_above("saraIi-thai", 0x0E35, ii(si_w), top_y=S.by(836.0, 838.0, 842.0), right_inset=0.54 * wv, host_right_inset=0.44 * wv,
               drawn={"left": ii(LEFT_W)}, **si_args)
 
-    # ึ saraUe U+0E36 (bar running into an open ring)
+    # ึ saraUe U+0E36 (the foot of the bar flows into the foot of an open ring, about as large as ํ and as tall as ี ื)
     # The hole has to stay open at 16 px, or จึง reads as จัง: the ring line is lighter than the leg
-    ue_ry = S.by(79.0, 85.0, 89.0)
-    ue_rx = S.by(79.0, 89.0, 98.0) / CIRC_X
-    ue_sw = S.by(52.0, 52.0, 52.0)
+    ue_ry = 0.5 * (si_tick + 8.0 - si_yb)
+    ue_rx = ue_ry / CIRC_X
+    ue_sw = S.by(55.0, 56.0, 56.0)
     ue_cx = si_w - ue_rx + 14.0
-    ue_cy = si_yt + ue_ry - S.by(40.0, 48.0, 52.0)
+    ue_cy = si_yb + ue_ry
 
     def ue(w: float) -> List[Contour]:
-        return i_bar(w, ue_cx) + superellipse_ring(ue_cx, ue_cy, ue_rx, ue_ry, ue_sw / CIRC_X, ue_sw, 2.02, 2.0)
+        x0, mx, my = si_w - w, ue_rx - 0.5 * ue_sw / CIRC_X, ue_ry - 0.5 * ue_sw      # mx, my: middle of the ring line
+        bar = [("move", ((x0, si_yb),)), ("line", ((ue_cx, si_yb),)), ("line", ((ue_cx, ue_cy - my),)),
+               ("line", ((ue_cx - 0.707 * mx, ue_cy - 0.707 * my),)), ("line", ((ue_cx - 0.97 * mx, si_yt),)), ("line", ((x0, si_yt),))]
+        return [bar] + superellipse_ring(ue_cx, ue_cy, ue_rx, ue_ry, ue_sw / CIRC_X, ue_sw, 2.02, 2.0)
 
-    reg_above("saraUe-thai", 0x0E36, ue(si_w), top_y=S.by(872.0, 876.0, 876.0), right_inset=0.64 * wv, host_right_inset=0.54 * wv,
+    reg_above("saraUe-thai", 0x0E36, ue(si_w), top_y=S.by(856.0, 862.0, 868.0), right_inset=0.64 * wv, host_right_inset=0.54 * wv,
               drawn={"left": ue(LEFT_W)}, **si_args)
 
     # ื saraUee U+0E37 (bar + two ticks with an open gap between them)
