@@ -62,7 +62,7 @@ def check_metadata(f: TTFont, weight: str, errs: List[str]) -> None:
         errs.append(f"Zero post underline metrics: {post.underlinePosition}/{post.underlineThickness}")
     if os2.achVendID != "AUNS":
         errs.append(f"Unexpected achVendID: {os2.achVendID!r}")
-    if abs(head.fontRevision - 2.008) > 0.0005:
+    if abs(head.fontRevision - 2.009) > 0.0005:
         errs.append(f"head.fontRevision mismatch: {head.fontRevision}")
     if "STAT" not in f:
         errs.append("Missing STAT table")
