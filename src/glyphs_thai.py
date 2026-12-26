@@ -727,23 +727,25 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     c_mo = stroke(_line((48.0, B), (48.0, 0.0)), "flat", "flat") + mo_right_loop(48.0, 398.0)
     reg_base("moMa-thai", 0x0E21, c_mo)
 
-    # 34. ย yoYak U+0E22 (the flat head flag of ผ stands for the loop, then a waist and the round base of บ)
+    # 34. ย yoYak U+0E22 (a curved hook with the cut of ค ด stands for the loop, then a waist and the round base of บ)
     lx_y, rx_y = 48.0, 398.0
     mid_y = 0.5 * (lx_y + rx_y)
     hw_y = 0.5 * (rx_y - lx_y)
     yb_y = YB
     y_u = yb_y + 192.0
     hd_y = lx_y + 6.0                               # head stem, just inside the bowl
-    y_tip = S.by(178.0, 186.0, 192.0)               # the flag and the waist end on one line
+    y_tip = S.by(178.0, 186.0, 192.0)               # where the waist ends
+    y_hk, y_hd = S.by(183.0, 177.0, 173.0), S.by(58.0, 53.0, 49.0)      # reach and drop of the hook, clear of the right stem in Bold
     y_mid = S.by(318.0, 304.0, 296.0)               # waist height: equal white above and below in Bold
     y_top = S.by(420.0, 420.0, 416.0)               # where the head stem starts to bend
     y_ul = yb_y + S.by(0.66, 0.66, 0.65) * (y_mid - yb_y)
     y_uh, y_ux = S.by(60.0, 60.0, 60.0), S.by(70.0, 68.0, 68.0)      # lower left: on the base of บ, though the waist sits lower
     c_yo = (
-        stroke(fillet_polyline([(y_tip, HEAD_Y), (hd_y, HEAD_Y), (hd_y, y_top)], 0), "flat", "flat", join="miter")
-        + stroke(cubic_chain([
+        stroke(cubic_chain([
+            ((lx_y + y_hk, YT - y_hd), (lx_y + y_hk - 20.0, YT - 0.3 * y_hd), (lx_y + y_hk - 46.0, YT), (lx_y + y_hk - 84.0, YT)),
+            ((lx_y + y_hk - 84.0, YT), (hd_y + 34.0, YT), (hd_y, YT - 44.0), (hd_y, y_top)),
             ((hd_y, y_top), (hd_y, y_mid + 34.0), (hd_y + 40.0, y_mid), (y_tip, y_mid)),
-        ]), "flat", "vert", prof=[1.0, 0.88])
+        ]), RISE, "vert", prof=[1.0, 1.0, 1.0, 1.0, 1.0, 0.88])
         + stroke(cubic_chain([
             ((y_tip, y_mid), (lx_y + 34.0, y_mid), (lx_y, y_ul + 0.62 * (y_mid - y_ul)), (lx_y, y_ul)),
             ((lx_y, y_ul), (lx_y, yb_y + y_uh), (lx_y + y_ux, yb_y), (mid_y, yb_y)),
