@@ -253,6 +253,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     HOOK = S.by(118.0, 126.0, 130.0)               # from the hook to the stem it joins, centre to centre
 
+    # The shoulder of ก, shared by ถ ภ ฤ ฦ ฎ ฏ ฌ ญ ณ ค ศ ด ท ฑ (squarer than this, ด starts to read as ต)
+    SH_X, SH_Y = 65.0, 494.0
+
     def hook_head(x: float) -> List[Contour]:
         """Small open cup left of a head stem at x, shared by ฃ ซ ฆ ฑ. It stands for their notched loop."""
         k = S.by(0.78, 0.62, 0.54)
@@ -305,7 +308,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((x0, 322), (x0, 348), (x0 + 28, 366), (x0 + 52, 378)),
             ((x0 + 52, 378), (x0 + 22, 394), (x0 - 8, 412), (x0 - 18, 426)),
             ((x0 - 18, 426), (x0 + 18, 508), (x0 + 74, top_y), (x0 + 0.50 * w, top_y)),
-            ((x0 + 0.50 * w, top_y), (x1 - 58, top_y), (x1, 514), (x1, 344)),
+            ((x0 + 0.50 * w, top_y), (x1 - SH_X, top_y), (x1, SH_Y), (x1, 344)),
             ((x1, 344), (x1, 240), (x1, 120), (x1, rb)),
         ])
         return stroke(pts, cap_lb, cap_rb)
@@ -353,9 +356,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         if not notched:
             top_y = YT
             segs = [
-                ((lx, y_left), (lx, 496.0), (lx + 64.0, top_y), (mid, top_y)),
-                ((mid, top_y), (rx - 64.0, top_y), (rx, 496.0), (rx, 350.0)),
-                ((rx, 350.0), (rx, 240.0), (rx, 120.0), (rx, 0.0)),
+                ((lx, y_left - 6.0), (lx, SH_Y), (lx + SH_X, top_y), (mid, top_y)),       # the shoulder of ก, on both sides
+                ((mid, top_y), (rx - SH_X, top_y), (rx, SH_Y), (rx, 344.0)),
+                ((rx, 344.0), (rx, 240.0), (rx, 120.0), (rx, 0.0)),
             ]
             return segs, [1.0, 1.0, 1.0, 1.0]
         else:
@@ -389,10 +392,10 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     def do_dek_body(notched: bool = False, rx: float = 412.0) -> List[Contour]:
         lx = 42.0
         yb_d = YB
-        dome_segs, dome_prof = thai_dome_segs(lx, rx, 294.0, notched)
+        dome_segs, dome_prof = thai_dome_segs(lx, rx, 350.0, notched)
         # The loop hint of ค turned upside down: a short hook with the same cut
         hook = stroke(cubic_chain([
-            ((lx, 298.0), (lx, 262.0), (lx, 226.0), (lx, 190.0)),
+            ((lx, 358.0), (lx, 302.0), (lx, 246.0), (lx, 190.0)),
             ((lx, 190.0), (lx, 66.0), (lx + 42.0, yb_d), (lx + 100.0, yb_d)),
             ((lx + 100.0, yb_d), (lx + 140.0, yb_d), (lx + 176.0, yb_d + 18.0), (lx + 198.0, yb_d + 60.0)),
         ]), "flat", FALL)
@@ -529,6 +532,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # 8. จ choChan U+0E08 (soft bend at the flag, a stem that runs straight with a slight lean, a tight turn into the bowl)
     CHO_X = 402.0                      # right side of the bowl of จ ฐ (จ is about as wide as ล)
+    CHO_V = S.by(112.0, 124.0, 130.0)  # the lower right turns like the arch above it, as on อ ว
     CHO_R = HOOD_RX + 16.0             # their arch is a little wider, so it still starts right above the flag
 
     def cho_body(y_lift: float = 0.0) -> List[Contour]:
@@ -538,8 +542,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((48, f), (68, f), (86, f), (104, f)),
             ((104, f), (146, f), (166, f - 24), (171, f - 72)),
             ((171, f - 72), (174, f - 100), (179, 130 + u), (183, 96 + u)),
-            ((183, 96 + u), (188, 48 + 0.95 * y_lift), (198, yb), (254, yb)),
-            ((254, yb), (CHO_X - 38.0, yb), (CHO_X, 108 + 0.70 * y_lift), (CHO_X, HOOD_CY)),
+            ((183, 96 + u), (188, 48 + 0.95 * y_lift), (198, yb), (240, yb)),
+            ((240, yb), (CHO_X - 78.0, yb), (CHO_X, CHO_V + 0.70 * y_lift), (CHO_X, HOOD_CY)),
         ]), hood(CHO_X, 0.0, HOOD_DEG, CHO_R)), "flat", FALL)
 
     c_ch = cho_body()
@@ -642,9 +646,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         hook_head(198.0)
         + stroke(_line((198.0, B), (198.0, 0.0)))
         + stroke(cubic_chain([
-            ((198, 336), (244, YT), (326, YT), (394, YT)),
-            ((394, YT), (482, YT), (512, 466), (512, 336)),
-            ((512, 336), (512, 195), (512, 95), (512, 0)),
+            ((198, 336), (244, YT), (302, YT), (352, YT)),
+            ((352, YT), (508 - SH_X, YT), (512, SH_Y - 2), (512, 344)),     # the shoulder of ก
+            ((512, 344), (512, 195), (512, 95), (512, 0)),
         ]), "flat", "flat", prof=[0.84, 1.0, 1.0, 1.0])
     )
     reg_base("thoNangmontho-thai", 0x0E11, c_tn)
@@ -676,9 +680,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     c_t1 = (
         stroke(_line((48, B), (48, 0)))
         + stroke(cubic_chain([
-            ((48, 344), (94, YT), (176, YT), (244, YT)),
-            ((250, YT), (356, YT), (398, 466), (398, 336)),
-            ((398, 336), (398, 195), (398, 95), (398, 0)),
+            ((48, 344), (94, YT), (172, YT), (234, YT)),
+            ((234, YT), (394 - SH_X, YT), (398, SH_Y - 2), (398, 344)),     # the shoulder of ก
+            ((398, 344), (398, 195), (398, 95), (398, 0)),
         ]), "flat", "flat", prof=[0.84, 1.0, 1.0, 1.0])
     )
     reg_base("thoThahan-thai", 0x0E17, c_t1)
@@ -733,15 +737,16 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     y_tip = S.by(178.0, 186.0, 192.0)               # the flag and the waist end on one line
     y_mid = S.by(318.0, 304.0, 296.0)               # waist height: equal white above and below in Bold
     y_top = S.by(420.0, 420.0, 416.0)               # where the head stem starts to bend
-    y_ul = yb_y + 0.62 * (y_mid - yb_y)
+    y_ul = yb_y + S.by(0.66, 0.66, 0.65) * (y_mid - yb_y)
+    y_uh, y_ux = S.by(60.0, 60.0, 60.0), S.by(70.0, 68.0, 68.0)      # lower left: on the base of บ, though the waist sits lower
     c_yo = (
         stroke(fillet_polyline([(y_tip, HEAD_Y), (hd_y, HEAD_Y), (hd_y, y_top)], 0), "flat", "flat", join="miter")
         + stroke(cubic_chain([
             ((hd_y, y_top), (hd_y, y_mid + 34.0), (hd_y + 40.0, y_mid), (y_tip, y_mid)),
         ]), "flat", "vert", prof=[1.0, 0.88])
         + stroke(cubic_chain([
-            ((y_tip, y_mid), (lx_y + 34.0, y_mid), (lx_y, y_ul + 70.0), (lx_y, y_ul)),
-            ((lx_y, y_ul), (lx_y, yb_y + 50.0), (mid_y - hw_y * 0.60, yb_y), (mid_y, yb_y)),
+            ((y_tip, y_mid), (lx_y + 34.0, y_mid), (lx_y, y_ul + 0.62 * (y_mid - y_ul)), (lx_y, y_ul)),
+            ((lx_y, y_ul), (lx_y, yb_y + y_uh), (lx_y + y_ux, yb_y), (mid_y, yb_y)),
             ((mid_y, yb_y), (mid_y + hw_y * 0.60, yb_y), (rx_y, yb_y + 58.0), (rx_y, y_u)),
             ((rx_y, y_u), (rx_y, 280.0), (rx_y, 380.0), (rx_y, B)),
         ]), "flat", "flat", prof=[0.88, 1.0, 1.0, 1.0, 1.0])

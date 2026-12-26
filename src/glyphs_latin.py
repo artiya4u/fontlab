@@ -56,6 +56,11 @@ def _arc_superellipse(
     return superellipse_arc_path(cx, cy, rx, ry, deg0, deg1, exp=exp)
 
 
+# C G c e € æ are pen strokes, and the outer edge of a stroke runs rounder than its centre line.
+# A little more tension puts it on the curve of the rings O and o.
+ROUND_EXP = 2.52
+
+
 def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     glyphs: Dict[str, GlyphData] = {}
     # Optical UI scale harmonized to common UI fonts:
@@ -181,7 +186,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # C
     c = stroke(
-        _arc_superellipse(285, H * 0.5, 255, H * 0.5 + OV - 0.5 * wh, 40, 320, exp=2.38, n=42),
+        _arc_superellipse(285, H * 0.5, 255, H * 0.5 + OV - 0.5 * wh, 40, 320, exp=ROUND_EXP, n=42),
         RISE, FALL,
     )
     reg(fit_glyph("C", ord("C"), c, SB * 0.9, SB * 0.85))
@@ -214,7 +219,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # G (crisp formal spur & sharp right-angle crossbar — zero throat protrusion!)
     c = (
-        stroke(_arc_superellipse(290, H * 0.5, 265, H * 0.5 + OV - 0.5 * wh, 38, 354, exp=2.38, n=44), RISE, "flat")
+        stroke(_arc_superellipse(290, H * 0.5, 265, H * 0.5 + OV - 0.5 * wh, 38, 354, exp=ROUND_EXP, n=44), RISE, "flat")
         + stroke(fillet_polyline([(320, H * 0.45), (555, H * 0.45), (555, cv)], 0), "flat", "flat", join="miter")
     )
     reg(fit_glyph("G", ord("G"), c, SB * 0.9, SB * 1.0))
@@ -417,7 +422,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # c
     c = stroke(
-        _arc_superellipse(215, X * 0.5, 200, X * 0.5 + OV - 0.5 * wh, 40, 320, exp=2.38, n=36),
+        _arc_superellipse(215, X * 0.5, 200, X * 0.5 + OV - 0.5 * wh, 40, 320, exp=ROUND_EXP, n=36),
         RISE, FALL,
     )
     reg(fit_glyph("c", ord("c"), c, SB * 0.9, SB * 0.68))
@@ -442,7 +447,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     e_right_bot = e_bar_y - 0.5 * wh * e_bar_scale
     e_arc = concat_paths(
         _line((e_cx + e_rx, e_right_bot), (e_cx + e_rx, e_cy)),
-        _arc_superellipse(e_cx, e_cy, e_rx, e_ry, 0, 326, exp=2.38),
+        _arc_superellipse(e_cx, e_cy, e_rx, e_ry, 0, 326, exp=ROUND_EXP),
     )
     c_e_base = (
         stroke(e_arc, "flat", FALL)
@@ -935,7 +940,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     cur_ws, cur_bar = S.by(1.0, 0.97, 0.95), S.by(0.86, 0.75, 0.69)
     eu_d = S.by(65.0, 70.0, 74.0)
     c_euro = (
-        stroke(_arc_superellipse(315, H * 0.5, 245, H * 0.5 + OV - 0.5 * wh, 40, 320, exp=2.38, n=40), RISE, FALL, w_scale=cur_ws)
+        stroke(_arc_superellipse(315, H * 0.5, 245, H * 0.5 + OV - 0.5 * wh, 40, 320, exp=ROUND_EXP, n=40), RISE, FALL, w_scale=cur_ws)
         + stroke(_line((0, H * 0.49 + eu_d), (385, H * 0.49 + eu_d)), w_scale=cur_bar)
         + stroke(_line((0, H * 0.49 - eu_d), (355, H * 0.49 - eu_d)), w_scale=cur_bar)
     )
@@ -1087,7 +1092,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         ]), "flat", "flat", prof=[0.88, 1.0, 1.0, 1.0, 0.85])
         + stroke(concat_paths(
             _line((e2_cx + e2_rx, e2_rbot), (e2_cx + e2_rx, X * 0.5)),
-            _arc_superellipse(e2_cx, X * 0.5, e2_rx, e2_ry, 0, 326, exp=2.38),
+            _arc_superellipse(e2_cx, X * 0.5, e2_rx, e2_ry, 0, 326, exp=ROUND_EXP),
         ), "flat", FALL)
         + stroke(_line((ae_j + 4, e2_bar_y), (e2_cx + e2_rx + 1, e2_bar_y)), "flat", "flat", w_scale=0.92)
     )
