@@ -19,7 +19,7 @@ A dating app is mostly reading: names, bios, chat bubbles and timestamps, usuall
 5. **Shared Parts:** Letters of one family start and end the same way because they are built from the same parts in `src/glyphs_thai.py` and `src/glyphs_latin.py`:
    - `บ ป ษ ญ` share one round base, and `น ณ` use the exact mirror of the loop on `ม ฆ ฌ ฒ`. Their tops are all flat cuts at body height.
    - `ข ฃ ช ซ` share one cup, `ข ช` share a flat head, and `ฃ ซ ฆ ฑ` share a head with a small open cup. `ฃ` is exactly as wide as `ข`, and `ซ` as `ช`: change them together.
-   - `ล ส ฉ จ ฐ อ ฮ ว` share one top arch, with the same curve, start and cut. On `จ ฐ` it is slightly wider, which makes `จ` about as wide as `ล`. `า ำ ๅ` start the same way.
+   - `ล ส ฉ จ ฐ อ ฮ ว` share one top arch, with the same curve, start and cut. On `จ ฐ` it is slightly wider, which makes `จ` about as wide as `ล`. `า ำ ๅ` start the same way. The base of `อ ฮ` turns evenly on both sides, close to the round base of `บ`.
    - `จ ฐ` share a flag that bends softly into a straight, slightly leaning stem, then a tight turn into the bowl.
    - `ฌ ญ ณ` are built from two equal halves, the first like `ถ` with the same foot, as wide as the second. The tail of `ญ` is connected: its right leg runs on below the baseline and turns left. The leg of `ฎ` ends level, just as deep, and its tail arches left with the end pointing down.
    - `ผ ฝ ย` share a flat head flag that stands for the loop. `ท น ม บ` have the same inner width, and so does the base of `ฆ`.

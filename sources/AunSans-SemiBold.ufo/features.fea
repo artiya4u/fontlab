@@ -271,8 +271,8 @@ feature mark {
     pos base soSua-thai.ss01 <anchor 569 -20> mark @MC_bottom;
     pos base hoHip-thai <anchor 574 -20> mark @MC_bottom;
     pos base loChula-thai <anchor 601 -20> mark @MC_bottom;
-    pos base oAng-thai <anchor 534 -20> mark @MC_bottom;
-    pos base hoNokhuk-thai <anchor 534 -20> mark @MC_bottom;
+    pos base oAng-thai <anchor 541 -20> mark @MC_bottom;
+    pos base hoNokhuk-thai <anchor 541 -20> mark @MC_bottom;
     pos base ru-thai <anchor 414 -79> mark @MC_bottom;
     pos base lu-thai <anchor 464 -79> mark @MC_bottom;
   } mark_bottom_base;

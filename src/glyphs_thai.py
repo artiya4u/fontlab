@@ -476,21 +476,23 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         o_ry = YT - HOOD_CY
         yb_o = o_cy - o_ry
         lx = o_cx - o_rx + 34.0   # chest set back, in line with the start of the top curve
-        hw = o_cx - lx
+        xr = o_cx + o_rr
+        bx = 0.5 * (lx + xr) - 16.0      # lowest point of the base: close to the middle, so both turns look even
         ty = o_cy + 8.0        # tongue height
-        yu = 206.0             # where the chest turns into the base
+        yu = 222.0             # where the chest turns into the base (higher runs into the tongue in Bold)
         front = cubic_chain([
             ((o_cx, ty), (o_cx - 64.0, ty), (lx + 58.0, ty), (lx, ty)),
             ((lx, ty), (lx, ty - 28.0), (lx, yu + 28.0), (lx, yu)),
-            ((lx, yu), (lx, yb_o + 58.0), (o_cx - hw * 0.60, yb_o), (o_cx, yb_o)),
         ])
         arc_o = concat_paths(
-            superellipse_arc_path(o_cx, o_cy, o_rr, o_ry, -90.0, 90.0, exp=2.38),
+            superellipse_arc_path(bx, yu, bx - lx, yu - yb_o, 180.0, 270.0, exp=2.38),
+            superellipse_arc_path(bx, o_cy, xr - bx, o_ry, -90.0, 0.0, exp=2.38),
+            superellipse_arc_path(o_cx, o_cy, o_rr, o_ry, 0.0, 90.0, exp=2.38),
             hood(o_cx + o_rx, 90.0, HOOD_DEG),
         )
         c = stroke(concat_paths(front, arc_o), "flat", FALL, join="miter")
         if tail:
-            c += right_tail(o_cx + o_rr + 6.0)
+            c += right_tail(xr + 6.0)
         return c
 
     # ------------------------------------------------------------------
