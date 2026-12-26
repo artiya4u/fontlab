@@ -283,9 +283,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     HOOD_CY = B * 0.5
     HOOD_DEG = 138.0                               # where the stroke starts, top left
 
-    def hood(rx: float, start: float = HOOD_DEG, end: float = 0.0):
+    def hood(rx: float, start: float = HOOD_DEG, end: float = 0.0, r: float = HOOD_RX):
         """Top arch from its upper-left start over to the right side at x = rx."""
-        return superellipse_arc_path(rx - HOOD_RX, HOOD_CY, HOOD_RX, YT - HOOD_CY, start, end, exp=2.38)
+        return superellipse_arc_path(rx - r, HOOD_CY, r, YT - HOOD_CY, start, end, exp=2.38)
 
     # 1) ก-family arch (harmonized top shoulder directly with Latin 'n' & exp=2.38 arch tension!)
     def ko_arch(
@@ -526,6 +526,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
 
     # 8. จ choChan U+0E08 (soft bend at the flag, a stem that runs straight with a slight lean, a tight turn into the bowl)
+    CHO_X = 402.0                      # right side of the bowl of จ ฐ (จ is about as wide as ล)
+    CHO_R = HOOD_RX + 16.0             # their arch is a little wider, so it still starts right above the flag
+
     def cho_body(y_lift: float = 0.0) -> List[Contour]:
         """Body shared by จ and ฐ (ฐ lifts it to make room for its base)."""
         yb, f, u = y_lift + YB, 294.0 + 0.35 * y_lift, 0.6 * y_lift
@@ -533,9 +536,9 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((48, f), (68, f), (86, f), (104, f)),
             ((104, f), (146, f), (166, f - 24), (171, f - 72)),
             ((171, f - 72), (174, f - 100), (179, 130 + u), (183, 96 + u)),
-            ((183, 96 + u), (188, 48 + 0.95 * y_lift), (196, yb), (244, yb)),
-            ((244, yb), (338, yb), (374, 108 + 0.70 * y_lift), (374, HOOD_CY)),
-        ]), hood(374.0, 0.0, HOOD_DEG)), "flat", FALL)
+            ((183, 96 + u), (188, 48 + 0.95 * y_lift), (198, yb), (254, yb)),
+            ((254, yb), (CHO_X - 38.0, yb), (CHO_X, 108 + 0.70 * y_lift), (CHO_X, HOOD_CY)),
+        ]), hood(CHO_X, 0.0, HOOD_DEG, CHO_R)), "flat", FALL)
 
     c_ch = cho_body()
     reg_base("choChan-thai", 0x0E08, c_ch, lsb=SB * 0.78, rsb=SB * 0.88, top_right_inset=0.58 * wv + S.by(15.0, 18.0),   # centred, as on อ
@@ -611,13 +614,14 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # 16. ฐ thoThan U+0E10 + thoThan-thai.less (loopless ฐ: crisp จ-body + compact top-right flick + open downward-cupped ω ฐาน!)
     def tho_than_top(y_lift: float = 0.0) -> List[Contour]:
-        return cho_body(y_lift) + right_tail(380.0)
+        return cho_body(y_lift) + right_tail(CHO_X + 6.0)
 
+    tx = lambda x: 50.0 + (x - 50.0) * (CHO_X - 32.0) / 342.0      # the base is as wide as the body
     c_tt_base = stroke(cubic_chain([
-        ((50, -68), (72, -138), (104, -162), (140, -162)),
-        ((140, -162), (176, -162), (200, -124), (218, -68)),
-        ((218, -68), (236, -124), (262, -162), (300, -162)),
-        ((300, -162), (340, -162), (370, -128), (392, -68)),
+        ((50, -68), (tx(72), -138), (tx(104), -162), (tx(140), -162)),
+        ((tx(140), -162), (tx(176), -162), (tx(200), -124), (tx(218), -68)),
+        ((tx(218), -68), (tx(236), -124), (tx(262), -162), (tx(300), -162)),
+        ((tx(300), -162), (tx(340), -162), (tx(370), -128), (tx(392), -68)),
     ]), LEVEL, LEVEL, w_scale=0.72, prof=[0.95, 1.0, 0.78, 1.0, 0.95])
     tail_top_y = S.by(594.0, 606.0, 602.0)
     reg_base(
