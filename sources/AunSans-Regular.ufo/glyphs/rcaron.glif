@@ -2,7 +2,7 @@
 <glyph name="rcaron" format="2">
   <advance width="336"/>
   <unicode hex="0159"/>
-  <anchor x="199" y="682" name="latnTop"/>
+  <anchor x="199" y="686" name="latnTop"/>
   <anchor x="116" y="0" name="latnBottom"/>
   <outline>
     <contour>
@@ -28,12 +28,12 @@
       <point x="98.7" y="436.6"/>
     </contour>
     <contour>
-      <point x="147.2" y="720.3" type="line"/>
-      <point x="63.3" y="720.3" type="line"/>
+      <point x="157.6" y="723.6" type="line"/>
+      <point x="79.3" y="723.6" type="line"/>
       <point x="199.2" y="596.0" type="line"/>
-      <point x="335.1" y="720.3" type="line"/>
-      <point x="251.3" y="720.3" type="line"/>
-      <point x="199.2" y="672.6" type="line"/>
+      <point x="319.1" y="723.6" type="line"/>
+      <point x="240.9" y="723.6" type="line"/>
+      <point x="199.2" y="679.2" type="line"/>
     </contour>
   </outline>
 </glyph>

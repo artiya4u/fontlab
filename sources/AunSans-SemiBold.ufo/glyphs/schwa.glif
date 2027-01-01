@@ -6,8 +6,8 @@
   <anchor x="305" y="0" name="latnBottom"/>
   <outline>
     <contour>
-      <point x="167.2" y="305.6" type="line"/>
-      <point x="43.2" y="305.6" type="line"/>
+      <point x="167.2" y="309.8" type="line"/>
+      <point x="43.2" y="309.8" type="line"/>
       <point x="43.2" y="265.0" type="line" smooth="yes"/>
       <point x="43.3" y="93.6"/>
       <point x="138.4" y="-13.9"/>
@@ -36,10 +36,10 @@
       <point x="167.2" y="265.0" type="curve" smooth="yes"/>
     </contour>
     <contour>
-      <point x="502.6" y="203.2" type="line"/>
-      <point x="502.6" y="305.6" type="line"/>
-      <point x="104.2" y="305.6" type="line"/>
-      <point x="104.2" y="203.2" type="line"/>
+      <point x="502.6" y="213.9" type="line"/>
+      <point x="502.6" y="309.8" type="line"/>
+      <point x="104.2" y="309.8" type="line"/>
+      <point x="104.2" y="213.9" type="line"/>
     </contour>
   </outline>
 </glyph>

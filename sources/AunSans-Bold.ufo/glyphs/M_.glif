@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="M" format="2">
-  <advance width="844"/>
+  <advance width="871"/>
   <unicode hex="004D"/>
-  <anchor x="422" y="720" name="latnTop"/>
-  <anchor x="422" y="0" name="latnBottom"/>
+  <anchor x="435" y="720" name="latnTop"/>
+  <anchor x="435" y="0" name="latnBottom"/>
   <outline>
     <contour>
       <point x="67.3" y="0.0" type="line"/>
@@ -12,22 +12,30 @@
       <point x="67.3" y="720.0" type="line"/>
     </contour>
     <contour>
-      <point x="231.3" y="720.0" type="line"/>
-      <point x="92.1" y="720.0" type="line"/>
-      <point x="341.9" y="88.0" type="line"/>
-      <point x="481.1" y="88.0" type="line"/>
+      <point x="216.7" y="720.0" type="curve"/>
+      <point x="106.8" y="720.0" type="line"/>
+      <point x="196.1" y="497.6"/>
+      <point x="280.3" y="287.6"/>
+      <point x="360.2" y="88.0" type="curve"/>
+      <point x="489.6" y="88.0" type="line"/>
+      <point x="394.0" y="309.7"/>
+      <point x="302.8" y="521.0"/>
     </contour>
     <contour>
-      <point x="363.0" y="88.0" type="line"/>
-      <point x="502.2" y="88.0" type="line"/>
-      <point x="752.1" y="720.0" type="line"/>
-      <point x="612.8" y="720.0" type="line"/>
+      <point x="381.3" y="88.0" type="curve"/>
+      <point x="510.7" y="88.0" type="line"/>
+      <point x="590.6" y="287.6"/>
+      <point x="674.8" y="497.6"/>
+      <point x="764.2" y="720.0" type="curve"/>
+      <point x="654.2" y="720.0" type="line"/>
+      <point x="568.1" y="521.0"/>
+      <point x="476.9" y="309.7"/>
     </contour>
     <contour>
-      <point x="776.7" y="720.0" type="line"/>
-      <point x="633.7" y="720.0" type="line"/>
-      <point x="633.7" y="0.0" type="line"/>
-      <point x="776.7" y="0.0" type="line"/>
+      <point x="803.6" y="720.0" type="line"/>
+      <point x="660.6" y="720.0" type="line"/>
+      <point x="660.6" y="0.0" type="line"/>
+      <point x="803.6" y="0.0" type="line"/>
     </contour>
   </outline>
 </glyph>

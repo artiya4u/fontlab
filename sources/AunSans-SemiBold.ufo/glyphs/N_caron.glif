@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Ncaron" format="2">
-  <advance width="709"/>
+  <advance width="720"/>
   <unicode hex="0147"/>
-  <anchor x="355" y="889" name="latnTop"/>
-  <anchor x="355" y="0" name="latnBottom"/>
+  <anchor x="360" y="889" name="latnTop"/>
+  <anchor x="360" y="0" name="latnBottom"/>
   <outline>
     <contour>
       <point x="69.5" y="0.0" type="line"/>
@@ -12,24 +12,28 @@
       <point x="69.5" y="720.0" type="line"/>
     </contour>
     <contour>
-      <point x="215.0" y="720.0" type="line"/>
-      <point x="87.6" y="720.0" type="line"/>
-      <point x="494.4" y="0.0" type="line"/>
-      <point x="621.9" y="0.0" type="line"/>
+      <point x="206.5" y="720.0" type="curve"/>
+      <point x="96.3" y="720.0" type="line"/>
+      <point x="239.8" y="465.3"/>
+      <point x="378.7" y="225.6"/>
+      <point x="513.5" y="0.0" type="curve"/>
+      <point x="623.8" y="0.0" type="line"/>
+      <point x="480.2" y="254.7"/>
+      <point x="341.3" y="494.4"/>
     </contour>
     <contour>
-      <point x="639.9" y="720.0" type="line"/>
-      <point x="515.9" y="720.0" type="line"/>
-      <point x="515.9" y="0.0" type="line"/>
-      <point x="639.9" y="0.0" type="line"/>
+      <point x="650.5" y="720.0" type="line"/>
+      <point x="526.5" y="720.0" type="line"/>
+      <point x="526.5" y="0.0" type="line"/>
+      <point x="650.5" y="0.0" type="line"/>
     </contour>
     <contour>
-      <point x="320.5" y="920.7" type="line"/>
-      <point x="200.9" y="920.7" type="line"/>
-      <point x="354.7" y="780.0" type="line"/>
-      <point x="508.5" y="920.7" type="line"/>
-      <point x="388.9" y="920.7" type="line"/>
-      <point x="354.7" y="889.4" type="line"/>
+      <point x="325.8" y="920.7" type="line"/>
+      <point x="206.2" y="920.7" type="line"/>
+      <point x="360.0" y="780.0" type="line"/>
+      <point x="513.8" y="920.7" type="line"/>
+      <point x="394.2" y="920.7" type="line"/>
+      <point x="360.0" y="889.4" type="line"/>
     </contour>
   </outline>
 </glyph>

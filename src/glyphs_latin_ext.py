@@ -251,17 +251,21 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
         """Two marks as one: Vietnamese ấ ầ ẩ sit beside the roof, everything else on top."""
         low, high = kind.split("_")
         base = seat(raw_mark(low))
-        top = scale_contours(seat(raw_mark(high)), 0.94, 0.90)
+        top = scale_contours(seat(raw_mark(high)), pick(0.94, 0.90, 0.87), pick(0.90, 0.87, 0.85))
         _, _, bx1, by1 = contours_bbox(base)
         tx0, _, tx1, _ = contours_bbox(top)
         if low == "circumflex" and high in ("acute", "hookabove"):
-            return translate_contours(base, -22, 0) + translate_contours(top, pick(88, 100) - tx0, pick(62, 68))
+            dx_b = -pick(24, 30, 34)
+            dx_t = pick(82, 88, 90) - tx0
+            return translate_contours(base, dx_b, 0) + translate_contours(top, dx_t, pick(62, 68, 72))
         if low == "circumflex" and high == "grave":
-            return translate_contours(base, 22, 0) + translate_contours(top, -pick(88, 100) - tx1, pick(62, 68))
+            dx_b = pick(24, 30, 34)
+            dx_t = -pick(82, 88, 90) - tx1
+            return translate_contours(base, dx_b, 0) + translate_contours(top, dx_t, pick(62, 68, 72))
         if low == "breve":            # close over the open bowl of the breve
-            lift = by1 + {"tilde": pick(22, 18), "hookabove": pick(4, 18)}.get(high, pick(20, 24))
+            lift = by1 + {"tilde": pick(24, 24, 26), "hookabove": pick(10, 20, 22)}.get(high, pick(22, 24, 26))
             return base + translate_contours(top, 0, lift)
-        return base + translate_contours(top, 0, by1 + pick(28, 22))
+        return base + translate_contours(top, 0, by1 + pick(28, 28, 30))
 
     def mark(kind: str, narrow: float = 1.0) -> List[Contour]:
         return stacked(kind) if "_" in kind else seat(raw_mark(kind, narrow))
@@ -517,7 +521,12 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
 
     def above(base: str, kind: str) -> List[Contour]:
         cx, y = top_of(base)
-        n = 0.80 if base in narrow_i and base not in ("dotlessj", "J") else 1.0
+        if base in narrow_i and base not in ("dotlessj", "J"):
+            n = 0.80
+        elif base == "r":
+            n = 0.86
+        else:
+            n = 1.0
         return translate_contours(mark(kind, n), cx, y + GAP)
 
     def below(base: str, kind: str) -> List[Contour]:
@@ -677,7 +686,8 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
     put("cent", 0x00A2, "c", line(cx, X + 88, cx, -88, k=pick(0.82, 0.70, 0.64)), dr=10)
     d = glyphs["dcroat"]
     dx0, _, dx1, _ = box("dcroat")
-    glyphs["dong"] = GlyphData("dong", 0x20AB, d.width, d.contours + line(dx0 + 20, -112, dx1 - 48, -112, k=0.84))
+    dong_y = pick(-116.0, -126.0, -134.0)
+    glyphs["dong"] = GlyphData("dong", 0x20AB, d.width, d.contours + line(dx0 + 20, dong_y, dx1 - 48, dong_y, k=pick(0.82, 0.74, 0.68)))
 
     r = pick(140.0, 146.0)
     c = superellipse_ring(0, 360, r, r, wv * 0.8, wh * 0.8, 2.1, 2.0)
@@ -687,16 +697,17 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
     add("currency", 0x00A4, c, SB * 0.6)
     add("brokenbar", 0x00A6, line(0, ASC - 10, 0, 388, k=0.85) + line(0, 232, 0, -140, k=0.85), SB * 1.35)
 
-    # Section sign: one stroke and its own half-turn
-    t_s, y_c, w_s = H + OV - 0.5 * wh * 0.9, 312.0, 300.0
+    # Section sign: one stroke and its own half-turn (lighter & slightly wider in Bold so center eye stays open)
+    sec_k = pick(0.88, 0.80, 0.74)
+    t_s, y_c, w_s = H + OV - 0.5 * wh * sec_k, 312.0, pick(300.0, 314.0, 326.0)
     half = [
         ((w_s - 22, t_s - 58), (w_s - 52, t_s - 16), (w_s - 100, t_s), (w_s * 0.5, t_s)),
         ((w_s * 0.5, t_s), (58, t_s), (8, t_s - 44), (8, t_s - 112)),
         ((8, t_s - 112), (8, t_s - 238), (w_s, t_s - 214), (w_s, y_c + 34)),
         ((w_s, y_c + 34), (w_s, y_c - 30), (w_s - 62, y_c - 86), (w_s - 156, y_c - 134)),
     ]
-    c = stroke(cubic_chain(half), RISE, k=0.9) + stroke(cubic_chain(
-        [tuple((w_s - x, 2 * y_c - y) for x, y in seg) for seg in half]), RISE, k=0.9)
+    c = stroke(cubic_chain(half), RISE, k=sec_k) + stroke(cubic_chain(
+        [tuple((w_s - x, 2 * y_c - y) for x, y in seg) for seg in half]), RISE, k=sec_k)
     add("section", 0x00A7, c, SB * 0.85)
 
     # Pilcrow: solid bowl on the left of two stems

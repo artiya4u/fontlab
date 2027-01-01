@@ -2,7 +2,7 @@
 <glyph name="Aringacute" format="2">
   <advance width="643"/>
   <unicode hex="01FA"/>
-  <anchor x="322" y="1050" name="latnTop"/>
+  <anchor x="322" y="1053" name="latnTop"/>
   <anchor x="322" y="0" name="latnBottom"/>
   <outline>
     <contour>
@@ -52,10 +52,10 @@
       <point x="354.4" y="886.2"/>
     </contour>
     <contour>
-      <point x="239.8" y="978.0" type="line"/>
-      <point x="339.3" y="978.0" type="line"/>
-      <point x="410.7" y="1082.4" type="line"/>
-      <point x="311.3" y="1082.4" type="line"/>
+      <point x="243.3" y="984.0" type="line"/>
+      <point x="338.5" y="984.0" type="line"/>
+      <point x="406.9" y="1084.9" type="line"/>
+      <point x="311.7" y="1084.9" type="line"/>
     </contour>
   </outline>
 </glyph>

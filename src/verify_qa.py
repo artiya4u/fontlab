@@ -64,6 +64,12 @@ def check_metadata(f: TTFont, weight: str, errs: List[str]) -> None:
         errs.append(f"Unexpected achVendID: {os2.achVendID!r}")
     if abs(head.fontRevision - 2.009) > 0.0005:
         errs.append(f"head.fontRevision mismatch: {head.fontRevision}")
+    for g in ("Oslash", "oslash", "Ecircumflexacute", "rcaron"):
+        adv, lsb = f["hmtx"][g]
+        gl = f["glyf"][g]
+        rsb = adv - gl.xMax
+        if lsb < 0 or rsb < -4:
+            errs.append(f"Tight/negative sidebearing on '{g}': lsb={lsb}, rsb={rsb}")
     if "STAT" not in f:
         errs.append("Missing STAT table")
 
@@ -222,11 +228,13 @@ def check_q_winding_and_self_intersections(f: TTFont, label: str, errs: List[str
 
 
 def check_kerning_active(font_path: pathlib.Path, errs: List[str]) -> None:
-    """Verify via HarfBuzz/RAQM that critical kerning pairs actually take effect (not shadowed by class rules!)."""
+    """Verify via HarfBuzz/RAQM that critical kerning pairs (including contextual Thai protective rules) take effect."""
     pf = ImageFont.truetype(str(font_path), 1000, layout_engine=ImageFont.Layout.RAQM)
     expected = [
-        ("ไร", +1), ("โร", +1), ("ใร", +1), ("ไง", +1), ("ไป", +1), ("โป", +1),
-        ("AV", -1), ("To", -1), ("กา", -1), ("ถา", -1), ("ภา", -1),
+        ("ไร้", +1), ("โรี่", +1), ("ใรี่", +1), ("ไงี่", +1), ("ไป้", +1), ("โป้", +1),
+        ("(j", +1), ("[j", +1), ('f"', +1),
+        ("ไร", 0), ("ใร", 0), ("ไง", 0), ("ไป", 0),
+        ("AV", -1), ("To", -1), ('"A"', -1), ("กา", -1), ("ถา", -1), ("ภา", -1),
     ]
     for pair, sign in expected:
         w_on = pf.getlength(pair)
@@ -236,6 +244,8 @@ def check_kerning_active(font_path: pathlib.Path, errs: List[str]) -> None:
             errs.append(f"Positive kern rule inactive on '{pair}': delta={delta:.1f}u")
         elif sign < 0 and delta >= -5:
             errs.append(f"Negative kern rule inactive on '{pair}': delta={delta:.1f}u")
+        elif sign == 0 and abs(delta) > 5:
+            errs.append(f"Unmarked Thai pair '{pair}' unexpectedly kerned: delta={delta:.1f}u")
 
 
 def check_adjacent_collisions(font_path: pathlib.Path, errs: List[str]) -> None:
@@ -247,6 +257,7 @@ def check_adjacent_collisions(font_path: pathlib.Path, errs: List[str]) -> None:
         ("ศ", "รี"), ("ศิ", "ริ"), ("ฟ", "รี"), ("ป", "ริ"),
         ("ช", "รี"), ("ส", "ริ"), ("ศ", "วิ"), ("ฮ", "วิ"), ("รี", "วิว"), ("เ", "ป็"),
         ("ไ", "ร้"), ("ไ", "รี่"), ("ใ", "รี่"), ("โ", "รี่"), ("ไ", "งี่"), ("โ", "ป้"), ("ไ", "ป้"), ("โ", "ป๊"), ("ใ", "ป๊"),
+        ("(", "j"), ("[", "j"), ("Å", "Ø"), ("Æ", "Ø"), ("Ø", "Ł"), ("f", '"'),
     ]
     base_y = 260
     x0 = 80

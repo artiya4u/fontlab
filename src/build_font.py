@@ -10,6 +10,7 @@ one .ttf / .otf / .woff2 per weight plus one variable font (400-700).
 
 from __future__ import annotations
 
+import math
 import pathlib
 from typing import Dict, List, Tuple
 
@@ -200,7 +201,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         "",
         "feature ss01 {",
         "  featureNames {",
-        '    name "Romantic Display Alternates";',
+        '    name "Display Alternates";',
         "  };",
         *[f"  sub {n} by {n}.ss01;" for n in ["a"] + [n for n in family["a"] if not n.endswith(".ss01")]],
         "  sub loLing-thai by loLing-thai.ss01;",
@@ -261,6 +262,11 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
     # Heavier weights soften negative kerns so thick strokes keep clean air, and widen
     # the positive kerns that protect tails.
     def k_val(v: int) -> int:
+        if style.wght == 500:
+            kr = int(round(v * 1.04))
+            ks = int(round(v * (0.88 if v < 0 else 1.24)))
+            m = 0.5 * (kr + ks)
+            return math.ceil(m - 0.5) if ks >= kr else math.floor(m + 0.5)
         if v < 0:
             return int(round(v * style.by(1.04, 0.88)))
         return int(round(v * style.by(1.04, 1.24)))
@@ -276,6 +282,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         return [n for r in roots for n in [r, *family.get(r, [])] if n not in own_spacing]
 
     KERN_LETTERS = ["T", "V", "W", "Y", "L", "P", "F", "K", "r", "s", "t", "v", "w", "y", "p"]
+    thai_high_marks = [m for m in (above_marks + tone_marks) if m in glyphs]
     kern_classes = [
         ("@K_A", fam("A", "AE")),
         ("@K_O", fam("O", "Oslash", "Q", "C", "G", "D")),
@@ -283,14 +290,18 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         ("@K_a", fam("a", "a.ss01", "ae")),
         ("@K_e", fam("e", "o", "oslash", "c", "d", "q")),
         ("@K_u", fam("u", "mu")),
+        ("@K_j", fam("j")),
         # Letters that kern on their own take their accented forms along
         *[(f"@K_{x}", fam(x)) for x in KERN_LETTERS],
         ("@K_punct", ["period", "comma", "ellipsis"]),
-        ("@K_rquote", ["quoteright", "quotedblright"]),
+        ("@K_quote", ["quotesingle", "quotedbl", "quoteleft", "quotedblleft", "quoteright", "quotedblright"]),
+        ("@K_lopen", ["parenleft", "bracketleft", "braceleft"]),
         ("@K_rclose", ["parenright", "bracketright", "braceright"]),
         ("@K_thai_tail", ["soSala-thai", "soSua-thai", "soSua-thai.ss01", "hoNokhuk-thai", "loChula-thai"]),
         ("@K_thai_lead_high", ["saraO-thai", "saraAiMaimuan-thai", "saraAiMaimalai-thai"]),
         ("@K_thai_tall_or_beak", ["poPla-thai", "foFa-thai", "foFan-thai", "phoPhan-thai", "loChula-thai"]),
+        ("@K_thai_ro", ["roRua-thai", "roRua-thai.ss01"]),
+        ("@K_thai_high_marks", thai_high_marks),
     ]
 
     class_names_active = set()
@@ -308,23 +319,26 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         ("@K_A", "@K_O", -14), ("@K_O", "@K_A", -14), ("@K_O", "V", -16), ("@K_O", "Y", -18),
         ("@K_O", "T", -14), ("@K_O", "W", -12),
         ("@K_A", "@K_e", -12), ("@K_A", "t", -14), ("@K_A", "v", -16), ("@K_A", "w", -14), ("@K_A", "y", -16),
-        ("L", "T", -34), ("L", "V", -34), ("L", "Y", -40), ("L", "W", -24),
-        ("L", "@K_e", -18), ("L", "@K_a", -12), ("L", "@K_u", -14), ("L", "y", -22), ("L", "@K_rquote", -28),
+        ("@K_A", "@K_quote", -36), ("@K_quote", "@K_A", -36),
+        ("L", "T", -40), ("L", "V", -42), ("L", "Y", -50), ("L", "W", -30),
+        ("L", "@K_e", -18), ("L", "@K_a", -12), ("L", "@K_u", -14), ("L", "y", -22), ("L", "@K_quote", -34),
         ("T", "@K_e", -34), ("T", "@K_a", -32), ("T", "@K_u", -24), ("T", "r", -24), ("T", "s", -22), ("T", "w", -20), ("T", "y", -18), ("T", "@K_punct", -48), ("T", "hyphen", -24),
         ("V", "@K_a", -26), ("V", "@K_e", -28), ("V", "@K_u", -18), ("V", "y", -14), ("V", "@K_punct", -48),
         ("W", "@K_a", -20), ("W", "@K_e", -22), ("W", "@K_u", -14), ("W", "y", -12), ("W", "@K_punct", -38),
         ("Y", "@K_a", -32), ("Y", "@K_e", -34), ("Y", "@K_u", -24), ("Y", "p", -24), ("Y", "@K_punct", -52),
-        ("P", "@K_A", -32), ("P", "@K_a", -22), ("P", "@K_e", -18), ("P", "@K_punct", -55),
-        ("F", "@K_A", -34), ("F", "@K_a", -24), ("F", "@K_e", -22), ("F", "@K_u", -14), ("F", "r", -16), ("F", "@K_punct", -52),
+        ("P", "@K_A", -42), ("P", "@K_a", -22), ("P", "@K_e", -18), ("P", "@K_punct", -55),
+        ("F", "@K_A", -44), ("F", "@K_a", -24), ("F", "@K_e", -22), ("F", "@K_u", -14), ("F", "r", -16), ("F", "@K_punct", -52),
         ("K", "@K_e", -18), ("K", "@K_u", -14), ("K", "y", -16), ("K", "v", -14),
-        # Latin lowercase & punctuation
+        # Latin lowercase, quotes & brackets
         ("r", "@K_a", -14), ("r", "@K_e", -12), ("r", "t", -8), ("r", "y", -12), ("r", "v", -10), ("r", "@K_punct", -35),
-        ("t", "@K_e", -10), ("t", "@K_a", -8),
-        ("f", "@K_e", -12), ("f", "@K_a", -10), ("f", "@K_rquote", 24), ("f", "question", 18), ("f", "@K_rclose", 22),
-        ("y", "@K_e", -16), ("y", "@K_a", -16), ("y", "@K_punct", -32),
-        ("v", "@K_e", -14), ("v", "@K_a", -16), ("v", "@K_punct", -32),
-        ("w", "@K_e", -12), ("w", "@K_a", -16), ("w", "@K_punct", -26),
+        ("t", "@K_e", -10), ("t", "@K_a", -8), ("t", "@K_quote", -14),
+        ("f", "@K_e", -12), ("f", "@K_a", -10), ("f", "f", 14), ("f", "@K_quote", 26), ("f", "question", 18), ("f", "exclam", 16), ("f", "@K_rclose", 22),
+        ("y", "@K_e", -16), ("y", "@K_a", -16), ("y", "@K_punct", -32), ("y", "@K_quote", -14),
+        ("v", "@K_e", -14), ("v", "@K_a", -16), ("v", "@K_punct", -32), ("v", "@K_quote", -14),
+        ("w", "@K_e", -12), ("w", "@K_a", -16), ("w", "@K_punct", -26), ("w", "@K_quote", -12),
         ("@K_a", "y", -14), ("@K_e", "y", -12), ("@K_a", "w", -12), ("@K_a", "v", -12),
+        ("@K_quote", "@K_a", -18), ("@K_quote", "@K_e", -18), ("@K_quote", "r", -18), ("@K_quote", "s", -18),
+        ("@K_lopen", "@K_j", 48),
         ("seven", "four", -22), ("seven", "@K_punct", -38),
         # Thai optical kerning (consonants + saraAa, including ถา, ภา, ร.ss01+า)
         ("koKai-thai", "saraAa-thai", -16),
@@ -338,19 +352,13 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         ("@K_thai_tail", "@K_rclose", 42),
         ("@K_thai_tail", "saraAa-thai", 22),
         ("choChang-thai", "saraAa-thai", 14),
-        # Thai protective positive kerns: โ/ใ/ไ before tall-tail/beak & narrow ร/ง (explicit glyph pairs so NO class rule shadows them!)
-        ("@K_thai_lead_high", "@K_thai_tall_or_beak", 28),
-        ("saraAiMaimalai-thai", "roRua-thai", 64),
-        ("saraAiMaimalai-thai", "roRua-thai.ss01", 64),
-        ("saraAiMaimuan-thai", "roRua-thai", 64),
-        ("saraAiMaimuan-thai", "roRua-thai.ss01", 64),
-        ("saraO-thai", "roRua-thai", 46),
-        ("saraO-thai", "roRua-thai.ss01", 46),
-        ("saraAiMaimuan-thai", "ngoNgu-thai", 56),
-        ("saraAiMaimalai-thai", "ngoNgu-thai", 56),
-        ("saraO-thai", "thoNangmontho-thai", 34),
-        ("saraAiMaimuan-thai", "thoNangmontho-thai", 34),
-        ("saraAiMaimalai-thai", "thoNangmontho-thai", 34),
+        # Gentle clearance on unmarked โร and โ/ใ/ไ + ฑ (ฑ has -30u left_trim), keeping อะไร/ใคร/ไง natural;
+        # stronger protective clearance for marked ไร้/ไรี่/ใรี่/โรี่/ไงี่/โป้/ไป้ is applied contextually below.
+        ("saraO-thai", "roRua-thai", 10),
+        ("saraO-thai", "roRua-thai.ss01", 10),
+        ("saraO-thai", "thoNangmontho-thai", 22),
+        ("saraAiMaimuan-thai", "thoNangmontho-thai", 22),
+        ("saraAiMaimalai-thai", "thoNangmontho-thai", 22),
         ("saraO-thai", "koKai-thai", -10),
         ("saraAiMaimuan-thai", "koKai-thai", -10),
         ("saraAiMaimalai-thai", "koKai-thai", -10),
@@ -377,6 +385,16 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         if a_ok and b_ok:
             lines.append(f"    pos {a} {b} {k_val(val)};")
     lines.append("  } kern_class_pairs;")
+    lines.append("  # Contextual protective spacing: only widen โ/ใ/ไ before ร/ง/ป/ฝ/ฟ/พ/ฬ/ฑ when an above-mark is present")
+    lines.append("  lookup kern_thai_marked_lead {")
+    lines.append("    lookupflag UseMarkFilteringSet @K_thai_high_marks;")
+    lines.append(f"    pos [saraAiMaimalai-thai saraAiMaimuan-thai]' <0 0 {k_val(64)} 0> @K_thai_ro @K_thai_high_marks;")
+    lines.append(f"    pos saraO-thai' <0 0 {k_val(38)} 0> @K_thai_ro @K_thai_high_marks;")
+    lines.append(f"    pos [saraAiMaimalai-thai saraAiMaimuan-thai]' <0 0 {k_val(56)} 0> ngoNgu-thai @K_thai_high_marks;")
+    lines.append(f"    pos saraO-thai' <0 0 {k_val(36)} 0> ngoNgu-thai @K_thai_high_marks;")
+    lines.append(f"    pos @K_thai_lead_high' <0 0 {k_val(36)} 0> @K_thai_tall_or_beak @K_thai_high_marks;")
+    lines.append(f"    pos @K_thai_lead_high' <0 0 {k_val(16)} 0> thoNangmontho-thai @K_thai_high_marks;")
+    lines.append("  } kern_thai_marked_lead;")
     lines.append("} kern;")
     lines.append("")
 
@@ -530,8 +548,9 @@ def make_font(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str, i
                 "defaultWidthX": 580,
                 "nominalWidthX": 0,
                 "BlueValues": [-14, 0, 530, 544, 570, 580, 720, 734, 760, 774],
-                "StdHW": int(round(style.l_bar * 0.96)),
-                "StdVW": int(round(style.l_stem * 0.95)),
+                "OtherBlues": [-254, -240],
+                "StdHW": int(round(style.l_bar)),
+                "StdVW": int(round(style.l_stem)),
             },
         )
         fb.setupHorizontalMetrics(metrics)
@@ -642,7 +661,13 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
     font.save(outputs["ttf"])
     font.flavor = "woff2"
     font.save(outputs["woff2"])
-    make_font(style, glyphs, fea_text, is_ttf=False).save(outputs["otf"])
+    otf = make_font(style, glyphs, fea_text, is_ttf=False)
+    try:
+        from fontTools.ttLib.removeOverlaps import removeOverlaps
+        removeOverlaps(otf)
+    except ImportError:
+        pass  # skia-pathops is optional; install it to union overlapping contours in static CFF v1 .otf
+    otf.save(outputs["otf"])
     return outputs
 
 

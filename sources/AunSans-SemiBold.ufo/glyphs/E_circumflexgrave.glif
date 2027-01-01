@@ -2,7 +2,7 @@
 <glyph name="Ecircumflexgrave" format="2">
   <advance width="564"/>
   <unicode hex="1EC0"/>
-  <anchor x="295" y="920" name="latnTop"/>
+  <anchor x="295" y="917" name="latnTop"/>
   <anchor x="295" y="0" name="latnBottom"/>
   <outline>
     <contour>
@@ -22,18 +22,18 @@
       <point x="462.7" y="428.9" type="line"/>
     </contour>
     <contour>
-      <point x="163.1" y="780.0" type="line"/>
-      <point x="282.7" y="780.0" type="line"/>
-      <point x="316.9" y="811.3" type="line"/>
-      <point x="351.1" y="780.0" type="line"/>
-      <point x="470.7" y="780.0" type="line"/>
-      <point x="316.9" y="920.7" type="line"/>
+      <point x="171.1" y="780.0" type="line"/>
+      <point x="290.7" y="780.0" type="line"/>
+      <point x="324.9" y="811.3" type="line"/>
+      <point x="359.1" y="780.0" type="line"/>
+      <point x="478.7" y="780.0" type="line"/>
+      <point x="324.9" y="920.7" type="line"/>
     </contour>
     <contour>
-      <point x="95.4" y="848.0" type="line"/>
-      <point x="194.9" y="848.0" type="line"/>
-      <point x="123.4" y="952.4" type="line"/>
-      <point x="24.0" y="952.4" type="line"/>
+      <point x="111.7" y="848.0" type="line"/>
+      <point x="206.9" y="848.0" type="line"/>
+      <point x="138.5" y="948.9" type="line"/>
+      <point x="43.3" y="948.9" type="line"/>
     </contour>
   </outline>
 </glyph>

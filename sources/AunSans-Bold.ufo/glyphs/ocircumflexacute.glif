@@ -2,7 +2,7 @@
 <glyph name="ocircumflexacute" format="2">
   <advance width="619"/>
   <unicode hex="1ED1"/>
-  <anchor x="310" y="733" name="latnTop"/>
+  <anchor x="310" y="729" name="latnTop"/>
   <anchor x="310" y="0" name="latnBottom"/>
   <outline>
     <contour>
@@ -34,18 +34,18 @@
       <point x="423.3" y="362.7"/>
     </contour>
     <contour>
-      <point x="124.7" y="587.0" type="line"/>
-      <point x="262.3" y="587.0" type="line"/>
-      <point x="287.5" y="610.1" type="line"/>
-      <point x="312.7" y="587.0" type="line"/>
-      <point x="450.3" y="587.0" type="line"/>
-      <point x="287.5" y="735.9" type="line"/>
+      <point x="112.7" y="587.0" type="line"/>
+      <point x="250.3" y="587.0" type="line"/>
+      <point x="275.5" y="610.1" type="line"/>
+      <point x="300.7" y="587.0" type="line"/>
+      <point x="438.3" y="587.0" type="line"/>
+      <point x="275.5" y="735.9" type="line"/>
     </contour>
     <contour>
-      <point x="415.5" y="658.0" type="line"/>
-      <point x="530.2" y="658.0" type="line"/>
-      <point x="601.6" y="762.4" type="line"/>
-      <point x="486.9" y="762.4" type="line"/>
+      <point x="399.5" y="659.0" type="line"/>
+      <point x="505.7" y="659.0" type="line"/>
+      <point x="571.8" y="757.6" type="line"/>
+      <point x="465.7" y="757.6" type="line"/>
     </contour>
   </outline>
 </glyph>

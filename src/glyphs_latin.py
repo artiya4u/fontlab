@@ -165,7 +165,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("A", ord("A"), c, SB * 0.25))
 
-    def bowl(rx: float, y_top: float, y_bot: float) -> List[Contour]:
+    def bowl(rx: float, y_top: float, y_bot: float, w_scale: float = 1.0) -> List[Contour]:
         """Bowl shared by B P R: level top and bottom runs into one round side, like D."""
         ym, hy = 0.5 * (y_top + y_bot), 0.5 * (y_top - y_bot)
         xs = rx - 205.0
@@ -174,13 +174,16 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((xs, y_top), (xs + 128.0, y_top), (rx, ym + 0.68 * hy), (rx, ym)),
             ((rx, ym), (rx, ym - 0.68 * hy), (xs + 128.0, y_bot), (xs, y_bot)),
             ((xs, y_bot), (xs * 0.66, y_bot), (xs * 0.33, y_bot), (0, y_bot)),
-        ]), "flat", "flat")
+        ]), "flat", "flat", w_scale=w_scale)
 
-    # B
+    # B (balanced upper/lower counters and slightly lighter/wider bowls in Bold)
+    b_mid = H * S.by(0.515, 0.508, 0.502)
+    b_w = S.by(0.0, 12.0, 22.0)
+    b_ws = S.by(1.0, 0.96, 0.93)
     c = (
         stroke(_line((0, cv), (0, H - cv)))
-        + bowl(362.0, H - 0.5 * wh, H * 0.52)
-        + bowl(398.0, H * 0.52, 0.5 * wh)
+        + bowl(362.0 + b_w, H - 0.5 * wh * b_ws, b_mid, w_scale=b_ws)
+        + bowl(398.0 + b_w, b_mid, 0.5 * wh * b_ws, w_scale=b_ws)
     )
     reg(fit_glyph("B", ord("B"), c, SB * 1.15, SB * 0.9))
 
@@ -245,11 +248,13 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     ]), "flat", "vert")
     reg(fit_glyph("J", ord("J"), c, SB * 0.8, SB * 1.15))
 
-    # K
+    # K (subtle optical join taper keeps Bold stem-diagonal junction crisp)
+    k_jx = S.by(142.0, 152.0, 160.0)
+    k_w = S.by(0.0, 10.0, 18.0)
     c = (
         stroke(_line((0, cv), (0, H - cv)))
-        + stroke(_line((425, H), (0, H * 0.383)), "horiz", "flat")
-        + stroke(_line((142, H * 0.55), (445, 0)), "flat", "horiz")
+        + stroke(_line((425 + k_w, H), (0, H * 0.383)), "horiz", "flat", prof=[1.0, S.by(0.95, 0.88, 0.83)])
+        + stroke(_line((k_jx, H * 0.55), (445 + k_w, 0)), "flat", "horiz", prof=[S.by(0.94, 0.86, 0.80), 1.0])
     )
     reg(fit_glyph("K", ord("K"), c, SB * 1.15, SB * 0.45))
 
@@ -257,22 +262,26 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     c = stroke(fillet_polyline([(0, H - cv), (0, 0.5 * wh), (390, 0.5 * wh)], 0), join="miter")
     reg(fit_glyph("L", ord("L"), c, SB * 1.15, SB * 0.45))
 
-    # M (crisp vertical stems + straight inner diagonals with flat bottom apex!)
+    # M (crisp vertical stems + optically relieved inner diagonals in Bold)
     m_in = 0.16 * wv
+    m_rx = S.by(590.0, 606.0, 618.0)
+    m_mid = 0.5 * m_rx
+    m_dw = S.by(0.92, 0.88, 0.85)
+    m_jt = S.by(0.96, 0.90, 0.85)
     c = (
         stroke(_line((0, 0), (0, H)))
-        + stroke(_line((m_in, H), (284, 88)), "horiz", "horiz", w_scale=0.92)
-        + stroke(_line((306, 88), (590 - m_in, H)), "horiz", "horiz", w_scale=0.92)
-        + stroke(_line((590, H), (590, 0)))
+        + stroke(_line((m_in, H), (m_mid - 11, 88)), "horiz", "horiz", w_scale=m_dw, prof=[m_jt, 1.0])
+        + stroke(_line((m_mid + 11, 88), (m_rx - m_in, H)), "horiz", "horiz", w_scale=m_dw, prof=[1.0, m_jt])
+        + stroke(_line((m_rx, H), (m_rx, 0)))
     )
     reg(fit_glyph("M", ord("M"), c, SB * 1.15))
 
-    # N
-    # Same parts as M: flat stems with a horizontally cut diagonal, level with H and I
+    # N (same parts as M, with light crotch taper in Bold so acute corners stay open)
+    n_rx = S.by(465.0, 476.0, 484.0)
     c = (
         stroke(_line((0, 0), (0, H)))
-        + stroke(_line((m_in, H), (465 - m_in, 0)), "horiz", "horiz", w_scale=0.92)
-        + stroke(_line((465, H), (465, 0)))
+        + stroke(_line((m_in, H), (n_rx - m_in, 0)), "horiz", "horiz", w_scale=m_dw, prof=[m_jt, 1.0, m_jt])
+        + stroke(_line((n_rx, H), (n_rx, 0)))
     )
     reg(fit_glyph("N", ord("N"), c, SB * 1.15))
 
@@ -343,11 +352,12 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("V", ord("V"), c, SB * 0.25))
 
-    # W (crisp architectural 4-leg W with full cap-height center peak)
+    # W (crisp architectural 4-leg W with full cap-height center peak & open Bold vertices)
+    w_in = S.by(0.94, 0.90, 0.87) * thin
     c = (
         stroke(_line((0, H), (172, 0)), "horiz", "horiz", w_scale=0.96 * thin)
-        + stroke(_line((194, 0), (372, H)), "horiz", "horiz", w_scale=0.94 * thin)
-        + stroke(_line((394, H), (572, 0)), "horiz", "horiz", w_scale=0.94 * thin)
+        + stroke(_line((194, 0), (372, H)), "horiz", "horiz", w_scale=w_in)
+        + stroke(_line((394, H), (572, 0)), "horiz", "horiz", w_scale=w_in)
         + stroke(_line((594, 0), (766, H)), "horiz", "horiz", w_scale=0.96 * thin)
     )
     reg(fit_glyph("W", ord("W"), airy(c), SB * 0.25))
@@ -378,21 +388,23 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # ------------------------------------------------------------------
     # LOWERCASE a-z
     # ------------------------------------------------------------------
-    # a (crisp double-story 'a' — clean arch, taut bowl, straight stem!)
+    # a (crisp double-story 'a' — open eye and upper aperture across Regular to Bold)
     a_top = X + OV - 0.5 * wh
     a_bot = -OV + 0.5 * wh
+    a_by = S.by(286.0, 278.0, 272.0)
+    a_btop = S.by(306.0, 300.0, 294.0)
     c = (
         stroke(cubic_chain([
-            ((64, a_top - 43), (104, a_top), (168, a_top), (222, a_top)),
+            ((64, a_top - 43.0), (104, a_top), (168, a_top), (222, a_top)),
             ((222, a_top), (338, a_top), (392, X - 66), (392, 330)),
             ((392, 330), (392, 220), (392, 110), (392, 0)),
         ]), FALL, "flat")
         + stroke(cubic_chain([
-            ((392, 286), (310, 308), (225, 310), (168, 302)),
-            ((168, 302), (62, 286), (22, 226), (22, 152)),
-            ((22, 152), (22, 62), (96, a_bot), (195, a_bot)),
+            ((392, a_by), (310, a_btop + 2.0), (225, a_btop + 4.0), (168, a_btop - 4.0)),
+            ((168, a_btop - 4.0), (62, a_btop - 20.0), (22, 224), (22, 150)),
+            ((22, 150), (22, 62), (96, a_bot), (195, a_bot)),
             ((195, a_bot), (290, a_bot), (356, 48), (392, 145)),
-        ]), "flat", "flat", prof=[0.88, 1.0, 1.0, 1.0, 0.85])
+        ]), "flat", "flat", prof=[S.by(0.86, 0.80, 0.76), S.by(0.96, 0.90, 0.86), 1.0, 1.0, S.by(0.84, 0.80, 0.76)])
     )
     reg(fit_glyph("a", ord("a"), c, SB * 0.9, SB * 1.05))
 
@@ -439,11 +451,11 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("d", ord("d"), c, SB * 0.9, SB * 1.15))
 
-    # e (flush right wall descending cleanly to crossbar bottom — zero step/notch on Regular & SemiBold!)
+    # e (flush right wall descending cleanly to crossbar bottom; balanced upper/lower counters in Bold)
     e_cx, e_cy = 215.0, X * 0.5
     e_rx, e_ry = 208.0, X * 0.5 + OV - 0.5 * wh
-    e_bar_y = X * 0.52
-    e_bar_scale = 0.94
+    e_bar_y = X * S.by(0.52, 0.506, 0.496)
+    e_bar_scale = S.by(0.94, 0.88, 0.84)
     e_right_bot = e_bar_y - 0.5 * wh * e_bar_scale
     e_arc = concat_paths(
         _line((e_cx + e_rx, e_right_bot), (e_cx + e_rx, e_cy)),
@@ -468,21 +480,23 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     c = f_stroke(268.0) + stroke(_line((-10, X - 0.5 * wh), (262, X - 0.5 * wh)))
     reg(fit_glyph("f", ord("f"), c, SB * 0.38, SB * 0.25))
 
-    # g (clean single-story descender with restrained formal hook!)
+    # g (fluid single-story descender turn matching J/o curvature, relieved lower bowl join in Bold)
+    g_bot = DESC + 0.5 * wh
+    g_jt = S.by(0.84, 0.78, 0.74)
     c = (
         stroke(cubic_chain([
             ((385, 395), (348, X + OV - 0.5 * wh), (260, X + OV - 0.5 * wh), (190, X + OV - 0.5 * wh)),
             ((190, X + OV - 0.5 * wh), (60, X + OV - 0.5 * wh), (0, 415), (0, X * 0.5)),
             ((0, X * 0.5), (0, 115), (60, -OV + 0.5 * wh), (190, -OV + 0.5 * wh)),
             ((190, -OV + 0.5 * wh), (260, -OV + 0.5 * wh), (348, -OV + 0.5 * wh), (385, X - 395)),
-        ]), "flat", "flat", prof=[0.84, 1.0, 1.0, 1.0, 0.84])
+        ]), "flat", "flat", prof=[g_jt, 1.0, 1.0, 1.0, g_jt])
         + stroke(cubic_chain([
-            ((395, X), (395, 240), (395, 10), (395, -66)),
-            ((395, -66), (395, -160), (330, DESC + 0.5 * wh), (226, DESC + 0.5 * wh)),
-            ((226, DESC + 0.5 * wh), (178, DESC + 0.5 * wh), (128, DESC + 0.5 * wh), (74, DESC + 0.5 * wh)),
+            ((395, X), (395, 240), (395, 20), (395, -52)),
+            ((395, -52), (395, -158), (324, g_bot), (206, g_bot)),
+            ((206, g_bot), (156, g_bot), (112, g_bot + 4), (72, g_bot + 14)),
         ]), "flat", "vert")
     )
-    reg(fit_glyph("g", ord("g"), c, SB * 0.9, SB * 1.24))
+    reg(fit_glyph("g", ord("g"), c, SB * 0.9, SB * 1.15))
 
     # h
     c = (
@@ -512,11 +526,13 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("j", ord("j"), c, -SB * 0.55, SB * 0.88))
 
-    # k
+    # k (subtle optical join taper keeps Bold stem-diagonal junction open)
+    lk_jx = S.by(118.0, 128.0, 136.0)
+    lk_w = S.by(0.0, 10.0, 18.0)
     c = (
         stroke(_line((0, ASC), (0, 0)))
-        + stroke(_line((355, X), (0, 205)), "horiz", "flat")
-        + stroke(_line((118, 308), (372, 0)), "flat", "horiz")
+        + stroke(_line((355 + lk_w, X), (0, 205)), "horiz", "flat", prof=[1.0, S.by(0.94, 0.86, 0.80)])
+        + stroke(_line((lk_jx, 308), (372 + lk_w, 0)), "flat", "horiz", prof=[S.by(0.92, 0.84, 0.78), 1.0])
     )
     reg(fit_glyph("k", ord("k"), c, SB * 1.15, SB * 0.50))
 
@@ -640,11 +656,12 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     )
     reg(fit_glyph("v", ord("v"), c, SB * 0.22))
 
-    # w (crisp 4-leg architectural w with full x-height center peak & airy SemiBold joints matching Thai พ!)
+    # w (crisp 4-leg architectural w with full x-height center peak & open Bold joints matching Thai พ!)
+    lw_in = S.by(0.92, 0.88, 0.85) * thin
     c = (
         stroke(_line((0, X), (142, 0)), "horiz", "horiz", w_scale=0.96 * thin)
-        + stroke(_line((166, 0), (304, X)), "horiz", "horiz", w_scale=0.92 * thin)
-        + stroke(_line((330, X), (468, 0)), "horiz", "horiz", w_scale=0.92 * thin)
+        + stroke(_line((166, 0), (304, X)), "horiz", "horiz", w_scale=lw_in)
+        + stroke(_line((330, X), (468, 0)), "horiz", "horiz", w_scale=lw_in)
         + stroke(_line((492, 0), (634, X)), "horiz", "horiz", w_scale=0.96 * thin)
     )
     reg(fit_glyph("w", ord("w"), airy(c), SB * 0.22))
@@ -754,19 +771,19 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((194 + 0.5 * d5_w, d_bot), (128, d_bot), (76, d_bot + 14), (36, d_bot + 57)),
         ]), "flat", RISE)
     )
-    # 6 (tucked inner tail — zero spur!)
+    # 6 (tucked inner tail — zero outer bump/pinch at spine join!)
     def six_path(rot: bool = False):
         pts = [
-            ((358, d_top - 57), (316, d_top - 14), (276, d_top), (228, d_top)),
+            ((372, d_top - 64), (324, d_top - 15), (278, d_top), (228, d_top)),
             ((228, d_top), (88, d_top), (20, 540), (20, 326)),
             ((20, 326), (20, 112), (92, d_bot), (210, d_bot)),
             ((210, d_bot), (324, d_bot), (396, 98), (396, 222)),
             ((396, 222), (396, 352), (322, 430), (214, 430)),
-            ((214, 430), (134, 430), (66, 390), (28, 312)),
+            ((214, 430), (138, 430), (76, 386), (40, 304)),
         ]
         if rot:  # 9 is the 6 turned half a circle about the digit centre
             pts = [tuple((416.0 - x, DH - y) for x, y in seg) for seg in pts]
-        return stroke(cubic_chain(pts), RISE, "flat", prof=[1.0, 1.0, 1.0, 1.0, 1.0, 0.92, 0.80])
+        return stroke(cubic_chain(pts), RISE, "flat", prof=[1.0, 1.0, 1.0, 1.0, 1.0, 0.90, 0.74])
 
     digit_contours.append(six_path())
     # 7
@@ -775,12 +792,12 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
         stroke(_line((12, DH - 0.5 * wh), (372 + d7_w, DH - 0.5 * wh)))
         + slant(450 + d7_w, DH, 88 + 0.45 * d7_w, 0)
     )
-    # 8 (taut superellipse tension + open SemiBold counters)
-    d8_w = S.by(20.0, 20.0, 18.0)
+    # 8 (taut superellipse tension with clean waist overlap so Bold stays open!)
+    d8_w = S.by(20.0, 22.0, 22.0)
     d8_cx = 222.0 + sb_ring + d8_w
     digit_contours.append(
-        superellipse_ring(d8_cx, DH * 0.74, 192.0 + sb_ring * 0.85 + d8_w * 0.9, DH * 0.275, wv * S.by(0.97, 0.93, 0.91), wh * S.by(0.95, 0.90, 0.88), 2.34, 2.24)
-        + superellipse_ring(d8_cx, DH * 0.255, 222.0 + sb_ring + d8_w, DH * 0.275, wv * S.by(1.0, 0.97, 0.95), wh * S.by(0.96, 0.92, 0.90), 2.34, 2.24)
+        superellipse_ring(d8_cx, DH * 0.730, 194.0 + sb_ring * 0.85 + d8_w * 0.9, DH * 0.285, wv * S.by(0.97, 0.92, 0.89), wh * S.by(0.92, 0.85, 0.80), 2.34, 2.24)
+        + superellipse_ring(d8_cx, DH * 0.268, 222.0 + sb_ring + d8_w, DH * 0.288, wv * S.by(1.0, 0.96, 0.93), wh * S.by(0.94, 0.87, 0.82), 2.34, 2.24)
     )
     # 9 (exact half-turn of 6)
     digit_contours.append(six_path(rot=True))
@@ -907,30 +924,30 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     a_t, a_b = H + 8.0 - 0.5 * wh, -OV + 0.5 * wh          # top and bottom of the skeleton
     c_amp = scale_contours(stroke(cubic_chain([
         ((566, 0), (436, 143), (226, 373), (166, 439)),
-        ((166, 439), (130, 479), (114, 512), (114, 556)),
-        ((114, 556), (114, 636), (172, a_t), (254, a_t)),
-        ((254, a_t), (336, a_t), (394, 640), (394, 566)),
-        ((394, 566), (394, 482), (326, 430), (240, 380)),
+        ((166, 439), (126, 480), (108, 514), (108, 560)),
+        ((108, 560), (108, 638), (170, a_t), (254, a_t)),
+        ((254, a_t), (338, a_t), (398, 642), (398, 568)),
+        ((398, 568), (398, 482), (328, 430), (240, 380)),
         ((240, 380), (118, 309), (46, 262), (46, 168)),
         ((46, 168), (46, 64), (126, a_b), (234, a_b)),
         ((234, a_b), (388, a_b), (488, 142), (502, 340)),
-    ]), "horiz", "cut:0", w_scale=S.by(0.97, 0.95, 0.94)), S.by(1.0, 1.04, 1.06), 1.0)
+    ]), "horiz", "cut:0", w_scale=S.by(0.97, 0.93, 0.90)), S.by(1.0, 1.04, 1.07), 1.0)
     reg(fit_glyph("ampersand", ord("&"), c_amp, SB * 0.85))
 
-    # @ (tucked round top-right stem start + generous bottom-right turn — ZERO square corners in Reg & SB!)
-    at_ws = S.by(0.81, 0.75, 0.73)
+    # @ (tucked round top-right stem start + generous bottom-right turn — open channel in Bold!)
+    at_ws = S.by(0.81, 0.73, 0.69)
     at_r = 152.0 + sb_ring * 0.4
     at_sx = 365.0 + at_r - 0.5 * at_ws * wv                 # flush with the right side of the ring
-    at_rx = 708.0 + sb_ring * 1.15
+    at_rx = 708.0 + sb_ring * 1.45
     c_at = (
         superellipse_ring(365, 350, at_r, 174, wv * at_ws, wh * at_ws, 2.2, 2.1)
         + stroke(cubic_chain([
             ((at_sx, 352), (at_sx, 326), (at_sx, 300), (at_sx, 275)),
             ((at_sx, 275), (at_sx, 206), (at_sx + 46, 174), (600, 174)),
-            ((600, 174), (668, 174), (at_rx, 242), (at_rx, 380)),
-            ((at_rx, 380), (at_rx, 585), (562, H - 12), (370, H - 12)),
-            ((370, H - 12), (155, H - 12), (35, 555), (35, 355)),
-            ((35, 355), (35, 115), (175, -42), (385, -42)),
+            ((600, 174), (674, 174), (at_rx, 242), (at_rx, 380)),
+            ((at_rx, 380), (at_rx, 585), (566, H - 12), (370, H - 12)),
+            ((370, H - 12), (155, H - 12), (30, 555), (30, 355)),
+            ((30, 355), (30, 115), (175, -42), (385, -42)),
             ((385, -42), (485, -42), (565, -14), (620, 24)),
         ]), "flat", FALL, w_scale=at_ws)
     )
@@ -1047,17 +1064,23 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # ------------------------------------------------------------------
     # LETTERS WITH THEIR OWN DRAWING (Ø Æ ß); accented letters are in glyphs_latin_ext.py
     # ------------------------------------------------------------------
-    # Nordic Ø U+00D8 & ø U+00F8 (clean diagonal slash across O / o)
-    for gname, uni, base_name, pad_x, pad_y in [
-        ("Oslash", 0x00D8, "O", 22.0, 28.0),
-        ("oslash", 0x00F8, "o", 2.0, 22.0),
+    # Nordic Ø U+00D8 & ø U+00F8 (clean diagonal slash across O / o, keeping positive sidebearings in every weight)
+    for gname, uni, base_name, edge_pad_x, pad_y in [
+        ("Oslash", 0x00D8, "O", S.by(18.0, 14.0, 12.0), 28.0),
+        ("oslash", 0x00F8, "o", S.by(14.0, 12.0, 10.0), 24.0),
     ]:
         bg = glyphs[base_name]
         bx0, by0, bx1, by1 = contours_bbox(bg.contours)
-        slash = expand_stroke(
-            _line((bx0 - pad_x, by0 - pad_y), (bx1 + pad_x, by1 + pad_y)),
-            S.l_stem * 0.72, S.l_bar * 0.72, "horiz", "horiz",
-        )
+        y0, y1 = by0 - pad_y, by1 + pad_y
+        sw_v, sw_h = S.l_stem * 0.72, S.l_bar * 0.72
+        # Solve centerline x endpoints so the outer corners of the horizontal-cut diagonal stay at bx0 - edge_pad_x / bx1 + edge_pad_x
+        x0, x1 = bx0 - edge_pad_x, bx1 + edge_pad_x
+        for _ in range(12):
+            d = math.hypot(x1 - x0, y1 - y0)
+            tx, ty = (x1 - x0) / d, (y1 - y0) / d
+            half = 0.5 * math.hypot(sw_v * ty, sw_h * tx) / ty
+            x0, x1 = (bx0 - edge_pad_x) + half, (bx1 + edge_pad_x) - half
+        slash = expand_stroke(_line((x0, y0), (x1, y1)), sw_v, sw_h, "horiz", "horiz")
         glyphs[gname] = GlyphData(gname, uni, bg.width, bg.contours + slash)
 
     # Nordic/Latin Æ U+00C6 & æ U+00E6

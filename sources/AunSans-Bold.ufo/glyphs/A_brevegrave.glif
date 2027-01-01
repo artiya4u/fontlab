@@ -2,7 +2,7 @@
 <glyph name="Abrevegrave" format="2">
   <advance width="661"/>
   <unicode hex="1EB0"/>
-  <anchor x="331" y="1014" name="latnTop"/>
+  <anchor x="331" y="1008" name="latnTop"/>
   <anchor x="331" y="0" name="latnBottom"/>
   <outline>
     <contour>
@@ -52,10 +52,10 @@
       <point x="292.4" y="900.8"/>
     </contour>
     <contour>
-      <point x="305.3" y="938.5" type="line"/>
-      <point x="420.0" y="938.5" type="line"/>
-      <point x="348.6" y="1042.9" type="line"/>
-      <point x="233.9" y="1042.9" type="line"/>
+      <point x="307.2" y="938.5" type="line"/>
+      <point x="413.4" y="938.5" type="line"/>
+      <point x="347.2" y="1037.1" type="line"/>
+      <point x="241.1" y="1037.1" type="line"/>
     </contour>
   </outline>
 </glyph>

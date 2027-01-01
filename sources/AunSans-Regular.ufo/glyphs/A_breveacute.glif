@@ -2,7 +2,7 @@
 <glyph name="Abreveacute" format="2">
   <advance width="605"/>
   <unicode hex="1EAE"/>
-  <anchor x="302" y="991" name="latnTop"/>
+  <anchor x="302" y="993" name="latnTop"/>
   <anchor x="302" y="0" name="latnBottom"/>
   <outline>
     <contour>
@@ -52,10 +52,10 @@
       <point x="244.4" y="887.9"/>
     </contour>
     <contour>
-      <point x="235.9" y="924.8" type="line"/>
-      <point x="305.2" y="924.8" type="line"/>
-      <point x="376.7" y="1029.2" type="line"/>
-      <point x="307.3" y="1029.2" type="line"/>
+      <point x="235.9" y="926.8" type="line"/>
+      <point x="305.2" y="926.8" type="line"/>
+      <point x="376.7" y="1031.2" type="line"/>
+      <point x="307.3" y="1031.2" type="line"/>
     </contour>
   </outline>
 </glyph>

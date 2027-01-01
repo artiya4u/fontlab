@@ -18,6 +18,7 @@ SPEC.mkdir(parents=True, exist_ok=True)
 
 REG_TTF = str(DIST / "AunSans-Regular.ttf")
 SB_TTF = str(DIST / "AunSans-SemiBold.ttf")
+BOLD_TTF = str(DIST / "AunSans-Bold.ttf")
 
 
 def load_font(path: str, size: int) -> ImageFont.FreeTypeFont:
@@ -41,7 +42,7 @@ def render_dating_ui_proof() -> pathlib.Path:
     f_big_sb = load_font(SB_TTF, 52)
 
     draw.text((88, 66), "Aun Sans  อุ่น แซนส์  ♥", font=f_hero, fill="#2b2124")
-    draw.text((88, 168), "Harmonized Crisp Humanist Latin & Modern Loopless Thai (Regular 400 + SemiBold 600)", font=f_sub, fill="#8b5a68")
+    draw.text((88, 168), "Harmonized Crisp Humanist Latin & Modern Loopless Thai (Regular 400 • SemiBold 600 • Bold 700)", font=f_sub, fill="#8b5a68")
 
     y = 285
     # Bilingual Mixed Harmony Lines
@@ -101,19 +102,21 @@ def render_dating_ui_proof() -> pathlib.Path:
     draw.rounded_rectangle([rx0, ry0, rx1, ry1], radius=34, fill="#ffffff", outline="#e7cfd7", width=3)
     draw.text((rx0 + 32, ry0 + 28), "Weight & Optical Feature Check", font=f_h2, fill="#6c465c")
     sample_sizes = [
-        (REG_TTF, 36, "Regular 400: ความรัก & Romance"),
-        (SB_TTF, 36, "SemiBold 600: ความรัก & Romance"),
-        (REG_TTF, 26, "Default: a ล ส ร  |  0123456789  21:45"),
-        (REG_TTF, 26, "ss01 + tnum: a ล ส ร  |  0123456789  21:45"),
-        (REG_TTF, 22, "Small 11pt UI: อุ่นใจทุกข้อความที่ส่งถึงกัน (Clear Loopless Thai)"),
-        (SB_TTF, 22, "Small 11pt SemiBold: ใจตรงกันแล้ว! Send a warm hello ♥"),
+        (REG_TTF, 32, "Regular 400: ความรัก & Romance"),
+        (SB_TTF, 32, "SemiBold 600: ความรัก & Romance"),
+        (BOLD_TTF, 32, "Bold 700: ความรัก & ÅØŁ Ế ฿"),
+        (REG_TTF, 24, "Default: a ล ส ร  |  0123456789  21:45"),
+        (REG_TTF, 24, "ss01 + tnum: a ล ส ร  |  0123456789  21:45"),
+        (REG_TTF, 22, "Tiếng Việt: Nguyễn Thị Phượng • Cà phê"),
+        (REG_TTF, 20, "Small UI: อุ่นใจทุกข้อความ • Send a warm hello ♥"),
+        (BOLD_TTF, 20, "Small Bold: ใจตรงกันแล้ว! อะไร ใคร ไร้ โป้ (j)"),
     ]
-    ry = ry0 + 92
+    ry = ry0 + 82
     for idx, (fp, sz, txt) in enumerate(sample_sizes):
         fnt = load_font(fp, sz)
-        feats = ["ss01", "tnum"] if idx == 3 else None
+        feats = ["ss01", "tnum"] if idx == 4 else None
         draw.text((rx0 + 32, ry), txt, font=fnt, fill="#2b2124", features=feats)
-        ry += int(sz * 1.55) + 10
+        ry += int(sz * 1.48) + 6
 
     out = SPEC / "proof_dating_ui.png"
     img.save(out)
