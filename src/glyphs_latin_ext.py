@@ -700,11 +700,12 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
     # Section sign: one stroke and its own half-turn (lighter & slightly wider in Bold so center eye stays open)
     sec_k = pick(0.88, 0.80, 0.74)
     t_s, y_c, w_s = H + OV - 0.5 * wh * sec_k, 312.0, pick(300.0, 314.0, 326.0)
+    sec_e, sec_f = pick(172.0, 174.0, 176.0), pick(144.0, 144.0, 144.0)   # ends inside the other half, so no corner shows
     half = [
         ((w_s - 22, t_s - 58), (w_s - 52, t_s - 16), (w_s - 100, t_s), (w_s * 0.5, t_s)),
         ((w_s * 0.5, t_s), (58, t_s), (8, t_s - 44), (8, t_s - 112)),
         ((8, t_s - 112), (8, t_s - 238), (w_s, t_s - 214), (w_s, y_c + 34)),
-        ((w_s, y_c + 34), (w_s, y_c - 30), (w_s - 62, y_c - 86), (w_s - 156, y_c - 134)),
+        ((w_s, y_c + 34), (w_s, y_c - 30), (w_s - sec_e + 94, y_c - 86), (w_s - sec_e, y_c - sec_f)),
     ]
     c = stroke(cubic_chain(half), RISE, k=sec_k) + stroke(cubic_chain(
         [tuple((w_s - x, 2 * y_c - y) for x, y in seg) for seg in half]), RISE, k=sec_k)

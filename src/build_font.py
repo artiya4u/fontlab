@@ -10,7 +10,6 @@ one .ttf / .otf / .woff2 per weight plus one variable font (400-700).
 
 from __future__ import annotations
 
-import math
 import pathlib
 from typing import Dict, List, Tuple
 
@@ -262,14 +261,13 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
     # Heavier weights soften negative kerns so thick strokes keep clean air, and widen
     # the positive kerns that protect tails.
     def k_val(v: int) -> int:
-        if style.wght == 500:
-            kr = int(round(v * 1.04))
-            ks = int(round(v * (0.88 if v < 0 else 1.24)))
-            m = 0.5 * (kr + ks)
-            return math.ceil(m - 0.5) if ks >= kr else math.floor(m + 0.5)
-        if v < 0:
-            return int(round(v * style.by(1.04, 0.88)))
-        return int(round(v * style.by(1.04, 1.24)))
+        regular = int(round(v * 1.04))
+        semibold = int(round(v * (0.88 if v < 0 else 1.24)))
+        # An even difference, so Medium is a whole number and equals the variable font at 500
+        semibold += (semibold - regular) % 2
+        if style.wght <= 600:
+            return int(round(regular + (semibold - regular) * (style.wght - 400) / 200.0))
+        return int(round(v * style.by(1.04, 0.88 if v < 0 else 1.24)))
 
     def cls_def(cname: str, members: List[str]) -> str:
         present = [m for m in members if m in glyphs]
@@ -282,7 +280,9 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         return [n for r in roots for n in [r, *family.get(r, [])] if n not in own_spacing]
 
     KERN_LETTERS = ["T", "V", "W", "Y", "L", "P", "F", "K", "r", "s", "t", "v", "w", "y", "p"]
-    thai_high_marks = [m for m in (above_marks + tone_marks) if m in glyphs]
+    # Marks wide enough to come near a leading โ/ใ/ไ; ่ ้ ๋ ์ ั stay clear of it
+    thai_wide_marks = [m for m in above_marks if m.split("-")[0] in ("saraI", "saraIi", "saraUe", "saraUee", "maiTaikhu") and m in glyphs]
+    thai_wide_marks += [m for m in ("maiTri-thai",) if m in glyphs]
     kern_classes = [
         ("@K_A", fam("A", "AE")),
         ("@K_O", fam("O", "Oslash", "Q", "C", "G", "D")),
@@ -301,7 +301,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         ("@K_thai_lead_high", ["saraO-thai", "saraAiMaimuan-thai", "saraAiMaimalai-thai"]),
         ("@K_thai_tall_or_beak", ["poPla-thai", "foFa-thai", "foFan-thai", "phoPhan-thai", "loChula-thai"]),
         ("@K_thai_ro", ["roRua-thai", "roRua-thai.ss01"]),
-        ("@K_thai_high_marks", thai_high_marks),
+        ("@K_thai_wide_marks", thai_wide_marks),
     ]
 
     class_names_active = set()
@@ -353,7 +353,7 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         ("@K_thai_tail", "saraAa-thai", 22),
         ("choChang-thai", "saraAa-thai", 14),
         # Gentle clearance on unmarked โร and โ/ใ/ไ + ฑ (ฑ has -30u left_trim), keeping อะไร/ใคร/ไง natural;
-        # stronger protective clearance for marked ไร้/ไรี่/ใรี่/โรี่/ไงี่/โป้/ไป้ is applied contextually below.
+        # stronger protective clearance under wide marks (ไรี่/ใรี่/โรี่/ไงี่/โป๊) is applied contextually below.
         ("saraO-thai", "roRua-thai", 10),
         ("saraO-thai", "roRua-thai.ss01", 10),
         ("saraO-thai", "thoNangmontho-thai", 22),
@@ -385,15 +385,15 @@ def generate_features_fea(glyphs: Dict[str, GlyphData], family: Family, style: S
         if a_ok and b_ok:
             lines.append(f"    pos {a} {b} {k_val(val)};")
     lines.append("  } kern_class_pairs;")
-    lines.append("  # Contextual protective spacing: only widen โ/ใ/ไ before ร/ง/ป/ฝ/ฟ/พ/ฬ/ฑ when an above-mark is present")
+    lines.append("  # Contextual protective spacing: only widen โ/ใ/ไ before ร/ง/ป/ฝ/ฟ/พ/ฬ/ฑ under a wide mark (ิ ี ึ ื ็ ๊)")
     lines.append("  lookup kern_thai_marked_lead {")
-    lines.append("    lookupflag UseMarkFilteringSet @K_thai_high_marks;")
-    lines.append(f"    pos [saraAiMaimalai-thai saraAiMaimuan-thai]' <0 0 {k_val(64)} 0> @K_thai_ro @K_thai_high_marks;")
-    lines.append(f"    pos saraO-thai' <0 0 {k_val(38)} 0> @K_thai_ro @K_thai_high_marks;")
-    lines.append(f"    pos [saraAiMaimalai-thai saraAiMaimuan-thai]' <0 0 {k_val(56)} 0> ngoNgu-thai @K_thai_high_marks;")
-    lines.append(f"    pos saraO-thai' <0 0 {k_val(36)} 0> ngoNgu-thai @K_thai_high_marks;")
-    lines.append(f"    pos @K_thai_lead_high' <0 0 {k_val(36)} 0> @K_thai_tall_or_beak @K_thai_high_marks;")
-    lines.append(f"    pos @K_thai_lead_high' <0 0 {k_val(16)} 0> thoNangmontho-thai @K_thai_high_marks;")
+    lines.append("    lookupflag UseMarkFilteringSet @K_thai_wide_marks;")
+    lines.append(f"    pos [saraAiMaimalai-thai saraAiMaimuan-thai]' <0 0 {k_val(64)} 0> @K_thai_ro @K_thai_wide_marks;")
+    lines.append(f"    pos saraO-thai' <0 0 {k_val(38)} 0> @K_thai_ro @K_thai_wide_marks;")
+    lines.append(f"    pos [saraAiMaimalai-thai saraAiMaimuan-thai]' <0 0 {k_val(56)} 0> ngoNgu-thai @K_thai_wide_marks;")
+    lines.append(f"    pos saraO-thai' <0 0 {k_val(36)} 0> ngoNgu-thai @K_thai_wide_marks;")
+    lines.append(f"    pos @K_thai_lead_high' <0 0 {k_val(36)} 0> @K_thai_tall_or_beak @K_thai_wide_marks;")
+    lines.append(f"    pos @K_thai_lead_high' <0 0 {k_val(16)} 0> thoNangmontho-thai @K_thai_wide_marks;")
     lines.append("  } kern_thai_marked_lead;")
     lines.append("} kern;")
     lines.append("")

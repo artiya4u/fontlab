@@ -1029,7 +1029,7 @@ feature mkmk {
 @K_thai_lead_high = [saraO-thai saraAiMaimuan-thai saraAiMaimalai-thai];
 @K_thai_tall_or_beak = [poPla-thai foFa-thai foFan-thai phoPhan-thai loChula-thai];
 @K_thai_ro = [roRua-thai roRua-thai.ss01];
-@K_thai_high_marks = [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiHanAkat-thai nikhahit-thai maiTaikhu-thai yamakkan-thai saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiHanAkat-thai.left nikhahit-thai.left maiTaikhu-thai.left yamakkan-thai.left maiEk-thai maiTho-thai maiTri-thai maiChattawa-thai thanthakhat-thai maiEk-thai.high maiTho-thai.high maiTri-thai.high maiChattawa-thai.high thanthakhat-thai.high];
+@K_thai_wide_marks = [saraI-thai saraIi-thai saraUe-thai saraUee-thai maiTaikhu-thai saraI-thai.left saraIi-thai.left saraUe-thai.left saraUee-thai.left maiTaikhu-thai.left maiTri-thai];
 
 feature kern {
   lookup kern_glyph_pairs {
@@ -1163,14 +1163,14 @@ feature kern {
     pos @K_thai_tail @K_rclose 44;
     pos @K_thai_tail saraAa-thai 23;
   } kern_class_pairs;
-  # Contextual protective spacing: only widen โ/ใ/ไ before ร/ง/ป/ฝ/ฟ/พ/ฬ/ฑ when an above-mark is present
+  # Contextual protective spacing: only widen โ/ใ/ไ before ร/ง/ป/ฝ/ฟ/พ/ฬ/ฑ under a wide mark (ิ ี ึ ื ็ ๊)
   lookup kern_thai_marked_lead {
-    lookupflag UseMarkFilteringSet @K_thai_high_marks;
-    pos [saraAiMaimalai-thai saraAiMaimuan-thai]' <0 0 67 0> @K_thai_ro @K_thai_high_marks;
-    pos saraO-thai' <0 0 40 0> @K_thai_ro @K_thai_high_marks;
-    pos [saraAiMaimalai-thai saraAiMaimuan-thai]' <0 0 58 0> ngoNgu-thai @K_thai_high_marks;
-    pos saraO-thai' <0 0 37 0> ngoNgu-thai @K_thai_high_marks;
-    pos @K_thai_lead_high' <0 0 37 0> @K_thai_tall_or_beak @K_thai_high_marks;
-    pos @K_thai_lead_high' <0 0 17 0> thoNangmontho-thai @K_thai_high_marks;
+    lookupflag UseMarkFilteringSet @K_thai_wide_marks;
+    pos [saraAiMaimalai-thai saraAiMaimuan-thai]' <0 0 67 0> @K_thai_ro @K_thai_wide_marks;
+    pos saraO-thai' <0 0 40 0> @K_thai_ro @K_thai_wide_marks;
+    pos [saraAiMaimalai-thai saraAiMaimuan-thai]' <0 0 58 0> ngoNgu-thai @K_thai_wide_marks;
+    pos saraO-thai' <0 0 37 0> ngoNgu-thai @K_thai_wide_marks;
+    pos @K_thai_lead_high' <0 0 37 0> @K_thai_tall_or_beak @K_thai_wide_marks;
+    pos @K_thai_lead_high' <0 0 17 0> thoNangmontho-thai @K_thai_wide_marks;
   } kern_thai_marked_lead;
 } kern;

@@ -231,9 +231,9 @@ def check_kerning_active(font_path: pathlib.Path, errs: List[str]) -> None:
     """Verify via HarfBuzz/RAQM that critical kerning pairs (including contextual Thai protective rules) take effect."""
     pf = ImageFont.truetype(str(font_path), 1000, layout_engine=ImageFont.Layout.RAQM)
     expected = [
-        ("ไร้", +1), ("โรี่", +1), ("ใรี่", +1), ("ไงี่", +1), ("ไป้", +1), ("โป้", +1),
+        ("ไรี่", +1), ("โรี่", +1), ("ใรี่", +1), ("ไงี่", +1), ("ไป๊", +1), ("โป๊", +1),
         ("(j", +1), ("[j", +1), ('f"', +1),
-        ("ไร", 0), ("ใร", 0), ("ไง", 0), ("ไป", 0),
+        ("ไร", 0), ("ใร", 0), ("ไง", 0), ("ไป", 0), ("ไร้", 0), ("ไร่", 0), ("ไง่", 0), ("ไป้", 0), ("โป้", 0),
         ("AV", -1), ("To", -1), ('"A"', -1), ("กา", -1), ("ถา", -1), ("ภา", -1),
     ]
     for pair, sign in expected:
@@ -245,7 +245,7 @@ def check_kerning_active(font_path: pathlib.Path, errs: List[str]) -> None:
         elif sign < 0 and delta >= -5:
             errs.append(f"Negative kern rule inactive on '{pair}': delta={delta:.1f}u")
         elif sign == 0 and abs(delta) > 5:
-            errs.append(f"Unmarked Thai pair '{pair}' unexpectedly kerned: delta={delta:.1f}u")
+            errs.append(f"Thai pair '{pair}' without a wide mark is unexpectedly kerned: delta={delta:.1f}u")
 
 
 def check_adjacent_collisions(font_path: pathlib.Path, errs: List[str]) -> None:

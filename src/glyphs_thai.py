@@ -423,9 +423,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             rx = S.by(438.0, 450.0, 472.0)
             mid = 0.5 * (lx + rx)
             peak_h = 252.0
-            flag_reach = S.by(40.0, 34.0, 28.0)
             left_leg = stroke(
-                fillet_polyline([(lx + 0.5 * wv + flag_reach, top_y), (lx, top_y), (lx, 0)], 0),
+                fillet_polyline([(lx + 0.5 * wv + 40.0, top_y), (lx, top_y), (lx, 0)], 0),
                 "flat",
                 "flat",
                 join="miter",
@@ -511,7 +510,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     # 6. ฆ khoRakhang U+0E06 (sleek poised top-left V-notch + vertical left drop + identical บ/ม bottom-right U-curve!)
     c_kr = (
-        node_stroke(head_neck(HX, 52.0), [1.0, 1.0, S.by(0.96, 0.88, 0.82)]) + hook_head(HX)
+        node_stroke(head_neck(HX, 52.0), [1.0, 1.0, 1.0]) + hook_head(HX)
         + stroke(_line((52.0, 272.0), (52.0, 0.0)))
         + mo_right_loop(52.0, S.by(410.0, 424.0, 438.0))
     )
@@ -606,7 +605,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base("doChada-thai", 0x0E0E, c_dc, lsb=SB * 0.50, rsb=SB, bottom_y=-176.0 - S.by(30.0, 30.0, 16.0))
 
     # 15. ฏ toPatak U+0E0F (authentic Thai outward ภ-foot + wide open double-wave ω descender, crisp in Bold & small UI!)
-    tp_ws = S.by(0.72, 0.64, 0.58)
+    tp_ws = S.by(0.72, 0.64, 0.58)               # the tail starts at the full leg width (1 / tp_ws), so there is no step
     tp_l = S.by(122.0, 108.0, 96.0)
     tp_m = S.by(262.0, 256.0, 252.0)
     yb_tp = -192.0 + 0.44 * wh * (tp_ws / 0.72)
@@ -618,7 +617,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((336, yb_tp), (298, yb_tp), (tp_m + 16, yb_tp + 38), (tp_m, -88)),
             ((tp_m, -88), (tp_m - 16, yb_tp + 38), (222, yb_tp), (180, yb_tp)),
             ((180, yb_tp), (tp_l + 10, yb_tp), (tp_l - 10, yb_tp + 26), (tp_l, -78)),
-        ]), "flat", LEVEL, w_scale=tp_ws, prof=[1.39, 1.34, 1.04, 1.0, 0.86, 0.80, 0.94, 1.0, 0.98, 0.84])
+        ]), "flat", LEVEL, w_scale=tp_ws, prof=[S.by(1.39, 1.0 / 0.64, 1.0 / 0.58), S.by(1.34, 1.44, 1.52), S.by(1.04, 1.04, 1.04), 1.0, 0.86, 0.80, 0.94, 1.0, 0.98, 0.84])
     )
     reg_base("toPatak-thai", 0x0E0F, c_tp, lsb=SB * 0.50, rsb=SB, bottom_y=-176.0 - S.by(14.0, 14.0, 6.0), bottom_inset=100.0)
 
@@ -1251,8 +1250,8 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     b_y0 = 16.0
     b_y1 = BH - 16.0
     b_h = b_y1 - b_y0
-    b_ws = S.by(0.88, 0.78, 0.73)
-    b_bar_ws = S.by(0.64, 0.50, 0.44)
+    b_ws = S.by(0.88, 0.83, 0.82)
+    b_bar_ws = S.by(0.64, 0.55, 0.53)
     b_dx = S.by(0.0, 24.0, 44.0)
     b_wh = wh * b_ws
     b_mid = b_y0 + b_h * S.by(0.515, 0.508, 0.502)
