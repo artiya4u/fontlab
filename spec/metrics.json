@@ -120,8 +120,18 @@
     }
   },
   "weightSystem": {
-    "architecture": "Analytical cubic Bezier masters (Regular 400, SemiBold 600, Bold 700); Medium 500 blended; variable font with wght 400-700",
+    "architecture": "Analytical cubic Bezier masters (Light 300, Regular 400, SemiBold 600, Bold 700); Medium 500 blended; variable font with wght 300-700",
     "shippedWeights": [
+      {
+        "name": "Light",
+        "wght": 300,
+        "latinVerticalStem": 67,
+        "latinHorizontalStroke": 61,
+        "thaiVerticalStem": 66,
+        "thaiHorizontalStroke": 61,
+        "defaultSidebearingLatin": 70,
+        "defaultSidebearingThai": 70
+      },
       {
         "name": "Regular",
         "wght": 400,

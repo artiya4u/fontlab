@@ -756,7 +756,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # 4 (tuck diagonal top cleanly flush inside vertical stem right edge!)
     d4_l = S.by(-78.0, -94.0, -104.0)
     digit_contours.append(
-        slant(374, DH, d4_l, 210 - 0.5 * wh)
+        slant(S.by(374.0, 374.0, 374.0, light=363.0), DH, d4_l, 210 - 0.5 * wh)
         + stroke(_line((d4_l + 66, 210), (452, 210)))
         + stroke(_line((330, DH), (330, 0)))
     )
@@ -819,7 +819,8 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     # period .
     reg(fit_glyph("period", ord("."), soft_dot(0, 52, wv * 1.24), SB * 1.15))
     # comma ,
-    c_comma = soft_dot(40, 56, wv * 1.18) + stroke(cubic_chain([((74, 52), (76, -12), (52, -74), (10, -118))]), "flat", "flat", w_scale=0.60, prof=[1.0, 0.76])
+    cm = S.by(0.0, 0.0, 0.0, light=12.0)            # a thin dot is smaller, so the tail starts further in, flush with it
+    c_comma = soft_dot(40, 56, wv * 1.18) + stroke(cubic_chain([((74 - cm, 52), (76 - cm, -12), (52 - 0.5 * cm, -74), (10, -118))]), "flat", "flat", w_scale=0.60, prof=[1.0, 0.76])
     reg(fit_glyph("comma", ord(","), c_comma, SB * 1.0))
     # colon :
     reg(fit_glyph("colon", ord(":"), soft_dot(0, 52, wv * 1.2) + soft_dot(0, X - 62, wv * 1.2), SB * 1.2))
@@ -850,8 +851,8 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg(fit_glyph("quotesingle", ord("'"), stroke(_line((0, H - cv * 0.6), (0, H - 195)), w_scale=0.85), SB * 1.15))
     reg(fit_glyph("quotedbl", ord('"'), stroke(_line((0, H - cv * 0.6), (0, H - 195)), w_scale=0.82) + stroke(_line((145, H - cv * 0.6), (145, H - 195)), w_scale=0.82), SB * 1.0))
 
-    c_ql = soft_dot(40, H - 168, wv * 1.02) + stroke(cubic_chain([((6, H - 163), (2, H - 96), (24, H - 44), (66, H - 18))]), "flat", "flat", w_scale=0.54, prof=[1.0, 0.76])
-    c_qr = soft_dot(40, H - 43, wv * 1.02) + stroke(cubic_chain([((74, H - 48), (78, H - 115), (56, H - 167), (14, H - 193))]), "flat", "flat", w_scale=0.54, prof=[1.0, 0.76])
+    c_ql = soft_dot(40, H - 168, wv * 1.02) + stroke(cubic_chain([((6 + cm, H - 163), (2 + cm, H - 96), (24 + 0.5 * cm, H - 44), (66, H - 18))]), "flat", "flat", w_scale=0.54, prof=[1.0, 0.76])
+    c_qr = soft_dot(40, H - 43, wv * 1.02) + stroke(cubic_chain([((74 - cm, H - 48), (78 - cm, H - 115), (56 - 0.5 * cm, H - 167), (14, H - 193))]), "flat", "flat", w_scale=0.54, prof=[1.0, 0.76])
     c_ql = scale_contours(c_ql, 1.18, 1.18, ox=40.0, oy=H - 6.0)
     c_qr = scale_contours(c_qr, 1.18, 1.18, ox=40.0, oy=H + 6.0)
     reg(fit_glyph("quoteleft", 0x2018, c_ql, SB * 0.95))
@@ -1092,7 +1093,7 @@ def build_latin_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     ae_mid = 395.0
     c_AE = (
         stroke(_line((25, 0), (ae_mid - 4, H)), "horiz", "horiz")
-        + stroke(_line((110, 228), (ae_mid, 228)), "flat", "flat")
+        + stroke(_line((S.by(110.0, 110.0, 110.0, light=128.0), 228), (ae_mid, 228)), "flat", "flat")
         + stroke(fillet_polyline([(765, H - 0.5 * wh), (ae_mid, H - 0.5 * wh), (ae_mid, 0.5 * wh), (775, 0.5 * wh)], 0), join="miter")
         + stroke(_line((ae_mid, H * 0.52), (735, H * 0.52)), "flat", "flat")
     )

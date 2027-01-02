@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="saraE-thai" format="2">
+  <advance width="252"/>
+  <unicode hex="0E40"/>
+  <outline>
+    <contour>
+      <point x="149.7" y="570.1" type="line"/>
+      <point x="83.1" y="570.1" type="line"/>
+      <point x="83.1" y="91.3" type="line" smooth="yes"/>
+      <point x="83.1" y="69.6"/>
+      <point x="88.0" y="47.2"/>
+      <point x="102.3" y="29.3" type="curve" smooth="yes"/>
+      <point x="116.8" y="10.8"/>
+      <point x="140.2" y="0.0"/>
+      <point x="165.5" y="0.0" type="curve" smooth="yes"/>
+      <point x="210.7" y="0.0" type="line"/>
+      <point x="210.7" y="61.0" type="line"/>
+      <point x="165.5" y="61.0" type="line" smooth="yes"/>
+      <point x="162.0" y="61.0"/>
+      <point x="159.0" y="61.9"/>
+      <point x="156.7" y="64.4" type="curve" smooth="yes"/>
+      <point x="150.4" y="71.5"/>
+      <point x="149.7" y="82.6"/>
+      <point x="149.7" y="91.3" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

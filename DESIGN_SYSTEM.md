@@ -79,19 +79,21 @@ Mobile UI frameworks (iOS UIKit/SwiftUI, Android Compose, Flutter, React Native)
 
 ## 4. Weights, Analytical Bezier Engine & Variable Font
 
-Shipped as four separate weights and one variable font (647 glyphs each), built by our **Analytical Cubic Bezier Engine** ([src/engine.py](src/engine.py)):
+Shipped as five separate weights and one variable font (647 glyphs each), built by our **Analytical Cubic Bezier Engine** ([src/engine.py](src/engine.py)):
 
 | Weight | `wght` | Latin Stem / Bar | Thai Stem / Bar | Source | Primary Role |
 | :--- | :---: | :---: | :---: | :---: | :--- |
+| **Light** | 300 | `67u / 61u` | `66u / 61u` | drawn | Large, calm headlines, prices, quotes (from 20px) |
 | **Regular** | 400 | `86u / 77u` | `85u / 76u` | drawn | **Core UI**, profile bios, chat messages, captions |
 | **Medium** | 500 | `105u / 93u` | `103u / 91u` | blended | Buttons, chat names, labels |
 | **SemiBold** | 600 | `124u / 109u` | `121u / 106u` | drawn | Profile names, primary CTAs, match headings, badges |
 | **Bold** | 700 | `143u / 125u` | `139u / 121u` | drawn | Large headlines, strong emphasis |
 
-- **Masters:** Regular, SemiBold and Bold have identical contours and points in all 647 glyphs. Medium is the exact middle of Regular and SemiBold.
-- **Variable font:** `AunSans-Variable` has one `wght` axis from 400 to 700. At 400, 500, 600 and 700 it matches the separate files. It has its own family name, `Aun Sans Variable`.
+- **Masters:** Light, Regular, SemiBold and Bold have identical contours and points in all 647 glyphs. Medium is the exact middle of Regular and SemiBold.
+- **Variable font:** `AunSans-Variable` has one `wght` axis from 300 to 700. At 300, 400, 500, 600 and 700 it matches the separate files. It has its own family name, `Aun Sans Variable`.
 - **Naming:** Regular and Bold are one linked family, so the **B** button in office apps uses the real Bold. `STAT` names every weight.
-- **Weight settings:** `S.by(regular, semibold, bold)` holds every optical value. Without a Bold value, Bold continues the line from Regular through SemiBold.
+- **Weight settings:** `S.by(regular, semibold, bold, light=…)` holds every optical value. Without a Bold or Light value, that weight continues the line from Regular through SemiBold.
+- **Light:** its sidebearings are `4u` wider than Regular’s, because thin letters have more white inside. Use it from about `20px`; text and chat stay Regular.
 - **Open counters:** round rings (`O, Q, o, 0, 8, %, ♥, ๏, ๐`) get slightly wider with weight, and Bold draws `พ ฟ ฬ w W #` 5% wider with the same stem.
 
 ---
@@ -150,9 +152,9 @@ All accents are built in [src/glyphs_latin_ext.py](src/glyphs_latin_ext.py) from
 ## 7. Build & Automated QA Pipeline
 
 - [src/engine.py](src/engine.py) — Analytical cubic Bezier vector stroke engine.
-- [src/build_font.py](src/build_font.py) — Writes the three `.ufo` masters and the designspace, the four weights as `.ttf`, `.otf` and `.woff2`, and the variable font.
+- [src/build_font.py](src/build_font.py) — Writes the four `.ufo` masters and the designspace, the five weights as `.ttf`, `.otf` and `.woff2`, and the variable font.
 - [src/glyphs_latin_ext.py](src/glyphs_latin_ext.py) — Accented letters, Vietnamese, combining marks, extra Latin letters and symbols.
 - [src/render_blueprint.py](src/render_blueprint.py) — Exports the outlines for the [Glyph Blueprint](blueprint/glyph_blueprint.html) page; runs at the end of every build.
 - [src/verify_qa.py](src/verify_qa.py) — Automated QA gate verifying metadata, RIBBI naming, `STAT`, zero-width controls, full Latin coverage, vertical clipping ceilings (`+1135 / -380`), active GPOS kerning (including contextual Thai protective rules and natural unmarked spacing), zero adjacent ink collisions (`ศรี/ศิริ/ฟรี/ปริญญา/ชรี/สริ/ไร้/ไรี่/ใรี่/โรี่/ไงี่/โป้/ไป้/(j)/[j]/ÅØ/f"`), `Q` winding, point efficiency, 647/647 VF master compatibility, and FreeType/RAQM rendering of every `.ttf`, `.otf`, and `.woff2` binary in `dist/`.
-- [src/test_ocr.py](src/test_ocr.py) — Tesseract Thai + English readability check: all four weights at eight sizes, the characters mixed up most, and `--compare` for other fonts or older builds.
+- [src/test_ocr.py](src/test_ocr.py) — Tesseract Thai + English readability check: all five weights at eight sizes, the characters mixed up most, and `--compare` for other fonts or older builds.
 - [spec/metrics.json](spec/metrics.json) & [spec/glyph_inventory.json](spec/glyph_inventory.json) — Machine-readable specs.

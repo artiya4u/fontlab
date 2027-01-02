@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="heart_ui" format="2">
+  <advance width="793"/>
+  <unicode hex="2665"/>
+  <outline>
+    <contour>
+      <point x="396.7" y="-13.9" type="curve"/>
+      <point x="627.2" y="155.3"/>
+      <point x="730.4" y="328.2"/>
+      <point x="730.4" y="501.1" type="curve" smooth="yes"/>
+      <point x="730.4" y="692.5"/>
+      <point x="581.1" y="772.8"/>
+      <point x="467.1" y="707.3" type="curve" smooth="yes"/>
+      <point x="427.0" y="682.6"/>
+      <point x="406.4" y="640.6"/>
+      <point x="396.7" y="606.0" type="curve"/>
+      <point x="387.0" y="640.6"/>
+      <point x="366.4" y="682.6"/>
+      <point x="326.3" y="707.3" type="curve" smooth="yes"/>
+      <point x="212.3" y="772.8"/>
+      <point x="63.0" y="692.5"/>
+      <point x="63.0" y="501.1" type="curve" smooth="yes"/>
+      <point x="63.0" y="328.2"/>
+      <point x="166.2" y="155.3"/>
+    </contour>
+  </outline>
+</glyph>

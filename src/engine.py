@@ -61,10 +61,10 @@ class StyleParams:
     below_top: float = -40.0
     below_bottom: float = -230.0
 
-    def by(self, regular: float, semibold: float, bold: Optional[float] = None) -> float:
-        """Value for this weight from its Regular (400), SemiBold (600) and Bold (700) settings.
+    def by(self, regular: float, semibold: float, bold: Optional[float] = None, *, light: Optional[float] = None) -> float:
+        """Value for this weight from its Regular (400), SemiBold (600), Bold (700) and Light (300) settings.
 
-        Without a Bold setting, Bold continues the line from Regular through SemiBold.
+        Without a Bold or Light setting, that weight continues the line from Regular through SemiBold.
         """
         if self.wght == 400:
             return regular
@@ -72,8 +72,24 @@ class StyleParams:
             return semibold
         if bold is not None and self.wght > 600:
             return semibold + (bold - semibold) * (self.wght - 600) / 100.0
+        if light is not None and self.wght < 400:
+            return regular + (light - regular) * (400 - self.wght) / 100.0
         return regular + (semibold - regular) * (self.wght - 400) / 200.0
 
+
+LIGHT = StyleParams(
+    name="Light",
+    wght=300,
+    l_stem=67.0,
+    l_bar=61.0,
+    t_stem=66.0,
+    t_bar=60.5,
+    t_loop_wall=40.0,
+    t_loop_outer_d=116.0,
+    terminal_radius=7.0,
+    sb_latin=70.0,
+    sb_thai=70.0,
+)
 
 REGULAR = StyleParams(
     name="Regular",

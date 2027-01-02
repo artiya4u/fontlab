@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="maiTho-thai.high" format="2">
+  <anchor x="-118" y="628" name="_top"/>
+  <outline>
+    <contour>
+      <point x="-324.6" y="811.6" type="curve"/>
+      <point x="-324.6" y="742.5" type="line"/>
+      <point x="-313.5" y="742.5"/>
+      <point x="-301.8" y="742.2"/>
+      <point x="-291.1" y="739.5" type="curve" smooth="yes"/>
+      <point x="-274.8" y="735.3"/>
+      <point x="-276.5" y="703.6"/>
+      <point x="-276.5" y="693.4" type="curve" smooth="yes"/>
+      <point x="-276.5" y="658.9" type="line"/>
+      <point x="-206.5" y="658.9" type="line"/>
+      <point x="-206.5" y="693.4" type="line" smooth="yes"/>
+      <point x="-206.5" y="726.4"/>
+      <point x="-211.9" y="764.0"/>
+      <point x="-240.6" y="788.4" type="curve" smooth="yes"/>
+      <point x="-263.2" y="807.5"/>
+      <point x="-294.3" y="811.6"/>
+    </contour>
+    <contour>
+      <point x="-276.5" y="728.0" type="line"/>
+      <point x="-276.5" y="658.9" type="line"/>
+      <point x="-35.6" y="658.9" type="line"/>
+      <point x="-35.6" y="728.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

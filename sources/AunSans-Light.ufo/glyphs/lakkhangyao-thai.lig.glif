@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="lakkhangyao-thai.lig" format="2">
+  <advance width="468"/>
+  <outline>
+    <contour>
+      <point x="33.2" y="489.8" type="curve"/>
+      <point x="89.5" y="457.3" type="line"/>
+      <point x="118.4" y="499.7"/>
+      <point x="167.2" y="518.7"/>
+      <point x="221.6" y="518.7" type="curve" smooth="yes"/>
+      <point x="250.4" y="518.7"/>
+      <point x="276.8" y="511.1"/>
+      <point x="292.9" y="488.7" type="curve" smooth="yes"/>
+      <point x="321.5" y="448.7"/>
+      <point x="321.6" y="392.6"/>
+      <point x="321.6" y="347.1" type="curve" smooth="yes"/>
+      <point x="321.6" y="-166.5" type="line"/>
+      <point x="388.3" y="-166.5" type="line"/>
+      <point x="388.3" y="347.1" type="line" smooth="yes"/>
+      <point x="388.3" y="404.7"/>
+      <point x="384.8" y="470.0"/>
+      <point x="349.7" y="520.4" type="curve" smooth="yes"/>
+      <point x="321.6" y="561.0"/>
+      <point x="273.9" y="579.8"/>
+      <point x="221.6" y="579.8" type="curve" smooth="yes"/>
+      <point x="144.2" y="579.8"/>
+      <point x="74.1" y="549.5"/>
+    </contour>
+  </outline>
+</glyph>

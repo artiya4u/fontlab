@@ -459,7 +459,7 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
         stroke(cubic_chain([
             ((0, 0), (0, 160), (0, 320), (0, H - 236)),
             ((0, H - 236), (0, H - 96), (76, T_), (206, T_)),
-            ((206, T_), (268, T_), (330, T_), (392, T_)),
+            ((206, T_), (268, T_), (330, T_), (pick(392, 392, 392, light=414), T_)),
         ]), "flat", "flat")
         + line(440, H, 226, 412 - 0.5 * wh, "horiz", "horiz", 0.94)
         + stroke(cubic_chain([

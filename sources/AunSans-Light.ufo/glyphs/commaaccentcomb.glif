@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="commaaccentcomb" format="2">
+  <unicode hex="0326"/>
+  <anchor x="-260" y="0" name="_latnBottom"/>
+  <anchor x="-260" y="-191" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="-218.3" y="-62.0" type="line"/>
+      <point x="-269.6" y="-62.0" type="line"/>
+      <point x="-297.6" y="-191.0" type="line"/>
+      <point x="-246.3" y="-191.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ncaron" format="2">
+  <advance width="662"/>
+  <unicode hex="0147"/>
+  <anchor x="331" y="864" name="latnTop"/>
+  <anchor x="331" y="0" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="77.3" y="0.0" type="line"/>
+      <point x="144.3" y="0.0" type="line"/>
+      <point x="144.3" y="720.0" type="line"/>
+      <point x="77.3" y="720.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="157.0" y="720.0" type="line"/>
+      <point x="86.0" y="720.0" type="line"/>
+      <point x="505.7" y="0.0" type="line"/>
+      <point x="576.7" y="0.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="585.4" y="720.0" type="line"/>
+      <point x="518.4" y="720.0" type="line"/>
+      <point x="518.4" y="0.0" type="line"/>
+      <point x="585.4" y="0.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="270.2" y="905.1" type="line"/>
+      <point x="204.4" y="905.1" type="line"/>
+      <point x="331.3" y="789.0" type="line"/>
+      <point x="458.2" y="905.1" type="line"/>
+      <point x="392.4" y="905.1" type="line"/>
+      <point x="331.3" y="849.2" type="line"/>
+    </contour>
+  </outline>
+</glyph>

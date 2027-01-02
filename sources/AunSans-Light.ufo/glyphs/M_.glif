@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="M" format="2">
+  <advance width="780"/>
+  <unicode hex="004D"/>
+  <anchor x="390" y="720" name="latnTop"/>
+  <anchor x="390" y="0" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="77.3" y="0.0" type="line"/>
+      <point x="144.3" y="0.0" type="line"/>
+      <point x="144.3" y="720.0" type="line"/>
+      <point x="77.3" y="720.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="154.9" y="720.0" type="line"/>
+      <point x="88.1" y="720.0" type="line"/>
+      <point x="346.2" y="88.0" type="line"/>
+      <point x="413.0" y="88.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="367.3" y="88.0" type="line"/>
+      <point x="434.1" y="88.0" type="line"/>
+      <point x="692.2" y="720.0" type="line"/>
+      <point x="625.3" y="720.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="703.0" y="720.0" type="line"/>
+      <point x="636.0" y="720.0" type="line"/>
+      <point x="636.0" y="0.0" type="line"/>
+      <point x="703.0" y="0.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

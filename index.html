@@ -6,12 +6,12 @@
   <title>Aun Sans (อุ่น แซนส์) — Interactive Font Tester &amp; Thai Shaping Lab</title>
   <meta name="description" content="Live interactive webfont tester, Thai OpenType shaping lab, glyph inspector, and dating app UI preview for Aun Sans (อุ่น แซนส์) — a bilingual Latin & Modern Loopless Thai typeface." />
   <style>
-    /* One variable file holds every weight from 400 to 700 */
+    /* One variable file holds every weight from 300 to 700 */
     @font-face {
       font-family: "Aun Sans";
       src: url("./dist/AunSans-Variable.woff2") format("woff2"),
            url("./dist/AunSans-Variable.ttf") format("truetype");
-      font-weight: 400 700;
+      font-weight: 300 700;
       font-style: normal;
       font-display: swap;
     }
@@ -779,6 +779,7 @@
       gap: 8px;
       margin-bottom: 12px;
     }
+    .wc-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .wc-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -970,7 +971,7 @@
           Interactive live font tester for <strong>Aun Sans</strong> — a crisp, neutral humanist Latin &amp; Modern Loopless Thai (ไม่มีหัว) typeface for dating apps and everyday product UI, with room for tall Thai mark stacks and clear reading from 13px up.
         </p>
         <div class="hero-meta">
-          <span class="pill accent">4 Weights · Variable 400–700</span>
+          <span class="pill accent">5 Weights · Variable 300–700</span>
           <span class="pill">647 Glyphs · v2.0.11</span>
           <span class="pill">Full Thai GSUB / GPOS</span>
           <span class="pill">Zero-Clip +1135 / -380</span>
@@ -979,6 +980,7 @@
         <div class="hero-links">
           <a class="btn primary" href="./dist/AunSans-Variable.ttf" download>All weights in one .ttf</a>
           <a class="btn primary" href="./dist/AunSans-Variable.woff2" download>All weights .woff2</a>
+          <a class="btn" href="./dist/AunSans-Light.ttf" download>Light .ttf</a>
           <a class="btn" href="./dist/AunSans-Regular.ttf" download>Regular .ttf</a>
           <a class="btn" href="./dist/AunSans-Medium.ttf" download>Medium .ttf</a>
           <a class="btn" href="./dist/AunSans-SemiBold.ttf" download>SemiBold .ttf</a>
@@ -1015,6 +1017,7 @@
 
       <div class="toolbar">
         <div class="seg" id="weightSeg" role="group" aria-label="Font weight">
+          <button data-weight="300">Light 300</button>
           <button class="active" data-weight="400">Regular 400</button>
           <button data-weight="500">Medium 500</button>
           <button data-weight="600">SemiBold 600</button>
@@ -1023,7 +1026,7 @@
 
         <label class="ctrl">
           Weight
-          <input type="range" id="weightRange" min="400" max="700" step="1" value="400" />
+          <input type="range" id="weightRange" min="300" max="700" step="1" value="400" />
           <strong id="weightVal">400</strong>
         </label>
 
@@ -1137,6 +1140,7 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
           <p>Calibrated against Aun Sans's dating app type scale from 11px timestamps up to 64px match celebration titles.</p>
         </div>
         <div class="seg" id="wfWeightSeg">
+          <button data-wf-weight="300">Light 300</button>
           <button class="active" data-wf-weight="400">Regular 400</button>
           <button data-wf-weight="500">Medium 500</button>
           <button data-wf-weight="600">SemiBold 600</button>
@@ -1162,6 +1166,7 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <button class="btn active" id="labCcmpBtn">Thai ccmp: ON</button>
           <div class="seg" id="labWeightSeg">
+            <button data-lab-weight="300">300</button>
             <button class="active" data-lab-weight="400">400</button>
             <button data-lab-weight="500">500</button>
             <button data-lab-weight="600">600</button>
@@ -1333,6 +1338,10 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
 
           <div class="weight-compare">
             <div class="wc-card">
+              <small>Light 300</small>
+              <div class="sample" id="inspW300" style="font-weight:300;">ก</div>
+            </div>
+            <div class="wc-card">
               <small>Regular 400</small>
               <div class="sample" id="inspW400" style="font-weight:400;">ก</div>
             </div>
@@ -1428,7 +1437,7 @@ Say hi to พลอย — อุ่นใจทุกคำคุย
             <pre style="margin:0; font-family:var(--mono-font); font-size:12px; overflow-x:auto; color:var(--ink); line-height:1.55;">@font-face {
   font-family: "Aun Sans";
   src: url("./dist/AunSans-Variable.woff2") format("woff2");
-  font-weight: 400 700; /* every weight in one file */
+  font-weight: 300 700; /* every weight in one file */
   font-display: swap;
 }
 body {
@@ -1665,7 +1674,7 @@ body {
     // =========================================================================
     // State
     // =========================================================================
-    const WEIGHT_NAMES = { 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold" };
+    const WEIGHT_NAMES = { 300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold" };
     const state = {
       mode: "single",        // single | weights | compare
       weight: 400,
@@ -1732,10 +1741,10 @@ body {
     // Xiaomi allows embedding if the page says MiSans is used (see #compareCredit). wght = its own named weights.
     // =========================================================================
     const COMPARE_FONTS = {
-      noto:    { family: '"Noto Sans Thai", "Noto Sans", sans-serif', href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&family=Noto+Sans:wght@400;600&display=swap", label: "Noto Sans Thai" },
-      sarabun: { family: '"Sarabun", sans-serif', href: "https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap", label: "Sarabun" },
-      ibm:     { family: '"IBM Plex Sans Thai", "IBM Plex Sans", sans-serif', href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap", label: "IBM Plex Sans Thai" },
-      misans:  { family: '"MiSans Thai VF", "MiSans Latin VF", sans-serif', href: ["Thai", "Latin"].map(s => `https://cdn-font.hyperos.mi.com/font/css?family=MiSans_${s}_VF:VF:${s}&display=swap`), label: "MiSans Thai", wght: { 400: 330, 500: 380, 600: 520, 700: 630 } },
+      noto:    { family: '"Noto Sans Thai", "Noto Sans", sans-serif', href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600&family=Noto+Sans:wght@300;400;600&display=swap", label: "Noto Sans Thai" },
+      sarabun: { family: '"Sarabun", sans-serif', href: "https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&display=swap", label: "Sarabun" },
+      ibm:     { family: '"IBM Plex Sans Thai", "IBM Plex Sans", sans-serif', href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap", label: "IBM Plex Sans Thai" },
+      misans:  { family: '"MiSans Thai VF", "MiSans Latin VF", sans-serif', href: ["Thai", "Latin"].map(s => `https://cdn-font.hyperos.mi.com/font/css?family=MiSans_${s}_VF:VF:${s}&display=swap`), label: "MiSans Thai", wght: { 300: 250, 400: 330, 500: 380, 600: 520, 700: 630 } },
       system:  { family: '-apple-system, BlinkMacSystemFont, "Sukhumvit Set", "Thonburi", "Leelawadee UI", sans-serif', href: null, label: "System UI Thai" }
     };
 
@@ -1906,7 +1915,7 @@ body {
       document.getElementById("loupeChar").textContent = disp;
       document.getElementById("inspCode").textContent = hex;
       document.getElementById("inspName").textContent = g.name;
-      for (const w of [400, 500, 600, 700]) document.getElementById("inspW" + w).textContent = disp;
+      for (const w of [300, 400, 500, 600, 700]) document.getElementById("inspW" + w).textContent = disp;
 
       const ctxWrap = document.getElementById("inspMarkContext");
       const ctxSamples = document.getElementById("inspMarkSamples");

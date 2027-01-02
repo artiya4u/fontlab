@@ -1,11 +1,11 @@
 """
 Aun Sans (อุ่น แซนส์) — OpenType Compiler & UFO / TTF / OTF / WOFF2 Builder
 
-Draws three masters (Regular 400, SemiBold 600, Bold 700) from the parametric
+Draws four masters (Light 300, Regular 400, SemiBold 600, Bold 700) from the parametric
 Latin + Modern Loopless Thai glyph builders and blends Medium 500 from Regular
 and SemiBold. Writes UFO v3 sources with a designspace, compiles full Thai
 OpenType shaping (GDEF, ccmp, liga, tnum, ss01, mark, mkmk, kern), and exports
-one .ttf / .otf / .woff2 per weight plus one variable font (400-700).
+one .ttf / .otf / .woff2 per weight plus one variable font (300-700).
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ from fontTools.ttLib import TTFont, newTable
 from fontTools.ttLib.tables import ttProgram
 
 import render_blueprint
-from engine import BOLD, REGULAR, SEMIBOLD, GlyphData, StyleParams, draw_contours_to_pen, interpolate_glyphs, interpolate_style
+from engine import BOLD, LIGHT, REGULAR, SEMIBOLD, GlyphData, StyleParams, draw_contours_to_pen, interpolate_glyphs, interpolate_style
 from glyphs_latin import build_latin_glyphs
 from glyphs_latin_ext import LATIN_MARKS_ABOVE, LATIN_MARKS_BELOW, Family, build_latin_ext
 from glyphs_thai import build_thai_glyphs
@@ -44,9 +44,10 @@ LICENSE_STR = "This Font Software is licensed under the SIL Open Font License, V
 LICENSE_URL = "https://openfontlicense.org"
 
 # Weight -> OS/2 PANOSE weight digit, underline thickness
-WEIGHTS = {400: (5, 50), 500: (6, 58), 600: (7, 65), 700: (8, 72)}
-MASTERS = (REGULAR, SEMIBOLD, BOLD)
+WEIGHTS = {300: (4, 42), 400: (5, 50), 500: (6, 58), 600: (7, 65), 700: (8, 72)}
+MASTERS = (LIGHT, REGULAR, SEMIBOLD, BOLD)
 MEDIUM = interpolate_style("Medium", 500, REGULAR, SEMIBOLD)
+SHIPPED = (LIGHT, REGULAR, MEDIUM, SEMIBOLD, BOLD)
 
 
 # ---------------------------------------------------------------------------
@@ -450,11 +451,11 @@ def write_ufo(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str) -
 
 
 def make_designspace() -> DesignSpaceDocument:
-    """One weight axis with the three masters and the four named weights."""
+    """One weight axis with the four masters and the five named weights."""
     doc = DesignSpaceDocument()
     axis = AxisDescriptor()
     axis.name, axis.tag = "Weight", "wght"
-    axis.minimum, axis.default, axis.maximum = 400, 400, 700
+    axis.minimum, axis.default, axis.maximum = 300, 400, 700
     doc.addAxis(axis)
     for style in MASTERS:
         src = SourceDescriptor()
@@ -463,7 +464,7 @@ def make_designspace() -> DesignSpaceDocument:
         src.familyName, src.styleName = "Aun Sans", style.name
         src.location = {"Weight": style.wght}
         doc.addSource(src)
-    for style in (REGULAR, MEDIUM, SEMIBOLD, BOLD):
+    for style in SHIPPED:
         inst = InstanceDescriptor()
         inst.familyName, inst.styleName = "Aun Sans", style.name
         inst.postScriptFontName = f"AunSans-{style.name}"
@@ -560,8 +561,8 @@ def make_font(style: StyleParams, glyphs: Dict[str, GlyphData], fea_text: str, i
     fb.setupHorizontalHeader(ascent=1135, descent=-380, lineGap=0)
 
     # OpenType RIBBI-compliant Naming table: Regular and Bold are one linked family
-    # (ID1="Aun Sans"), so the B button finds the real Bold. Medium and SemiBold use
-    # ID1="Aun Sans <Weight>", ID2="Regular", and ID16/ID17 group all four.
+    # (ID1="Aun Sans"), so the B button finds the real Bold. Light, Medium and SemiBold use
+    # ID1="Aun Sans <Weight>", ID2="Regular", and ID16/ID17 group all five.
     is_bold = style.wght == 700
     linked = style.wght in (400, 700)
     name_strings = {
@@ -672,7 +673,7 @@ def compile_font_binaries(style: StyleParams, glyphs: Dict[str, GlyphData], fea_
 
 
 def compile_variable_font(masters: List[Tuple[StyleParams, Dict[str, GlyphData], str]]) -> Dict[str, pathlib.Path]:
-    """Merge the masters into one font with a wght axis from 400 to 700."""
+    """Merge the masters into one font with a wght axis from 300 to 700."""
     ufos = [make_ufo(*m) for m in masters]
     fonts_to_quadratic(ufos, max_err=1.0, reverse_direction=True)   # same points in every master
     doc = make_designspace()
@@ -690,7 +691,7 @@ def compile_variable_font(masters: List[Tuple[StyleParams, Dict[str, GlyphData],
         if names.getName(name_id, 1, 0, 0):
             names.setName(text, name_id, 1, 0, 0)
     buildStatTable(font, axes=[{"tag": "wght", "name": "Weight", "ordering": 0, "values": [
-        stat_value(st) for st in (REGULAR, MEDIUM, SEMIBOLD, BOLD)]}])
+        stat_value(st) for st in SHIPPED]}])
 
     outputs = {ext: DIST_DIR / f"AunSans-Variable.{ext}" for ext in ("ttf", "woff2")}
     font.save(outputs["ttf"])
@@ -706,8 +707,9 @@ def build_all() -> None:
         family = build_latin_ext(style, glyphs)
         glyphs.update(build_thai_glyphs(style))
         masters.append((style, glyphs, generate_features_fea(glyphs, family, style)))
-    medium = interpolate_glyphs(masters[0][1], masters[1][1], 0.5)
-    weights = [masters[0], (MEDIUM, medium, generate_features_fea(medium, family, MEDIUM)), *masters[1:]]
+    light, regular, semibold, bold = masters
+    medium = interpolate_glyphs(regular[1], semibold[1], 0.5)
+    weights = [light, regular, (MEDIUM, medium, generate_features_fea(medium, family, MEDIUM)), semibold, bold]
 
     for master in masters:
         print(f"UFO: {write_ufo(*master)}")

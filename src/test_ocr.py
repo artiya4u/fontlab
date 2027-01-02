@@ -5,7 +5,7 @@ Draws fixed sentences with a font, reads them back with Tesseract, and reports t
 characters read correctly, averaged over several sizes, plus the characters it mixes up most.
 It is an early warning, not a judge: compare versions of a font, and let a reader decide.
 
-    python3 src/test_ocr.py                                  all four weights
+    python3 src/test_ocr.py                                  all five weights
     python3 src/test_ocr.py --weights Bold --top 20          one weight, longer list of mix-ups
     python3 src/test_ocr.py --compare old/AunSans-Bold.ttf   another font file, or an older build
     python3 src/test_ocr.py --compare Other[wght].ttf:600    a variable font at one weight
@@ -31,7 +31,7 @@ from typing import Dict, List, Optional, Tuple
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-WEIGHTS = ("Regular", "Medium", "SemiBold", "Bold")
+WEIGHTS = ("Light", "Regular", "Medium", "SemiBold", "Bold")
 SIZES = (32, 36, 40, 44, 48, 52, 56, 64)     # one size alone moves the score by about 1% by chance
 
 THAI_SENTENCES = [
@@ -132,7 +132,7 @@ def evaluate(path: str, weight: Optional[int], sizes: List[int], pool: ThreadPoo
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Read Aun Sans back with Tesseract and report how much was read correctly.")
-    ap.add_argument("--weights", nargs="*", default=list(WEIGHTS), choices=WEIGHTS, metavar="WEIGHT", help="weights in dist/ (default: all four)")
+    ap.add_argument("--weights", nargs="*", default=list(WEIGHTS), choices=WEIGHTS, metavar="WEIGHT", help="weights in dist/ (default: all five)")
     ap.add_argument("--sizes", nargs="+", type=int, default=list(SIZES), metavar="PX", help="sizes in px")
     ap.add_argument("--compare", nargs="+", default=[], metavar="FILE[:WGHT]", help="other font files to test the same way")
     ap.add_argument("--top", type=int, default=8, help="how many mix-ups to list per font (default: 8)")

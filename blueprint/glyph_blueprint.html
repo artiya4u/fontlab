@@ -6,7 +6,7 @@
   <title>Aun Sans (อุ่น แซนส์) — Glyph Blueprint</title>
   <meta name="description" content="Outlines, metrics, shared parts and Thai shaping of Aun Sans, drawn from the current font files." />
   <style>
-    @font-face { font-family: "Aun Sans"; font-weight: 400 700; font-display: swap;
+    @font-face { font-family: "Aun Sans"; font-weight: 300 700; font-display: swap;
       src: url("../dist/AunSans-Variable.woff2") format("woff2"), url("../dist/AunSans-Variable.ttf") format("truetype"); }
 
     :root {
@@ -17,6 +17,7 @@
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --w: 400;
     }
+    body[data-w="300"] { --w: 300; }
     body[data-w="600"] { --w: 600; }
     body[data-w="700"] { --w: 700; }
     * { box-sizing: border-box; }
@@ -91,13 +92,14 @@
       <dl class="facts">
         <div><dd id="fVersion">–</dd><dt>Version</dt></div>
         <div><dd id="fTotal">–</dd><dt>Glyphs</dt></div>
-        <div><dd>400–700</dd><dt>Weights</dt></div>
+        <div><dd>300–700</dd><dt>Weights</dt></div>
         <div><dd>1000</dd><dt>Units per em</dt></div>
       </dl>
     </header>
 
     <div class="bar">
       <div class="seg" id="weights" role="group" aria-label="Weight">
+        <button data-w="300" aria-pressed="false">Light 300</button>
         <button data-w="400" aria-pressed="true">Regular 400</button>
         <button data-w="600" aria-pressed="false">SemiBold 600</button>
         <button data-w="700" aria-pressed="false">Bold 700</button>
@@ -165,11 +167,12 @@
 
     <section id="weights-table">
       <h2>Weights</h2>
-      <p>Regular, SemiBold and Bold are drawn with the same points in the same order. Medium is the exact middle of Regular and SemiBold, and the variable font can show any weight from 400 to 700.</p>
+      <p>Light, Regular, SemiBold and Bold are drawn with the same points in the same order. Medium is the exact middle of Regular and SemiBold, and the variable font can show any weight from 300 to 700.</p>
       <div class="scroll">
         <table>
           <thead><tr><th>Weight</th><th>Latin stem</th><th>Latin bar</th><th>Thai stem</th><th>Thai bar</th><th>Use</th></tr></thead>
           <tbody>
+            <tr><td>Light 300</td><td>67</td><td>61</td><td>66</td><td>61</td><td>Large, calm headlines, prices, quotes (20px and up)</td></tr>
             <tr><td>Regular 400</td><td>86</td><td>77</td><td>85</td><td>76</td><td>Bios, chat, captions</td></tr>
             <tr><td>Medium 500</td><td>105</td><td>93</td><td>103</td><td>91</td><td>Buttons, chat names</td></tr>
             <tr><td>SemiBold 600</td><td>124</td><td>109</td><td>121</td><td>106</td><td>Names, headings</td></tr>
@@ -242,7 +245,7 @@
         const guides = thai ? [[570, "570"], [0, "0"]] : [[720, "720"], [530, "530"], [0, "0"]];
         const svg = $("#big");
         svg.setAttribute("viewBox", `${x0} ${-top} ${x1 - x0} ${top - bot}`);
-        svg.setAttribute("aria-label", `Outline of ${g.n}, ${{ 400: "Regular", 600: "SemiBold", 700: "Bold" }[w]}`);
+        svg.setAttribute("aria-label", `Outline of ${g.n}, ${{ 300: "Light", 400: "Regular", 600: "SemiBold", 700: "Bold" }[w]}`);
         svg.innerHTML =
           guides.map(([v, t]) => `<line x1="${x0 + 110}" x2="${x1}" y1="${-v}" y2="${-v}" stroke="${css(v ? "border" : "muted")}" stroke-width="2.5"/>` +
             `<text x="${x0 + 98}" y="${-v + 10}" text-anchor="end" font-size="28" fill="${css("muted")}">${t}</text>`).join("") +

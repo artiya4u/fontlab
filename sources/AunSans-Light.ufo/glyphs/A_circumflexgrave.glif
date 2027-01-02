@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Acircumflexgrave" format="2">
+  <advance width="588"/>
+  <unicode hex="1EA6"/>
+  <anchor x="294" y="913" name="latnTop"/>
+  <anchor x="294" y="0" name="latnBottom"/>
+  <outline>
+    <contour>
+      <point x="16.8" y="0.0" type="line"/>
+      <point x="86.5" y="0.0" type="line"/>
+      <point x="316.9" y="720.0" type="line"/>
+      <point x="247.2" y="720.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="339.9" y="720.0" type="line"/>
+      <point x="270.2" y="720.0" type="line"/>
+      <point x="500.6" y="0.0" type="line"/>
+      <point x="570.3" y="0.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="147.6" y="268.5" type="line"/>
+      <point x="147.6" y="207.5" type="line"/>
+      <point x="439.5" y="207.5" type="line"/>
+      <point x="439.5" y="268.5" type="line"/>
+    </contour>
+    <contour>
+      <point x="189.8" y="789.0" type="line"/>
+      <point x="254.9" y="789.0" type="line"/>
+      <point x="314.5" y="844.6" type="line"/>
+      <point x="374.1" y="789.0" type="line"/>
+      <point x="439.2" y="789.0" type="line"/>
+      <point x="314.5" y="905.4" type="line"/>
+    </contour>
+    <contour>
+      <point x="159.2" y="848.0" type="line"/>
+      <point x="213.5" y="848.0" type="line"/>
+      <point x="142.1" y="954.1" type="line"/>
+      <point x="87.8" y="954.1" type="line"/>
+    </contour>
+  </outline>
+</glyph>

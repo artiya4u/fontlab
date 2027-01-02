@@ -2,7 +2,7 @@
 Aun Sans (อุ่น แซนส์) — Automated Font Binary & Typography QA Gate
 
 Verifies every critical technical, OpenType, vertical-clipping, contour-hygiene,
-and cross-weight consistency invariant across the four weights and the variable font.
+and cross-weight consistency invariant across the five weights and the variable font.
 Exits non-zero if any critical invariant fails.
 """
 
@@ -22,8 +22,8 @@ from check_marks import check_marks_clear_of_letter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-WEIGHTS = {"Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}
-MASTERS = ("Regular", "SemiBold", "Bold")
+WEIGHTS = {"Light": 300, "Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}
+MASTERS = ("Light", "Regular", "SemiBold", "Bold")
 
 
 def check_metadata(f: TTFont, weight: str, errs: List[str]) -> None:
@@ -157,7 +157,7 @@ def check_extended_latin(font_path: pathlib.Path, f: TTFont, errs: List[str]) ->
 
 
 def check_weight_progression(fonts: Dict[str, TTFont], errs: List[str]) -> None:
-    """Stems get steadily heavier and ring glyphs never get narrower from Regular to Bold."""
+    """Stems get steadily heavier and ring glyphs never get narrower from Light to Bold."""
     names = list(WEIGHTS)
     for light, heavy in zip(names, names[1:]):
         a, b = fonts[light], fonts[heavy]
@@ -174,7 +174,7 @@ def check_variable_font(errs: List[str]) -> None:
     path = DIST / "AunSans-Variable.ttf"
     f = TTFont(path)
     axis = f["fvar"].axes[0]
-    if (axis.axisTag, axis.minValue, axis.defaultValue, axis.maxValue) != ("wght", 400, 400, 700):
+    if (axis.axisTag, axis.minValue, axis.defaultValue, axis.maxValue) != ("wght", 300, 400, 700):
         errs.append(f"Unexpected axis: {axis.axisTag} {axis.minValue}-{axis.maxValue}")
     instances = {f["name"].getDebugName(i.subfamilyNameID): i.coordinates["wght"] for i in f["fvar"].instances}
     if instances != WEIGHTS:
@@ -315,9 +315,9 @@ def check_all_dist_binaries_render(errs: List[str]) -> None:
 
 def check_vf_master_compatibility(errs: List[str]) -> None:
     import ufoLib2
-    r, *others = [ufoLib2.Font.open(ROOT / "sources" / f"AunSans-{m}.ufo") for m in MASTERS]
+    first, *others = [ufoLib2.Font.open(ROOT / "sources" / f"AunSans-{m}.ufo") for m in MASTERS]
     for s in others:
-        check_master_pair(r, s, errs)
+        check_master_pair(first, s, errs)
 
 
 def check_master_pair(r, s, errs: List[str]) -> None:
@@ -335,7 +335,7 @@ def check_master_pair(r, s, errs: List[str]) -> None:
                 incompat.append(n)
                 break
     if incompat:
-        errs.append(f"UFO master mismatch Regular / {s.info.styleName} on {len(incompat)} glyph(s): {incompat[:10]}")
+        errs.append(f"UFO master mismatch {r.info.styleName} / {s.info.styleName} on {len(incompat)} glyph(s): {incompat[:10]}")
 
 
 def main() -> int:

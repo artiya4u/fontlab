@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="brevecomb" format="2">
+  <unicode hex="0306"/>
+  <anchor x="-260" y="530" name="_latnTop"/>
+  <anchor x="-260" y="671" name="latnTop"/>
+  <outline>
+    <contour>
+      <point x="-324.7" y="712.2" type="curve"/>
+      <point x="-371.3" y="712.2" type="line"/>
+      <point x="-371.3" y="681.2"/>
+      <point x="-360.9" y="650.4"/>
+      <point x="-338.2" y="628.7" type="curve" smooth="yes"/>
+      <point x="-317.3" y="608.7"/>
+      <point x="-288.7" y="599.0"/>
+      <point x="-260.0" y="599.0" type="curve" smooth="yes"/>
+      <point x="-231.3" y="599.0"/>
+      <point x="-202.7" y="608.7"/>
+      <point x="-181.8" y="628.7" type="curve" smooth="yes"/>
+      <point x="-159.1" y="650.4"/>
+      <point x="-148.7" y="681.2"/>
+      <point x="-148.7" y="712.2" type="curve"/>
+      <point x="-195.3" y="712.2" type="line"/>
+      <point x="-195.3" y="693.5"/>
+      <point x="-200.2" y="674.2"/>
+      <point x="-213.2" y="660.2" type="curve" smooth="yes"/>
+      <point x="-225.3" y="647.4"/>
+      <point x="-242.6" y="641.4"/>
+      <point x="-260.0" y="641.4" type="curve" smooth="yes"/>
+      <point x="-277.4" y="641.4"/>
+      <point x="-294.7" y="647.4"/>
+      <point x="-306.8" y="660.2" type="curve" smooth="yes"/>
+      <point x="-319.8" y="674.2"/>
+      <point x="-324.7" y="693.5"/>
+    </contour>
+  </outline>
+</glyph>

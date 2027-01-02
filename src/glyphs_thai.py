@@ -275,10 +275,10 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
 
     TAIL_IN = 78.0 + 0.48 * wv                     # marks end here, over the low part of the tail
 
-    def right_tail(rx: float) -> List[Contour]:
-        """Upper-right flick shared by ส ศ ฮ ฬ ฐ."""
+    def right_tail(rx: float, trim: float = 0.0) -> List[Contour]:
+        """Upper-right flick shared by ส ศ ฮ ฬ ฐ. `trim` starts it later, so a thin arch still covers its end."""
         return stroke(cubic_chain([
-            ((rx - 52, B - 84), (rx - 6, B - 40), (rx + 34, B - 6), (rx + 68, B + 22.0)),
+            ((rx - 52 + trim, B - 84 + 0.95 * trim), (rx - 6, B - 40), (rx + 34, B - 6), (rx + 68, B + 22.0)),
         ]), "flat", FALL, w_scale=S.by(0.84, 0.80))
 
     # Top arch shared by ล ส ฉ จ ฐ อ ฮ ว: same curve, same start and same cut angle.
@@ -839,7 +839,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((372.0, lc_top), (440.0, lc_top), (lc_x + lc_sl * 76.0, lc_y + 76.0), (lc_x, lc_y)),
             ((lc_x, lc_y), (lc_x - lc_sl * 130.0, lc_y - 130.0), (lc_x - lc_sl * 260.0, lc_y - 260.0), (lc_r + 10.0, 0)),
         ]), "vert", "horiz", w_scale=0.97 * thin)
-        + right_tail(470.0)
+        + right_tail(470.0, trim=S.by(0.0, 0.0, 0.0, light=20.0))
     )
     reg_base("loChula-thai", 0x0E2C, airy(c_lc), lsb=SB * 0.52, rsb=14.0, top_right_inset=TAIL_IN, top_y=tail_top_y)
 
