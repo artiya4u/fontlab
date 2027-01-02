@@ -62,7 +62,7 @@ def check_metadata(f: TTFont, weight: str, errs: List[str]) -> None:
         errs.append(f"Zero post underline metrics: {post.underlinePosition}/{post.underlineThickness}")
     if os2.achVendID != "AUNS":
         errs.append(f"Unexpected achVendID: {os2.achVendID!r}")
-    if abs(head.fontRevision - 2.010) > 0.0005:
+    if abs(head.fontRevision - 2.011) > 0.0005:
         errs.append(f"head.fontRevision mismatch: {head.fontRevision}")
     for g in ("Oslash", "oslash", "Ecircumflexacute", "rcaron"):
         adv, lsb = f["hmtx"][g]

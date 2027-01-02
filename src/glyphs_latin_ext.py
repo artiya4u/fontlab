@@ -250,17 +250,18 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
     def stacked(kind: str) -> List[Contour]:
         """Two marks as one: Vietnamese ấ ầ ẩ sit beside the roof, everything else on top."""
         low, high = kind.split("_")
-        base = seat(raw_mark(low))
-        top = scale_contours(seat(raw_mark(high)), pick(0.94, 0.90, 0.87), pick(0.90, 0.87, 0.85))
+        side_pair = low == "circumflex" and high in ("acute", "grave", "hookabove")
+        base = seat(raw_mark(low, pick(0.96, 0.92, 0.88) if side_pair else 1.0))
+        top = scale_contours(seat(raw_mark(high)), pick(0.92, 0.88, 0.84) if side_pair else pick(0.94, 0.90, 0.87), pick(0.90, 0.87, 0.85))
         _, _, bx1, by1 = contours_bbox(base)
         tx0, _, tx1, _ = contours_bbox(top)
         if low == "circumflex" and high in ("acute", "hookabove"):
-            dx_b = -pick(24, 30, 34)
-            dx_t = pick(82, 88, 90) - tx0
+            dx_b = -pick(22, 24, 24)
+            dx_t = pick(84, 92, 96) - tx0
             return translate_contours(base, dx_b, 0) + translate_contours(top, dx_t, pick(62, 68, 72))
         if low == "circumflex" and high == "grave":
-            dx_b = pick(24, 30, 34)
-            dx_t = -pick(82, 88, 90) - tx1
+            dx_b = pick(22, 24, 24)
+            dx_t = -pick(84, 92, 96) - tx1
             return translate_contours(base, dx_b, 0) + translate_contours(top, dx_t, pick(62, 68, 72))
         if low == "breve":            # close over the open bowl of the breve
             lift = by1 + {"tilde": pick(24, 24, 26), "hookabove": pick(10, 20, 22)}.get(high, pick(22, 24, 26))
@@ -700,7 +701,7 @@ def build_latin_ext(S: StyleParams, glyphs: Dict[str, GlyphData]) -> Family:
     # Section sign: one stroke and its own half-turn (lighter & slightly wider in Bold so center eye stays open)
     sec_k = pick(0.88, 0.80, 0.74)
     t_s, y_c, w_s = H + OV - 0.5 * wh * sec_k, 312.0, pick(300.0, 314.0, 326.0)
-    sec_e, sec_f = pick(172.0, 174.0, 176.0), pick(144.0, 144.0, 144.0)   # ends inside the other half, so no corner shows
+    sec_e, sec_f = pick(172.0, 174.0, 176.0), 144.0   # ends inside the other half, so no corner shows
     half = [
         ((w_s - 22, t_s - 58), (w_s - 52, t_s - 16), (w_s - 100, t_s), (w_s * 0.5, t_s)),
         ((w_s * 0.5, t_s), (58, t_s), (8, t_s - 44), (8, t_s - 112)),

@@ -177,7 +177,7 @@ feature mark {
     pos base khoRakhang-thai <anchor 533 593> mark @MC_top <anchor 332 593> mark @MC_mid <anchor 533 593> mark @MC_tri <anchor 533 593> mark @MC_chattawa;
     pos base ngoNgu-thai <anchor 409 593> mark @MC_top <anchor 256 593> mark @MC_mid <anchor 409 593> mark @MC_tri <anchor 409 593> mark @MC_chattawa;
     pos base choChan-thai <anchor 462 593> mark @MC_top <anchor 298 593> mark @MC_mid <anchor 462 593> mark @MC_tri <anchor 462 593> mark @MC_chattawa;
-    pos base choChing-thai <anchor 486 593> mark @MC_top <anchor 305 593> mark @MC_mid <anchor 486 593> mark @MC_tri <anchor 486 593> mark @MC_chattawa;
+    pos base choChing-thai <anchor 487 593> mark @MC_top <anchor 306 593> mark @MC_mid <anchor 487 593> mark @MC_tri <anchor 487 593> mark @MC_chattawa;
     pos base choChang-thai <anchor 481 593> mark @MC_top <anchor 300 593> mark @MC_mid <anchor 481 593> mark @MC_tri <anchor 481 593> mark @MC_chattawa;
     pos base soSo-thai <anchor 483 593> mark @MC_top <anchor 302 593> mark @MC_mid <anchor 483 593> mark @MC_tri <anchor 483 593> mark @MC_chattawa;
     pos base choChoe-thai <anchor 833 593> mark @MC_top <anchor 665 593> mark @MC_mid <anchor 833 593> mark @MC_tri <anchor 833 593> mark @MC_chattawa;
@@ -232,7 +232,7 @@ feature mark {
     pos base khoRakhang-thai <anchor 572 -20> mark @MC_bottom;
     pos base ngoNgu-thai <anchor 437 -20> mark @MC_bottom;
     pos base choChan-thai <anchor 507 -20> mark @MC_bottom;
-    pos base choChing-thai <anchor 556 -20> mark @MC_bottom;
+    pos base choChing-thai <anchor 557 -20> mark @MC_bottom;
     pos base choChang-thai <anchor 506 -20> mark @MC_bottom;
     pos base soSo-thai <anchor 508 -20> mark @MC_bottom;
     pos base choChoe-thai <anchor 878 -20> mark @MC_bottom;
@@ -288,7 +288,7 @@ feature mark {
     pos base H <anchor 355 720> mark @MC_latnTop;
     pos base I <anchor 132 720> mark @MC_latnTop;
     pos base J <anchor 248 720> mark @MC_latnTop;
-    pos base K <anchor 356 720> mark @MC_latnTop;
+    pos base K <anchor 354 720> mark @MC_latnTop;
     pos base L <anchor 172 720> mark @MC_latnTop;
     pos base M <anchor 422 720> mark @MC_latnTop;
     pos base N <anchor 360 720> mark @MC_latnTop;
@@ -315,7 +315,7 @@ feature mark {
     pos base h <anchor 178 760> mark @MC_latnTop;
     pos base i <anchor 126 530> mark @MC_latnTop;
     pos base j <anchor 59 530> mark @MC_latnTop;
-    pos base k <anchor 322 760> mark @MC_latnTop;
+    pos base k <anchor 320 760> mark @MC_latnTop;
     pos base l <anchor 132 760> mark @MC_latnTop;
     pos base m <anchor 446 530> mark @MC_latnTop;
     pos base n <anchor 315 530> mark @MC_latnTop;
@@ -390,7 +390,7 @@ feature mark {
     pos base Iogonek <anchor 132 720> mark @MC_latnTop;
     pos base Idotaccent <anchor 132 875> mark @MC_latnTop;
     pos base Jcircumflex <anchor 263 889> mark @MC_latnTop;
-    pos base Kcommaaccent <anchor 356 720> mark @MC_latnTop;
+    pos base Kcommaaccent <anchor 354 720> mark @MC_latnTop;
     pos base Lacute <anchor 172 864> mark @MC_latnTop;
     pos base Lcommaaccent <anchor 172 720> mark @MC_latnTop;
     pos base Ntilde <anchor 360 874> mark @MC_latnTop;
@@ -478,7 +478,7 @@ feature mark {
     pos base ibreve <anchor 132 688> mark @MC_latnTop;
     pos base iogonek <anchor 126 530> mark @MC_latnTop;
     pos base jcircumflex <anchor 148 699> mark @MC_latnTop;
-    pos base kcommaaccent <anchor 322 760> mark @MC_latnTop;
+    pos base kcommaaccent <anchor 320 760> mark @MC_latnTop;
     pos base lacute <anchor 132 904> mark @MC_latnTop;
     pos base lcommaaccent <anchor 132 760> mark @MC_latnTop;
     pos base ntilde <anchor 315 684> mark @MC_latnTop;
@@ -627,7 +627,7 @@ feature mark {
     pos base H <anchor 355 0> mark @MC_latnBottom;
     pos base I <anchor 132 0> mark @MC_latnBottom;
     pos base J <anchor 179 0> mark @MC_latnBottom;
-    pos base K <anchor 356 0> mark @MC_latnBottom;
+    pos base K <anchor 354 0> mark @MC_latnBottom;
     pos base L <anchor 288 0> mark @MC_latnBottom;
     pos base M <anchor 422 0> mark @MC_latnBottom;
     pos base N <anchor 360 0> mark @MC_latnBottom;
@@ -654,7 +654,7 @@ feature mark {
     pos base h <anchor 315 0> mark @MC_latnBottom;
     pos base i <anchor 126 0> mark @MC_latnBottom;
     pos base j <anchor 59 0> mark @MC_latnBottom;
-    pos base k <anchor 322 0> mark @MC_latnBottom;
+    pos base k <anchor 320 0> mark @MC_latnBottom;
     pos base l <anchor 132 0> mark @MC_latnBottom;
     pos base m <anchor 446 0> mark @MC_latnBottom;
     pos base n <anchor 315 0> mark @MC_latnBottom;
@@ -729,7 +729,7 @@ feature mark {
     pos base Iogonek <anchor 132 -185> mark @MC_latnBottom;
     pos base Idotaccent <anchor 132 0> mark @MC_latnBottom;
     pos base Jcircumflex <anchor 194 0> mark @MC_latnBottom;
-    pos base Kcommaaccent <anchor 356 -179> mark @MC_latnBottom;
+    pos base Kcommaaccent <anchor 354 -179> mark @MC_latnBottom;
     pos base Lacute <anchor 288 0> mark @MC_latnBottom;
     pos base Lcommaaccent <anchor 288 -179> mark @MC_latnBottom;
     pos base Ntilde <anchor 360 0> mark @MC_latnBottom;
@@ -817,7 +817,7 @@ feature mark {
     pos base ibreve <anchor 132 0> mark @MC_latnBottom;
     pos base iogonek <anchor 126 -185> mark @MC_latnBottom;
     pos base jcircumflex <anchor 117 0> mark @MC_latnBottom;
-    pos base kcommaaccent <anchor 322 -179> mark @MC_latnBottom;
+    pos base kcommaaccent <anchor 320 -179> mark @MC_latnBottom;
     pos base lacute <anchor 132 0> mark @MC_latnBottom;
     pos base lcommaaccent <anchor 132 -179> mark @MC_latnBottom;
     pos base ntilde <anchor 315 0> mark @MC_latnBottom;

@@ -550,15 +550,16 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
     reg_base("choChan-thai", 0x0E08, c_ch, lsb=SB * 0.78, rsb=SB * 0.88, top_right_inset=0.58 * wv + S.by(15.0, 18.0),   # centred, as on อ
              mid=0.5 * (contours_bbox(c_ch)[0] + contours_bbox(c_ch)[2]))
 
-    # 9. ฉ choChing U+0E09 (exact exp=2.38 superellipse top arch & crisp open lower cup distinct from จ!)
+    # 9. ฉ choChing U+0E09 (exact exp=2.38 superellipse top arch & crisp open lower cup keeping exact -9u overshoot!)
     rx_ch = S.by(394.0, 404.0, 414.0)
-    ch_yb = YB
+    ch_bot_w = S.by(0.96, 0.92, 0.90)
+    ch_yb = -9.0 + 0.5 * wh * ch_bot_w
     c_ching = (
         stroke(concat_paths(hood(rx_ch), _line((rx_ch, HOOD_CY), (rx_ch, 0))), FALL, "flat")
         + stroke(cubic_chain([
             ((60, S.by(252.0, 260.0, 266.0)), (60, 82), (122, ch_yb), (218, ch_yb)),
             ((218, ch_yb), (rx_ch - 64, ch_yb), (rx_ch - 18, 102), (rx_ch, 226)),
-        ]), "flat", "flat", prof=[S.by(0.92, 0.86, 0.82), S.by(0.96, 0.90, 0.86), S.by(0.84, 0.78, 0.72)])
+        ]), "flat", "flat", prof=[S.by(0.92, 0.88, 0.86), ch_bot_w, S.by(0.84, 0.80, 0.78)])
     )
     reg_base("choChing-thai", 0x0E09, c_ching, lsb=SB * 1.10, rsb=SB)
 
@@ -617,7 +618,7 @@ def build_thai_glyphs(S: StyleParams) -> Dict[str, GlyphData]:
             ((336, yb_tp), (298, yb_tp), (tp_m + 16, yb_tp + 38), (tp_m, -88)),
             ((tp_m, -88), (tp_m - 16, yb_tp + 38), (222, yb_tp), (180, yb_tp)),
             ((180, yb_tp), (tp_l + 10, yb_tp), (tp_l - 10, yb_tp + 26), (tp_l, -78)),
-        ]), "flat", LEVEL, w_scale=tp_ws, prof=[S.by(1.39, 1.0 / 0.64, 1.0 / 0.58), S.by(1.34, 1.44, 1.52), S.by(1.04, 1.04, 1.04), 1.0, 0.86, 0.80, 0.94, 1.0, 0.98, 0.84])
+        ]), "flat", LEVEL, w_scale=tp_ws, prof=[S.by(1.39, 1.0 / 0.64, 1.0 / 0.58), S.by(1.34, 1.44, 1.52), 1.04, 1.0, 0.86, 0.80, 0.94, 1.0, 0.98, 0.84])
     )
     reg_base("toPatak-thai", 0x0E0F, c_tp, lsb=SB * 0.50, rsb=SB, bottom_y=-176.0 - S.by(14.0, 14.0, 6.0), bottom_inset=100.0)
 
